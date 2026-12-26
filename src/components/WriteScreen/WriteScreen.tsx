@@ -134,7 +134,7 @@ export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; id
       onPointerDownCapture={() => { pointerScroll.current = window.scrollY; }}
       onKeyDownCapture={() => { pointerScroll.current = null; }}>
     <StepHeader topic={topic} ids={ids} current="write" clock={clock} onNavigate={flush}>
-      <EssayLine parts={parts} current={current} jump={jump}/>
+      <EssayLine parts={parts} total={outline.reduce((sum, paragraph) => sum + paragraph.words, 0) + " / 250"} current={current} jump={jump}/>
       <div ref={hint} className={css.hint} onMouseDown={e => { if (typing) e.preventDefault(); }}>
         {status === "error" ? saveStatus : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
       </div>

@@ -1,5 +1,9 @@
 .line { position: relative; display: flex; align-items: center; gap: 1.5rem; font: var(--caption); }
-.current { display: none; }
+.current,.mobileBadges { display: none; }
+.staticPart { display: flex; flex-direction: column; justify-content: center; height: 44px; min-width: 0; color: var(--soft); }
+.mobileBadges span { border-radius: 2px; padding-inline: 4px; font-weight: 600; }
+.mobileBadges [data-slot="body-1"] { background: var(--body1); }
+.mobileBadges [data-slot="body-2"] { background: var(--body2); }
 .track { display: grid; gap: 4px; flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
 .track button { text-align: left; color: var(--soft); height: 44px; min-width: 0; }
 .track button:focus-visible { outline-offset: -3px; }
@@ -17,6 +21,7 @@
 @media (width < 700px) {
   .current,.count { display: block; position: absolute; top: 4px; pointer-events: none; }
   .current { margin-left: -4px; }
+  .mobileBadges { display: flex; gap: 4px; position: absolute; top: 4px; }
   .count { right: 0; font-size: .875rem; }
   .label { display: none; }
   .bar { margin-top: 20px; }

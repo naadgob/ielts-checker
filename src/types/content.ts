@@ -74,3 +74,11 @@ export type Collocation = z.infer<typeof collocationSchema>;
 export type PhraseGroup = z.infer<typeof phraseGroupSchema>;
 export type Article = z.infer<typeof articleSchema>;
 export type Topic = z.infer<typeof topicSchema>;
+
+export const ideaPromptGroupSchema = z.strictObject({
+  id: z.enum(["personal", "perspectives"]),
+  title: text,
+  intro: text,
+  prompts: z.array(z.strictObject({ id: text, label: text, example: text })),
+});
+export type IdeaPromptGroup = z.infer<typeof ideaPromptGroupSchema>;

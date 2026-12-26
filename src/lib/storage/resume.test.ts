@@ -14,7 +14,7 @@ it("finds the newest known draft even if the list is unsorted", () => {
     draft("crime-2", 2, "one"),
     draft("unknown", 3),
     draft("crime-1", 1),
-  ], topics)).toEqual({ topicName: "Crime", questionId: "crime-2", words: 1 });
+  ], topics)).toEqual({ topicName: "Crime", questionId: "crime-2", words: 1, step: "write" });
 });
 
 it("counts zero, one and 184 words", () => {
@@ -23,7 +23,13 @@ it("counts zero, one and 184 words", () => {
   }
 });
 
-it("resumes analysis until there are words in the essay", () => {
-  expect(getResumeHref({ questionId: "crime-1", words: 0 })).toBe("/practice/crime-1/question");
-  expect(getResumeHref({ questionId: "crime-1", words: 1 })).toBe("/practice/crime-1/write");
+it("resumes the furthest step with student work", () => {
+  const empty = draft("crime-1", 1);
+  const blank = { ...empty, ideaNotes: { note: "  " } };
+  const withNote = { ...empty, ideaNotes: { note: "Cheap" } };
+  for (const [work, step] of [[blank, "question"], [withNote, "ideas"], [{ ...withNote, essay: "Hello" }, "write"]] as const) {
+    const resume = getResume([work], topics)!;
+    expect(resume.step).toBe(step);
+    expect(getResumeHref(resume)).toBe("/practice/crime-1/" + step);
+  }
 });
