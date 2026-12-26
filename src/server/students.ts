@@ -42,7 +42,9 @@ export async function findStudentByCode(db: Db, input: string): Promise<Student 
   return row ? toStudent(row) : null;
 }
 
-async function findById(db: Db, id: string) {
+/** Former students too. Null for an id that is not a student's. */
+export async function findStudent(db: Db, id: string) {
+  if (!uuid.test(id)) return null;
   const [row] = await db.query<StudentRow>("select * from students where id = $1", [id]);
   return row ? toStudent(row) : null;
 }
@@ -64,7 +66,7 @@ export async function setRemoved(db: Db, id: string, removed: boolean): Promise<
     const [row] = removed
       ? await tx.query<StudentRow>("update students set removed_at = now() where id = $1 and removed_at is null returning *", [id])
       : await tx.query<StudentRow>("update students set removed_at = null, code = $2 where id = $1 and removed_at is not null returning *", [id, createCode()]);
-    if (!row) return findById(tx, id);
+    if (!row) return findStudent(tx, id);
     await tx.query("delete from sessions where student_id = $1", [id]);
     return toStudent(row);
   });
