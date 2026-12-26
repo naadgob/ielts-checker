@@ -1,0 +1,13 @@
+.saved { color: var(--soft); font: var(--caption); }
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 4px 0;
+  color: var(--error);
+  background: var(--page);
+  font: var(--caption);
+}
+.error button { color: var(--ink); }
+.error p:empty { display: none; }

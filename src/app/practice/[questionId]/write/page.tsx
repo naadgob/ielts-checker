@@ -7,7 +7,7 @@ export default async function WritePage({ params }: { params: Promise<{ question
   for (const topic of getTopics()) {
     const question = topic.questions.find(q => q.id === questionId);
     if (!question) continue;
-    return <WriteScreen key={questionId} topic={topic.name} sample={{
+    return <WriteScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }} sample={{
       question: question.prompt,
       position: question.example.position,
       ideas: [topic.ideas.first.points, topic.ideas.second.points],

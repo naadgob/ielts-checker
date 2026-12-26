@@ -20,12 +20,13 @@
 .paper textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .paper textarea::placeholder { color: var(--soft); opacity: 1; }
 .after { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
-.after p { font: var(--caption); color: var(--soft); }
+
+.hint > div { padding-inline: var(--gutter); }
 .hint { position: absolute; top: 100%; left: 0; right: 0; }
-.hint p { font: var(--caption); padding: 6px var(--gutter); background: var(--page); }
+.hint > p { font: var(--caption); padding: 6px var(--gutter); background: var(--page); }
 @media (width >= 1100px) {
   /* Only the essay column, so the side panel stays uncovered. */
-  .hint p { width: calc(min(var(--measure),100% - 2 * var(--gutter)) - 368px); margin-left: max(var(--gutter),(100% - var(--measure)) / 2); padding-inline: 0; }
+  .hint > div, .hint > p { width: calc(min(var(--measure),100% - 2 * var(--gutter)) - 368px); margin-left: max(var(--gutter),(100% - var(--measure)) / 2); padding-inline: 0; }
 }
 .side { position: sticky; top: 100px; height: calc(100dvh - 100px); }
 .bottom { display: none; }
@@ -34,13 +35,13 @@
 @media (width < 1100px) {
   .page { padding-bottom: calc(120px + var(--safe) + var(--keyboard,0px)); }
   .main { display: block; max-width: 44rem; }
-  .after button,.bottom button:nth-child(3) { display: none; }
+  .after > button,.bottom button:nth-child(3) { display: none; }
   .bottom { display: flex; position: fixed; bottom: var(--keyboard,0px); left: 0; right: 0; background: var(--page); border-top: 1px solid var(--panel); align-items: center; gap: 8px; padding: 8px var(--gutter) calc(8px + var(--safe)); }
   .bottom button:nth-child(n+3) { margin-left: auto; }
   .status:not(:empty) { position: fixed; bottom: calc(68px + var(--safe)); background: var(--page); }
 }
 @media (width < 700px) {
-  .hint p { padding-block: 4px 0; }
+  .hint > p { padding-block: 4px 0; }
   .page:has(dialog[open]) { padding-bottom: calc(60dvh + 24px); }
   .main dialog { margin: auto 0 0; width: 100%; height: 60dvh; }
   .work { padding-top: 24px; }
@@ -53,4 +54,10 @@
   .bottom button:nth-child(3) { display: flex; }
   .bottom button:last-child { margin-left: 0; }
   @media (width < 420px) { .bottom button:last-child { display: none; } }
+}
+
+@media (width < 260px) {
+  .bottom { flex-wrap: wrap; }
+  .bottom button:nth-child(3) { display: flex; }
+  .page { padding-bottom: calc(180px + var(--safe) + var(--keyboard,0px)); }
 }
