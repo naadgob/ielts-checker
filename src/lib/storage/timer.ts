@@ -19,3 +19,7 @@ export function formatLeft(ms: number) {
   const seconds = Math.ceil(Math.max(0, ms) / 1000);
   return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
 }
+
+export function resetTimer(): TimerState {
+  return { remainingMs: 40 * 60 * 1000, startedAt: null };
+}
