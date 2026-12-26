@@ -8,4 +8,4 @@ npm run dev      # http://localhost:3000
 npm run check    # типы, тесты, сборка
 ```
 
-Правила для агентов: [AGENTS.md](AGENTS.md). Что происходит сейчас: [docs/status.md](docs/status.md).
+Правила для агентов: [AGENTS.md](AGENTS.md). Общий план: [docs/plan.md](docs/plan.md).
