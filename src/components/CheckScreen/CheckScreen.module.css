@@ -1,22 +1,42 @@
 .question { margin-top: 16px; }
 .words,.empty { margin-top: 8px; }
 .next { display: inline-flex; align-items: center; margin-top: 12px; }
-.essay { margin-top: 24px; }
-.section { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); }
+.tabs { margin-top: 16px; }
+.essay { margin-top: 16px; }
+.hint { max-width: 34em; margin-top: 16px; color: var(--soft); }
+.section { margin-top: 24px; }
+.section p,.section li { max-width: 34em; }
+.teacher { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); }
 .section h2 { margin-bottom: 8px; font: var(--section); }
-.section h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; margin-top: 8px; }
-.structures { list-style: none; padding: 0; }
-.structures > li { padding-block: 12px; }
-.structures > li + li { border-top: 1px solid var(--rule); }
-.name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
-.structures .name h3 { font: var(--task); margin: 0; }
-.name span { color: var(--soft); font: var(--caption); }
+.section h3 { font: var(--text); font-weight: 600; margin-top: 8px; }
+.structures { list-style: none; margin: 16px 0 0; padding: 0; }
+.structures p,.structures blockquote { max-width: 34em; }
+.note { flex: none; color: var(--soft); font: var(--caption); }
 .example { color: var(--soft); }
 .quotes { font-weight: 600; margin-top: 8px; }
 .structures blockquote { font: var(--reading); margin: 0 0 8px; white-space: pre-wrap; }
-.section ul:not(.structures) { padding-inline-start: 1.5rem; }
+.section ul { padding-inline-start: 1.5rem; }
 .section button { margin-top: 8px; }
 .section textarea { width: 100%; }
-.reviewHint { color: var(--soft); margin-top: 4px; }
 .lastResult { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
-.reviewError { color: var(--error); }
+.wideError,.barError { color: var(--error); }
+.barError { order: -1; flex-basis: 100%; }
+@media (width >= 700px) { .bottom { display: none; } }
+@media (width >= 1100px) {
+  .structures,.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: start; }
+}
+@media (width < 700px) {
+  .tabs { margin-top: 8px; }
+  .wideError { display: none; }
+  .words, .hint { margin-top: 12px; }
+  .essay { margin-top: 12px; }
+  .teacher { margin-top: 32px; }
+  .score { margin-left: auto; }
+  .page[data-open="true"] .bottom { display: none; }
+}
+@media (width < 700px) and (height >= 500px) {
+  .page:not([data-open="true"]) { padding-bottom: 0; }
+  /* The bar grows by the error line. */
+  .bottom[data-error="true"] { padding-bottom: 52px; }
+}
+.structures summary { min-height: 44px; line-height: 44px; }

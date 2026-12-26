@@ -1,10 +1,10 @@
 .layout {
   width: min(var(--measure), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 32px 72px;
-  font: 1rem/1.5 var(--font-ui), sans-serif; overflow-wrap: anywhere;
+  font: var(--text); overflow-wrap: anywhere;
 }
-.main { width: min(64ch, 100%); margin-inline: auto; }
-.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 12px 16px; background: var(--panel); }
-.first { min-height: 44px; margin-block: -10px; text-decoration: underline; text-underline-offset: .2em; }
+.main { width: min(44rem, 100%); margin-inline: auto; }
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; color: var(--soft); }
+.first { min-height: 44px; margin-block: -10px; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .paragraph { margin-top: 16px; }
 .paragraph h3 { font: var(--caption); font-weight: 600; margin-bottom: 4px; }
 .paragraph h3 mark { color: var(--ink); padding-inline: 4px; border-radius: 2px; }
@@ -12,6 +12,7 @@
 .paragraph mark[data-slot="body-2"] { background: var(--body2); }
 .paragraph mark[data-slot="intro"],.paragraph mark[data-slot="extra"],.paragraph mark[data-slot="conclusion"] { background: var(--panel); }
 .paragraph p,.quote { font: var(--reading); white-space: pre-wrap; }
+.paragraph p { max-width: 34em; }
 .issue { background: var(--fix); text-decoration: underline 2px var(--fix-line); text-underline-offset: .15em; cursor: pointer; }
 .issue sup { font: 600 .875rem/1 var(--font-ui), sans-serif; padding-inline: 3px; }
 .phrase { background: var(--phrase); color: var(--ink); padding: 0; }
@@ -23,8 +24,8 @@
 .actions button { min-height: 44px; }
 .actions button:disabled { opacity: .65; }
 @media (width >= 1100px) {
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
-  .main { margin-inline: 0; }
+  .main { width: 100%; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
   .panel { position: sticky; top: 112px; max-height: calc(100dvh - 124px); overflow: auto; }
   .first { display: none; }
 }
@@ -34,6 +35,5 @@
 }
 @media (width < 700px) {
   .layout { padding-top: 20px; }
-  .summary { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
 }
 .highlight { text-decoration: underline 2px var(--ink); text-underline-offset: .15em; }

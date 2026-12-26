@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { getArticles, getTopics } from "@/lib/content";
-import { analyzeEssay, usesPhrase } from "./index";
+import { analyzeEssay, firstMissingStructure, usesPhrase } from "./index";
 
 it.each([
   "Governments should do everything they can to reduce crime.",
@@ -83,4 +83,10 @@ it("handles empty and 400-word essays", () => {
 it("checks every topic and article idea", () => {
   const texts = [...getTopics().map(t=>t.text),...getArticles().flatMap(a=>a.ideas.map(i=>i.inEssay))];
   expect(texts.flatMap(text => analyze(text).issues.map(i=>text.slice(i.start,i.end)))).toEqual([]);
+});
+
+it("opens the first structure that is not in the essay yet", () => {
+  const found = analyze("Crime falls because people work.").structures;
+  expect(firstMissingStructure(["complex", "passive", "inversion"], found)).toBe("passive");
+  expect(firstMissingStructure(["complex"], found)).toBeNull();
 });

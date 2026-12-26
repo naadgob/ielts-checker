@@ -7,16 +7,10 @@
 .steps strong { font-weight: 600; }
 .resume { display: grid; min-height: 4.5rem; margin-top: 24px; }
 .resume > p { align-self: center; }
-.resume a {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 12px 16px;
-  border-radius: 6px; background: light-dark(#14181F, #FFDD33); color: light-dark(#FBFCFC, #14171C); text-decoration: none;
-}
+.resume a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; text-decoration: none; }
 .resume a:hover .where { text-decoration: underline; text-underline-offset: .2em; }
-.resume a:focus-visible { outline-color: light-dark(#14181F, #EEF1F4); }
 .resume a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.caption, .where { display: block; }
-.caption { color: light-dark(#B0B8C4, #14171C); font: var(--caption); }
-.where { font: var(--task); font-weight: 700; }
+.where { display: block; font: var(--task); font-weight: 700; }
 .words { font-variant-numeric: tabular-nums; }
 /* The column is 1rem wider on each side than the cover text, so row text lines up with it. */
 .topics { padding: 0 calc(var(--gutter) - 1rem) 72px; }

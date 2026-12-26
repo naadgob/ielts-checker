@@ -1,0 +1,21 @@
+.bar {
+  display: flex; align-items: center; gap: 16px; font: var(--text); border-bottom: 1px solid transparent;
+  /* The page colour and the line run across the window. */
+  border-image: linear-gradient(to top, var(--edge) 1px, var(--page) 1px) fill 0 // 0 100vmax;
+}
+.list { display: flex; gap: 24px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.list button { display: flex; flex: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; border-bottom: 3px solid transparent; color: var(--soft); white-space: nowrap; }
+.list button:focus-visible { outline-offset: -3px; }
+.list button[aria-selected="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.count { padding-inline: 8px; border-radius: 2px; background: var(--panel); color: var(--ink); font: var(--caption); font-variant-numeric: tabular-nums; }
+.count[data-tone="fix"] { background: var(--fix); }
+.action { display: flex; align-items: center; gap: 12px; margin-left: auto; padding-block: 2px; color: var(--soft); font: var(--caption); text-align: right; }
+.action button { flex: none; min-height: 44px; font: var(--text); font-weight: 600; }
+/* The top is the height of the header without the essay line. */
+.sticky { position: sticky; top: 56px; z-index: 1; }
+@media (width < 700px) {
+  .list { flex: 1; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .action { display: none; }
+  .sticky { top: 44px; }
+}
+@media (width < 360px) { .count { display: none; } }

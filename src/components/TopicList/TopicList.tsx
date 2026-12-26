@@ -6,6 +6,7 @@ import { createBrowserDraftStore } from "@/lib/storage";
 import { getResume, getResumeHref, type ResumeTopic } from "@/lib/storage/resume";
 import { stepHref, steps } from "@/lib/steps";
 import type { Draft } from "@/types/draft";
+import plaque from "../Plaque.module.css";
 import css from "./TopicList.module.css";
 
 type CoverTopic = ResumeTopic & { id: string; category: string };
@@ -16,9 +17,9 @@ function Resume({ drafts, topics }: { drafts: Draft[]; topics: CoverTopic[] }) {
   const resume = getResume(drafts, topics);
   if (!resume) return <p>New here? Choose a topic below and start with Read.</p>;
   const index = steps.findIndex(([step]) => step === resume.step);
-  return <Link href={getResumeHref(resume)}>
+  return <Link className={plaque.plaque} href={getResumeHref(resume)}>
     <span>
-      <span className={css.caption}>Continue your essay</span>
+      <span className={plaque.caption}>Continue your essay</span>
       <span className={css.where}>{resume.topicName}: {index + 1} {steps[index]?.[1]}</span>
     </span>
     {resume.words > 0 && <span className={css.words}>{resume.words} / 250 words</span>}

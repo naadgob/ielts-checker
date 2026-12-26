@@ -67,8 +67,8 @@
 ## Новый вид ← сейчас
 
 - [x] Макет и правила – Claude, утвердил пользователь
-- [~] Общие детали, Check, результат, Read – Sonnet, проверяет Claude – [016](tasks/016-mobile-tabs.md)
-- [ ] Начало, Question, Ideas, Plan, Write – Sonnet, проверяет Claude – [017](tasks/017-mobile-steps.md)
+- [x] Общие детали, Check, результат, Read – Sonnet, проверяет Claude – [016](tasks/016-mobile-tabs.md)
+- [~] Начало, Question, Ideas, Plan, Write – Sonnet, проверяет Claude – [017](tasks/017-mobile-steps.md)
 - [ ] Проба на телефоне и компьютере – пользователь
 
 **Готово, когда:** с первого взгляда видно главное, а экран не тянется на 4–6 высот.

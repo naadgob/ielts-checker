@@ -1,5 +1,5 @@
 .page {
-  font: 1rem/1.5 var(--font-ui), sans-serif;
+  font: var(--text);
   max-width: min(64ch, 100% - 2 * var(--gutter));
   margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
 }

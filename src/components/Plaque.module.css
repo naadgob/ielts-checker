@@ -1,0 +1,4 @@
+.plaque { padding: 12px 16px; border-radius: 6px; background: light-dark(#14181F, #FFDD33); color: light-dark(#FBFCFC, #14171C); }
+a.plaque:focus-visible { outline-color: light-dark(#14181F, #EEF1F4); }
+.plaque a:focus-visible { outline-color: currentColor; }
+.caption { display: block; color: light-dark(#B0B8C4, #14171C); font: var(--caption); }

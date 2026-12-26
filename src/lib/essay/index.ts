@@ -65,6 +65,10 @@ function repeats(essay: string, question: string) {
   return [...counts.values()].filter(item => item.count >= 3).sort((a,b) => b.count - a.count).slice(0,14);
 }
 
+export function firstMissingStructure(ids: SentenceStructure[], found: EssayAnalysis["structures"]): SentenceStructure | null {
+  return ids.find(id => !found[id].length) ?? null;
+}
+
 export function analyzeEssay({essay,question,phrases}: AnalyzeEssayInput): EssayAnalysis {
   const paragraphs = getOutline(essay);
   const found: EssayAnalysis["structures"] = {simple:[], compound:[], complex:[], relative:[], passive:[], inversion:[]};

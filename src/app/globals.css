@@ -21,16 +21,19 @@
   --reading: 1.1875rem/2rem var(--font-reading), serif;
   --article: 600 2.25rem/2.75rem var(--font-reading), serif;
   --rule: light-dark(#D5DADE, #363D47);
-  --title: 700 3rem/3.375rem var(--font-ui), sans-serif;
-  --step: 700 2.25rem/2.625rem var(--font-ui), sans-serif;
-  --section: 700 1.625rem/2rem var(--font-ui), sans-serif;
-  --task: 600 1.25rem/1.75rem var(--font-ui), sans-serif;
-  --prompt: 600 1.25rem/1.875rem var(--font-reading), serif;
+  --here: #FFDD33;
+  --on-here: #14181F;
+  --text: 1rem/1.5rem var(--font-ui), sans-serif;
+  --title: 700 2.5rem/2.875rem var(--font-ui), sans-serif;
+  --step: 700 2rem/2.5rem var(--font-ui), sans-serif;
+  --section: 700 1.375rem/1.875rem var(--font-ui), sans-serif;
+  --task: 600 1.125rem/1.625rem var(--font-ui), sans-serif;
+  --prompt: 600 1.1875rem/1.8125rem var(--font-reading), serif;
   --safe: env(safe-area-inset-bottom, 0px);
   scroll-padding-block: 7rem 6rem;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5rem var(--font-ui), sans-serif; }
+body { margin: 0; background: var(--page); color: var(--ink); font: var(--text); }
 button, textarea, a { color: inherit; font: inherit; }
 button { padding: 0; border: 0; background: none; }
 button, summary { cursor: pointer; }
@@ -39,12 +42,15 @@ a { text-underline-offset: .2em; }
 h1,h2,h3,p,ul,dl,dd { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (width < 700px) {
-  :root { --reading: 1.125rem/1.8125rem var(--font-reading), serif; }
   :root {
-    --title: 700 2.25rem/2.625rem var(--font-ui), sans-serif;
-    --step: 700 1.875rem/2.25rem var(--font-ui), sans-serif;
-    --section: 700 1.5rem/1.875rem var(--font-ui), sans-serif;
-    --article: 600 1.75rem/2.25rem var(--font-reading), serif;
-    --prompt: 600 1.125rem/1.625rem var(--font-reading), serif;
+    --title: 700 1.75rem/2.125rem var(--font-ui), sans-serif;
+    --step: 700 1.5rem/1.875rem var(--font-ui), sans-serif;
+    --section: 700 1.25rem/1.75rem var(--font-ui), sans-serif;
+    --task: 600 1.0625rem/1.5rem var(--font-ui), sans-serif;
+    --article: 600 1.5rem/2rem var(--font-reading), serif;
+    --prompt: 600 1rem/1.5625rem var(--font-reading), serif;
+    --reading: 1.0625rem/1.6875rem var(--font-reading), serif;
+    --text: .9375rem/1.375rem var(--font-ui), sans-serif;
   }
-}
+  /* iPhone zooms into fields with text under 16px. */
+  textarea { font-size: max(1rem, 1em); }
