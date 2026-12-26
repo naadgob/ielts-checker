@@ -4,7 +4,11 @@ import { getDb, type Db } from "@/server/db";
 import { addStudent, listStudents, type Student } from "@/server/students";
 import { POST as join } from "./api/join/route";
 import { POST as review } from "./api/review/route";
+import TeacherPage from "./teacher/page";
+import StudentPage from "./teacher/students/[id]/page";
+import WorkPage from "./teacher/students/[id]/[questionId]/page";
 import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction } from "./teacher/actions";
+import { GET as backup } from "./teacher/backup/route";
 import { signInAction } from "./teacher/sign-in/actions";
 
 const request = vi.hoisted(() => ({ jar: new Map<string, string>(), headers: new Map<string, string>(), options: new Map<string, unknown>() }));
@@ -83,6 +87,36 @@ describe("POST /api/join", () => {
     const response = await join(joinRequest("AAAAAAAAAAAA"));
     expect(response.headers.get("location")).toBe("/join/unknown");
     expect(request.jar.size).toBe(0);
+  });
+});
+
+describe("the teacher's pages", () => {
+  const pages = () => [
+    () => TeacherPage(),
+    () => StudentPage({ params: Promise.resolve({ id: anna.id }) }),
+    () => WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "crime-1" }) }),
+  ];
+
+  it("send a visitor and a student to the sign-in and give them no copy", async () => {
+    for (const signedIn of [false, true]) {
+      if (signedIn) await signInAsAnna();
+      for (const page of pages()) await expect(page()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
+      const response = await backup();
+      expect([response.status, await response.text()]).toEqual([401, ""]);
+    }
+  });
+
+  it("open for the teacher, and an unknown id is not found", async () => {
+    request.jar.set("teacher", await createTeacherSession(db, password));
+    const response = await backup();
+    expect(response.headers.get("content-disposition")).toMatch(/^attachment; filename="ielts-works-\d{4}-\d\d-\d\d\.json"$/);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect((await response.json()).format).toBe(1);
+    const missing = { digest: expect.stringContaining("404") };
+    for (const id of ["nobody", "00000000-0000-0000-0000-000000000000"]) {
+      await expect(StudentPage({ params: Promise.resolve({ id }) })).rejects.toMatchObject(missing);
+    }
+    await expect(WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "nothing" }) })).rejects.toMatchObject(missing);
   });
 });
 

@@ -12,7 +12,9 @@
 /* The fold draws its own line under the last one. */
 .former li:last-child { border-bottom: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-block: 8px; }
-.name { flex: 1 1 10rem; min-width: 0; font: var(--task); }
+.name { flex: 1 1 10rem; min-width: 0; }
+.name a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font: var(--task); text-decoration: underline; text-underline-offset: .2em; }
+.name p { color: var(--soft); font: var(--caption); font-variant-numeric: tabular-nums; }
 .row > p, .row > textarea { flex-basis: 100%; order: 1; }
 .row > p:empty { position: absolute; }
 .row > textarea {
@@ -22,6 +24,9 @@
 .question { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 8px 16px; }
 .question p { flex-basis: 100%; }
 .quiet { min-height: 44px; min-width: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.backup { margin-top: 32px; }
+.backup a { display: inline-flex; align-items: center; min-height: 44px; }
+.backup p { color: var(--soft); font: var(--caption); }
 .count { color: var(--soft); font: var(--caption); }
 @media (width < 700px) {
   .add > button { width: 100%; margin-top: 0; }

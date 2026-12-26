@@ -1,3 +1,4 @@
 .band { padding: 8px var(--gutter); background: var(--cover); color: var(--on-cover); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 48rem; min-height: 44px; margin-inline: auto; }
 .row h1 { font: var(--section); }
+@media (width >= 1100px) { .wide .row { max-width: 70rem; } }

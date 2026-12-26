@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { startTransition, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction, type ActionResult } from "@/app/teacher/actions";
@@ -8,11 +9,20 @@ import { Button } from "../Button/Button";
 import { CopyText } from "../CopyText/CopyText";
 import { Fold } from "../Fold/Fold";
 import { Input } from "../Input/Input";
+import { When } from "../When/When";
 import css from "./Students.module.css";
 
-type Active = { id: string; name: string; code: string };
-type Former = { id: string; name: string };
+type Former = { id: string; name: string; work: { essays: number; last: string | null } };
+type Active = Former & { code: string };
 type Question = { id: string; kind: "renew" | "remove" };
+
+function Student({ id, student }: { id: string; student: Former }) {
+  const { essays, last } = student.work;
+  return <div className={css.name}>
+    <Link id={id} href={"/teacher/students/" + student.id} prefetch={false}>{student.name}</Link>
+    <p>{last ? <>{essays} {essays === 1 ? "essay" : "essays"} · last work <When iso={last} day /></> : "No work yet"}</p>
+  </div>;
+}
 
 const subscribe = () => () => {};
 const getOrigin = () => window.location.origin;
@@ -125,7 +135,7 @@ export function Students({ students, former }: { students: Active[]; former: For
         {students.length > 0 && <ul className={css.list}>
           {students.map(student => <li key={student.id} data-student={student.id}>
             <div className={css.row} role="group" aria-labelledby={"student-" + student.id}>
-              <span id={"student-" + student.id} className={css.name}>{student.name}</span>
+              <Student id={"student-" + student.id} student={student} />
               {question?.id === student.id ? <div className={css.question} onKeyDown={event => {
                 if (event.key === "Escape") cancel(question);
               }}>
@@ -153,12 +163,17 @@ export function Students({ students, former }: { students: Active[]; former: For
           <ul className={css.list + " " + css.former}>
             {former.map(student => <li key={student.id}>
               <div className={css.row} role="group" aria-labelledby={"former-" + student.id}>
-                <span id={"former-" + student.id} className={css.name}>{student.name}</span>
+                <Student id={"former-" + student.id} student={student} />
                 <Button onClick={() => restore(student.id)}>Restore</Button>
               </div>
             </li>)}
           </ul>
         </Fold>}
+
+        <div className={css.backup}>
+          <a href="/teacher/backup">Download a copy of all work</a>
+          <p>Save it once a week. The file has students&apos; names and essays, keep it private.</p>
+        </div>
       </div>
     </main>
   </>;
