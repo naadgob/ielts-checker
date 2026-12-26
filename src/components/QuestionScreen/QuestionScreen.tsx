@@ -29,7 +29,7 @@ const fields = [
 type Field = typeof fields[number];
 
 function AnalysisField({ number, field, analysis, example, open, choose, change }: {
-  number: number; field: Field; analysis?: Draft["analysis"]; example: string;
+  number: number; field: Field; analysis?: Draft["analysis"]; example?: string;
   open: boolean; choose: (row: HTMLElement) => void; change: (value: string) => void;
 }) {
   const { id, label, hint, placeholder, rows, exampleLabel } = field;
@@ -50,12 +50,14 @@ function AnalysisField({ number, field, analysis, example, open, choose, change 
     <div id={id + "-body"} hidden={!open}>
       <TextField number={number} state="now" id={id} label={label} hint={hint} rows={rows} value={value} placeholder={placeholder}
         readOnly={!analysis} onChange={event => change(event.target.value)} />
-      <button type="button" className={css.exampleToggle} aria-expanded={show} aria-controls={id + "-example"}
-        onClick={() => setShow(!show)}>{show ? "Hide example" : "Show example"}</button>
-      <div className={css.example} id={id + "-example"} hidden={!show}>
-        <p>{exampleLabel}</p>
-        <blockquote>{example}</blockquote>
-      </div>
+      {example && <>
+        <button type="button" className={css.exampleToggle} aria-expanded={show} aria-controls={id + "-example"}
+          onClick={() => setShow(!show)}>{show ? "Hide example" : "Show example"}</button>
+        <div className={css.example} id={id + "-example"} hidden={!show}>
+          <p>{exampleLabel}</p>
+          <blockquote>{example}</blockquote>
+        </div>
+      </>}
     </div>
   </div>;
 }
@@ -106,7 +108,7 @@ export function QuestionScreen({ topic, ids, question, number, total, alternativ
         </QuestionPanel>
       </div>
       {fields.map((field, index) => <AnalysisField key={field.id} number={index + 1} field={field}
-        analysis={analysis} example={question.example[field.id]} open={open === index}
+        analysis={analysis} example={question.example?.[field.id]} open={open === index}
         choose={row => choose(index, row)} change={value => {
           change(previous => ({ ...previous, analysis: { ...previous.analysis, [field.id]: value } }));
         }} />)}

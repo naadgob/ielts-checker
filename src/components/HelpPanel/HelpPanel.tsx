@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { phraseKey } from "@/lib/content/reading";
 import { ideaLines } from "@/lib/plan/ideas";
-import { focusSentence } from "@/lib/plan/roles";
+import { focusSentence, knownRole } from "@/lib/plan/roles";
 import { hasPlan, planText } from "@/lib/plan/text";
+import type { QuestionType } from "@/types/content";
 import type { Draft } from "@/types/draft";
 import { Button } from "../Button/Button";
 import type { ParagraphSlot } from "@/lib/essay/outline";
@@ -12,8 +13,8 @@ import css from "./HelpPanel.module.css";
 const tabs = ["Plan", "Phrases"] as const;
 export type Tab = typeof tabs[number];
 
-function Plan({plan, slot, position, planHref, flush}: {
-  plan?: Draft["plan"]; slot: ParagraphSlot; position: string; planHref: string; flush: () => void;
+function Plan({plan, type, slot, position, planHref, flush}: {
+  type: QuestionType; plan?: Draft["plan"]; slot: ParagraphSlot; position: string; planHref: string; flush: () => void;
 }) {
   if ((!plan || (!hasPlan(plan) && !plan.body.some(body => body.ideas.trim()))) && !position.trim()) {
     return <p>No plan yet. Make one in <Link href={planHref} onNavigate={flush}>Plan</Link>.</p>;
@@ -26,8 +27,9 @@ function Plan({plan, slot, position, planHref, flush}: {
     slot === "conclusion" ? [["Summary", plan?.conclusion.summary], ["Your answer", plan?.conclusion.answer]] :
     [["Your ideas", ideaLines(body?.ideas ?? "")], ["Topic sentence", body?.topicSentence],
       ["Explain", body?.explanation], ["Example", body?.example], ["Link back", body?.link]];
+  const role = body ? knownRole(body.role, type) : null;
   return <>
-    {body && (body.role || body.about.trim()) && <p className={css.focus}>{focusSentence(body.role, body.about)}</p>}
+    {body && (role || body.about.trim()) && <p className={css.focus}>{focusSentence(role, body.about)}</p>}
     <dl>{fields.map(([key, value]) => <div key={key}>
       <dt>{key}</dt>
       <dd>{Array.isArray(value)
@@ -37,8 +39,8 @@ function Plan({plan, slot, position, planHref, flush}: {
   </>;
 }
 
-type Props = {question: string; plan?: Draft["plan"]; planHref: string; insertPlan: () => void; position: string; slot: ParagraphSlot; label: string; tab: Tab; change: (tab: Tab) => void; close?: () => void; phrases: string[]; phraseBook: [string, string][]; readHref: string; flush: () => void};
-export function HelpPanel({question, plan, planHref, insertPlan, position, slot, label, tab, change, close, phrases, phraseBook, readHref, flush}: Props) {
+type Props = {question: string; type: QuestionType; plan?: Draft["plan"]; planHref: string; insertPlan: () => void; position: string; slot: ParagraphSlot; label: string; tab: Tab; change: (tab: Tab) => void; close?: () => void; phrases: string[]; phraseBook: [string, string][]; readHref: string; flush: () => void};
+export function HelpPanel({question, type, plan, planHref, insertPlan, position, slot, label, tab, change, close, phrases, phraseBook, readHref, flush}: Props) {
   const list = useRef<HTMLDivElement>(null);
   const book = new Map(phraseBook);
   return <div className={css.panel}>
@@ -60,7 +62,7 @@ export function HelpPanel({question, plan, planHref, insertPlan, position, slot,
     </div>
     <section key={label} role="tabpanel" aria-labelledby="Plan" id="Plan-content" hidden={tab !== "Plan"} tabIndex={0}>
       <h3><mark data-slot={slot}>{label}</mark></h3>
-      <Plan slot={slot} plan={plan} position={position} planHref={planHref} flush={flush} />
+      <Plan type={type} slot={slot} plan={plan} position={position} planHref={planHref} flush={flush} />
       {plan && planText(plan).text && <div className={css.insert}><Button onClick={insertPlan}>Put my plan in the essay</Button></div>}
       <details><summary>Question</summary><p>{question}</p></details>
     </section>

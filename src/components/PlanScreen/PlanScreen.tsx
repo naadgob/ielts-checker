@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { focusSentence, roleDetails, roleQuestions } from "@/lib/plan/roles";
+import { focusSentence, knownRole, roleDetails, roleQuestions } from "@/lib/plan/roles";
 import { planLabels, planProgress, planSlots, planText } from "@/lib/plan/text";
 import { practiceHref, type StepIds } from "@/lib/steps";
 import { firstEmpty, taskState } from "@/lib/tasks";
@@ -34,7 +34,7 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
   body: BodyParagraphPlan; slot: Slot; question: Question; ideasHref: string;
   flush: State["flush"]; update: (patch: Partial<BodyParagraphPlan>) => void;
 }) {
-  const role = body.role && paragraphRoles[question.type].includes(body.role) ? body.role : null;
+  const role = knownRole(body.role, question.type);
   const sentence = focusSentence(role, body.about);
   const now = firstEmpty(peel.map(([key]) => body[key]));
   return <>
@@ -150,7 +150,7 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
       {planSlots.map((slot, index) => {
         const bodyIndex = slot === "body-1" ? 0 : 1;
         return <div key={slot}>
-          {slot === "body-1" && <details className={css.model}>
+          {slot === "body-1" && model && <details className={css.model}>
             <summary>See a model body paragraph</summary>
             <dl>{peel.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{model[key]}</dd></div>)}</dl>
           </details>}

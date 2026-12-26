@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { ReadingScreen } from "@/components/ReadingScreen/ReadingScreen";
-import { getArticles, getTopics } from "@/lib/content";
 import { getPhraseBook, getReadings } from "@/lib/content/reading";
+import { loadContent } from "@/server/content";
 
-export function readingPage(topicId: string, readingId?: string) {
-  const topic = getTopics().find(item => item.id === topicId);
+export async function readingPage(topicId: string, readingId?: string) {
+  const { topics, articles } = await loadContent();
+  const topic = topics.find(item => item.id === topicId);
   if (!topic) notFound();
 
-  const articles = getArticles();
   const readings = getReadings(topic, articles);
   const reading = readingId ? readings.find(item => item.id === readingId) : readings[0];
   if (!reading) notFound();

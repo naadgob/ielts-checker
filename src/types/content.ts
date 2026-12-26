@@ -22,7 +22,7 @@ export const questionSchema = z.strictObject({
   type: questionTypeSchema,
   prompt: text,
   /** Пример анализа. Ученик видит его, только когда сам откроет. */
-  example: z.strictObject({ subject: text, keyIssue: text, position: text }),
+  example: z.strictObject({ subject: text, keyIssue: text, position: text }).optional(),
 });
 
 export const collocationSchema = z.strictObject({ phrase: text, meaning: text });
@@ -44,7 +44,7 @@ export const phraseGroupSchema = z.strictObject({
 export const articleSchema = z.strictObject({
   id,
   title: text,
-  source: z.strictObject({ name: text, url: z.url() }),
+  source: z.strictObject({ name: text, url: z.url({ protocol: /^https?$/ }) }),
   /** Слова в {скобках} выделены в тексте и есть в glossary. */
   sections: z.array(z.strictObject({ heading: text, text })).min(1),
   glossary: z.array(z.strictObject({ term: text, partOfSpeech: text, meaning: text, example: text })),
@@ -52,20 +52,21 @@ export const articleSchema = z.strictObject({
   phraseGroups: z.array(phraseGroupSchema),
 });
 
-const ideaSideSchema = z.strictObject({ label: text, points: z.array(text) });
+/** The label may be empty while the side has no points. */
+const ideaSideSchema = z.strictObject({ label: z.string().trim(), points: z.array(text) });
 
 export const topicSchema = z.strictObject({
   id,
   category: text,
   name: text,
   title: text,
-  source: text,
+  source: z.string().trim(),
   text,
   collocations: z.array(collocationSchema),
   phraseGroups: z.array(phraseGroupSchema),
   ideas: z.strictObject({ first: ideaSideSchema, second: ideaSideSchema }),
   questions: z.array(questionSchema).min(1),
-  modelParagraph: z.strictObject({ topicSentence: text, explanation: text, example: text, link: text }),
+  modelParagraph: z.strictObject({ topicSentence: text, explanation: text, example: text, link: text }).optional(),
   articleIds: z.array(id),
 });
 

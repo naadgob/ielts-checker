@@ -43,6 +43,27 @@ export const steps: readonly (readonly string[])[] = [
     )`,
     `create index work_history_work on work_history (student_id, kind, key, conflict, id)`,
   ],
+  [
+    // The teacher's edits of content/. A null value only hides the file's entry.
+    `create table content_items (
+      kind text not null,
+      id text not null,
+      value json,
+      hidden boolean not null default false,
+      version integer not null,
+      updated_at timestamptz not null,
+      primary key (kind, id)
+    )`,
+    `create table content_history (
+      id bigint generated always as identity primary key,
+      kind text not null,
+      item_id text not null,
+      version integer not null,
+      value json not null,
+      saved_at timestamptz not null
+    )`,
+    `create index content_history_item on content_history (kind, item_id, id)`,
+  ],
 ];
 
 export async function migrate(db: Db) {

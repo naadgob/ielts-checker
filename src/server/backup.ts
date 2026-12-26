@@ -2,9 +2,10 @@ import "server-only";
 import type { Db } from "./db";
 
 type StudentRecord = { id: string; name: string; created_at: Date; removed_at: Date | null };
+type ContentRecord = { kind: string; id: string; value: string | null; hidden: boolean; version: number; updated_at: Date };
 type WorkRecord = { kind: string; key: string; version: number; value: string; updated_at: Date };
 
-/** The copy of all work in pieces, one student each. Codes and sessions stay out. */
+/** The copy of all work in pieces, one student each, then the teacher's edits. Codes and sessions stay out. */
 async function* pieces(db: Db, now: Date) {
   const students = await db.query<StudentRecord>("select id, name, created_at, removed_at from students order by created_at, id");
   yield `{"format":1,"createdAt":${JSON.stringify(now)},"students":[`;
@@ -19,7 +20,13 @@ async function* pieces(db: Db, now: Date) {
     });
     yield `${index ? "," : ""}${head.slice(0, -1)},"works":[${list.join(",")}]}`;
   }
-  yield "]}";
+  const content = await db.query<ContentRecord>(
+    "select kind, id, value::text as value, hidden, version, updated_at from content_items order by kind, id");
+  const items = content.map(item => {
+    const meta = JSON.stringify({ kind: item.kind, id: item.id, hidden: item.hidden, version: item.version, updatedAt: item.updated_at });
+    return `${meta.slice(0, -1)},"value":${item.value}}`;
+  });
+  yield `],"content":[${items.join(",")}]}`;
 }
 
 /** A failure in the middle errors the stream: the download breaks off instead of ending well. */
