@@ -66,9 +66,9 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
           <p>Reading {index + 1} of {readings.length}</p>
           <button type="button" className={css.action} aria-expanded={listed} aria-controls="readings"
             onClick={() => setListed(!listed)}>All readings</button>
-            <ul id="readings" hidden={!listed}>{readings.map(({ id, title }, position) =>
-              <li key={id}><Link href={readingHref(topic.id, position === 0 ? undefined : id)}
-                aria-current={id === reading.id ? "page" : undefined}>{title}</Link></li>)}</ul>
+          <ul id="readings" hidden={!listed}>{readings.map(({ id, title }, position) =>
+            <li key={id}><Link href={readingHref(topic.id, position === 0 ? undefined : id)}
+              aria-current={id === reading.id ? "page" : undefined}>{title}</Link></li>)}</ul>
         </div>}
         <h1>{reading.title}</h1>
         <p className={css.source}>{article ? <>
