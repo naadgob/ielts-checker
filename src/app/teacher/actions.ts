@@ -1,0 +1,44 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { requireTeacher, teacherCookie } from "@/server/auth/request";
+import { teacherPassword } from "@/server/auth/password";
+import { deleteSession, teacherHash } from "@/server/auth/sessions";
+import { getDb } from "@/server/db";
+import { addStudent, parseName, renewCode, setRemoved, type Student } from "@/server/students";
+
+export type ActionResult = { ok: true; id: string; name: string } | { ok: false; error: string };
+
+// Anyone can call an action with any arguments, so each one checks the teacher and its input.
+
+function done(student: Student | null): ActionResult {
+  revalidatePath("/teacher");
+  return student ? { ok: true, id: student.id, name: student.name } : { ok: false, error: "This student is not on the list." };
+}
+
+export async function addStudentAction(input: string): Promise<ActionResult> {
+  await requireTeacher();
+  const name = parseName(input);
+  if (!name) return { ok: false, error: "Write a name of 1 to 60 characters." };
+  return done(await addStudent(await getDb(), name));
+}
+
+export async function renewCodeAction(id: string): Promise<ActionResult> {
+  await requireTeacher();
+  return done(await renewCode(await getDb(), String(id)));
+}
+
+export async function setRemovedAction(id: string, removed: boolean): Promise<ActionResult> {
+  await requireTeacher();
+  return done(await setRemoved(await getDb(), String(id), removed === true));
+}
+
+export async function signOutAction() {
+  await requireTeacher();
+  const jar = await cookies();
+  await deleteSession(await getDb(), teacherHash(jar.get(teacherCookie)!.value, teacherPassword()!));
+  jar.delete(teacherCookie);
+  redirect("/teacher/sign-in");
+}

@@ -1,0 +1,10 @@
+.field { display: grid; gap: 8px; min-width: 0; }
+.field label { font-weight: 600; }
+.field input {
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge);
+  border-radius: 6px; background: var(--page); color: var(--ink); font: var(--text);
+  /* iPhone zooms into fields with text under 16px. */
+  font-size: 1rem;
+}
+.error { color: var(--error); }
+@media (width < 700px) { .field input { min-height: 48px; } }

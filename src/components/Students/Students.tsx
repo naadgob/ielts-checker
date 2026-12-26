@@ -1,0 +1,165 @@
+"use client";
+
+import { unstable_rethrow } from "next/navigation";
+import { startTransition, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction, type ActionResult } from "@/app/teacher/actions";
+import { Band } from "../Band/Band";
+import { Button } from "../Button/Button";
+import { CopyText } from "../CopyText/CopyText";
+import { Fold } from "../Fold/Fold";
+import { Input } from "../Input/Input";
+import css from "./Students.module.css";
+
+type Active = { id: string; name: string; code: string };
+type Former = { id: string; name: string };
+type Question = { id: string; kind: "renew" | "remove" };
+
+const subscribe = () => () => {};
+const getOrigin = () => window.location.origin;
+
+export function Students({ students, former }: { students: Active[]; former: Former[] }) {
+  const origin = useSyncExternalStore(subscribe, getOrigin, () => "");
+  const [name, setName] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  // The student whose link the teacher should send now.
+  const [fresh, setFresh] = useState<string | null>(null);
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [showFormer, setShowFormer] = useState(false);
+  // A selector: the element may appear only with the new list.
+  const [focus, setFocus] = useState<string | null>(null);
+  const busy = useRef(false);
+
+  useEffect(() => {
+    if (!focus) return;
+    const target = document.querySelector<HTMLElement>(focus);
+    if (!target) return;
+    target.focus();
+    setFocus(null);
+  }, [focus, students, former, question]);
+
+  const linkButton = (id: string) => `[data-student="${id}"] button`;
+
+  function run(action: () => Promise<ActionResult>, then: (student: { id: string; name: string }) => void, refuse = setError) {
+    if (busy.current) return;
+    busy.current = true;
+    setError("");
+    setNotice("");
+    startTransition(async () => {
+      try {
+        const result = await action();
+        startTransition(() => result.ok ? then(result) : refuse(result.error));
+      } catch (failure) {
+        // A sign-in that ended is a redirect, not a fault.
+        unstable_rethrow(failure);
+        setError("Something went wrong. Try again.");
+      } finally {
+        busy.current = false;
+      }
+    });
+  }
+
+  function add(event: FormEvent) {
+    event.preventDefault();
+    setNameError("");
+    run(() => addStudentAction(name), student => {
+      setName("");
+      setFresh(student.id);
+      setNotice(`${student.name} is on the list. Copy the link and send it.`);
+    }, setNameError);
+  }
+
+  function renew(id: string) {
+    run(() => renewCodeAction(id), student => {
+      setQuestion(null);
+      setFresh(student.id);
+      setNotice(`${student.name} has a new link.`);
+      setFocus(linkButton(id));
+    });
+  }
+
+  function remove(id: string) {
+    const index = students.findIndex(student => student.id === id);
+    const next = students[index + 1] ?? students[index - 1];
+    run(() => setRemovedAction(id, true), student => {
+      setQuestion(null);
+      setNotice(`${student.name} is now in Former students.`);
+      setFocus(next ? linkButton(next.id) : "#name");
+    });
+  }
+
+  function restore(id: string) {
+    run(() => setRemovedAction(id, false), student => {
+      setFresh(student.id);
+      setNotice(`${student.name} is back with a new link.`);
+      setFocus(linkButton(id));
+    });
+  }
+
+  function cancel({ id, kind }: Question) {
+    setQuestion(null);
+    setFocus(`[data-student="${id}"] [data-ask="${kind}"]`);
+  }
+
+  function ask(next: Question) {
+    setQuestion(next);
+    setFocus("[data-cancel]");
+  }
+
+  return <>
+    <Band title="Students">
+      <form action={signOutAction}><button type="submit" className={css.quiet}>Sign out</button></form>
+    </Band>
+    <main className={css.page}>
+      <div className={css.column}>
+        <form className={css.add} onSubmit={add} noValidate>
+          <Input id="name" label="Student's name" value={name} autoComplete="off" error={nameError}
+            onChange={event => setName(event.target.value)} />
+          <Button type="submit" primary={!students.some(student => student.id === fresh)}>Add student</Button>
+        </form>
+        <p role="status" className={css.notice}>{notice}</p>
+        {error && <p role="alert" className={css.error}>{error}</p>}
+
+        {!students.length && !former.length && <p>No students yet. Add the first one, then send them their link.</p>}
+        {students.length > 0 && <ul className={css.list}>
+          {students.map(student => <li key={student.id} data-student={student.id}>
+            <div className={css.row} role="group" aria-labelledby={"student-" + student.id}>
+              <span id={"student-" + student.id} className={css.name}>{student.name}</span>
+              {question?.id === student.id ? <div className={css.question} onKeyDown={event => {
+                if (event.key === "Escape") cancel(question);
+              }}>
+                <p id={"question-" + student.id}>{question.kind === "renew"
+                  ? `${student.name}'s old link will stop working.`
+                  : `${student.name} will not be able to sign in. The work stays.`}</p>
+                <Button onClick={() => question.kind === "renew" ? renew(student.id) : remove(student.id)}
+                  aria-describedby={"question-" + student.id}>{question.kind === "renew" ? "New link" : "Remove"}</Button>
+                <button type="button" className={css.quiet} data-cancel aria-describedby={"question-" + student.id}
+                  onClick={() => cancel(question)}>Cancel</button>
+              </div> : <>
+                <CopyText key={student.code} label="Copy link" fieldLabel={`Link for ${student.name}`}
+                  text={`${origin}/join/${student.code}`} primary={student.id === fresh} />
+                <button type="button" className={css.quiet} data-ask="renew"
+                  onClick={() => ask({ id: student.id, kind: "renew" })}>New link</button>
+                <button type="button" className={css.quiet} data-ask="remove"
+                  onClick={() => ask({ id: student.id, kind: "remove" })}>Remove</button>
+              </>}
+            </div>
+          </li>)}
+        </ul>}
+
+        {former.length > 0 && <Fold id="former" title="Former students" note={<span className={css.count}>{former.length}</span>}
+          open={showFormer} onToggle={() => setShowFormer(!showFormer)}>
+          <ul className={css.list + " " + css.former}>
+            {former.map(student => <li key={student.id}>
+              <div className={css.row} role="group" aria-labelledby={"former-" + student.id}>
+                <span id={"former-" + student.id} className={css.name}>{student.name}</span>
+                <Button onClick={() => restore(student.id)}>Restore</Button>
+              </div>
+            </li>)}
+          </ul>
+        </Fold>}
+      </div>
+    </main>
+  </>;
+}
