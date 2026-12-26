@@ -8,11 +8,12 @@ type Props = ComponentProps<"textarea"> & {
   hint?: string;
   marker?: number;
   number?: number;
+  compact?: boolean;
 };
 
-export function TextField({ id, label, hint, value, marker, number, ...props }: Props) {
+export function TextField({ id, label, hint, value, marker, number, compact, ...props }: Props) {
   return <>
-    {label && <label className={number === undefined ? css.label : css.task} htmlFor={id}>
+    {label && <label className={number === undefined ? css.label : compact ? css.task + " " + css.compact : css.task} htmlFor={id}>
       {number !== undefined && <span className={css.number} aria-hidden>{number}</span>}{label}
     </label>}
     {hint && <p id={id + "-hint"} className={number === undefined ? css.hint : css.taskHint}>{hint}</p>}

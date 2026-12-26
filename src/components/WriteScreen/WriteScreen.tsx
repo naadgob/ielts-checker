@@ -5,7 +5,9 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { practiceHref, stepHref, type StepIds } from "@/lib/steps";
 import { planLabels, planText } from "@/lib/plan/text";
 import type { TimerState } from "@/types/draft";
+import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
+import { StepIntro } from "../StepIntro/StepIntro";
 import { useSavedPhrases } from "../useSavedPhrases";
 import { useDraft } from "../useDraft";
 import { getOutline, paragraphAt } from "@/lib/essay/outline";
@@ -210,7 +212,9 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
     </StepHeader>
     <main className={css.main}>
       <div className={css.work}>
-        <h1>{question}</h1>
+        <StepIntro title="Write your essay" />
+        {/* Mounted with the draft, so the fold is set before the page scrolls to an issue from Check. */}
+        <div className={css.question}>{draft && <QuestionPanel prompt={question} fold={!!draft.essay.trim()} />}</div>
         <label htmlFor="essay" className="sr-only">Your essay</label>
         <div className={css.paper}>
           <div aria-hidden className={css.mirror}>{text.slice(0, caret)}<span ref={marker}>{"\u200b"}</span>{text.slice(caret)}{" "}</div>

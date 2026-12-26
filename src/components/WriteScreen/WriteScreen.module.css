@@ -1,7 +1,7 @@
 .page { padding-bottom: 48px; overflow-anchor: none; }
 .main { margin-inline: auto; width: min(var(--measure),100% - 2 * var(--gutter)); display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 48px; }
 .work { padding-top: 32px; }
-.work h1 { font: var(--question); margin-bottom: 24px; text-wrap: pretty; }
+.question { margin-block: 16px; }
 .paper { display: grid; }
 .paper textarea,.mirror {
   grid-area: 1/1;
@@ -53,7 +53,6 @@
   .page:has(dialog[open]) { padding-bottom: calc(60dvh + 24px); }
   .main dialog { margin: auto 0 0; width: 100%; height: 60dvh; }
   .work { padding-top: 24px; }
-  .work h1 { margin-bottom: 16px; }
   .paper textarea,.mirror { min-height: 40svh; padding: 12px; }
   .page[data-typing=true] .bottom button:nth-child(3) { display: flex; }
   .page[data-typing=true] .bottom .next { display: none; }

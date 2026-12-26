@@ -1,5 +1,5 @@
 .slot { margin-top: 24px; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.bar { font: 1rem/1.5rem var(--font-ui), sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .bar a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 .bar a:active { text-decoration: underline; }
 .status { color: var(--soft); font: var(--caption); }

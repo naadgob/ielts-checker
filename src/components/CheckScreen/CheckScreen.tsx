@@ -13,6 +13,8 @@ import { Button } from "../Button/Button";
 import button from "../Button/Button.module.css";
 import { CopyText } from "../CopyText/CopyText";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
+import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
+import { StepIntro } from "../StepIntro/StepIntro";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
 import { useInlinePanel } from "../useInlinePanel";
@@ -100,9 +102,10 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
     </StepHeader>
     <main className={css.layout} data-open={Boolean(issue)} aria-busy={!draft}>
       <div className={css.main}>
-        <h1>{question}</h1>
-        <h2>Check your grammar and vocabulary</h2>
-        <p>Try to use each structure at least once. This check looks for patterns, so it can miss some sentences: read your work again yourself.</p>
+        <StepIntro title="Check your grammar and vocabulary">
+          Try to use each structure at least once. This check looks for patterns, so it can miss some sentences: read your work again yourself.
+        </StepIntro>
+        <div className={css.question}><QuestionPanel prompt={question} fold /></div>
         {draft && (!essay.trim() ? <>
           <p className={css.empty}>Write your essay first, then come back here.</p>
           <Link className={button.button + " " + button.primary + " " + css.next} href={write} onNavigate={flush}>Go to Write</Link>
@@ -146,7 +149,7 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
             <ul className={css.structures}>{structures.map(structure => {
               const found = analysis.structures[structure.id];
               return <li key={structure.id}>
-                <h3>{structure.name} <span>{found.length ? found.length + " found" : "Not yet"}</span></h3>
+                <div className={css.name}><h3>{structure.name}</h3><span>{found.length ? found.length + " found" : "Not yet"}</span></div>
                 <p>{structure.description}</p><p className={css.example}>For example: {structure.example}</p>
                 {found.length > 0 && <p className={css.quotes}>In your essay:</p>}
                 {found.slice(0, 2).map(range => <blockquote key={range.start}>{essay.slice(range.start, range.end)}</blockquote>)}
