@@ -1,3 +1,5 @@
+import type { TextRange } from "@/types/essay";
+
 const irregular: Record<string, string> = {
   broke: "break", broken: "break", built: "build", laid: "lay", spoilt: "spoil",
   stood: "stand", earned: "earn", earnt: "earn", drew: "draw", drawn: "draw",
@@ -31,23 +33,49 @@ function matches(word: string, base: string) {
     [base + base.at(-1) + "ing", base + base.at(-1) + "ed"].includes(word);
 }
 
-const tokens = (s: string) => s.toLowerCase().replaceAll("’","'").match(/[\p{L}\p{N}]+(?:'[\p{L}]+)*/gu) ?? [];
+function tokens(text: string) {
+  return Array.from(text.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu), match => ({
+    word: match[0].toLowerCase().replaceAll("’", "'"),
+    start: match.index,
+    end: match.index + match[0].length,
+  }));
+}
+
+export function findPhrase(text: string, phrase: string): TextRange | null {
+  const target = tokens(phrase).map(token => token.word);
+  if (target.length > 2 && /^(a|an|the)$/.test(target[0]!)) target.shift();
+  if (!target.length) return null;
+
+  for (const chunk of text.matchAll(/[^.!?;:,]+/g)) {
+    const parts = chunk[0].split(/(\n\s*\n)/);
+    let offset = 0;
+    for (let index = 0; index < parts.length; index += 2) {
+      const paragraph = parts[index]!;
+      const words = tokens(paragraph);
+      for (const [start, first] of words.entries()) {
+        if (!matches(first.word, target[0]!)) continue;
+        let end = start;
+        let gap = false;
+        for (const base of target.slice(1)) {
+          if (matches(words[end + 1]?.word ?? "", base)) {
+            end++;
+          } else if (!gap && matches(words[end + 2]?.word ?? "", base)) {
+            end += 2;
+            gap = true;
+          } else {
+            end = -1;
+            break;
+          }
+        }
+        const last = words[end];
+        if (last) return { start: chunk.index + offset + first.start, end: chunk.index + offset + last.end };
+      }
+      offset += paragraph.length + (parts[index + 1]?.length ?? 0);
+    }
+  }
+  return null;
+}
 
 export function usesPhrase(text: string, phrase: string): boolean {
-  const target = tokens(phrase);
-  if (target.length > 2 && /^(a|an|the)$/.test(target[0]!)) target.shift();
-  if (!target.length) return false;
-  return text.split(/[.!?;:,]|\n\s*\n/).some(chunk => {
-    const words = tokens(chunk);
-    return words.some((word, start) => {
-      if (!matches(word,target[0]!)) return false;
-      let gap = 0;
-      for (let i = 1; i < target.length; i++) {
-        if (matches(words[start+i+gap] ?? "", target[i]!)) continue;
-        if (gap || !matches(words[start+i+1] ?? "", target[i]!)) return false;
-        gap = 1;
-      }
-      return true;
-    });
-  });
+  return findPhrase(text, phrase) !== null;
 }
