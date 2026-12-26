@@ -1,3 +1,6 @@
+import { getTask, getTaskPhrases } from "@/lib/content";
+import { phraseKey } from "@/lib/content/reading";
+import { taskPrompt } from "@/lib/taskText";
 import { notFound } from "next/navigation";
 import { loadContent } from "@/server/content";
 import { getPhraseBook } from "@/lib/content/reading";
@@ -7,6 +10,13 @@ import { requireStudent } from "@/server/auth/request";
 export default async function WritePage({ params }: { params: Promise<{ questionId: string }> }) {
   await requireStudent();
   const { questionId } = await params;
+  const task = getTask(questionId);
+  if (task) {
+    const book = getTaskPhrases(task.kind).flatMap(({ meaning, phrases }) =>
+      phrases.map(({ phrase }) => [phraseKey(phrase), meaning] as [string, string]));
+    return <WriteScreen key={questionId} topic={task.name} ids={{ topicId: questionId, questionId }}
+      phraseBook={book} question={taskPrompt(task)} type="opinion" />;
+  }
   const { topics, articles } = await loadContent();
   for (const topic of topics) {
     const question = topic.questions.find(q => q.id === questionId);

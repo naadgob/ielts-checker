@@ -93,3 +93,60 @@ export const structureSchema = z.strictObject({
   example: text,
 });
 export type StructureInfo = z.infer<typeof structureSchema>;
+
+/** Task 1 (Academic): content/task1/. */
+export const task1Kinds = ["line", "bar", "pie", "table", "mixed", "process", "map"] as const;
+const kind = z.enum(task1Kinds);
+const task1Id = z.string().regex(/^task1(-[a-z0-9]+)+$/);
+
+const series = z.strictObject({ name: text, values: z.array(z.number().nonnegative()).min(1) });
+const xy = { title: text, yTitle: text, x: z.array(text).min(2), series: z.array(series).min(1).max(3) };
+const place = z.number().nonnegative();
+const mapItem = z.strictObject({
+  label: text, shape: z.enum(["water", "open", "trees", "road", "building"]),
+  x: place, y: place, w: place.positive(), h: place.positive(),
+});
+
+export const visualSchema = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("line"), ...xy }),
+  z.strictObject({ type: z.literal("bar"), ...xy }),
+  z.strictObject({
+    type: z.literal("pies"), title: text,
+    charts: z.array(z.strictObject({ title: text, parts: z.array(z.strictObject({ name: text, value: z.number().positive() })).min(2) })).min(1),
+  }),
+  z.strictObject({
+    type: z.literal("table"), title: text, first: text, columns: z.array(text).min(1),
+    rows: z.array(z.strictObject({ name: text, values: z.array(z.number()).min(1) })).min(1),
+  }),
+  z.strictObject({
+    type: z.literal("process"), title: text, cycle: z.boolean(),
+    stages: z.array(z.strictObject({ title: text, text })).min(2),
+  }),
+  z.strictObject({
+    type: z.literal("maps"), title: text, width: place.positive(), height: place.positive(),
+    maps: z.array(z.strictObject({ title: text, items: z.array(mapItem).min(1) })).min(2),
+  }),
+]);
+
+export const task1Schema = z.strictObject({
+  id: task1Id,
+  kind,
+  name: text,
+  prompt: text,
+  visuals: z.array(visualSchema).min(1),
+  example: z.strictObject({ subject: text, keyIssue: text, position: text }),
+});
+
+export const task1PhraseSchema = z.strictObject({
+  kinds: z.array(kind).min(1), meaning: text,
+  phrases: z.array(z.strictObject({ phrase: text, example: text })).min(1),
+});
+
+export const detailPromptsSchema = z.strictObject({
+  kinds: z.array(kind).min(1),
+  prompts: z.array(z.strictObject({ id: z.string().regex(/^t1-[a-z]+$/), label: text, example: text })).min(1),
+});
+
+export type Task1Kind = z.infer<typeof kind>;
+export type Visual = z.infer<typeof visualSchema>;
+export type Task1 = z.infer<typeof task1Schema>;

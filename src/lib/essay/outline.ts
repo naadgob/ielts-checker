@@ -1,3 +1,5 @@
+import { shapes } from "@/lib/plan/shape";
+import type { Task } from "@/lib/tasks";
 import type { TextRange } from "@/types/essay";
 import { countWords } from "./words";
 
@@ -8,9 +10,14 @@ export interface OutlineParagraph extends TextRange {
   words: number;
 }
 
-const first: readonly ParagraphSlot[] = ["intro", "body-1", "body-2"];
+/** The paragraphs with a fixed place from the start, and the one that always comes last. */
+function places(task: Task) {
+  const { slots, last } = shapes[task];
+  return { first: last ? slots.filter(slot => slot !== last) : slots, last };
+}
 
-export function getOutline(essay: string): OutlineParagraph[] {
+export function getOutline(essay: string, task: Task = 2): OutlineParagraph[] {
+  const { first, last } = places(task);
   const ranges: TextRange[] = [];
   for (const line of essay.matchAll(/[^\r\n]+/g)) {
     if (line[0].trim()) ranges.push({ start: line.index, end: line.index + line[0].length });
@@ -18,7 +25,7 @@ export function getOutline(essay: string): OutlineParagraph[] {
   return ranges.map(({start, end}, i) => ({
     start, end, number: i + 1,
     words: countWords(essay.slice(start, end)),
-    slot: first[i] ?? (i === ranges.length - 1 ? "conclusion" : "extra"),
+    slot: first[i] ?? (last && i === ranges.length - 1 ? last : "extra"),
   }));
 }
 
@@ -30,8 +37,9 @@ export function paragraphAt(essay: string, caret: number, outline: OutlineParagr
   return outline.length - (essay.slice(last.end, caret).includes("\n") ? 0 : 1);
 }
 
-export function activeSlot(essay: string, caret: number): ParagraphSlot {
-  const outline = getOutline(essay);
+export function activeSlot(essay: string, caret: number, task: Task = 2): ParagraphSlot {
+  const { first, last } = places(task);
+  const outline = getOutline(essay, task);
   const i = paragraphAt(essay, caret, outline);
-  return outline[i]?.slot ?? first[i] ?? "conclusion";
+  return outline[i]?.slot ?? first[i] ?? last ?? "extra";
 }

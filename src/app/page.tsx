@@ -3,6 +3,7 @@ import { TopicList } from "@/components/TopicList/TopicList";
 import { Welcome } from "@/components/Welcome/Welcome";
 import { getStudent, isTeacher } from "@/server/auth/request";
 import { loadContent } from "@/server/content";
+import { getTasks } from "@/lib/content";
 
 export default async function Home() {
   const student = await getStudent();
@@ -13,5 +14,6 @@ export default async function Home() {
   const topics = (await loadContent()).topics.map(({ id, category, name, questions }) => ({
     id, category, name, questions: questions.map(({ id }) => ({ id })),
   }));
-  return <TopicList topics={topics} student={{ id: student.id, name: student.name }} />;
+  const tasks = getTasks().map(({ id, name, kind }) => ({ id, name, kind }));
+  return <TopicList topics={topics} tasks={tasks} student={{ id: student.id, name: student.name }} />;
 }

@@ -1,0 +1,81 @@
+{
+  "id": "task1-electricity",
+  "kind": "mixed",
+  "name": "Electricity",
+  "prompt": "The bar chart shows how much electricity one region produced in 2005, 2015 and 2025. The pie charts show where it came from in 2005 and 2025.",
+  "visuals": [
+    {
+      "type": "bar",
+      "title": "Electricity produced in the region",
+      "yTitle": "Terawatt-hours a year",
+      "x": [
+        "2005",
+        "2015",
+        "2025"
+      ],
+      "series": [
+        {
+          "name": "Electricity",
+          "values": [
+            40,
+            55,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pies",
+      "title": "Sources of electricity in 2005 and 2025 (%)",
+      "charts": [
+        {
+          "title": "2005",
+          "parts": [
+            {
+              "name": "Coal",
+              "value": 58
+            },
+            {
+              "name": "Gas",
+              "value": 22
+            },
+            {
+              "name": "Water",
+              "value": 14
+            },
+            {
+              "name": "Wind and sun",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "title": "2025",
+          "parts": [
+            {
+              "name": "Coal",
+              "value": 24
+            },
+            {
+              "name": "Gas",
+              "value": 26
+            },
+            {
+              "name": "Water",
+              "value": 12
+            },
+            {
+              "name": "Wind and sun",
+              "value": 38
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How much electricity a region produced, and from which sources",
+    "keyIssue": "Terawatt-hours in three years, and percentages in 2005 and 2025",
+    "position": "The region produced much more electricity in 2025, and wind and sun replaced coal as the main source."
+  }
+}

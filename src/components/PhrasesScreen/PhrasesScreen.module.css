@@ -1,0 +1,8 @@
+.page {
+  max-width: min(64ch, 100% - 2 * var(--gutter));
+  margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
+}
+.groups { margin-top: 16px; }
+.error { color: var(--error); }
+@media (width < 700px) { .page { padding-block: 20px 0; } }
+@media (width < 700px) and (height < 500px) { .page { padding-bottom: 24px; } }

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { focusSentence, knownRole, roleDetails, roleQuestions } from "@/lib/plan/roles";
-import { planLabels, planProgress, planSlots, planText } from "@/lib/plan/text";
+import { shapes, type PlanSlot } from "@/lib/plan/shape";
+import { planProgress, planText } from "@/lib/plan/text";
 import { practiceHref, type StepIds } from "@/lib/steps";
-import { firstEmpty, taskState } from "@/lib/tasks";
-import type { Question, Topic } from "@/types/content";
+import { firstEmpty, taskOf, taskState } from "@/lib/tasks";
+import { planCopy, type PlanField } from "@/lib/taskText";
+import type { QuestionType, Task1, Topic } from "@/types/content";
 import { paragraphRoles, type BodyParagraphPlan, type Draft } from "@/types/draft";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
@@ -16,34 +18,33 @@ import { StepIntro } from "../StepIntro/StepIntro";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { TextField } from "../TextField/TextField";
 import { useDraft } from "../useDraft";
+import { ChartFold, ChartPage } from "../Visual/ChartPage";
 import button from "../Button/Button.module.css";
 import css from "./PlanScreen.module.css";
 
-const peel = [
-  ["topicSentence", "Topic sentence", "One important point is that …"],
-  ["explanation", "Explain", "This is because …"],
-  ["example", "Example", "For example, …"],
-  ["link", "Link back", "Therefore, …"],
-] as const;
-
-type Props = { topic: string; ids: StepIds; question: Question; model: Topic["modelParagraph"] };
+type Props = {
+  topic: string; ids: StepIds; question: { prompt: string; type?: QuestionType }; model: Topic["modelParagraph"];
+  /** The Task 1 drawing. */
+  chart?: Task1;
+};
 type State = ReturnType<typeof useDraft>;
-type Slot = typeof planSlots[number];
+type Copy = ReturnType<typeof planCopy>;
 
-function BodyFields({ body, slot, question, ideasHref, flush, update }: {
-  body: BodyParagraphPlan; slot: Slot; question: Question; ideasHref: string;
+function BodyFields({ body, slot, type, text, ideasHref, flush, update }: {
+  body: BodyParagraphPlan; slot: PlanSlot; type?: QuestionType; text: Copy["body"]; ideasHref: string;
   flush: State["flush"]; update: (patch: Partial<BodyParagraphPlan>) => void;
 }) {
-  const role = knownRole(body.role, question.type);
-  const sentence = focusSentence(role, body.about);
-  const now = firstEmpty(peel.map(([key]) => body[key]));
+  const role = type ? knownRole(body.role, type) : null;
+  // A question without a type has no roles: Task 1.
+  const sentence = type && focusSentence(role, body.about);
+  const now = firstEmpty(text.steps.map(([key]) => body[key]));
   return <>
-    <TextField id={slot + "-about"} label="What is this paragraph about?" placeholder="For example: wearing Western style"
+    <TextField id={slot + "-about"} label={text.about} placeholder={text.aboutExample}
       rows={2} value={body.about} onChange={event => update({ about: event.target.value })} />
-    <fieldset className={css.roles}>
-      <legend>{roleQuestions[question.type]}</legend>
+    {type && <fieldset className={css.roles}>
+      <legend>{roleQuestions[type]}</legend>
       <div>
-        {paragraphRoles[question.type].map(option => <label key={option} className={css.role}>
+        {paragraphRoles[type].map(option => <label key={option} className={css.role}>
           <input className="sr-only" type="radio" name={slot + "-role"} checked={role === option}
             onChange={() => update({ role: option })} />
           <span>{roleDetails[option][0]}</span>
@@ -55,15 +56,13 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
             update({ role: null });
           }}>Clear</button>}
       </div>
-    </fieldset>
-    <TextField id={slot + "-ideas"} label="Ideas for this paragraph"
-      hint="Choose one or two. Delete any idea that belongs to the other paragraph."
-      placeholder="Your notes from the Ideas step appear here" rows={2}
+    </fieldset>}
+    <TextField id={slot + "-ideas"} label={text.ideas} hint={text.ideasHint} placeholder={text.ideasExample} rows={2}
       value={body.ideas} onChange={event => update({ ideas: event.target.value })} />
-    {!body.ideas.trim() && <Link href={ideasHref} onNavigate={flush}>Get ideas</Link>}
+    {!body.ideas.trim() && <Link href={ideasHref} onNavigate={flush}>{text.more}</Link>}
     <div className={css.peel}>
       {sentence && <p className={css.focus}>{sentence}</p>}
-      {peel.map(([key, label, placeholder], index) =>
+      {text.steps.map(([key, label, placeholder], index) =>
         <TextField key={key} number={index + 1} state={taskState(index === now, !!body[key].trim())} compact id={slot + "-" + key} label={label} rows={2} value={body[key]}
           placeholder={key === "topicSentence" && role ? roleDetails[role][2] : placeholder}
           onChange={event => update({ [key]: event.target.value })} />)}
@@ -71,9 +70,12 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
   </>;
 }
 
-function LoadedPlan({ topic, ids, question, model, draft, change, flush, status }: Props & State & { draft: Draft }) {
+function LoadedPlan({ topic, ids, question, model, chart, draft, change, flush, status }: Props & State & { draft: Draft }) {
+  const task = taskOf(ids.questionId);
+  const { slots, labels } = shapes[task];
+  const text = planCopy(chart?.kind, question.type);
   const { plan, analysis } = draft;
-  const progress = planProgress(plan);
+  const progress = planProgress(plan, task);
   const [open, setOpen] = useState(() => Math.max(0, progress.findIndex(value => value < 1)));
   const [current, setCurrent] = useState<number>();
   const [pending, setPending] = useState<number>();
@@ -90,7 +92,7 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
 
   useEffect(() => {
     function followHash() {
-      const index = planSlots.findIndex(slot => "#" + slot === location.hash);
+      const index = slots.findIndex(slot => "#" + slot === location.hash);
       if (index >= 0) jump(index);
     }
     followHash();
@@ -100,7 +102,7 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
 
   useEffect(() => {
     if (pending === undefined) return;
-    const section = document.getElementById(planSlots[pending]!);
+    const section = document.getElementById(slots[pending]!);
     const heading = section?.querySelector<HTMLElement>("h3 button");
     section?.scrollIntoView({ block: "start" });
     heading?.focus({ preventScroll: true });
@@ -108,18 +110,16 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
   }, [pending]);
 
   const total = progress.filter(value => value === 1).length;
-  const counts = progress.map((fill, index) => {
-    const fields = index === 1 || index === 2 ? 4 : 2;
-    return fill * fields + " of " + fields;
-  });
-  const parts = segments([]).map((part, index) =>
-    ({ ...part, label: planLabels[planSlots[index]!], fill: progress[index] ?? 0, detail: counts[index] + " parts" }));
-  const summaries = [
-    plan.introduction.paraphrase,
-    plan.body[0].topicSentence || plan.body[0].about,
-    plan.body[1].topicSentence || plan.body[1].about,
-    plan.conclusion.summary,
-  ];
+  const sizes = { intro: shapes[task].intro.length, "body-1": shapes[task].body.length, "body-2": shapes[task].body.length, conclusion: 2 };
+  const counts = progress.map((fill, index) => Math.round(fill * sizes[slots[index]!]) + " of " + sizes[slots[index]!]);
+  const parts = segments([], task).map((part, index) =>
+    ({ ...part, label: labels[slots[index]!], fill: progress[index] ?? 0, detail: counts[index] + " parts" }));
+  const summaries = {
+    intro: plan.introduction.paraphrase,
+    "body-1": plan.body[0].topicSentence || plan.body[0].about,
+    "body-2": plan.body[1].topicSentence || plan.body[1].about,
+    conclusion: plan.conclusion.summary,
+  };
 
   function updateIntro(patch: Partial<Draft["plan"]["introduction"]>) {
     change(previous => ({ ...previous, plan: { ...previous.plan, introduction: { ...previous.plan.introduction, ...patch } } }));
@@ -137,22 +137,34 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
     change(previous => ({ ...previous, plan: { ...previous.plan, conclusion: { ...previous.plan.conclusion, ...patch } } }));
   }
 
+  function blockFields(fields: PlanField[], values: Partial<Record<PlanField["key"], string>>, update: (key: PlanField["key"], value: string) => void) {
+    return fields.map(({ key, label, hint, placeholder, fromQuestion }) => <Fragment key={key}>
+      <TextField id={key} label={label} hint={hint} placeholder={placeholder} rows={2} value={values[key] ?? ""}
+        onChange={event => update(key, event.target.value)} />
+      {fromQuestion && !values[key]?.trim() && analysis.position.trim() && <div className={css.usePosition}>
+        <p>From Question: {analysis.position}</p>
+        <button type="button" onClick={() => {
+          update(key, analysis.position);
+          document.getElementById(key)?.focus();
+        }}>Use it</button>
+      </div>}
+    </Fragment>);
+  }
+
   return <>
     <StepHeader topic={topic} current="plan" ids={ids} clock={running ? clock : undefined} onNavigate={flush}>
       <EssayLine parts={parts} total={total + " of 4 planned"} current={current} jump={jump} />
     </StepHeader>
-    <main className={css.page}>
-      <StepIntro title="Plan your essay">
-        Each body paragraph has one job.{["opinion", "advantages", "development"].includes(question.type)
-          && " If it is about the positive side, everything in it stays on the positive side."}
-      </StepIntro>
+    <ChartPage chart={chart} className={css.page}>
+      <StepIntro title="Plan your essay">{text.intro}</StepIntro>
       <div className={css.question}><QuestionPanel prompt={question.prompt} fold /></div>
-      {planSlots.map((slot, index) => {
+      <ChartFold chart={chart} />
+      {slots.map((slot, index) => {
         const bodyIndex = slot === "body-1" ? 0 : 1;
         return <div key={slot}>
           {slot === "body-1" && model && <details className={css.model}>
             <summary>See a model body paragraph</summary>
-            <dl>{peel.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{model[key]}</dd></div>)}</dl>
+            <dl>{text.body.steps.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{model[key]}</dd></div>)}</dl>
           </details>}
           <section id={slot} data-open={open === index} data-slot={slot} className={css.block}
             onFocus={() => setCurrent(index)} onBlur={event => {
@@ -161,43 +173,26 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
             <h3>
               <button type="button" aria-expanded={open === index} aria-controls={slot + "-fields"}
                 onClick={() => open === index ? setOpen(-1) : jump(index)}>
-                <span>{planLabels[slot]}</span><span className={css.count}>{counts[index]}</span>
+                <span>{labels[slot]}</span><span className={css.count}>{counts[index]}</span>
                 <svg aria-hidden width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
               </button>
             </h3>
-            {summaries[index]?.trim() && <p className={css.summary}>{summaries[index]}</p>}
+            {summaries[slot]?.trim() && <p className={css.summary}>{summaries[slot]}</p>}
             <div id={slot + "-fields"} className={css.fields}>
-              {slot === "intro" ? <>
-                <TextField id="paraphrase" label="Say the question in your own words" placeholder="These days, …"
-                  rows={2} value={plan.introduction.paraphrase} onChange={event => updateIntro({ paraphrase: event.target.value })} />
-                <TextField id="position" label="Give your position" placeholder="In my view, …" rows={2}
-                  value={plan.introduction.position} onChange={event => updateIntro({ position: event.target.value })} />
-                {!plan.introduction.position.trim() && analysis.position.trim() && <div className={css.usePosition}>
-                  <p>From Question: {analysis.position}</p>
-                  <button type="button" onClick={() => {
-                    updateIntro({ position: analysis.position });
-                    document.getElementById("position")?.focus();
-                  }}>Use it</button>
-                </div>}
-              </> : slot === "conclusion" ? <>
-                <TextField id="summary" label="Your main ideas" hint="Repeat them briefly in different words. Add nothing new."
-                  placeholder="In conclusion, …" rows={2} value={plan.conclusion.summary}
-                  onChange={event => updateConclusion({ summary: event.target.value })} />
-                <TextField id="answer" label="Your answer to the question" hint="It must match your position in the introduction."
-                  placeholder="Overall, …" rows={2} value={plan.conclusion.answer}
-                  onChange={event => updateConclusion({ answer: event.target.value })} />
-              </> : <BodyFields body={plan.body[bodyIndex]} slot={slot} question={question}
-                ideasHref={practiceHref("ideas", ids.questionId)} flush={flush} update={patch => updateBody(bodyIndex, patch)} />}
+              {slot === "intro" ? blockFields(text.fields.intro, plan.introduction, (key, value) => updateIntro({ [key]: value }))
+                : slot === "conclusion" ? blockFields(text.fields.conclusion, plan.conclusion, (key, value) => updateConclusion({ [key]: value }))
+                : <BodyFields body={plan.body[bodyIndex]} slot={slot} type={question.type} text={text.body}
+                  ideasHref={practiceHref("ideas", ids.questionId)} flush={flush} update={patch => updateBody(bodyIndex, patch)} />}
             </div>
           </section>
         </div>;
       })}
-      <SaveStatus status={status} item="plan" text={planText(plan).text} />
+      <SaveStatus status={status} item="plan" text={planText(plan, task).text} />
       <StepBar>
         <Link className={button.button + " " + button.primary}
           href={practiceHref("write", ids.questionId)} onNavigate={flush}>Next: Write</Link>
       </StepBar>
-    </main>
+    </ChartPage>
   </>;
 }
 

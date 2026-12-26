@@ -104,6 +104,7 @@ describe("the teacher's edits over the files", () => {
     expect(long.form.questions[0]!.id.length).toBeLessThanOrEqual(80);
     expect(long.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     expect(ok(await saveTopic(db, null, 0, filled({ name: "Космос" }))).id).toMatch(/^topic-[a-z0-9]{4}$/);
+    expect(ok(await saveTopic(db, null, 0, filled({ name: "Task1 maps" }))).id).toMatch(/^topic-task1-maps-[a-z0-9]{4}$/);
   });
 
   it("keeps the ids of its own questions and gives new ones to all others", async () => {

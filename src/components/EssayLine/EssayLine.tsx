@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { OutlineParagraph, ParagraphSlot } from "@/lib/essay/outline";
+import { shapes } from "@/lib/plan/shape";
+import type { Task } from "@/lib/tasks";
 import css from "./EssayLine.module.css";
-
-const labels = {intro: "Intro", "body-1": "Body 1", "body-2": "Body 2", conclusion: "Conclusion"};
-const slots: ParagraphSlot[] = ["intro", "body-1", "body-2", "conclusion"];
 
 export type LinePart = {
   slot: ParagraphSlot;
@@ -16,14 +15,15 @@ export type LinePart = {
   ticks?: number[];
 };
 
-export function segments(outline: OutlineParagraph[]): LinePart[] {
+export function segments(outline: OutlineParagraph[], task: Task = 2): LinePart[] {
+  const { slots, short } = shapes[task];
   return Array.from({length: Math.max(4, outline.length)}, (_, i) => {
     const slot = outline[i]?.slot ?? slots[i] ?? "extra";
     const words = outline[i]?.words ?? 0;
     const size = Math.max(words, slot === "intro" || slot === "conclusion" ? 40 : 85);
     return {
       slot, size, fill: words / size, detail: words + " words",
-      label: slot === "extra" ? "Paragraph " + (i + 1) : labels[slot],
+      label: slot === "extra" ? "Paragraph " + (i + 1) : short[slot],
     };
   });
 }

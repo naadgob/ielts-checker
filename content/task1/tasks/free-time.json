@@ -1,0 +1,44 @@
+{
+  "id": "task1-free-time",
+  "kind": "bar",
+  "name": "Free time",
+  "prompt": "The bar chart shows how many hours a week people in two age groups spend on four free-time activities.",
+  "visuals": [
+    {
+      "type": "bar",
+      "title": "Time spent on four activities, by age group",
+      "yTitle": "Hours a week",
+      "x": [
+        "Watching TV",
+        "Social media",
+        "Sport",
+        "Reading"
+      ],
+      "series": [
+        {
+          "name": "Aged 16 to 24",
+          "values": [
+            9,
+            17,
+            6,
+            2
+          ]
+        },
+        {
+          "name": "Aged 55 and over",
+          "values": [
+            22,
+            6,
+            3,
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How two age groups spend their free time",
+    "keyIssue": "Hours a week, with no date, so the present simple",
+    "position": "Young people spend most time on social media, while older people prefer TV, and sport and reading take much less time in both groups."
+  }
+}

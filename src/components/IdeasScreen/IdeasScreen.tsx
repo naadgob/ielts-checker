@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ideaLines, noteTarget, sendNote, setNote, startIdeas, type BodyIndex } from "@/lib/plan/ideas";
-import { planSlots } from "@/lib/plan/text";
-import { practiceHref, type StepIds } from "@/lib/steps";
-import { taskState } from "@/lib/tasks";
-import type { IdeaPromptGroup, Question } from "@/types/content";
+import { shapes } from "@/lib/plan/shape";
+import { practiceHref, stepsOf, type StepIds } from "@/lib/steps";
+import { taskOf, taskState } from "@/lib/tasks";
+import { ideasText } from "@/lib/taskText";
+import type { IdeaPromptGroup, Question, Task1 } from "@/types/content";
 import type { Draft } from "@/types/draft";
 import { Button } from "../Button/Button";
 import button from "../Button/Button.module.css";
@@ -20,12 +21,14 @@ import { StepIntro } from "../StepIntro/StepIntro";
 import { Tabs, TabPanel } from "../Tabs/Tabs";
 import { TaskNumber, TextField } from "../TextField/TextField";
 import { useDraft } from "../useDraft";
+import { ChartFold, ChartPage } from "../Visual/ChartPage";
 import css from "./IdeasScreen.module.css";
 
 const ideaLabel = "What is the idea in this question?";
 const indices = [0, 1] as const;
 const tabNames = { personal: "Start with yourself", perspectives: "Five perspectives" };
 type Change = (patch: (draft: Draft) => Draft) => void;
+type Words = { names: readonly [string, string]; example: string; empty: string };
 type View = { tab: IdeaPromptGroup["id"]; open: Partial<Record<IdeaPromptGroup["id"], string | null>> };
 
 function IdeaField({ value, change }: { value: string; change: (value: string) => void }) {
@@ -57,15 +60,15 @@ function IdeaField({ value, change }: { value: string; change: (value: string) =
   </div>;
 }
 
-function PromptItem({ prompt, number, open, value, target, toggle, change, send }: {
-  prompt: IdeaPromptGroup["prompts"][number]; number: number; open: boolean; value: string; target: BodyIndex | null;
+function PromptItem({ prompt, number, open, value, target, words, toggle, change, send }: {
+  prompt: IdeaPromptGroup["prompts"][number]; number: number; open: boolean; value: string; target: BodyIndex | null; words: Words;
   toggle: (row: HTMLElement) => void; change: (value: string) => void; send: (target: BodyIndex | null) => void;
 }) {
   const { id, label, example } = prompt;
   const field = useRef<HTMLTextAreaElement>(null);
   const [empty, setEmpty] = useState(false);
   const [showExample, setShowExample] = useState(false);
-  const status = target !== null ? "Body " + (target + 1) : value.trim() ? "Note" : null;
+  const status = target !== null ? words.names[target] : value.trim() ? "Note" : null;
 
   function press(index: BodyIndex) {
     if (!value.trim()) {
@@ -96,24 +99,24 @@ function PromptItem({ prompt, number, open, value, target, toggle, change, send 
       <div className={css.targets}>
         <span>Send to</span>
         {indices.map(index => <Button key={index} data-body={index + 1} aria-pressed={target === index}
-          aria-label={(target === index ? "In Body " : "Send to Body ") + (index + 1) + ": " + label}
+          aria-label={(target === index ? "In " : "Send to ") + words.names[index] + ": " + label}
           onClick={() => press(index)}>
-          {target === index && "In "}Body {index + 1}
+          {target === index && "In "}{words.names[index]}
         </Button>)}
       </div>
-      {empty && <p role="status" className={css.empty}>Write an idea first.</p>}
+      {empty && <p role="status" className={css.empty}>{words.empty}</p>}
       <button type="button" className={css.textButton} aria-expanded={showExample} aria-controls={id + "-example"}
         onClick={() => setShowExample(!showExample)}>{showExample ? "Hide example" : "Show example"}</button>
       <div id={id + "-example"} className={css.example} hidden={!showExample}>
-        <p>Example: free education</p>
+        <p>{words.example}</p>
         <blockquote>{example}</blockquote>
       </div>
     </div>
   </li>;
 }
 
-function Groups({ groups, type, draft, change }: {
-  groups: IdeaPromptGroup[]; type: Question["type"]; draft: Draft; change: Change;
+function Groups({ groups, type, draft, words, change }: {
+  groups: IdeaPromptGroup[]; type: Question["type"]; draft: Draft; words: Words; change: Change;
 }) {
   const [view, setView] = useState<View>(() => {
     const open: View["open"] = {};
@@ -127,6 +130,19 @@ function Groups({ groups, type, draft, change }: {
     window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: "instant" });
   }
 
+  function list(group: IdeaPromptGroup) {
+    return <ol className={css.items}>
+      {group.prompts.map((prompt, index) => <PromptItem key={prompt.id} prompt={prompt} number={index + 1}
+        open={view.open[group.id] === prompt.id} value={draft.ideaNotes[prompt.id] ?? ""}
+        target={noteTarget(draft, prompt.id)} words={words} toggle={row => toggle(group.id, prompt.id, row)}
+        change={value => change(previous => setNote(previous, prompt.id, value))}
+        send={target => change(previous => sendNote(previous, prompt.id, target))} />)}
+    </ol>;
+  }
+
+  // One set of questions needs no tabs.
+  if (groups.length === 1) return <div className={css.tabs}>{list(groups[0]!)}</div>;
+
   return <>
     <div className={css.tabs}>
       <Tabs label="Question sets" selected={view.tab} onChange={tab => setView({ ...view, tab })}
@@ -137,20 +153,21 @@ function Groups({ groups, type, draft, change }: {
     </div>
     {groups.map(group => <TabPanel key={group.id} id={group.id} selected={view.tab}>
       <p className={css.intro}>{group.intro}</p>
-      <ol className={css.items}>
-        {group.prompts.map((prompt, index) => <PromptItem key={prompt.id} prompt={prompt} number={index + 1}
-          open={view.open[group.id] === prompt.id} value={draft.ideaNotes[prompt.id] ?? ""}
-          target={noteTarget(draft, prompt.id)} toggle={row => toggle(group.id, prompt.id, row)}
-          change={value => change(previous => setNote(previous, prompt.id, value))}
-          send={target => change(previous => sendNote(previous, prompt.id, target))} />)}
-      </ol>
+      {list(group)}
     </TabPanel>)}
   </>;
 }
 
-export function IdeasScreen({ topic, ids, question, groups }: {
-  topic: string; ids: StepIds; question: Question; groups: IdeaPromptGroup[];
+export function IdeasScreen({ topic, ids, question, groups, chart }: {
+  topic: string; ids: StepIds; question: Pick<Question, "prompt" | "type">; groups: IdeaPromptGroup[];
+  /** The Task 1 drawing. */
+  chart?: Task1;
 }) {
+  const task = taskOf(ids.questionId);
+  const copy = ideasText(chart?.kind);
+  const { labels, slots } = shapes[task];
+  const words: Words = { names: [labels["body-1"], labels["body-2"]], example: copy.example, empty: copy.empty };
+  const nextStep = stepsOf(task)[3]![1];
   const { draft, change, flush, status } = useDraft(ids.questionId);
   const { running, clock } = useTimer(draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
@@ -158,11 +175,11 @@ export function IdeasScreen({ topic, ids, question, groups }: {
   });
   const counts = indices.map(index => ideaLines(draft?.plan.body[index].ideas ?? "").length);
   const total = counts.reduce((sum, count) => sum + count, 0);
-  const description = (count: number) => count + (count === 1 ? " idea" : " ideas");
+  const description = (count: number) => count + " " + (count === 1 ? copy.one : copy.many);
   const planHref = practiceHref("plan", ids.questionId);
-  const parts = segments([]).map((part, index) => {
-    const count = counts[index - 1];
-    return { ...part, fill: count ? 1 : 0, detail: count === undefined ? "" : description(count), badge: count?.toString(), href: planHref + "#" + planSlots[index] };
+  const parts = segments([], task).map(part => {
+    const count = part.slot === "body-1" ? counts[0] : part.slot === "body-2" ? counts[1] : undefined;
+    return { ...part, fill: count ? 1 : 0, detail: count === undefined ? "" : description(count), badge: count?.toString(), href: planHref + "#" + part.slot };
   });
   const idea = draft?.ideaNotes.idea ?? "";
   const notes = [{ id: "idea", label: ideaLabel }, ...groups.flatMap(group => group.prompts)]
@@ -173,19 +190,18 @@ export function IdeasScreen({ topic, ids, question, groups }: {
     <StepHeader topic={topic} current="ideas" ids={ids} clock={running ? clock : undefined} onNavigate={flush}>
       <EssayLine parts={parts} total={description(total)} phoneTotal={false} onNavigate={flush} />
     </StepHeader>
-    <main className={css.page}>
-      <StepIntro title="Generate ideas">
-        No ideas yet? Do not wait for a perfect one. Answer these small questions in short notes, then send your best ideas to a paragraph.
-      </StepIntro>
+    <ChartPage chart={chart} className={css.page}>
+      <StepIntro title={copy.title}>{copy.intro}</StepIntro>
       <div className={css.panels}>
         <QuestionPanel prompt={question.prompt} fold />
-        {draft && <IdeaField value={idea} change={value => change(previous => setNote(previous, "idea", value))} />}
+        {draft && !chart && <IdeaField value={idea} change={value => change(previous => setNote(previous, "idea", value))} />}
       </div>
-      {draft && <Groups groups={groups} type={question.type} draft={draft} change={change} />}
-      <SaveStatus status={status} item="ideas" text={notes} />
-      <StepBar status={total ? description(total) + " sent" : "No ideas sent yet"}>
-        <Link className={button.button + " " + button.primary} href={planHref} onNavigate={flush}>Next: Plan</Link>
+      <ChartFold chart={chart} />
+      {draft && <Groups groups={groups} type={question.type} draft={draft} words={words} change={change} />}
+      <SaveStatus status={status} item={copy.many} text={notes} />
+      <StepBar status={total ? description(total) + " sent" : "No " + copy.many + " sent yet"}>
+        <Link className={button.button + " " + button.primary} href={planHref} onNavigate={flush}>Next: {nextStep}</Link>
       </StepBar>
-    </main>
+    </ChartPage>
   </>;
 }

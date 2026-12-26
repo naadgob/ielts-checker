@@ -7,6 +7,7 @@ import {
   checkArticle, checkTopic, cleanArticle, cleanTopic,
   type ArticleForm, type FieldError, type TopicForm, articleToForm, topicToForm,
 } from "@/lib/content/form";
+import { taskOf } from "@/lib/tasks";
 import { articleSchema, topicSchema, type Article, type Topic } from "@/types/content";
 import { getDb, type Db } from "./db";
 
@@ -79,9 +80,13 @@ export async function editorEntry<K extends Kind>(db: Db, kind: K, id: string) {
 const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
 const suffix = () => Array.from({ length: 4 }, () => chars[randomInt(chars.length)]).join("");
 /** At most 70 characters, so a topic's question ids stay within 80. */
-const slug = (name: string, fallback: string) =>
-  name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70).replace(/-+$/, "") || fallback;
+const slug = (name: string, fallback: string) => {
+  const cut = (text: string) => text.slice(0, 70).replace(/-+$/, "");
+  const words = cut(name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")) || fallback;
+  // Ids that start like this belong to Task 1.
+  return taskOf(words + "-") === 1 ? cut(fallback + "-" + words) : words;
+};
 
 export function newId(base: string, taken: ReadonlySet<string>) {
   let id: string;

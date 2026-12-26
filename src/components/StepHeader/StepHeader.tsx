@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { stepHref, steps, type StepId, type StepIds } from "@/lib/steps";
+import { stepHref, stepsOf, type StepId, type StepIds } from "@/lib/steps";
+import { taskOf } from "@/lib/tasks";
 import { formatLeft, pauseTimer, remainingMs, resetTimer, startTimer } from "@/lib/storage/timer";
 import type { TimerState } from "@/types/draft";
 import css from "./StepHeader.module.css";
@@ -50,6 +51,7 @@ type Props = {
 export function StepHeader({ topic, current, ids, clock, children, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
+  const steps = stepsOf(taskOf(ids.questionId));
   const index = steps.findIndex(([step]) => step === current);
 
   return <header className={css.header}>

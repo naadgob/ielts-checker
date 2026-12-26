@@ -4,6 +4,7 @@ import { reviewSchema, type Review } from "@/types/review";
 import { draftSchema } from "./schema";
 import { studentPrefix } from "../sync/store";
 import { resetTimer } from "./timer";
+import { taskOf } from "../tasks";
 
 export { startTimer, pauseTimer, remainingMs, formatLeft, resetTimer } from "./timer";
 
@@ -35,7 +36,7 @@ export function emptyDraft(questionId: string, now: Date): Draft {
       conclusion: {summary:"", answer:""},
     },
     essay: "",
-    timer: resetTimer(),
+    timer: resetTimer(taskOf(questionId)),
     updatedAt: now.toISOString(),
   };
 }

@@ -7,7 +7,7 @@ export function Cover({ children }: { children: ReactNode }) {
     <div className={css.cover}>
       <div className={css.column}>
         <h1>Idea to essay</h1>
-        <p>IELTS Writing Task 2, one step at a time</p>
+        <p>IELTS Writing, one step at a time</p>
       </div>
     </div>
     <div className={css.page}><div className={css.column + " " + css.content}>{children}</div></div>

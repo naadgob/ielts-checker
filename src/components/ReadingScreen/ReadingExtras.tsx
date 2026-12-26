@@ -27,7 +27,7 @@ function Entries({ entries, ...actions }: PhraseActions & { entries: Entry[] }) 
   </dl>;
 }
 
-function PhraseGroups({ groups, ...actions }: PhraseActions & { groups: PhraseGroup[] }) {
+export function PhraseGroups({ groups, ...actions }: PhraseActions & { groups: PhraseGroup[] }) {
   const [testing, setTesting] = useState(false);
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   if (!groups.length) return null;

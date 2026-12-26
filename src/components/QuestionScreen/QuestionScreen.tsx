@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import { practiceHref, type StepIds } from "@/lib/steps";
-import { firstEmpty, taskState } from "@/lib/tasks";
-import type { Question } from "@/types/content";
+import { practiceHref, stepsOf, type StepIds } from "@/lib/steps";
+import { firstEmpty, taskOf, taskState } from "@/lib/tasks";
+import { questionText } from "@/lib/taskText";
+import type { Question, Task1 } from "@/types/content";
 import type { Draft } from "@/types/draft";
 import button from "../Button/Button.module.css";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
@@ -15,18 +16,10 @@ import { TaskNumber, TextField } from "../TextField/TextField";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
+import { ChartFold, ChartPage } from "../Visual/ChartPage";
 import css from "./QuestionScreen.module.css";
 
-const fields = [
-  { id: "subject", label: "General topic", hint: "What is the question about, in two or three words?",
-    placeholder: "For example: clothing", rows: 1, exampleLabel: "Example" },
-  { id: "keyIssue", label: "Key issue", hint: "What exactly about this topic? What is it not asking?",
-    placeholder: "The question is about …, not about …", rows: 2, exampleLabel: "Example" },
-  { id: "position", label: "Your position", hint: "Your clear answer to the question, in one sentence",
-    placeholder: "I believe that …", rows: 2, exampleLabel: "One possible position" },
-] as const;
-
-type Field = typeof fields[number];
+type Field = ReturnType<typeof questionText>["fields"][number];
 
 function AnalysisField({ number, field, analysis, example, open, choose, change }: {
   number: number; field: Field; analysis?: Draft["analysis"]; example?: string;
@@ -63,11 +56,15 @@ function AnalysisField({ number, field, analysis, example, open, choose, change 
 }
 
 type Props = {
-  topic: string; ids: StepIds; question: Question; number: number; total: number;
+  topic: string; ids: StepIds; question: Pick<Question, "prompt" | "example">; number: number; total: number;
   alternatives: Pick<Question, "id" | "prompt">[];
+  /** The Task 1 drawing. */
+  chart?: Task1;
 };
 
-export function QuestionScreen({ topic, ids, question, number, total, alternatives }: Props) {
+export function QuestionScreen({ topic, ids, question, number, total, alternatives, chart }: Props) {
+  const { title, intro, fields } = questionText(chart?.kind);
+  const nextStep = stepsOf(taskOf(ids.questionId))[2]![1];
   const { draft, change, flush, status } = useDraft(ids.questionId);
   const { running, clock } = useTimer(draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
@@ -91,10 +88,8 @@ export function QuestionScreen({ topic, ids, question, number, total, alternativ
 
   return <>
     <StepHeader topic={topic} current="question" ids={ids} clock={running ? clock : undefined} onNavigate={flush} />
-    <main className={css.page}>
-      <StepIntro title="Analyse the question">
-        Before you write, be sure what the question is really asking. Most off-topic essays go wrong here.
-      </StepIntro>
+    <ChartPage chart={chart} className={css.page}>
+      <StepIntro title={title}>{intro}</StepIntro>
       <div className={css.question}>
         <QuestionPanel prompt={question.prompt} caption={total > 1 ? `Question ${number} of ${total}` : "Question"}>
           {!!alternatives.length && <>
@@ -107,6 +102,7 @@ export function QuestionScreen({ topic, ids, question, number, total, alternativ
           </>}
         </QuestionPanel>
       </div>
+      <ChartFold chart={chart} defaultOpen />
       {fields.map((field, index) => <AnalysisField key={field.id} number={index + 1} field={field}
         analysis={analysis} example={question.example?.[field.id]} open={open === index}
         choose={row => choose(index, row)} change={value => {
@@ -115,8 +111,8 @@ export function QuestionScreen({ topic, ids, question, number, total, alternativ
       <SaveStatus status={status} item="answers" text={answers} />
       <StepBar status={`${done} of ${fields.length} done`}>
         <Link className={button.button + " " + button.primary} href={practiceHref("ideas", ids.questionId)}
-          onNavigate={flush}>Next: Ideas</Link>
+          onNavigate={flush}>Next: {nextStep}</Link>
       </StepBar>
-    </main>
+    </ChartPage>
   </>;
 }

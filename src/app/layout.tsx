@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Idea to essay",
   icons: { icon: "data:," },
-  description: "IELTS Writing Task 2 practice",
+  description: "IELTS Writing practice",
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

@@ -1,3 +1,5 @@
+import { shapes } from "@/lib/plan/shape";
+import type { Task } from "@/lib/tasks";
 import type { TimerState } from "@/types/draft";
 
 export function remainingMs(timer: TimerState, now: number) {
@@ -20,6 +22,6 @@ export function formatLeft(ms: number) {
   return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
 }
 
-export function resetTimer(): TimerState {
-  return { remainingMs: 40 * 60 * 1000, startedAt: null };
+export function resetTimer(task: Task = 2): TimerState {
+  return { remainingMs: shapes[task].minutes * 60 * 1000, startedAt: null };
 }

@@ -1,0 +1,61 @@
+{
+  "id": "task1-library-visits",
+  "kind": "line",
+  "name": "Library visits",
+  "prompt": "The line graph shows the number of visits to three public libraries in one city between 2000 and 2025.",
+  "visuals": [
+    {
+      "type": "line",
+      "title": "Visits to three libraries, 2000 to 2025",
+      "yTitle": "Visits a year (thousands)",
+      "x": [
+        "2000",
+        "2005",
+        "2010",
+        "2015",
+        "2020",
+        "2025"
+      ],
+      "series": [
+        {
+          "name": "Central",
+          "values": [
+            90,
+            84,
+            76,
+            60,
+            48,
+            52
+          ]
+        },
+        {
+          "name": "Riverside",
+          "values": [
+            20,
+            28,
+            40,
+            52,
+            64,
+            70
+          ]
+        },
+        {
+          "name": "Hillside",
+          "values": [
+            35,
+            36,
+            34,
+            35,
+            33,
+            34
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How many times people visited three libraries in one city",
+    "keyIssue": "Thousands of visits a year, from 2000 to 2025, so mostly the past simple",
+    "position": "Central lost many visitors and Riverside became the most popular, while Hillside hardly changed."
+  }
+}

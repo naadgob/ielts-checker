@@ -1,0 +1,107 @@
+[
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "prompts": [
+      {
+        "id": "t1-highest",
+        "label": "What is the highest or largest?",
+        "example": "Car, 60% in 2010"
+      },
+      {
+        "id": "t1-lowest",
+        "label": "What is the lowest or smallest?",
+        "example": "Bicycle, 8% in 2000"
+      },
+      {
+        "id": "t1-change",
+        "label": "What changed the most?",
+        "example": "Bus: from 38% to 18%"
+      },
+      {
+        "id": "t1-same",
+        "label": "What stayed almost the same?",
+        "example": "Hillside library: about 35,000 visits all the time"
+      },
+      {
+        "id": "t1-compare",
+        "label": "Which two things can you compare?",
+        "example": "In 2020 more people cycled (22%) than took the bus (18%)"
+      },
+      {
+        "id": "t1-different",
+        "label": "Is anything different from the rest?",
+        "example": "Only garden water went up a lot; most of the others went down"
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "process"
+    ],
+    "prompts": [
+      {
+        "id": "t1-start",
+        "label": "How does it start, and how does it end?",
+        "example": "Starts: people put bottles in bins. Ends: new bottles in shops"
+      },
+      {
+        "id": "t1-stages",
+        "label": "How many stages are there?",
+        "example": "Eight stages"
+      },
+      {
+        "id": "t1-groups",
+        "label": "Which stages belong together?",
+        "example": "Collecting and transport happen before the factory"
+      },
+      {
+        "id": "t1-material",
+        "label": "How does the material change?",
+        "example": "Bottles, then small pieces, then hot glass, then new bottles"
+      },
+      {
+        "id": "t1-repeat",
+        "label": "Does anything repeat?",
+        "example": "Yes, new bottles can be recycled again"
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "map"
+    ],
+    "prompts": [
+      {
+        "id": "t1-biggest",
+        "label": "What is the biggest change?",
+        "example": "New houses in place of the farmland"
+      },
+      {
+        "id": "t1-new",
+        "label": "What is new?",
+        "example": "A car park and a sports centre"
+      },
+      {
+        "id": "t1-gone",
+        "label": "What is not there any more?",
+        "example": "The farmland, the field, most of the trees"
+      },
+      {
+        "id": "t1-stayed",
+        "label": "What stayed the same?",
+        "example": "The river, the main road, the old houses"
+      },
+      {
+        "id": "t1-parts",
+        "label": "How can you divide the map into two parts?",
+        "example": "North and south of the main road"
+      }
+    ]
+  }
+]
