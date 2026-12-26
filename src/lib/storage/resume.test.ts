@@ -36,3 +36,11 @@ it("resumes the furthest step with student work", () => {
     expect(getResumeHref(resume)).toBe("/practice/crime-1/" + step);
   }
 });
+
+it("finds the newest draft of one topic only", () => {
+  const all = [...topics, { name: "Health", questions: [{ id: "health-1" }] }];
+  const drafts = [draft("crime-1", 1, "one two"), draft("health-1", 3)];
+  expect(getResume(drafts, [all[0]!])).toMatchObject({ questionId: "crime-1", words: 2, step: "write" });
+  expect(getResume(drafts, [all[1]!])).toMatchObject({ questionId: "health-1", words: 0, step: "question" });
+  expect(getResume([drafts[0]!], [all[1]!])).toBeNull();
+});

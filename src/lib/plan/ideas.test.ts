@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { getIdeaPrompts } from "@/lib/content";
 import { emptyDraft } from "@/lib/storage";
-import { ideaLines, noteTarget, sendNote, setNote } from "./ideas";
+import { ideaLines, noteTarget, sendNote, setNote, startIdeas } from "./ideas";
 
 test("teacher questions have stable, distinct keys across the two groups", () => {
   const groups = getIdeaPrompts();
@@ -51,4 +51,32 @@ test("a line edited in Plan is no longer linked and empty notes are not sent", (
   const draft = draftWith(" ");
   expect(sendNote(draft, "note", 1)).toBe(draft);
   expect(setNote(draft, "missing", "")).toBe(draft);
+});
+
+function started(type: "discussion" | "problem-solution", ...written: string[]) {
+  const draft = emptyDraft("crime-1", new Date());
+  for (const id of written) draft.ideaNotes[id] = "note";
+  return startIdeas(draft, getIdeaPrompts(), type);
+}
+const [personal, perspectives] = getIdeaPrompts().map(group => group.prompts.map(prompt => prompt.id));
+
+test("an empty draft opens the first question of the group for the question type", () => {
+  expect(started("discussion")).toEqual({ group: "personal", prompt: personal![0] });
+  expect(started("problem-solution")).toEqual({ group: "perspectives", prompt: perspectives![0] });
+});
+
+test("notes only in perspectives open that group at the first question without a note", () => {
+  expect(started("discussion", perspectives![0]!)).toEqual({ group: "perspectives", prompt: perspectives![1] });
+});
+
+test("notes in both groups keep the group for the question type", () => {
+  expect(started("discussion", personal![0]!, perspectives![0]!)).toEqual({ group: "personal", prompt: personal![1] });
+});
+
+test("a full group has no open question; the idea field and blank notes do not count", () => {
+  expect(started("discussion", ...personal!)).toEqual({ group: "personal", prompt: null });
+  expect(started("discussion", "idea")).toEqual({ group: "personal", prompt: personal![0] });
+  const draft = emptyDraft("crime-1", new Date());
+  draft.ideaNotes[perspectives![0]!] = "  ";
+  expect(startIdeas(draft, getIdeaPrompts(), "discussion")).toEqual({ group: "personal", prompt: personal![0] });
 });

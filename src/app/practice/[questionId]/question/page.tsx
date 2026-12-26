@@ -8,7 +8,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ quest
     const question = topic.questions.find(item => item.id === questionId);
     if (question) {
       return <QuestionScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }}
-        question={question} alternatives={topic.questions.filter(item => item.id !== questionId)
+        question={question}
+        number={topic.questions.indexOf(question) + 1} total={topic.questions.length} alternatives={topic.questions.filter(item => item.id !== questionId)
           .map(({ id, prompt }) => ({ id, prompt }))} />;
     }
   }

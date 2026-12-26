@@ -3,16 +3,19 @@ import css from "./TextField.module.css";
 
 type Props = ComponentProps<"textarea"> & {
   id: string;
-  label: string;
+  label?: string;
   value: string;
   hint?: string;
   marker?: number;
+  number?: number;
 };
 
-export function TextField({ id, label, hint, value, marker, ...props }: Props) {
+export function TextField({ id, label, hint, value, marker, number, ...props }: Props) {
   return <>
-    <label className={css.label} htmlFor={id}>{label}</label>
-    {hint && <p id={id + "-hint"} className={css.hint}>{hint}</p>}
+    {label && <label className={number === undefined ? css.label : css.task} htmlFor={id}>
+      {number !== undefined && <span className={css.number} aria-hidden>{number}</span>}{label}
+    </label>}
+    {hint && <p id={id + "-hint"} className={number === undefined ? css.hint : css.taskHint}>{hint}</p>}
     <div className={css.input} data-marker={marker}>
       <div aria-hidden className={css.mirror}>{value}{" "}</div>
       <textarea id={id} value={value} aria-describedby={hint ? id + "-hint" : undefined} {...props} />

@@ -28,9 +28,9 @@ export function segments(outline: OutlineParagraph[]): LinePart[] {
   });
 }
 
-type Props = { parts: LinePart[]; total: string; mobileStatus?: string; current?: number; jump?: (index: number) => void; onNavigate?: () => void };
+type Props = { parts: LinePart[]; total: string; mobileStatus?: string; current?: number; jump?: (index: number) => void; onNavigate?: () => void; phoneTotal?: boolean };
 
-export function EssayLine({ parts, total, mobileStatus, current, jump, onNavigate }: Props) {
+export function EssayLine({ parts, total, mobileStatus, current, jump, onNavigate, phoneTotal = true }: Props) {
   const active = current === undefined ? null : parts[current];
   return <div className={css.line}>
     {active && <span className={css.current} data-slot={active.slot}>{active.label}</span>}
@@ -59,6 +59,6 @@ export function EssayLine({ parts, total, mobileStatus, current, jump, onNavigat
             </div>;
       })}
     </div>
-    <span className={css.count}>{total}</span>
+    <span className={phoneTotal ? css.count : css.count + " " + css.wideOnly}>{total}</span>
   </div>;
 }
