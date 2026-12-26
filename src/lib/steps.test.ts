@@ -1,0 +1,9 @@
+import { expect, test } from "vitest";
+import { stepHref, steps } from "./steps";
+
+test("only implemented steps get a URL", () => {
+  const ids = { topicId: "crime", questionId: "crime-2" };
+  expect(steps.map(([step]) => stepHref(step, ids))).toEqual([
+    null, null, null, null, "/practice/crime-2/write", null,
+  ]);
+});

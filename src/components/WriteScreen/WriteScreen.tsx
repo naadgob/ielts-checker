@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { StepIds } from "@/lib/steps";
+import type { TimerState } from "@/types/draft";
+import { SaveStatus } from "../SaveStatus/SaveStatus";
+import { useDraft } from "../useDraft";
 import { getOutline, paragraphAt } from "@/lib/essay/outline";
 import { Button } from "../Button/Button";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
@@ -8,8 +12,10 @@ import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { HelpPanel, type Sample, type Tab } from "../HelpPanel/HelpPanel";
 import css from "./WriteScreen.module.css";
 
-export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
-  const [text, setText] = useState("");
+export function WriteScreen({topic, ids, sample}: {topic: string; ids: StepIds; sample: Sample}) {
+  const { draft, change, flush, status } = useDraft(ids.questionId);
+  const text = draft?.essay ?? "";
+  const ready = draft !== null;
   const [caret, setCaret] = useState(0);
   const [preview, setPreview] = useState<number>();
   const [tab, setTab] = useState<Tab>("Plan");
@@ -23,7 +29,13 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
   const page = useRef<HTMLDivElement>(null);
   const pointerScroll = useRef<number | null>(null);
   const back = useRef<() => void>(() => {});
-  const {clock, expired} = useTimer();
+  const {clock, expired} = useTimer(draft?.timer, (timer: TimerState) => {
+    change(previous => ({ ...previous, timer }));
+    flush();
+  });
+  useLayoutEffect(() => {
+    if (ready) editor.current?.setSelectionRange(0, 0);
+  }, [ready]);
   const outline = useMemo(() => getOutline(text), [text]);
   const parts = segments(outline);
   const current = Math.min(paragraphAt(text, caret, outline), parts.length - 1);
@@ -106,16 +118,23 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
     setPreview(undefined);
   }
 
+  function selectEssay() {
+    const field = editor.current;
+    field?.focus({ preventScroll: true });
+    field?.select();
+  }
+
+  const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
   const help = {sample, slot: part.slot, label: part.label, tab, change: setTab};
   const next = <Button primary onClick={() => setNotice("Check is not ready yet.")}>Next: Check</Button>;
   const mobileEdit = typing && !wide;
   return <div className={css.page} data-typing={mobileEdit}
       onPointerDownCapture={() => { pointerScroll.current = window.scrollY; }}
       onKeyDownCapture={() => { pointerScroll.current = null; }}>
-    <StepHeader topic={topic} clock={clock}>
+    <StepHeader topic={topic} ids={ids} current="write" clock={clock} onNavigate={flush}>
       <EssayLine parts={parts} current={current} jump={jump}/>
-      <div role="status" ref={hint} className={css.hint}>
-        {outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p>Press Enter to start Body 1.</p>}
+      <div ref={hint} className={css.hint} onMouseDown={e => { if (typing) e.preventDefault(); }}>
+        {status === "error" ? saveStatus : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
       </div>
     </StepHeader>
     <main className={css.main}>
@@ -125,14 +144,18 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
         <div className={css.paper}>
           <div aria-hidden className={css.mirror}>{text.slice(0, caret)}<span ref={marker}>{"\u200b"}</span>{text.slice(caret)}{" "}</div>
           <textarea id="essay" ref={editor} value={text} placeholder="Start with your introduction…"
-            spellCheck={false} autoCorrect="off" aria-describedby="sample-note"
-            onChange={e => { setText(e.target.value); select(e.target); }}
+            spellCheck={false} autoCorrect="off" readOnly={!ready}
+            onChange={e => {
+              const essay = e.target.value;
+              change(previous => ({ ...previous, essay }));
+              select(e.target);
+            }}
             onSelect={e => select(e.currentTarget)}
             // No select() here: during focus Chrome has not restored the selection yet and reports 0.
             onFocus={() => setTyping(true)}
             onBlur={() => setTyping(false)}/>
         </div>
-        <div className={css.after}><p id="sample-note">Sample: your text is not saved.</p>{next}</div>
+        <div className={css.after}><div>{status !== "error" && saveStatus}</div>{next}</div>
         <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing. " : ""}{notice}</p>
       </div>
       {wide ? <aside className={css.side}><HelpPanel {...help}/></aside> :

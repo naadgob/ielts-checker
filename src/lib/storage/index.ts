@@ -80,7 +80,7 @@ function backup(storage: Storage, key: string, raw: string) {
 
 function update<T>(storage: Storage, key: string, validator: z.ZodType<T>, next: (old: T | null) => T): SaveResult {
   try {
-    const raw = storage.getItem(key);
+    const raw = storage?.getItem(key) ?? null;
     const old = raw === null ? null : parse(raw, validator);
     if (raw !== null && old === undefined) backup(storage, key, raw);
     // Replace only after backup succeeds. A failed setItem leaves the original intact.
@@ -94,10 +94,10 @@ function update<T>(storage: Storage, key: string, validator: z.ZodType<T>, next:
   }
 }
 
-export function createLocalDraftStore(storage: Storage): DraftStore {
+export function createLocalDraftStore(storage: Storage | null): DraftStore {
   function read<T>(key: string, validator: z.ZodType<T>): T | null {
     try {
-      const raw = storage.getItem(key);
+      const raw = storage?.getItem(key) ?? null;
       return raw === null ? null : parse(raw, validator) ?? null;
     } catch {
       return null;
@@ -112,7 +112,7 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
   return {
     get,
     save(draft) {
-      if (!schema.safeParse(draft).success) return unavailable;
+      if (!storage || !schema.safeParse(draft).success) return unavailable;
       const key = draftPrefix + draft.questionId;
       const forQuestion = schema.refine(old => old.questionId === draft.questionId);
       return update(storage, key, forQuestion, () => draft);
@@ -120,7 +120,7 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
     list() {
       const drafts: Draft[] = [];
       try {
-        for (let i = 0; i < storage.length; i++) {
+        for (let i = 0; storage && i < storage.length; i++) {
           const key = storage.key(i);
           if (!key?.startsWith(draftPrefix)) continue;
           const draft = get(key.slice(draftPrefix.length));
@@ -133,7 +133,7 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
     },
     remove(id) {
       try {
-        storage.removeItem(draftPrefix + id);
+        storage?.removeItem(draftPrefix + id);
       } catch {
         // The contract has no error channel for removal.
       }
@@ -143,6 +143,7 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
     },
     toggleSavedPhrase(id, phrase) {
       const key = phrasePrefix + id;
+      if (!storage) return unavailable;
       return update(storage, key, phrases, old => {
         const saved = new Set(old);
         if (!saved.delete(phrase)) saved.add(phrase);
@@ -150,4 +151,12 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
       });
     },
   };
+}
+
+export function createBrowserDraftStore() {
+  try {
+    return createLocalDraftStore(window.localStorage);
+  } catch {
+    return createLocalDraftStore(null);
+  }
 }
