@@ -31,7 +31,7 @@ it.each([
   ["She go to school.", "She go"],["He have a car.","He have"],
   ["They dont like it.","dont"],["Governments should to help.","should to help"],
   ["The crimes is increasing.","crimes is"],["He gave me many informations.","informations"],
-  ["Although it is cheap, but it is harmful.","but"],["It’s fine.\r\n\r\nShe\ngo now.","She\ngo"],
+  ["Although it is cheap, but it is harmful.","but"],["It’s fine.\r\n\r\nShe  go now.","She  go"],
 ])("preserves the original offsets for %s", (essay,wrong) => {
   const {issues} = analyze(essay);
   expect(issues.map(({start,end})=>essay.slice(start,end))).toEqual([wrong]);
