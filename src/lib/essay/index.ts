@@ -10,13 +10,13 @@ const rules: [string, RegExp, string][] = [
     "Add an apostrophe to the short form, or use the full form."],
   ["modal", /\b(?:should|can|could|must|might|would)\s+to\s+[a-z]+\b/gi,
     "Use the base form of the verb after a modal. Leave out “to”."],
-  ["subject-verb", /\b(?:he|she|it)\s+(?:go|have|do|want|need|work|live|like|think|believe|know|say|make|take|are)\b/gi,
+  ["subject-verb", /\b(?:he|she|it)\s+(?:go|have|don['’]t|do|want|need(?!\s+not\b)|work|live|like|think|believe|know|say|make|take|are)\b/gi,
     "Check the verb after he, she or it. For example, use “she goes” or “he has”."],
   ["subject-verb", /\b(?:they|we|you|people|children|workers|students|governments|crimes|prisons|schools|parents|teachers|offenders)\s+(?:is|was|has|does)\b/gi,
     "Check that the verb agrees with the subject. For example, use “they are”."],
   ["uncountable", /\b(?:informations|advices|furnitures|equipments|homeworks)\b/gi,
     "This noun is usually uncountable. Leave off the final “s” and check the word before it."],
-  ["although-but", /\balthough\b[^.!?;\n]{1,180},\s*(but)\b/gi,
+  ["although-but", /^although\b[^,.!?;\n]{1,180},\s*(but)\b/gi,
     "You already used “although”. Leave out “but”."],
 ];
 
@@ -24,6 +24,9 @@ function issuesIn(text: string, offset: number): TextIssue[] {
   const issues: TextIssue[] = [];
   for (const [rule, re, message] of rules) {
     for (const match of text.matchAll(re)) {
+      // "do what they can to help" has a purpose clause, not a modal complement.
+      if (rule === "modal" && /^c(?:an|ould)\b/i.test(match[0]) &&
+          !/^(?:(?:the|many|some|most|these|those|our|young)\s+)*[a-z]+\s+$/i.test(text.slice(0, match.index))) continue;
       // Inside questions, comparisons and subordinate clauses agreement can be ambiguous.
       if (rule === "subject-verb") {
         const before = text.slice(0, match.index);

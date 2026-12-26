@@ -2,6 +2,15 @@ import { expect, it } from "vitest";
 import { getArticles, getTopics } from "@/lib/content";
 import { analyzeEssay, usesPhrase } from "./index";
 
+it.each([
+  "Governments should do everything they can to reduce crime.",
+  "People do what they can to help.",
+  "Although prison is expensive, it keeps people safe, but it does not solve the problem.",
+  "It need not be expensive.", "He need not go to prison.",
+])("accepts %s without a warning", text => {
+  expect(analyze(text).issues).toEqual([]);
+});
+
 const analyze = (essay: string) => analyzeEssay({essay,question:"Crime",phrases:["deter crime"]});
 
 it.each([
@@ -17,6 +26,8 @@ it.each([
 });
 
 it.each([
+  ["He don't work.","He don't"],["He don’t work.","He don’t"],
+  ["They can to help.","can to help"],
   ["She go to school.", "She go"],["He have a car.","He have"],
   ["They dont like it.","dont"],["Governments should to help.","should to help"],
   ["The crimes is increasing.","crimes is"],["He gave me many informations.","informations"],
@@ -27,6 +38,17 @@ it.each([
 });
 
 it.each([
+  ["broke the law","break the law",true],["broken the law","break the law",true],
+  ["made a profit","making a profit",true],["took regular breaks","taking regular breaks",true],
+  ["set a good example","setting a good example",true],["met the growing demand","meet the growing demand",true],
+  ["drew attention to important issues","draw attention to important issues",true],
+  ["laid the foundation for","lay the foundation for",true],["kept fit","keep fit",true],
+  ["wore Western clothes","wear Western clothes",true],["got into debt","get into debt",true],
+  ["built a strong argument","build a strong argument",true],["won at all costs","win at all costs",true],
+  ["lost their income","lose their income",true],["stood on their own two feet","stand on their own two feet",true],
+  ["bought on impulse","buy on impulse",true],["thought critically","think critically",true],
+  ["understood the present","understand the present",true],["learnt from past mistakes","learn from past mistakes",true],
+  ["spoilt their children","spoil their children",true],
   ["deterring violent crime","deter crime",true],["longer prison sentences","a prison sentence",true],
   ["start","art",false],["deter very serious crime","deter crime",false],
   ["deter. Crime","deter crime",false],["They made progress.","make progress",true],
