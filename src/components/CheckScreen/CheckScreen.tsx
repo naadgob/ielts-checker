@@ -143,7 +143,7 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
             <Button primary disabled={pending} onClick={submitReview}>Get my band score</Button>
             {pending && <p role="status">Reading your essay…</p>}
             {error && <p role="alert" className={css.reviewError}>{error}</p>}
-            {hasResult && <p><Link href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
+            {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           </section>
           <section className={css.section}>
             <h2>Sentence structures</h2>

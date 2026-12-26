@@ -42,7 +42,8 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
   const [highlight, setHighlight] = useState<TextRange | null>(null);
   const { corrections } = review;
   const count = corrections.length;
-  const controls = useEssayIssues(count);
+  // The essay is far below the band, so nothing opens until the student asks.
+  const controls = useEssayIssues(count, false);
   const { selected, openIssue, panel, heading, close } = controls;
   const correction = selected === undefined ? undefined : corrections[selected - 1];
   const paragraphs = useMemo(() => splitEssay(review.essay, corrections.map(item => ({
@@ -82,7 +83,7 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
 
   return <main className={shared.layout} data-open={Boolean(correction)}>
     <div className={shared.main}>
-      <StepIntro title="Your result">{sample ? "This is an example. It is not about your essay." : undefined}</StepIntro>
+      <StepIntro title={sample ? "Example result" : "Your result"}>{sample ? "This is an example. It is not about your essay." : undefined}</StepIntro>
 
       <section className={css.band}>
         <div aria-hidden="true">
@@ -101,7 +102,7 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
       <div className={css.question}><QuestionPanel prompt={review.question} fold /></div>
 
       <section className={css.section}>
-        <h2>Your four criteria</h2>
+        <h2>Four IELTS criteria</h2>
         {criterionIds.map(id => {
           const { name, description } = criteriaInfo[id];
           const { band, good, improve } = review.criteria[id];
@@ -139,7 +140,7 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
       <p>{criteriaInfo[correction.criterion].name}</p>
       <dl className={css.correction}>
         <div className={css.note}>
-          <dt>You wrote</dt>
+          <dt>{sample ? "In the essay" : "You wrote"}</dt>
           <dd className={shared.quote}>{review.essay.slice(correction.start, correction.end)}</dd>
         </div>
         <div className={css.note}>

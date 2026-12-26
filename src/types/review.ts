@@ -5,8 +5,9 @@ const languageCriterion = z.enum(["coherence", "vocabulary", "grammar"]);
 const criterionBand = z.int().min(1).max(9);
 const rangeFields = { start: z.int().nonnegative(), end: z.int().positive() };
 const range = z.strictObject(rangeFields);
+const text = z.string().trim().min(1);
 const quote = z.strictObject({ paragraph: z.int().positive(), text: z.string().min(1) });
-const rawNote = z.strictObject({ text: z.string(), quote: quote.nullable() });
+const rawNote = z.strictObject({ text, quote: quote.nullable() });
 const rawCriterion = z.strictObject({
   band: criterionBand, good: rawNote.nullable(), improve: rawNote.nullable(),
 });
@@ -19,7 +20,7 @@ const criterion = z.strictObject({
 });
 
 export const rawReviewSchema = z.strictObject({
-  next: z.string(),
+  next: text,
   criteria: z.strictObject({ task: rawCriterion, coherence: rawCriterion, vocabulary: rawCriterion, grammar: rawCriterion }),
   corrections: z.array(z.strictObject({
     quote, corrected: z.string(), why: z.string(), criterion: languageCriterion,

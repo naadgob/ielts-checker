@@ -57,6 +57,9 @@ describe("review assembly", () => {
   it("distinguishes an empty list from unusable corrections", () => {
     expect(answer("some text", [])).toMatchObject({ ok: true, review: { corrections: [] } });
     expect(answer("some text", [correction("missing")])).toEqual(bad);
+    for (const unusable of [correction("some", 1, "some"), correction("some", 1, " ")]) {
+      expect(answer("some text", [unusable])).toMatchObject({ ok: true, review: { corrections: [] } });
+    }
   });
 
   it("keeps the first ten accepted corrections then sorts them by position", () => {
@@ -72,6 +75,7 @@ describe("review assembly", () => {
       { ...sample.answer, criteria: { ...rest, task: { ...task, band: 6.5 } } },
       { ...sample.answer, criteria: { ...rest, task: { ...task, band: 10 } } },
       { ...sample.answer, extra: true },
+      { ...sample.answer, next: " " },
       { ...sample.answer, criteria: rest },
     ]) {
       expect(buildReview({ ...at, essay: sample.essay, answer: invalid })).toEqual(bad);

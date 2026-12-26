@@ -18,4 +18,5 @@
 .section button { margin-top: 8px; }
 .section textarea { width: 100%; }
 .reviewHint { color: var(--soft); margin-top: 4px; }
+.lastResult { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
 .reviewError { color: var(--error); }

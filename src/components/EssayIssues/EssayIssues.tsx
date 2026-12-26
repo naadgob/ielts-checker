@@ -17,7 +17,7 @@ function groupPieces(pieces: EssayPiece[]) {
   return groups;
 }
 
-export function useEssayIssues(count: number) {
+export function useEssayIssues(count: number, openFirst = true) {
   const triggers = useRef(new Map<number, HTMLSpanElement>());
   const [wide, setWide] = useState(false);
 
@@ -30,7 +30,7 @@ export function useEssayIssues(count: number) {
   }, []);
 
   const panel = useInlinePanel<number>(
-    wide && count > 0 ? { value: 1, trigger: () => triggers.current.get(1) } : undefined,
+    openFirst && wide && count > 0 ? { value: 1, trigger: () => triggers.current.get(1) } : undefined,
   );
 
   function openIssue(number: number, trigger: HTMLElement, scroll = false) {
