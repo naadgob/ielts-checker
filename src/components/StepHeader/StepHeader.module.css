@@ -3,9 +3,10 @@
 .band { background: var(--cover); color: var(--on-cover); }
 .inner { max-width: var(--measure); margin: auto; }
 .row { max-width: var(--measure); margin-inline: auto; display: flex; gap: 1rem; align-items: center; justify-content: space-between; height: 56px; }
-.topic { font-weight: 600; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.topic { line-height: 56px; font-weight: 600; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .topic:hover { text-decoration: underline; }
-.topic span,.row nav button { display: none; }
+.topic span { font-size: 1.3125rem; }
+.row nav button { display: none; }
 .row ol { list-style: none; display: flex; padding: 0; gap: clamp(.75rem,2vw,2rem); margin: 0; color: var(--on-cover); }
 .row li > * { display: block; padding: 8px 0; min-height: 44px; }
 .row li { border-bottom: 3px solid transparent; }
@@ -27,7 +28,6 @@
   .row { height: 44px; gap: .5rem; }
   .topic { line-height: 44px; }
   .row :focus-visible { outline-offset: -3px; }
-  .topic span { display: inline; font-size: 1.3125rem; }
   .row nav { position: relative; flex: none; }
   .row nav button { display: flex; align-items: center; gap: 4px; height: 44px; }
   .row ol,.timer span { display: none; }

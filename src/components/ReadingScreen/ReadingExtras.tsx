@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TabPanel } from "../Tabs/Tabs";
 import { phraseKey, type Entry } from "@/lib/content/reading";
 import type { Article, PhraseGroup, Topic } from "@/types/content";
 import css from "./ReadingScreen.module.css";
@@ -18,7 +19,7 @@ const Arrow = () => <svg aria-hidden className={css.arrow} width="16" height="16
 
 function Entries({ entries, ...actions }: PhraseActions & { entries: Entry[] }) {
   return <dl className={css.entries}>
-    {entries.map(entry => <div key={entry.phrase}>
+    {entries.map(entry => <div key={entry.phrase} className={css.savable}>
       <dt><strong>{entry.phrase}</strong>{entry.partOfSpeech && <span> · {entry.partOfSpeech}</span>}</dt>
       <dd>{entry.meaning}{entry.example && <p>{entry.example}</p>}</dd>
       <dd><SavePhrase phrase={entry.phrase} {...actions} /></dd>
@@ -47,13 +48,15 @@ function PhraseGroups({ groups, ...actions }: PhraseActions & { groups: PhraseGr
       <ul className={css.groups}>
         {group.phrases.map(({ phrase, example, fromArticle, note }, number) => {
           const id = index + ":" + number;
-          return <li key={id}>{testing && !revealed.has(id)
+          return <li key={id} className={css.savable}>{testing && !revealed.has(id)
             ? <button type="button" className={css.action}
                 onClick={() => setRevealed(new Set([...revealed, id]))}>Show phrase {number + 1}</button>
             : <>
-              <strong>{phrase}</strong>{fromArticle && <span> (from the article)</span>}
-              <p>{example}</p>
-              {note && <p>{note}</p>}
+              <div>
+                <strong>{phrase}</strong>{fromArticle && <span> (from the article)</span>}
+                <p>{example}</p>
+                {note && <p>{note}</p>}
+              </div>
               <SavePhrase phrase={phrase} {...actions} />
             </>}
           </li>;
@@ -63,16 +66,32 @@ function PhraseGroups({ groups, ...actions }: PhraseActions & { groups: PhraseGr
   </section>;
 }
 
-export function ReadingExtras({ article, topic, entries, ...actions }: PhraseActions & {
-  article?: Article; topic: Topic; entries: Entry[];
+export type ReadingTab = "text" | "words" | "ideas" | "phrases";
+
+const ideaSides = (topic: Topic) => [topic.ideas.first, topic.ideas.second].filter(side => side.points.length);
+
+export function readingTabs(article: Article | undefined, topic: Topic, entries: Entry[]) {
+  const tabs: { id: ReadingTab; label: string; count?: number }[] = [
+    { id: "text", label: article ? "Article" : "Text" },
+    { id: "words", label: "Words", count: entries.length },
+    { id: "ideas", label: "Ideas", count: article ? article.ideas.length : ideaSides(topic).reduce((sum, side) => sum + side.points.length, 0) },
+    { id: "phrases", label: "Phrases", count: (article?.phraseGroups ?? topic.phraseGroups).length },
+  ];
+  return tabs.filter(tab => tab.count !== 0);
+}
+
+export function ReadingExtras({ article, topic, entries, tab, ...actions }: PhraseActions & {
+  article?: Article; topic: Topic; entries: Entry[]; tab: ReadingTab;
 }) {
   return <>
-    {article ? <>
-      <details className={css.extra}>
-        <summary><h2>All {entries.length} words with meanings and examples</h2><Arrow /></summary>
-        <Entries entries={[...entries].sort((a, b) => a.phrase.localeCompare(b.phrase, "en"))} {...actions} />
-      </details>
-      {!!article.ideas.length && <section className={css.extra}>
+    <TabPanel id="words" selected={tab}>
+      <section className={css.extra}>
+        <h2 className="sr-only">{article ? "Words with meanings and examples" : "Collocations"}</h2>
+        <Entries entries={article ? [...entries].sort((a, b) => a.phrase.localeCompare(b.phrase, "en")) : entries} {...actions} />
+      </section>
+    </TabPanel>
+    <TabPanel id="ideas" selected={tab}>
+      {article ? !!article.ideas.length && <section className={css.extra}>
         <h2>Main ideas</h2>
         <dl className={css.entries}>
           {article.ideas.map(({ title, explanation, inEssay }) => <div key={title}>
@@ -81,18 +100,13 @@ export function ReadingExtras({ article, topic, entries, ...actions }: PhraseAct
             <dd><strong>In your essay:</strong> {inEssay}</dd>
           </div>)}
         </dl>
-      </section>}
-    </> : <>
-      <section className={css.extra}>
-        <h2>Collocations</h2>
-        <Entries entries={entries} {...actions} />
-      </section>
-      {[topic.ideas.first, topic.ideas.second].filter(side => side.points.length).map(side =>
-        <section key={side.label} className={css.extra}>
-          <h2>{side.label}</h2>
-          <ul>{side.points.map(point => <li key={point}>{point}</li>)}</ul>
-        </section>)}
-    </>}
-    <PhraseGroups groups={article?.phraseGroups ?? topic.phraseGroups} {...actions} />
+      </section> : ideaSides(topic).map(side => <section key={side.label} className={css.extra}>
+        <h2>{side.label}</h2>
+        <ul>{side.points.map(point => <li key={point}>{point}</li>)}</ul>
+      </section>)}
+    </TabPanel>
+    <TabPanel id="phrases" selected={tab}>
+      <PhraseGroups groups={article?.phraseGroups ?? topic.phraseGroups} {...actions} />
+    </TabPanel>
   </>;
 }

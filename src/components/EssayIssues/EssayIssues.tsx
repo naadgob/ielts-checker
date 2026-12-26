@@ -39,7 +39,12 @@ export function useEssayIssues(count: number, openFirst = true) {
     panel.setActive({ value: number, trigger: fragment ?? trigger });
   }
 
-  return { ...panel, triggers, openIssue };
+  // From 1100px the panel stays inside its tab; below, it lies over the page.
+  function closeStrip() {
+    if (!wide && panel.selected !== undefined) panel.close();
+  }
+
+  return { ...panel, triggers, openIssue, closeStrip };
 }
 
 export function jumpToParagraph(index: number) {

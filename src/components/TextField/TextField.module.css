@@ -20,5 +20,7 @@
 }
 .task { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; font: var(--task); }
 .task.compact { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
-.number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--ink); color: var(--page); font: 600 .875rem/1 var(--font-ui), sans-serif; }
+.number { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--panel); color: var(--ink); font: 600 .875rem/1 var(--font-ui), sans-serif; }
+.number[data-state="now"] { background: var(--here); color: var(--on-here); }
+.number[data-state="done"] { background: var(--ink); color: var(--page); }
 .taskHint { margin: 0 0 12px 40px; color: var(--soft); }

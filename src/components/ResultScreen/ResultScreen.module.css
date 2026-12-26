@@ -1,19 +1,69 @@
-.band,.section,.links { margin-top: 32px; }
-.score { font: var(--title); font-variant-numeric: tabular-nums; }
+main.page { padding-top: 0; }
+.section { margin-top: 24px; }
 .caption { color: var(--soft); font: var(--caption); }
-.band > p + p { margin-top: 8px; }
 .section h2 { font: var(--section); margin-bottom: 8px; }
-.question { margin-top: 24px; }
-.criterion { padding-block: 16px; border-top: 1px solid var(--rule); }
-.criterionHeading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
-.criterionHeading h3 { font: var(--task); }
-.criterionHeading span { white-space: nowrap; }
+.question, .essay { margin-top: 16px; }
+.hero {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-block: 12px 28px;
+  color: var(--on-cover); font: var(--caption);
+  /* Paints the cover across the window while the content stays in the column. */
+  border-image: conic-gradient(var(--cover) 0 0) fill 0 // 0 100vmax;
+}
+.title { flex: 1 1 9rem; min-width: 0; max-width: 17rem; order: 2; }
+.hero h1 { font: 700 1.625rem/2.125rem var(--font-ui), sans-serif; }
+.estimate { margin-top: 8px; }
+.big { order: 1; font: 700 5rem/5rem var(--font-ui), sans-serif; font-variant-numeric: tabular-nums; }
+.heroAdvice { order: 3; flex: 1 1 14rem; max-width: 30rem; margin-left: auto; }
+.hero[data-short="true"] { align-items: baseline; padding-block: 8px 16px; }
+.hero[data-short="true"] .big { font-size: 2.5rem; line-height: 2.75rem; }
+.hero[data-short="true"] .title { flex-basis: auto; }
+.hero[data-short="true"] .about { display: none; }
+.advice { display: none; }
+.advice p, .heroAdvice p { font: var(--task); }
+.advice a, .heroAdvice a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: -8px; font: var(--text); }
+.note { max-width: 34em; }
 .note { margin-top: 8px; }
+.note dt, .note dd, .note dd p { display: inline; }
 .note dt { font-weight: 600; }
+.note dt::after { content: ". "; }
 .quoteLink { display: inline-block; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; text-align: start; overflow-wrap: anywhere; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.note .quoteLink { display: flex; align-items: center; margin-block: -6px; padding-block: 6px; }
+.mark { flex: none; font: var(--section); font-variant-numeric: tabular-nums; }
+.mistakes { list-style: none; margin: 0; padding: 0; }
+.mistakes li { display: flex; gap: 12px; padding-block: 16px 12px; border-bottom: 1px solid var(--rule); }
+.mistakes li > div { flex: 1; min-width: 0; }
+.number { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--fix); font: 600 .875rem/1 var(--font-ui), sans-serif; }
+.change { font: var(--reading); }
+.was { max-width: 100%; margin-block: -9px; padding-block: 9px; font: inherit; text-align: left; }
+.wrong { background: var(--fix); text-decoration: underline 2px var(--fix-line); text-underline-offset: .15em; }
+.why { margin-top: 4px; color: var(--soft); font: var(--caption); }
+.none { margin-top: 16px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 32px; }
 .links a,.empty a { display: inline-flex; align-items: center; min-height: 44px; }
 .empty,.empty a { margin-top: 16px; }
 .correction { margin-bottom: 8px; }
 .correction + p { margin-bottom: 8px; }
-.section .showFirst { display: inline-block; }
+.essay .showFirst { display: inline-block; }
+@media (width >= 1100px) {
+  .big { font-size: 6.5rem; line-height: 6rem; }
+  .criteria, .mistakes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; align-items: start; }
+}
+@media (width < 700px) {
+  .hero { justify-content: space-between; align-items: flex-end; gap: 8px 16px; padding-block: 8px 12px; margin-top: 0; }
+  .title { flex: 1 1 10rem; max-width: none; order: 0; }
+  .hero h1 { font: var(--section); }
+  .estimate { margin-top: 8px; }
+  .big { order: 0; margin-left: auto; font-size: 4.5rem; line-height: 4.5rem; }
+  .hero[data-short="true"] { align-items: center; padding-block: 8px 12px; }
+  .hero[data-short="true"] .big { font-size: 2.25rem; line-height: 2.5rem; }
+  .hero[data-short="true"] .title { flex-basis: 10rem; }
+  .hero[data-short="true"] .about { display: block; }
+  .heroAdvice { display: none; }
+  /* Tight enough for all four criteria to start on the first screen. */
+  .advice { display: block; margin-top: 12px; padding-block: 8px; }
+  .advice a { margin-top: -4px; }
+  .section { margin-top: 16px; }
+  .section h2 { margin-bottom: 0; }
+  .note { margin-top: 4px; }
+  .links { margin-top: 24px; }
+}

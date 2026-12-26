@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { criterionIds } from "@/types/review";
-import { criteriaInfo, formatBand, shortenQuote } from "./criteria";
+import { criteriaInfo, formatBand, shortenQuote, weakestCriterion } from "./criteria";
 
 it("shows a decimal place on overall bands", () => {
   expect(formatBand(6)).toBe("6.0");
@@ -20,4 +20,12 @@ it("has a name and learner explanation for all four criteria", () => {
     expect(name).not.toBe("");
     expect(description).toMatch(/\?$/);
   }
+});
+
+it("opens the weakest criterion, the first of equals", () => {
+  const criteria = (...bands: number[]) => Object.fromEntries(criterionIds.map((id, index) =>
+    [id, { band: bands[index]!, good: null, improve: null }])) as Parameters<typeof weakestCriterion>[0];
+  expect(weakestCriterion(criteria(7, 6, 5, 6))).toBe("vocabulary");
+  expect(weakestCriterion(criteria(6, 5, 7, 5))).toBe("coherence");
+  expect(weakestCriterion(criteria(6, 6, 6, 6))).toBe("task");
 });

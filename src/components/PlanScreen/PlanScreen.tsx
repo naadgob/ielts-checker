@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { focusSentence, roleDetails, roleQuestions } from "@/lib/plan/roles";
 import { planLabels, planProgress, planSlots, planText } from "@/lib/plan/text";
 import { practiceHref, type StepIds } from "@/lib/steps";
+import { firstEmpty, taskState } from "@/lib/tasks";
 import type { Question, Topic } from "@/types/content";
 import { paragraphRoles, type BodyParagraphPlan, type Draft } from "@/types/draft";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
@@ -35,6 +36,7 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
 }) {
   const role = body.role && paragraphRoles[question.type].includes(body.role) ? body.role : null;
   const sentence = focusSentence(role, body.about);
+  const now = firstEmpty(peel.map(([key]) => body[key]));
   return <>
     <TextField id={slot + "-about"} label="What is this paragraph about?" placeholder="For example: wearing Western style"
       rows={2} value={body.about} onChange={event => update({ about: event.target.value })} />
@@ -62,7 +64,7 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
     <div className={css.peel}>
       {sentence && <p className={css.focus}>{sentence}</p>}
       {peel.map(([key, label, placeholder], index) =>
-        <TextField key={key} number={index + 1} compact id={slot + "-" + key} label={label} rows={2} value={body[key]}
+        <TextField key={key} number={index + 1} state={taskState(index === now, !!body[key].trim())} compact id={slot + "-" + key} label={label} rows={2} value={body[key]}
           placeholder={key === "topicSentence" && role ? roleDetails[role][2] : placeholder}
           onChange={event => update({ [key]: event.target.value })} />)}
     </div>
@@ -99,9 +101,9 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
   useEffect(() => {
     if (pending === undefined) return;
     const section = document.getElementById(planSlots[pending]!);
-    const heading = matchMedia("(width < 700px)").matches ? section?.querySelector("h3 button") : section?.querySelector("h3");
+    const heading = section?.querySelector<HTMLElement>("h3 button");
     section?.scrollIntoView({ block: "start" });
-    if (heading instanceof HTMLElement) heading.focus({ preventScroll: true });
+    heading?.focus({ preventScroll: true });
     setPending(undefined);
   }, [pending]);
 
@@ -156,8 +158,7 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
             onFocus={() => setCurrent(index)} onBlur={event => {
               if (!event.currentTarget.contains(event.relatedTarget)) setCurrent(undefined);
             }}>
-            <h3 tabIndex={-1}>
-              <span className={css.title}>{planLabels[slot]}<span className={css.count}>{counts[index]}</span></span>
+            <h3>
               <button type="button" aria-expanded={open === index} aria-controls={slot + "-fields"}
                 onClick={() => open === index ? setOpen(-1) : jump(index)}>
                 <span>{planLabels[slot]}</span><span className={css.count}>{counts[index]}</span>

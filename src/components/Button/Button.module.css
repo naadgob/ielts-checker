@@ -1,6 +1,6 @@
 .button {
   padding: 0 1rem;
-  min-height: 40px;
+  min-height: 44px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--edge);

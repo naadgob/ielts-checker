@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { glossaryEntries, phraseKey, readingHref, splitText, type Entry, type Reading } from "@/lib/content/reading";
 import { createBrowserDraftStore } from "@/lib/storage";
 import { getResume } from "@/lib/storage/resume";
@@ -10,9 +10,10 @@ import { practiceHref } from "@/lib/steps";
 import button from "../Button/Button.module.css";
 import { StepBar } from "../StepBar/StepBar";
 import { StepHeader } from "../StepHeader/StepHeader";
+import { TabPanel, Tabs } from "../Tabs/Tabs";
 import { useInlinePanel } from "../useInlinePanel";
 import { useSavedPhrases } from "../useSavedPhrases";
-import { ReadingExtras, SavePhrase } from "./ReadingExtras";
+import { ReadingExtras, readingTabs, SavePhrase, type ReadingTab } from "./ReadingExtras";
 import css from "./ReadingScreen.module.css";
 
 type Props = {
@@ -30,6 +31,8 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
   const { active: selection, setActive, panel, heading, close } = useInlinePanel<Active>();
   const active = selection?.value;
   const [listed, setListed] = useState(false);
+  const [tab, setTab] = useState<ReadingTab>("text");
+  const textPlace = useRef(0);
   const phraseBook = useMemo(() => new Map(book), [book]);
   const article = reading.kind === "article" ? reading.article : undefined;
   const entries = useMemo(() => article ? glossaryEntries(article) : topic.collocations, [article, topic]);
@@ -74,8 +77,21 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
         <p className={css.source}>{article ? <>
           A short retelling of the article in <a href={article.source.url}>{article.source.name}</a>.
         </> : topic.source}</p>
-        <p className={css.instruction}>Press a word with dots under it to see its meaning.</p>
-        <div className={css.prose}>
+        <div className={css.tabs}>
+          <Tabs label="Reading sections" sticky selected={tab} tabs={readingTabs(article, topic, entries)}
+            onChange={next => {
+              if (tab === "text") textPlace.current = window.scrollY;
+              if (active) close();
+              setTab(next);
+            }} place={next => {
+              if (next !== "text") return false;
+              window.scrollTo({ top: textPlace.current, behavior: "instant" });
+              return true;
+            }} />
+        </div>
+        <TabPanel id="text" selected={tab}>
+          <p className={css.instruction}>Press a word with dots under it to see its meaning.</p>
+          <div className={css.prose}>
           {sections.map(({ heading: title }, section) => <section key={section}>
             {title && <h2>{title}</h2>}
             <p>{pieces[section]?.map(({ text, entry }, index) => {
@@ -92,8 +108,9 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
                 }}>{text}</span>;
             })}</p>
           </section>)}
-        </div>
-        <ReadingExtras topic={topic} article={article} entries={entries} {...actions} />
+          </div>
+        </TabPanel>
+        <ReadingExtras topic={topic} article={article} entries={entries} tab={tab} {...actions} />
         <div className={css.next}>
           <StepBar status={phrases.length ? phrases.length + (phrases.length === 1 ? " phrase saved" : " phrases saved") : "No phrases saved yet"}>
             <Link href={practiceHref("question", questionId)} className={button.button + " " + button.primary}>Next: Question</Link>

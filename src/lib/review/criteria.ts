@@ -1,4 +1,4 @@
-import type { CriterionId } from "@/types/review";
+import { criterionIds, type CriterionId, type Review } from "@/types/review";
 
 export const criteriaInfo: Record<CriterionId, { name: string; description: string }> = {
   task: { name: "Task response", description: "Do you answer the whole question? Is your position clear?" },
@@ -6,6 +6,11 @@ export const criteriaInfo: Record<CriterionId, { name: string; description: stri
   vocabulary: { name: "Lexical resource", description: "Do you use different words, and use them correctly?" },
   grammar: { name: "Grammatical range and accuracy", description: "Do you use different sentence types with few mistakes?" },
 };
+
+/** The lowest band; the first of equals. */
+export function weakestCriterion(criteria: Review["criteria"]): CriterionId {
+  return criterionIds.reduce<CriterionId>((weakest, id) => criteria[id].band < criteria[weakest].band ? id : weakest, criterionIds[0]);
+}
 
 export function formatBand(band: number): string {
   return band.toFixed(1);

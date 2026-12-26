@@ -8,7 +8,7 @@ type Props = { prompt: string; caption?: string; fold?: boolean; children?: Reac
 export function QuestionPanel({ prompt, caption = "Question", fold, children }: Props) {
   const [folded, setFolded] = useState(fold ?? false);
 
-  return <div className={css.panel}>
+  return <div className={css.panel} data-folded={folded}>
     <p className={css.caption}>{caption}</p>
     <div className={css.row}>
       <p className={folded ? css.prompt + " " + css.folded : css.prompt}>{prompt}</p>

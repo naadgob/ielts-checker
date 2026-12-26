@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { analyzeEssay } from "@/lib/essay";
+import { flushSync } from "react-dom";
+import { analyzeEssay, firstMissingStructure } from "@/lib/essay";
 import { findPhrase } from "@/lib/essay/phrases";
 import { numberedIssues, splitEssay } from "@/lib/essay/pieces";
 import { phraseKey } from "@/lib/content/reading";
@@ -16,9 +17,12 @@ import { Button } from "../Button/Button";
 import button from "../Button/Button.module.css";
 import { CopyText } from "../CopyText/CopyText";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
+import { Fold } from "../Fold/Fold";
 import { EssayIssueActions, EssayIssues, jumpToParagraph, useEssayIssues } from "../EssayIssues/EssayIssues";
 import shared from "../EssayIssues/EssayIssues.module.css";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
+import { StepBar } from "../StepBar/StepBar";
+import { TabPanel, Tabs } from "../Tabs/Tabs";
 import { StepIntro } from "../StepIntro/StepIntro";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
@@ -38,6 +42,8 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [hasResult, setHasResult] = useState(false);
+  const [tab, setTab] = useState<"mistakes" | "sentences" | "words">("mistakes");
+  const [chosen, setChosen] = useState<string | null>();
   const { running, clock } = useTimer(draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
@@ -69,8 +75,14 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
   const issueCount = issues.length;
   const issuesLabel = (count: number) => count + (count === 1 ? " thing to look at" : " things to look at");
   const controls = useEssayIssues(issueCount);
-  const { selected, openIssue, panel, heading, close } = controls;
+  const { selected, openIssue, panel, heading, close, closeStrip } = controls;
   const issue = selected === undefined ? undefined : issues[selected - 1];
+  const foundCount = structures.filter(({ id }) => analysis.structures[id].length).length;
+  const openStructure = chosen === undefined ? firstMissingStructure(structures.map(({ id }) => id), analysis.structures) : chosen;
+  const written = Boolean(draft && essay.trim());
+  const scoreStatus = pending ? "Reading your essay…" : "An example for now";
+  const scoreButton = (className?: string) =>
+    <Button primary className={className} disabled={pending} onClick={submitReview}>Get my band score</Button>;
   const write = practiceHref("write", ids.questionId);
   const result = practiceHref("check", ids.questionId).replace(/\/check$/, "/result");
 
@@ -114,91 +126,117 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
   return <>
     <StepHeader topic={topic} current="check" ids={ids} clock={running ? clock : undefined} onNavigate={leaveCheck}>
       {paragraphs.length > 0 && <EssayLine parts={parts} total={analysis.wordCount + " / 250"}
-        mobileStatus={issuesLabel(issueCount)} jump={index => jumpToParagraph(Math.min(index, paragraphs.length - 1))} />}
+        mobileStatus={issuesLabel(issueCount)} jump={index => {
+          flushSync(() => setTab("mistakes"));
+          jumpToParagraph(Math.min(index, paragraphs.length - 1));
+        }} />}
     </StepHeader>
-    <main className={shared.layout} data-open={Boolean(issue)} aria-busy={!draft}>
+    <main className={written ? shared.layout + " " + css.page : shared.layout} data-open={Boolean(issue)} aria-busy={!draft}>
       <div className={shared.main}>
-        <StepIntro title="Check your grammar and vocabulary">
-          Try to use each structure at least once. This check looks for patterns, so it can miss some sentences: read your work again yourself.
-        </StepIntro>
+        <StepIntro title="Check your grammar and vocabulary" />
         <div className={css.question}><QuestionPanel prompt={question} fold /></div>
         {draft && (!essay.trim() ? <>
           <p className={css.empty}>Write your essay first, then come back here.</p>
           <Link className={button.button + " " + button.primary + " " + css.next} href={write} onNavigate={leaveCheck}>Go to Write</Link>
         </> : <>
-          {analysis.wordCount < 250 && <p className={css.words}>You have {analysis.wordCount} words. Aim for at least 250.</p>}
-          <div className={css.essay}>
-            {issueCount ? <div className={shared.summary}>
-              <p>{issuesLabel(issueCount)}. Press a number in the text.</p>
-              <button type="button" className={shared.first} onClick={event => openIssue(1, event.currentTarget, true)}>
-                Show the first
-              </button>
-            </div> : <p className={shared.summary}>No common mistakes found. The check covers only frequent ones, so read your essay once more.</p>}
-            <EssayIssues essay={essay} paragraphs={paragraphs} controls={controls} />
+          <div className={css.tabs}>
+            {error && <p role="alert" className={css.wideError}>{error}</p>}
+            <Tabs label="Check sections" selected={tab} onChange={next => {
+              closeStrip();
+              setTab(next);
+            }} tabs={[
+              { id: "mistakes", label: "Mistakes", count: issueCount || undefined, tone: "fix" },
+              { id: "sentences", label: "Sentences", count: foundCount + " of " + structures.length },
+              { id: "words", label: "Words" },
+            ]}>
+              <p role="status">{scoreStatus}</p>
+              {scoreButton()}
+            </Tabs>
           </div>
-          <section className={css.section}>
-            <h2>Get your band score</h2>
-            <p>See an estimated band and what to improve first.</p>
-            <p className={css.reviewHint}>Real checks are not ready yet. You will see an example.</p>
-            <Button primary disabled={pending} onClick={submitReview}>Get my band score</Button>
-            {pending && <p role="status">Reading your essay…</p>}
-            {error && <p role="alert" className={css.reviewError}>{error}</p>}
-            {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
-          </section>
-          <section className={css.section}>
-            <h2>Sentence structures</h2>
+          <TabPanel id="mistakes" selected={tab}>
+            <div className={shared.split + " " + css.essay}>
+              <div>
+                {analysis.wordCount < 250 && <p className={css.words}>You have {analysis.wordCount} words. Aim for at least 250.</p>}
+                {issueCount ? <div className={shared.summary}>
+                  <p>{issuesLabel(issueCount)}. Press a number in the text.</p>
+                  <button type="button" className={shared.first} onClick={event => openIssue(1, event.currentTarget, true)}>
+                    Show the first
+                  </button>
+                </div> : <p className={shared.summary}>No common mistakes found. The check covers only frequent ones, so read your essay once more.</p>}
+                <EssayIssues essay={essay} paragraphs={paragraphs} controls={controls} />
+              </div>
+              {issue && selected !== undefined && <aside className={shared.panel} ref={panel} aria-label="Issue details">
+                <div className={shared.panelTop}>
+                  <h2 ref={heading} tabIndex={-1}>{selected} of {issueCount}</h2>
+                  <button type="button" onClick={close}>Close</button>
+                </div>
+                <p className={shared.quote}>{essay.slice(issue.start, issue.end)}</p>
+                <p>{issue.message}</p>
+                <Link href={write + "?at=" + issue.start + "&to=" + issue.end} onNavigate={leaveCheck}>Fix it in Write</Link>
+                <EssayIssueActions controls={controls} count={issueCount} />
+              </aside>}
+            </div>
+          </TabPanel>
+          <TabPanel id="sentences" selected={tab}>
+            <p className={css.hint}>Try to use each structure at least once. This check looks for patterns, so it can miss some sentences: read your work again yourself.</p>
+            <h2 className="sr-only">Sentence structures</h2>
             <ul className={css.structures}>{structures.map(structure => {
               const found = analysis.structures[structure.id];
               return <li key={structure.id}>
-                <div className={css.name}><h3>{structure.name}</h3><span>{found.length ? found.length + " found" : "Not yet"}</span></div>
-                <p>{structure.description}</p><p className={css.example}>For example: {structure.example}</p>
-                {found.length > 0 && <p className={css.quotes}>In your essay:</p>}
-                {found.slice(0, 2).map(range => <blockquote key={range.start}>{essay.slice(range.start, range.end)}</blockquote>)}
-                {found.length > 2 && <details>
-                  <summary>{found.length - 2} more</summary>
-                  {found.slice(2).map(range => <blockquote key={range.start}>{essay.slice(range.start, range.end)}</blockquote>)}
-                </details>}
+                <Fold id={"structure-" + structure.id} title={structure.name} wideOpen
+                  note={<span className={css.note}>{found.length ? found.length + " found" : "Not yet"}</span>}
+                  open={openStructure === structure.id}
+                  onToggle={() => setChosen(openStructure === structure.id ? null : structure.id)}>
+                  <p>{structure.description}</p><p className={css.example}>For example: {structure.example}</p>
+                  {found.length > 0 && <p className={css.quotes}>In your essay:</p>}
+                  {found.slice(0, 2).map(range => <blockquote key={range.start}>{essay.slice(range.start, range.end)}</blockquote>)}
+                  {found.length > 2 && <details>
+                    <summary>{found.length - 2} more</summary>
+                    {found.slice(2).map(range => <blockquote key={range.start}>{essay.slice(range.start, range.end)}</blockquote>)}
+                  </details>}
+                </Fold>
               </li>;
             })}</ul>
-          </section>
-          <section className={css.section}>
-            <h2>Topic vocabulary</h2>
-            {analysis.usedPhrases.length ? <>
-              <h3>You used</h3>
-              <ul>{analysis.usedPhrases.map(phrase => <li key={phrase}>
-                {savedKeys.has(phraseKey(phrase)) ? <mark className={shared.phrase}>{phrase}</mark> : phrase}
-              </li>)}</ul>
-            </> : <p>None of the topic phrases yet. Try to add two or three.</p>}
-            {unused.length > 0 && <>
-              <h3>Saved, but not used yet</h3>
-              <ul>{unused.map(phrase => <li key={phrase}>{phrase}</li>)}</ul>
-            </>}
-          </section>
-          <section className={css.section}>
-            <h2>Words you repeat</h2>
-            <p>Repeating keywords from the question is fine. Look for other words you could change.</p>
-            {analysis.repeatedWords.length ? <ul>{analysis.repeatedWords.map(({ word, count, fromQuestion }) =>
-              <li key={word}>{word}, {count} times{fromQuestion && " (keyword, fine)"}</li>)}</ul>
-              : <p>No word appears three times or more.</p>}
-          </section>
-          <section className={css.section}>
+          </TabPanel>
+          <TabPanel id="words" selected={tab}>
+            <div className={css.pair}>
+              <section className={css.section}>
+                <h2>Topic vocabulary</h2>
+                {analysis.usedPhrases.length ? <>
+                  <h3>You used</h3>
+                  <ul>{analysis.usedPhrases.map(phrase => <li key={phrase}>
+                    {savedKeys.has(phraseKey(phrase)) ? <mark className={shared.phrase}>{phrase}</mark> : phrase}
+                  </li>)}</ul>
+                </> : <p>None of the topic phrases yet. Try to add two or three.</p>}
+                {unused.length > 0 && <>
+                  <h3>Saved, but not used yet</h3>
+                  <ul>{unused.map(phrase => <li key={phrase}>{phrase}</li>)}</ul>
+                </>}
+              </section>
+              <section className={css.section}>
+                <h2>Words you repeat</h2>
+                <p>Repeating keywords from the question is fine. Look for other words you could change.</p>
+                {analysis.repeatedWords.length ? <ul>{analysis.repeatedWords.map(({ word, count, fromQuestion }) =>
+                  <li key={word}>{word}, {count} times{fromQuestion && " (keyword, fine)"}</li>)}</ul>
+                  : <p>No word appears three times or more.</p>}
+              </section>
+            </div>
+          </TabPanel>
+          {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
+          <section className={css.section + " " + css.teacher}>
             <h2>Send it to your teacher</h2>
             <p>Your work is saved only in this browser. Copy it and paste it into a message.</p>
             <CopyText label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, draft, promptGroups })} />
           </section>
+          <div className={css.bottom} data-error={Boolean(error)}>
+            <StepBar status={scoreStatus} live>
+              {error && <p role="alert" className={css.barError}>{error}</p>}
+              {scoreButton(css.score)}
+            </StepBar>
+          </div>
         </>)}
       </div>
-      {issue && selected !== undefined && <aside className={shared.panel} ref={panel} aria-label="Issue details">
-        <div className={shared.panelTop}>
-          <h2 ref={heading} tabIndex={-1}>{selected} of {issueCount}</h2>
-          <button type="button" onClick={close}>Close</button>
-        </div>
-        <p className={shared.quote}>{essay.slice(issue.start, issue.end)}</p>
-        <p>{issue.message}</p>
-        <Link href={write + "?at=" + issue.start + "&to=" + issue.end} onNavigate={leaveCheck}>Fix it in Write</Link>
-        <EssayIssueActions controls={controls} count={issueCount} />
-      </aside>}
     </main>
   </>;
 }

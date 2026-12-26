@@ -1,16 +1,17 @@
 .page {
-  font: 1rem/1.5 var(--font-ui), sans-serif;
+  font: var(--text);
   max-width: min(64ch, 100% - 2 * var(--gutter));
   margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
 }
 .question { margin-top: 16px; }
-.block { margin-block: 24px; }
+.block { margin-block: 12px; }
 .block h3 { background: var(--panel); font: var(--task); }
 .block[data-slot="body-1"] h3 { background: var(--body1); }
 .block[data-slot="body-2"] h3 { background: var(--body2); }
-.title,.block h3 button { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
-.title > .count,.block h3 button > .count { margin-left: auto; font: var(--caption); font-variant-numeric: tabular-nums; }
-.block h3 button,.summary { display: none; }
+.block h3 button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; text-align: left; }
+.block h3 button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.count { margin-left: auto; font: var(--caption); font-variant-numeric: tabular-nums; }
+.summary { display: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-block: 8px; color: var(--soft); }
 .fields { display: grid; gap: 4px; min-width: 0; }
 .fields label { margin-top: 12px; }
 .roles { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
@@ -30,13 +31,11 @@
 .model dl { display: grid; gap: 8px; background: var(--panel); margin: 0; padding: 12px; }
 .model dt { font-weight: 600; }
 .model dd { margin: 0; font: var(--reading); }
+.block[data-open="false"] .fields { display: none; }
+.block[data-open="false"] .summary { display: block; }
 @media (width < 700px) {
   .page { padding-block: 20px 0; }
   .block h3 { margin-inline: calc(-1 * var(--gutter)); }
-  .title { display: none; }
-  .block h3 button { display: flex; width: 100%; min-height: 48px; padding-inline: var(--gutter); text-align: left; }
-  .block h3 button[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .block[data-open="false"] .fields { display: none; }
-  .block[data-open="false"] .summary { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 8px; }
+  .block h3 button { padding-inline: var(--gutter); }
 }
 @media (width < 700px) and (height < 500px) { .page { padding-bottom: 24px; } }

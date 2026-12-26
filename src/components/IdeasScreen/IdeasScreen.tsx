@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ideaLines, noteTarget, sendNote, setNote, startIdeas, type BodyIndex } from "@/lib/plan/ideas";
 import { planSlots } from "@/lib/plan/text";
 import { practiceHref, type StepIds } from "@/lib/steps";
+import { taskState } from "@/lib/tasks";
 import type { IdeaPromptGroup, Question } from "@/types/content";
 import type { Draft } from "@/types/draft";
 import { Button } from "../Button/Button";
@@ -16,7 +17,8 @@ import { SaveStatus } from "../SaveStatus/SaveStatus";
 import { StepBar } from "../StepBar/StepBar";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { StepIntro } from "../StepIntro/StepIntro";
-import { TextField } from "../TextField/TextField";
+import { Tabs, TabPanel } from "../Tabs/Tabs";
+import { TaskNumber, TextField } from "../TextField/TextField";
 import { useDraft } from "../useDraft";
 import css from "./IdeasScreen.module.css";
 
@@ -78,7 +80,7 @@ function PromptItem({ prompt, number, open, value, target, toggle, change, send 
     <h3>
       <button type="button" className={css.question} aria-expanded={open} aria-controls={id + "-answer"}
         onClick={event => toggle(event.currentTarget)}>
-        <span className={css.number} aria-hidden>{number}</span>
+        <TaskNumber number={number} state={taskState(open, !!value.trim())} />
         <span id={id + "-question"} className={css.label}>{label}</span>
         {!open && status && <span className={css.status} data-body={target === null ? undefined : target + 1}>{status}</span>}
       </button>
@@ -119,17 +121,6 @@ function Groups({ groups, type, draft, change }: {
     return { tab: startIdeas(draft, groups, type).group, open };
   });
 
-  function move(event: KeyboardEvent<HTMLDivElement>) {
-    const current = groups.findIndex(group => group.id === view.tab);
-    const next = event.key === "ArrowRight" ? current + 1 : event.key === "ArrowLeft" ? current - 1
-      : event.key === "Home" ? 0 : event.key === "End" ? groups.length - 1 : null;
-    if (next === null) return;
-    event.preventDefault();
-    const index = (next + groups.length) % groups.length;
-    setView({ ...view, tab: groups[index]!.id });
-    event.currentTarget.querySelectorAll("button")[index]?.focus();
-  }
-
   function toggle(group: IdeaPromptGroup["id"], id: string, row: HTMLElement) {
     const top = row.getBoundingClientRect().top;
     flushSync(() => setView({ ...view, open: { ...view.open, [group]: view.open[group] === id ? null : id } }));
@@ -137,18 +128,14 @@ function Groups({ groups, type, draft, change }: {
   }
 
   return <>
-    <div role="tablist" aria-label="Question sets" className={css.tabs} onKeyDown={move}>
-      {groups.map(group => {
-        const notes = group.prompts.filter(({ id }) => draft.ideaNotes[id]?.trim()).length;
-        const selected = group.id === view.tab;
-        return <button key={group.id} type="button" role="tab" id={group.id + "-tab"} aria-selected={selected}
-          aria-controls={group.id + "-panel"} tabIndex={selected ? 0 : -1} onClick={() => setView({ ...view, tab: group.id })}>
-          {tabNames[group.id]}{notes > 0 && ` (${notes})`}
-        </button>;
-      })}
+    <div className={css.tabs}>
+      <Tabs label="Question sets" selected={view.tab} onChange={tab => setView({ ...view, tab })}
+        tabs={groups.map(group => {
+          const notes = group.prompts.filter(({ id }) => draft.ideaNotes[id]?.trim()).length;
+          return { id: group.id, label: tabNames[group.id], count: notes || undefined };
+        })} />
     </div>
-    {groups.map(group => <div key={group.id} role="tabpanel" id={group.id + "-panel"} aria-labelledby={group.id + "-tab"}
-      hidden={group.id !== view.tab}>
+    {groups.map(group => <TabPanel key={group.id} id={group.id} selected={view.tab}>
       <p className={css.intro}>{group.intro}</p>
       <ol className={css.items}>
         {group.prompts.map((prompt, index) => <PromptItem key={prompt.id} prompt={prompt} number={index + 1}
@@ -157,7 +144,7 @@ function Groups({ groups, type, draft, change }: {
           change={value => change(previous => setNote(previous, prompt.id, value))}
           send={target => change(previous => sendNote(previous, prompt.id, target))} />)}
       </ol>
-    </div>)}
+    </TabPanel>)}
   </>;
 }
 

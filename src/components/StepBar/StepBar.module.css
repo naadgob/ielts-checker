@@ -1,5 +1,5 @@
 .slot { margin-top: 24px; }
-.bar { font: 1rem/1.5rem var(--font-ui), sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.bar { font: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .bar a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 .bar a:active { text-decoration: underline; }
 .status { color: var(--soft); font: var(--caption); }
@@ -7,7 +7,10 @@
   .bar { justify-content: space-between; }
   .bar a { min-height: 48px; margin-left: auto; }
 }
-@media (width >= 700px) { .status { display: none; } }
+@media (width >= 700px) {
+  .bar { justify-content: flex-end; }
+  .status:not([role]) { display: none; }
+}
 @media (width < 700px) and (height >= 500px) {
   .slot { height: calc(69px + var(--safe)); }
   /* The delay keeps the bar from covering a button between press and release, right after a field loses focus. */
