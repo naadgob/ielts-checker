@@ -1,0 +1,38 @@
+[
+  {
+    "id": "simple",
+    "name": "Simple sentence",
+    "description": "One idea: subject + verb + object",
+    "example": "Western clothes are cheap and practical."
+  },
+  {
+    "id": "compound",
+    "name": "Compound sentence",
+    "description": "Two equal ideas joined with and, but, so, or",
+    "example": "Prison punishes offenders, but it does not always change them."
+  },
+  {
+    "id": "complex",
+    "name": "Complex sentence",
+    "description": "A main idea + although, because, while, if, when …",
+    "example": "Although adverts can be useful, they often mislead children."
+  },
+  {
+    "id": "relative",
+    "name": "Relative clause",
+    "description": "A noun + who, which, that, whose, where",
+    "example": "People who wear national dress keep old crafts alive."
+  },
+  {
+    "id": "passive",
+    "name": "Passive structure",
+    "description": "be + past participle, when the action matters more than who does it",
+    "example": "Strict regulations have been introduced in some countries."
+  },
+  {
+    "id": "inversion",
+    "name": "Inversion",
+    "description": "Not only, Rarely, Only by … + auxiliary + subject",
+    "example": "Not only does advertising inform us, but it also pays for free media."
+  }
+]

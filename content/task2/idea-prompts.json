@@ -1,0 +1,76 @@
+[
+  {
+    "id": "personal",
+    "title": "Start with yourself",
+    "intro": "Imagine that this really happened in your life.",
+    "prompts": [
+      {
+        "id": "why-want",
+        "label": "Why would I, or anyone else, want this?",
+        "example": "I want to study, but my family cannot pay for university."
+      },
+      {
+        "id": "benefit-me",
+        "label": "How does it benefit me?",
+        "example": "I can choose a course I like, not only a cheap one."
+      },
+      {
+        "id": "benefit-others",
+        "label": "How does it benefit other people?",
+        "example": "Parents do not have to borrow money."
+      },
+      {
+        "id": "benefit-society",
+        "label": "How does it benefit society?",
+        "example": "The country gets more doctors, teachers and engineers."
+      },
+      {
+        "id": "why-not",
+        "label": "Why might I not want it?",
+        "example": "Classes may be too full, and taxes may rise."
+      },
+      {
+        "id": "who-loses",
+        "label": "Who does it not benefit?",
+        "example": "Taxpayers who never go to university still pay for it."
+      },
+      {
+        "id": "if-not",
+        "label": "What happens if we do not do it?",
+        "example": "If the government does not pay, talented students from poor families stop studying."
+      }
+    ]
+  },
+  {
+    "id": "perspectives",
+    "title": "Look from five perspectives",
+    "intro": "Use this way when you have little experience of the topic.",
+    "prompts": [
+      {
+        "id": "educational",
+        "label": "Educational: what do people learn, or fail to learn?",
+        "example": "More people get qualifications and skills."
+      },
+      {
+        "id": "economic",
+        "label": "Economic: who pays, who earns, who saves?",
+        "example": "It is expensive now, but graduates later earn more and pay more tax."
+      },
+      {
+        "id": "environmental",
+        "label": "Environmental: what happens to nature, waste and energy?",
+        "example": "Educated people may understand environmental problems better."
+      },
+      {
+        "id": "social",
+        "label": "Social: how does it change families and communities?",
+        "example": "The gap between rich and poor becomes smaller."
+      },
+      {
+        "id": "ethical",
+        "label": "Ethical: is it fair, and is it right?",
+        "example": "Education is a basic right, so it should not depend on money."
+      }
+    ]
+  }
+]
