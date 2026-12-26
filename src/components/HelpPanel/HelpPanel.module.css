@@ -17,6 +17,8 @@
   .panel mark::before { animation: swipe 180ms ease-out; }
 }
 @keyframes swipe { from { transform: scaleX(0); } }
+.focus { margin-bottom: 24px; }
+.insert { margin-top: 24px; }
 .panel dl { display: grid; gap: 24px; }
 .panel dt { font-weight: 600; margin-bottom: 4px; }
 .panel dd span { color: var(--soft); }

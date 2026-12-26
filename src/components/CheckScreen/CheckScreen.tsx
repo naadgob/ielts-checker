@@ -75,18 +75,20 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
   function openIssue(number: number, trigger: HTMLElement, scroll = false) {
     const fragment = triggers.current.get(number);
     if (scroll) fragment?.scrollIntoView({ block: "center" });
-    setActive({ value: number, trigger });
+    // The panel must stay clear of the fragment, not of the button that opened it.
+    setActive({ value: number, trigger: fragment ?? trigger });
   }
 
-  const parts = segments(paragraphs).slice(0, paragraphs.length).map((part, index) => {
-    const paragraph = paragraphs[index]!;
+  const parts = segments(paragraphs).map((part, index) => {
+    const paragraph = paragraphs[index];
+    if (!paragraph) return part;
     const locations = issues.filter(issue => issue.start >= paragraph.start && issue.start < paragraph.end);
     const ticks = locations.map(issue => part.fill * (issue.start - paragraph.start) / (paragraph.end - paragraph.start));
     return { ...part, detail: part.detail + (ticks.length ? ", " + issuesLabel(ticks.length) : ""), ticks };
   });
 
   function jump(index: number) {
-    const paragraph = document.getElementById("essay-paragraph-" + index);
+    const paragraph = document.getElementById("essay-paragraph-" + Math.min(index, paragraphs.length - 1));
     paragraph?.scrollIntoView({ block: "start" });
     paragraph?.focus({ preventScroll: true });
   }
@@ -145,7 +147,8 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
               const found = analysis.structures[structure.id];
               return <li key={structure.id}>
                 <h3>{structure.name} <span>{found.length ? found.length + " found" : "Not yet"}</span></h3>
-                <p>{structure.description}</p><p className={css.example}>{structure.example}</p>
+                <p>{structure.description}</p><p className={css.example}>For example: {structure.example}</p>
+                {found.length > 0 && <p className={css.quotes}>In your essay:</p>}
                 {found.slice(0, 2).map(range => <blockquote key={range.start}>{essay.slice(range.start, range.end)}</blockquote>)}
                 {found.length > 2 && <details>
                   <summary>{found.length - 2} more</summary>
@@ -189,7 +192,7 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
         </div>
         <p className={css.quote}>{essay.slice(issue.start, issue.end)}</p>
         <p>{issue.message}</p>
-        <Link href={write + "?at=" + issue.start} onNavigate={flush}>Fix it in Write</Link>
+        <Link href={write + "?at=" + issue.start + "&to=" + issue.end} onNavigate={flush}>Fix it in Write</Link>
         <div className={css.actions}>
           <Button disabled={selected === 1} onClick={() => {
             const trigger = triggers.current.get(selected - 1);

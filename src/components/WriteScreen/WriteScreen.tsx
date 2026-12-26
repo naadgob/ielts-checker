@@ -27,6 +27,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
   const [typing, setTyping] = useState(false);
   const [wide, setWide] = useState(false);
   const [insertion, setInsertion] = useState<{ message: string; undo?: string }>();
+  const [fix, setFix] = useState("");
   const editor = useRef<HTMLTextAreaElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const hint = useRef<HTMLDivElement>(null);
@@ -46,14 +47,21 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
     positioned.current = true;
     const url = new URL(location.href);
     const at = url.searchParams.get("at");
-    const offset = at && /^\d+$/.test(at) ? Number(at) : 0;
-    const valid = at !== null && /^\d+$/.test(at) && offset <= text.length;
-    const start = valid ? offset : 0;
-    editor.current?.setSelectionRange(start, start);
+    const to = url.searchParams.get("to");
+    const valid = at !== null && /^\d+$/.test(at) && Number(at) <= text.length;
+    const start = valid ? Number(at) : 0;
+    const end = valid && to !== null && /^\d+$/.test(to) && Number(to) > start && Number(to) <= text.length ? Number(to) : start;
+    editor.current?.setSelectionRange(start, end);
     setCaret(start);
     revealIssue.current = valid;
+    if (end > start) {
+      setFix(text.slice(start, end));
+      // The selection is visible only with focus. On a phone focus would open the keyboard.
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) editor.current?.focus({ preventScroll: true });
+    }
     if (at !== null) {
       url.searchParams.delete("at");
+      url.searchParams.delete("to");
       window.history.replaceState(window.history.state, "", url);
     }
   }, [ready, text]);
@@ -196,6 +204,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
         {status === "error" ? saveStatus : insertion
           ? <div className={css.insertion}><p role="status">{insertion.message}</p>
             {insertion.undo !== undefined && <button type="button" onClick={undoInsertion}>Undo</button>}</div>
+          : fix ? <p role="status">Fix this: “{fix}”</p>
           : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
       </div>
     </StepHeader>
@@ -210,6 +219,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
             onChange={e => {
               const essay = e.target.value;
               setInsertion(undefined);
+              setFix("");
               change(previous => ({ ...previous, essay }));
               select(e.target);
             }}

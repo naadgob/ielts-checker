@@ -1,5 +1,5 @@
 .layout {
-  max-width: 86rem; margin-inline: auto; padding: 32px var(--gutter) 72px;
+  width: min(var(--measure), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 32px 72px;
   font: 1rem/1.5 var(--font-ui), sans-serif; overflow-wrap: anywhere;
 }
 .main { width: min(64ch, 100%); margin-inline: auto; }
@@ -10,7 +10,7 @@
 .essay,.section { margin-top: 24px; }
 .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .first { min-height: 44px; text-decoration: underline; font-weight: 600; }
-.paragraph { margin-top: 16px; scroll-margin-top: 7rem; }
+.paragraph { margin-top: 16px; }
 .paragraph h3 { font: 600 .875rem/1.25rem var(--font-ui), sans-serif; margin-bottom: 4px; }
 .paragraph h3 mark { color: var(--ink); padding-inline: 4px; border-radius: 2px; }
 .paragraph mark[data-slot="body-1"] { background: var(--body1); }
@@ -23,8 +23,9 @@
 .structures { list-style: none; padding: 0; }
 .structures > li { padding-block: 12px; border-top: 1px solid var(--edge); }
 .structures h3 span { color: var(--soft); margin-inline-start: 8px; font: var(--caption); }
-.example,.structures blockquote { font: var(--reading); margin: 0; }
-.structures blockquote { border-inline-start: 2px solid var(--edge); padding-inline-start: 8px; margin-block: 8px; white-space: pre-wrap; }
+.example { color: var(--soft); }
+.quotes { font-weight: 600; margin-top: 8px; }
+.structures blockquote { font: var(--reading); margin: 0 0 8px; white-space: pre-wrap; }
 .section ul:not(.structures) { padding-inline-start: 1.5rem; }
 .section button { margin-top: 8px; }
 .section textarea { width: 100%; }
@@ -36,12 +37,13 @@
 .actions button { min-height: 44px; }
 .actions button:disabled { opacity: .65; }
 @media (width >= 1100px) {
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .main { margin-inline: 0; }
   .panel { position: sticky; top: 112px; max-height: calc(100dvh - 124px); overflow: auto; }
   .first { display: none; }
 }
 @media (width < 1100px) {
-  .panel { position: fixed; inset: auto 0 0; z-index: 4; box-shadow: 0 -4px 20px #0003; max-height: 55dvh; overflow: auto; }
+  .panel { position: fixed; inset: auto 0 0; z-index: 4; box-shadow: 0 0 24px color-mix(in srgb, var(--ink) 16%, transparent); max-height: 55dvh; overflow: auto; padding: 8px var(--gutter) calc(12px + var(--safe)); }
   .layout[data-open="true"] { padding-bottom: calc(55dvh + 24px); }
 }
 @media (width < 700px) {

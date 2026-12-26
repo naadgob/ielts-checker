@@ -27,7 +27,7 @@ function Plan({plan, slot, position, planHref, flush}: {
     [["Your ideas", ideaLines(body?.ideas ?? "")], ["Topic sentence", body?.topicSentence],
       ["Explain", body?.explanation], ["Example", body?.example], ["Link back", body?.link]];
   return <>
-    {body && <p>{focusSentence(body.role, body.about)}</p>}
+    {body && (body.role || body.about.trim()) && <p className={css.focus}>{focusSentence(body.role, body.about)}</p>}
     <dl>{fields.map(([key, value]) => <div key={key}>
       <dt>{key}</dt>
       <dd>{Array.isArray(value)
@@ -61,7 +61,7 @@ export function HelpPanel({question, plan, planHref, insertPlan, position, slot,
     <section key={label} role="tabpanel" aria-labelledby="Plan" id="Plan-content" hidden={tab !== "Plan"} tabIndex={0}>
       <h3><mark data-slot={slot}>{label}</mark></h3>
       <Plan slot={slot} plan={plan} position={position} planHref={planHref} flush={flush} />
-      {plan && planText(plan).text && <Button onClick={insertPlan}>Put my plan in the essay</Button>}
+      {plan && planText(plan).text && <div className={css.insert}><Button onClick={insertPlan}>Put my plan in the essay</Button></div>}
       <details><summary>Question</summary><p>{question}</p></details>
     </section>
     <section role="tabpanel" aria-labelledby="Phrases" id="Phrases-content" hidden={tab !== "Phrases"} tabIndex={0}>
