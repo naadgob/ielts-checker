@@ -30,6 +30,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
   const marker = useRef<HTMLSpanElement>(null);
   const hint = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const planButton = useRef<HTMLButtonElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const pointerScroll = useRef<number | null>(null);
   const back = useRef<() => void>(() => {});
@@ -141,7 +142,11 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
       const gaps = missing.length ? "Not planned yet: " + missing.map(slot => planLabels[slot]).join(", ") + ". " : "";
       setInsertion({ message: "Your plan is in the essay. " + gaps + "Now improve and connect the sentences.", undo: text });
     }
-    if (!wide) dialog.current?.close();
+    if (!wide && dialog.current?.open) {
+      back.current = () => planButton.current?.focus({ preventScroll: true });
+      dialog.current.close();
+      back.current();
+    }
   }
 
   function undoInsertion() {
@@ -201,7 +206,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
         </dialog>}
     </main>
     <div className={css.bottom} onMouseDown={e => { if (typing) e.preventDefault(); }}>
-      <Button onClick={() => open("Plan")}>Plan</Button>
+      <Button ref={planButton} onClick={() => open("Plan")}>Plan</Button>
       <Button onClick={() => open("Phrases")}>Phrases</Button>
       {clock}{next}
     </div>
