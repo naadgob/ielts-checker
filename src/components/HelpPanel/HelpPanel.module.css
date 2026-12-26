@@ -1,0 +1,31 @@
+.panel { height: 100%; background: var(--panel); padding: 8px 24px calc(16px + var(--safe)); display: flex; flex-direction: column; }
+.top,.tabs { display: flex; align-items: center; flex: none; }
+.top { justify-content: space-between; min-height: 40px; }
+.top h2 { outline: none; color: var(--soft); font: var(--caption); }
+.panel button, .panel summary { min-height: 44px; font-weight: 600; }
+.tabs { gap: 24px; border-bottom: 1px solid var(--edge); }
+.tabs button { border-bottom: 3px solid transparent; color: var(--soft); }
+.tabs button[aria-selected=true] { border-color: var(--ink); color: var(--ink); }
+.panel section { overflow-y: auto; overscroll-behavior: contain; padding: 24px 4px; margin-inline: -4px; }
+.panel h3 { font: 600 1.5rem/1.875rem var(--font-ui); margin-bottom: 24px; }
+.panel mark { color: var(--ink); border-radius: 2px; background: transparent; position: relative; isolation: isolate; }
+.panel mark::before { position: absolute; content: ""; inset: 0 -3px; background: var(--phrase); z-index: -1; border-radius: 2px; transform-origin: left; }
+.panel h3 mark::before { background: transparent; }
+.panel [data-slot="body-1"]::before { background: var(--body1); }
+.panel [data-slot="body-2"]::before { background: var(--body2); }
+@media (prefers-reduced-motion: no-preference) {
+  .panel mark::before { animation: swipe 180ms ease-out; }
+}
+@keyframes swipe { from { transform: scaleX(0); } }
+.panel dl { display: grid; gap: 24px; }
+.panel dt { font-weight: 600; margin-bottom: 4px; }
+.panel dd span { color: var(--soft); }
+.panel ul { padding-left: 1.25rem; }
+.panel li + li { margin-top: 8px; }
+.panel details { margin-top: 32px; border-top: 1px solid var(--edge); }
+.panel summary { line-height: 44px; }
+.panel details p { font-family: var(--font-reading),serif; }
+@media (width < 700px) {
+  .panel h3 { font-size: 1.3125rem; line-height: 1.75rem; }
+  .panel button { min-height: 48px; }
+}

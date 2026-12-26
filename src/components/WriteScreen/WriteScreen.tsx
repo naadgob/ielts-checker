@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { getOutline, paragraphAt } from "@/lib/essay/outline";
+import { Button } from "../Button/Button";
+import { StepHeader, useTimer } from "../StepHeader/StepHeader";
+import { EssayLine, segments } from "../EssayLine/EssayLine";
+import { HelpPanel, type Sample, type Tab } from "../HelpPanel/HelpPanel";
+import css from "./WriteScreen.module.css";
+
+export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
+  const [text, setText] = useState("");
+  const [caret, setCaret] = useState(0);
+  const [preview, setPreview] = useState<number>();
+  const [tab, setTab] = useState<Tab>("Plan");
+  const [typing, setTyping] = useState(false);
+  const [wide, setWide] = useState(false);
+  const [notice, setNotice] = useState("");
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const pointerScroll = useRef<number | null>(null);
+  const back = useRef<() => void>(() => {});
+  const {clock, expired} = useTimer();
+  const outline = useMemo(() => getOutline(text), [text]);
+  const parts = segments(outline);
+  const current = Math.min(paragraphAt(text, caret, outline), parts.length - 1);
+  const part = parts[preview ?? current] ?? parts[0]!;
+
+  // The mirror wraps like the textarea, including the empty line after Enter.
+  function reveal() {
+    const sheet = dialog.current;
+    const aboveSheet = sheet?.open && innerWidth < 700;
+    if ((!aboveSheet && document.activeElement !== editor.current) || !marker.current) return;
+    const view = window.visualViewport;
+    const rect = marker.current.getBoundingClientRect();
+    const offset = view?.offsetTop ?? 0;
+    const top = offset + (aboveSheet ? 100 : innerWidth < 700 ? 56 : 112) + (hint.current?.offsetHeight ?? 0);
+    const bottom = aboveSheet ? sheet.getBoundingClientRect().top - 12 : offset + (view?.height ?? innerHeight) - (innerWidth >= 1100 ? 16 : 104);
+    if (rect.top < top) window.scrollBy(0, rect.top - top);
+    else if (rect.bottom > bottom) window.scrollBy(0, rect.bottom - bottom);
+  }
+  useLayoutEffect(() => { reveal(); }, [caret, text]);
+
+  useEffect(() => {
+    const media = matchMedia("(min-width: 1100px)");
+    const view = window.visualViewport;
+    function update() {
+      setWide(media.matches);
+      if (media.matches && dialog.current?.open) dialog.current.close();
+      const style = page.current?.style;
+      style?.setProperty("--offset", (view?.offsetTop ?? 0) + "px");
+      style?.setProperty("--keyboard", Math.max(0, innerHeight - (view?.height ?? innerHeight) - (view?.offsetTop ?? 0)) + "px");
+    }
+    function resize() { update(); requestAnimationFrame(reveal); }
+    update();
+    window.addEventListener("resize", resize);
+    view?.addEventListener("resize", resize);
+    view?.addEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("resize", resize);
+      view?.removeEventListener("resize", resize);
+      view?.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  function open(tab: Tab, index?: number) {
+    setPreview(index);
+    setTab(tab);
+    const box = dialog.current;
+    const field = editor.current;
+    if (wide || !box || !field) return;
+    const from = document.activeElement;
+    // Native selection handling can scroll the editor between pointerdown and click.
+    const y = pointerScroll.current ?? window.scrollY;
+    pointerScroll.current = null;
+    const {selectionStart, selectionEnd, selectionDirection} = field;
+    back.current = () => {
+      if (from instanceof HTMLElement) from.focus({preventScroll: true});
+      if (from === field) {
+        field.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+        select(field);
+      }
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    };
+    box.showModal();
+    box.querySelector("h2")?.focus({preventScroll: true});
+    requestAnimationFrame(reveal);
+  }
+
+  function jump(i: number) {
+    const start = outline[i]?.start;
+    if (start === undefined) return open("Plan", i);
+    setPreview(undefined);
+    editor.current?.focus({preventScroll: true});
+    editor.current?.setSelectionRange(start, start);
+    setCaret(start);
+    requestAnimationFrame(reveal);
+  }
+
+  function select(field: HTMLTextAreaElement) {
+    setCaret(field.selectionDirection === "backward" ? field.selectionStart : field.selectionEnd);
+    setPreview(undefined);
+  }
+
+  const help = {sample, slot: part.slot, label: part.label, tab, change: setTab};
+  const next = <Button primary onClick={() => setNotice("Check is not ready yet.")}>Next: Check</Button>;
+  const mobileEdit = typing && !wide;
+  return <div className={css.page} data-typing={mobileEdit}
+      onPointerDownCapture={() => { pointerScroll.current = window.scrollY; }}
+      onKeyDownCapture={() => { pointerScroll.current = null; }}>
+    <StepHeader topic={topic} clock={clock}>
+      <EssayLine parts={parts} current={current} jump={jump}/>
+      <div role="status" ref={hint} className={css.hint}>
+        {outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p>Press Enter to start Body 1.</p>}
+      </div>
+    </StepHeader>
+    <main className={css.main}>
+      <div className={css.work}>
+        <h1>{sample.question}</h1>
+        <label htmlFor="essay" className="sr-only">Your essay</label>
+        <div className={css.paper}>
+          <div aria-hidden className={css.mirror}>{text.slice(0, caret)}<span ref={marker}>{"\u200b"}</span>{text.slice(caret)}{" "}</div>
+          <textarea id="essay" ref={editor} value={text} placeholder="Start with your introduction…"
+            spellCheck={false} autoCorrect="off" aria-describedby="sample-note"
+            onChange={e => { setText(e.target.value); select(e.target); }}
+            onSelect={e => select(e.currentTarget)}
+            // No select() here: during focus Chrome has not restored the selection yet and reports 0.
+            onFocus={() => setTyping(true)}
+            onBlur={() => setTyping(false)}/>
+        </div>
+        <div className={css.after}><p id="sample-note">Sample: your text is not saved.</p>{next}</div>
+        <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing. " : ""}{notice}</p>
+      </div>
+      {wide ? <aside className={css.side}><HelpPanel {...help}/></aside> :
+        <dialog aria-labelledby="help-title" ref={dialog}
+          onClick={event => {
+            if (event.target !== event.currentTarget) return;
+            const box = event.currentTarget.getBoundingClientRect();
+            if (event.clientY < box.top || event.clientX < box.left) event.currentTarget.close();
+          }}
+          onClose={() => { setPreview(undefined); back.current(); }}>
+          <HelpPanel {...help} close={() => dialog.current?.close()}/>
+        </dialog>}
+    </main>
+    <div className={css.bottom} onMouseDown={e => { if (typing) e.preventDefault(); }}>
+      <Button onClick={() => open("Plan")}>Plan</Button>
+      <Button onClick={() => open("Phrases")}>Phrases</Button>
+      {clock}{next}
+    </div>
+  </div>;
+}
