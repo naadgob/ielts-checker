@@ -49,7 +49,11 @@ export function startDraftSync(student: string | undefined) {
   };
   // Phones often close a hidden page without "pagehide".
   const visible = () => { if (document.visibilityState === "visible") run(); else close(); };
+  // For "Sign out": send now, and later stop, so that a late answer cannot bring back removed work.
+  const stop = () => engine.dispose();
   run();
+  window.addEventListener("ielts:send-now", online);
+  window.addEventListener("ielts:stop-sync", stop);
   window.addEventListener("ielts:local-save", saved);
   window.addEventListener("focus", run);
   window.addEventListener("online", online);
@@ -58,6 +62,8 @@ export function startDraftSync(student: string | undefined) {
   document.addEventListener("visibilitychange", visible);
   return () => {
     engine.dispose();
+    window.removeEventListener("ielts:send-now", online);
+    window.removeEventListener("ielts:stop-sync", stop);
     window.removeEventListener("ielts:local-save", saved);
     window.removeEventListener("focus", run);
     window.removeEventListener("online", online);

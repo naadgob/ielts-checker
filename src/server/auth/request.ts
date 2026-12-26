@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { getDb } from "../db";
 import type { Student } from "../students";
 import { teacherPassword } from "./password";
@@ -11,10 +12,11 @@ export const teacherCookie = "teacher";
 
 // The cookie is read first: that keeps every page dynamic, and the build never asks the database.
 
-export async function getStudent(): Promise<Student | null> {
+/** The layout and the page both ask: the database is read once for one request. */
+export const getStudent = cache(async (): Promise<Student | null> => {
   const token = (await cookies()).get(studentCookie)?.value;
   return token ? findStudentByToken(await getDb(), token) : null;
-}
+});
 
 export async function requireStudent(): Promise<Student> {
   return await getStudent() ?? redirect("/");

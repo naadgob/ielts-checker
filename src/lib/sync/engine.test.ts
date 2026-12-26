@@ -103,14 +103,37 @@ it("syncs reviews by createdAt and unions stale phrase edits in server order", a
 
 it("keeps edits made in flight and sends them with the new base", async () => {
   const remote = server(), a = device(remote.send);
-  remote.send.mockImplementationOnce(async () => {
+  a.save(draft("sent"));
+  const answer = remote.send.getMockImplementation()!;
+  remote.send.mockImplementationOnce(async request => {
+    const result = await answer(request);
     a.save(draft("typing", 2000));
-    return response([resolve(null, change("remote", 3000)).item]);
+    return result;
   });
   await a.run();
   expect(a.get("crime-1")?.essay).toBe("typing");
   await vi.advanceTimersByTimeAsync(0);
   expect(remote.send.mock.calls[1]?.[0].changes[0]).toMatchObject({ base: 1, value: { essay: "typing" } });
+});
+
+it("does not erase without a trace a newer text that arrives while the student types", async () => {
+  const remote = server(), phone = device(remote.send), laptop = device(remote.send);
+  phone.save(draft("start")); await phone.run(); await laptop.run();
+  laptop.save(draft("start, a paragraph from the laptop", 2000)); await laptop.run();
+  const answer = remote.send.getMockImplementation()!;
+  remote.send.mockImplementationOnce(async request => {
+    const result = await answer(request);
+    phone.save(draft("start, typed on the phone", 3000));
+    return result;
+  });
+  await phone.run();
+  expect(phone.get("crime-1")?.essay).toBe("start, typed on the phone");
+  await vi.advanceTimersByTimeAsync(0);
+  expect(remote.send.mock.calls.at(-1)?.[0].changes[0]).toMatchObject({ base: 1 });
+  expect(remote.rows.get("draft:crime-1")?.value).toMatchObject({ essay: "start, typed on the phone" });
+  // The other text lost as a disagreement, so the server keeps it.
+  expect(remote.backup.at(-1)).toMatchObject({ version: 2, value: { essay: "start, a paragraph from the laptop" } });
+  expect(phone.store.snapshot().changes).toEqual([]);
 });
 
 it("defers replacement while an editor is focused, including pauses after autosave", async () => {
