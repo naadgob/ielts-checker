@@ -72,10 +72,10 @@ export function StepHeader({ topic, current, ids, clock, children, onNavigate }:
               const href = stepHref(step, ids);
               const active = step === current ? "step" : undefined;
               return <li key={step} data-current={active}>
-                {href ? <Link href={href} aria-current={active} onNavigate={() => {
+                <Link href={href} aria-current={active} onNavigate={() => {
                   onNavigate?.();
                   setOpen(false);
-                }}>{label}</Link> : <span aria-current={active}>{label}</span>}
+                }}>{label}</Link>
               </li>;
             })}
           </ol>

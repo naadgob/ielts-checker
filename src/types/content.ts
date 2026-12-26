@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { SentenceStructure } from "./essay";
 
 /** Контент Task 2. Схемы проверяют файлы из content/, типы выводятся из них. */
 
@@ -82,3 +83,12 @@ export const ideaPromptGroupSchema = z.strictObject({
   prompts: z.array(z.strictObject({ id: text, label: text, example: text })),
 });
 export type IdeaPromptGroup = z.infer<typeof ideaPromptGroupSchema>;
+
+const structureIds = ["simple", "compound", "complex", "relative", "passive", "inversion"] as const satisfies readonly SentenceStructure[];
+export const structureSchema = z.strictObject({
+  id: z.enum(structureIds),
+  name: text,
+  description: text,
+  example: text,
+});
+export type StructureInfo = z.infer<typeof structureSchema>;

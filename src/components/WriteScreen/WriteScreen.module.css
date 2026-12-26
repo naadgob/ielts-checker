@@ -22,6 +22,7 @@
 .after { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
 
 .hint > div { padding-inline: var(--gutter); }
+.next { display: inline-flex; align-items: center; text-decoration: none; }
 .insertion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .insertion button { min-height: 44px; text-decoration: underline; font-weight: 600; }
 .hint { position: absolute; top: 100%; left: 0; right: 0; }
@@ -42,9 +43,9 @@
 @media (width < 1100px) {
   .page { padding-bottom: calc(120px + var(--safe) + var(--keyboard,0px)); }
   .main { display: block; max-width: 44rem; }
-  .after > button,.bottom button:nth-child(3) { display: none; }
+  .after > .next,.bottom button:nth-child(3) { display: none; }
   .bottom { display: flex; position: fixed; bottom: var(--keyboard,0px); left: 0; right: 0; background: var(--page); border-top: 1px solid var(--panel); align-items: center; gap: 8px; padding: 8px var(--gutter) calc(8px + var(--safe)); }
-  .bottom button:nth-child(n+3) { margin-left: auto; }
+  .bottom button:nth-child(3),.bottom .next { margin-left: auto; }
   .status:not(:empty) { position: fixed; bottom: calc(68px + var(--safe)); background: var(--page); }
 }
 @media (width < 700px) {
@@ -55,12 +56,12 @@
   .work h1 { margin-bottom: 16px; }
   .paper textarea,.mirror { min-height: 40svh; padding: 12px; }
   .page[data-typing=true] .bottom button:nth-child(3) { display: flex; }
-  .page[data-typing=true] .bottom button:last-child { display: none; }
+  .page[data-typing=true] .bottom .next { display: none; }
 }
 @media (orientation: landscape) and (max-height: 480px) and (width < 1100px) {
   .bottom button:nth-child(3) { display: flex; }
-  .bottom button:last-child { margin-left: 0; }
-  @media (width < 420px) { .bottom button:last-child { display: none; } }
+  .bottom .next { margin-left: 0; }
+  @media (width < 420px) { .bottom .next { display: none; } }
 }
 
 @media (width < 260px) {

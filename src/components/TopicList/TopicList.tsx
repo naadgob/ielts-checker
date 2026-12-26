@@ -46,7 +46,7 @@ export function TopicList({ topics }: { topics: CoverTopic[] }) {
         <ul>{entries.map(topic => {
           const ids = { topicId: topic.id, questionId: topic.questions[0]!.id };
           return <li key={topic.id}>
-            <Link href={stepHref("read", ids) ?? stepHref("write", ids)!}>{topic.name}</Link>
+            <Link href={stepHref("read", ids)}>{topic.name}</Link>
           </li>;
         })}</ul>
       </section>)}
