@@ -17,25 +17,25 @@ test("each role has labels and produces a focus sentence", () => {
 
 test("only nonblank essay fields count toward progress", () => {
   const { plan } = emptyDraft("crime-1", new Date());
-  expect(planProgress(plan)).toEqual([0, 0, 0, 0]);
+  expect(planProgress(plan, 2)).toEqual([0, 0, 0, 0]);
   plan.introduction = { paraphrase: "Topic", position: "  " };
   plan.body[0] = { about: "Notes", role: "agree", ideas: "Notes", topicSentence: "First", explanation: "", example: " ", link: "" };
-  expect(planProgress(plan)).toEqual([0.5, 0.25, 0, 0]);
+  expect(planProgress(plan, 2)).toEqual([0.5, 0.25, 0, 0]);
   plan.body[0] = { ...plan.body[0], explanation: "Reason", example: "Example", link: "Link" };
-  expect(planProgress(plan)).toEqual([0.5, 1, 0, 0]);
+  expect(planProgress(plan, 2)).toEqual([0.5, 1, 0, 0]);
 });
 
 test("plan text forms one line per paragraph and lists missing slots", () => {
   const { plan } = emptyDraft("crime-1", new Date());
-  expect(planText(plan)).toEqual({ text: "", missing: ["intro", "body-1", "body-2", "conclusion"] });
+  expect(planText(plan, 2)).toEqual({ text: "", missing: ["intro", "body-1", "body-2", "conclusion"] });
   plan.introduction = { paraphrase: "An introduction.", position: "My position." };
   plan.body[1].topicSentence = "Second\nbody.";
   plan.conclusion = { summary: "A summary.", answer: "My answer." };
-  expect(planText(plan)).toEqual({
+  expect(planText(plan, 2)).toEqual({
     text: "An introduction. My position.\nSecond body.\nA summary. My answer.",
     missing: ["body-1"],
   });
   plan.body[0].topicSentence = "First body.";
-  expect(planText(plan).missing).toEqual([]);
-  expect(getOutline(planText(plan).text).map(part => part.slot)).toEqual(["intro", "body-1", "body-2", "conclusion"]);
+  expect(planText(plan, 2).missing).toEqual([]);
+  expect(getOutline(planText(plan, 2).text, 2).map(part => part.slot)).toEqual(["intro", "body-1", "body-2", "conclusion"]);
 });

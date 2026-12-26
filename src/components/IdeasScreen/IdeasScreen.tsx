@@ -169,7 +169,7 @@ export function IdeasScreen({ topic, ids, question, groups, chart }: {
   const words: Words = { names: [labels["body-1"], labels["body-2"]], example: copy.example, empty: copy.empty };
   const nextStep = stepsOf(task)[3]![1];
   const { draft, change, flush, status } = useDraft(ids.questionId);
-  const { running, clock } = useTimer(draft?.timer, timer => {
+  const { running, clock } = useTimer(task, draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
   });

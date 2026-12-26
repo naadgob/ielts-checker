@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import sample from "../../content/task1/sample-review.json";
 import { detailPromptsSchema, task1Kinds } from "@/types/content";
 import { getDetailPrompts, getTaskPhrases, getTasks, getTopics } from "./content";
-import { getOutline } from "./essay/outline";
+import { segments } from "@/components/EssayLine/EssayLine";
+import { activeSlot, getOutline } from "./essay/outline";
+import { splitEssay } from "./essay/pieces";
+import { shapes } from "./plan/shape";
 import { planProgress, planText } from "./plan/text";
 import { stepHref, stepsOf } from "./steps";
 import { emptyDraft, resetTimer } from "./storage";
@@ -20,7 +23,7 @@ it("tells the task by the id", () => {
 
 it("starts a Task 1 work with 20 minutes", () => {
   expect(emptyDraft("task1-museums", new Date()).timer).toEqual({ remainingMs: 20 * 60 * 1000, startedAt: null });
-  expect(emptyDraft("crime-1", new Date()).timer).toEqual(resetTimer());
+  expect(emptyDraft("crime-1", new Date()).timer).toEqual(resetTimer(2));
 });
 
 it("names two steps in its own way and opens its own first step", () => {
@@ -96,4 +99,13 @@ describe("Task 1 materials", () => {
     expect(quotes.length).toBeGreaterThan(3);
     for (const { paragraph, text } of quotes) expect(paragraphs[paragraph - 1]).toContain(text);
   });
+});
+
+it("counts words to 150 and splits the essay in the order of Task 1", () => {
+  expect([shapes[1].words, shapes[2].words]).toEqual([150, 250]);
+  const essay = "Intro.\nOverall.\nDetails.\nMore.";
+  expect(splitEssay(essay, [], [], 1).map(part => part.label)).toEqual(["Intro", "Overview", "Details 1", "Details 2"]);
+  expect(segments(getOutline(essay, 1), 1).map(part => part.slot)).toEqual(["intro", "conclusion", "body-1", "body-2"]);
+  expect(activeSlot("Intro.\n", 7, 1)).toBe("conclusion");
+  expect(resetTimer(1).remainingMs).toBe(20 * 60 * 1000);
 });

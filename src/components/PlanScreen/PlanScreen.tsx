@@ -79,7 +79,7 @@ function LoadedPlan({ topic, ids, question, model, chart, draft, change, flush, 
   const [open, setOpen] = useState(() => Math.max(0, progress.findIndex(value => value < 1)));
   const [current, setCurrent] = useState<number>();
   const [pending, setPending] = useState<number>();
-  const { running, clock } = useTimer(draft.timer, timer => {
+  const { running, clock } = useTimer(task, draft.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
   });

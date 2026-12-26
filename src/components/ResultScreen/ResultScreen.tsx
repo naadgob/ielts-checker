@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { splitEssay } from "@/lib/essay/pieces";
-import { criteriaInfo, formatBand, shortenQuote, weakestCriterion } from "@/lib/review/criteria";
+import { taskCriteria, formatBand, shortenQuote, weakestCriterion } from "@/lib/review/criteria";
 import { getReview } from "@/lib/storage";
 import { practiceHref, type StepIds } from "@/lib/steps";
+import { taskOf } from "@/lib/tasks";
+import type { Task1 } from "@/types/content";
 import type { TextRange } from "@/types/essay";
 import { criterionIds, type CriterionId, type Review, type ReviewNote } from "@/types/review";
 import button from "../Button/Button.module.css";
@@ -19,9 +21,14 @@ import { StepHeader } from "../StepHeader/StepHeader";
 import { StepIntro } from "../StepIntro/StepIntro";
 import { TabPanel, Tabs } from "../Tabs/Tabs";
 import { useDraft } from "../useDraft";
+import { ChartFold } from "../Visual/ChartPage";
 import css from "./ResultScreen.module.css";
 
-export function ResultScreen({ topic, ids }: { topic: string; ids: StepIds }) {
+export function ResultScreen({ topic, ids, chart, sampleChart }: {
+  topic: string; ids: StepIds;
+  /** The Task 1 drawing, and the one which the example essay describes. */
+  chart?: Task1; sampleChart?: Task1;
+}) {
   const { draft } = useDraft(ids.questionId);
   const [review, setReview] = useState<Review | null | undefined>();
   useEffect(() => {
@@ -34,7 +41,7 @@ export function ResultScreen({ topic, ids }: { topic: string; ids: StepIds }) {
   const check = practiceHref("check", ids.questionId);
   return <>
     <StepHeader topic={topic} current="check" ids={ids} />
-    {review ? <ReviewDetails review={review} essay={draft?.essay} /> :
+    {review ? <ReviewDetails review={review} essay={draft?.essay} chart={review.source === "sample" ? sampleChart : chart} /> :
       <main className={shared.layout} aria-busy={review === undefined}>
         <div className={shared.main}>
           <StepIntro title="Your result" />
@@ -47,7 +54,9 @@ export function ResultScreen({ topic, ids }: { topic: string; ids: StepIds }) {
   </>;
 }
 
-function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
+function ReviewDetails({ review, essay, chart }: { review: Review; essay?: string; chart?: Task1 }) {
+  const task = taskOf(review.questionId);
+  const criteriaInfo = taskCriteria[task];
   const [highlight, setHighlight] = useState<TextRange | null>(null);
   const { corrections } = review;
   const count = corrections.length;
@@ -57,7 +66,7 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
   const correction = selected === undefined ? undefined : corrections[selected - 1];
   const paragraphs = useMemo(() => splitEssay(review.essay, corrections.map(item => ({
     start: item.start, end: item.end, rule: item.criterion, message: item.why,
-  })), highlight ? [highlight] : []), [review.essay, corrections, highlight]);
+  })), highlight ? [highlight] : [], task), [review.essay, corrections, highlight, task]);
   const sample = review.source === "sample";
   const unchanged = essay === review.essay;
   const write = practiceHref("write", review.questionId);
@@ -116,7 +125,7 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
           {sample && <p className={css.about}>It is not about your essay.</p>}
           {tab === "score" && <div className={css.estimate}>
             <p aria-hidden="true">Estimated band</p>
-            <p>This is an estimate for Task 2, not an official IELTS score.</p>
+            <p>This is an estimate for Task {task}, not an official IELTS score.</p>
           </div>}
           {changed && <p>You changed your essay after this check.</p>}
         </div>
@@ -173,6 +182,7 @@ function ReviewDetails({ review, essay }: { review: Review; essay?: string }) {
 
       <TabPanel id="essay" selected={tab}>
         <div className={css.question}><QuestionPanel prompt={review.question} fold /></div>
+        <ChartFold chart={chart} always />
         <section className={shared.split + " " + css.essay}>
           <div>
           <h2 className="sr-only">{sample ? "Example essay" : "Your essay"}</h2>

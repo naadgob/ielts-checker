@@ -15,7 +15,7 @@ export type LinePart = {
   ticks?: number[];
 };
 
-export function segments(outline: OutlineParagraph[], task: Task = 2): LinePart[] {
+export function segments(outline: OutlineParagraph[], task: Task): LinePart[] {
   const { slots, short } = shapes[task];
   return Array.from({length: Math.max(4, outline.length)}, (_, i) => {
     const slot = outline[i]?.slot ?? slots[i] ?? "extra";

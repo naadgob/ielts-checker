@@ -178,3 +178,24 @@ describe("the copy of all work", () => {
     log.mockRestore();
   });
 });
+
+it("shows a Task 1 work, and keeps it through a copy and a restore", async () => {
+  const id = "task1-museums";
+  const value = draft(id, { essay: "The chart gives information about museums." });
+  await save(anna, value);
+  const phrases: SyncChange = { kind: "phrases", key: id, base: 0, value: ["rose from"] };
+  await syncWorks(db, anna.id, { student: anna.id, known: {}, changes: [phrases] }, day(1));
+  const work = await studentWork(db, anna.id, id, () => id);
+  expect(work).toMatchObject({ draft: { essay: value.essay }, phrases: ["rose from"] });
+
+  const copy = JSON.parse(await new Response(backupStream(db)).text());
+  const { PGlite } = await import("@electric-sql/pglite");
+  const { migrate } = await import("./db/migrations");
+  const client = new PGlite();
+  const target: Db = { query: async <T>(sql: string, params?: unknown[]) => (await client.query<T>(sql, params)).rows, transaction: run => run(target) };
+  await migrate(target);
+  await restore((sql, params) => client.query(sql, params), copy);
+  const all = "select kind, key, version, value::text as value from works order by student_id, kind, key";
+  expect(await target.query(all)).toEqual(await db.query(all));
+  expect((await studentWork(target, anna.id, id, () => id))?.draft).toEqual(work!.draft);
+});

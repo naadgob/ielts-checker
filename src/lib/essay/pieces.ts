@@ -1,4 +1,6 @@
 import type { TextIssue, TextRange } from "@/types/essay";
+import { shapes } from "@/lib/plan/shape";
+import type { Task } from "@/lib/tasks";
 import { getOutline } from "./outline";
 
 export type EssayPiece = TextRange & { issue: number | null; phrase: boolean };
@@ -12,9 +14,9 @@ export function numberedIssues(issues: readonly TextIssue[]) {
   return kept;
 }
 
-export function splitEssay(essay: string, issues: readonly TextIssue[], phraseRanges: readonly TextRange[]) {
+export function splitEssay(essay: string, issues: readonly TextIssue[], phraseRanges: readonly TextRange[], task: Task) {
   const numbered = numberedIssues(issues);
-  return getOutline(essay).map(paragraph => {
+  return getOutline(essay, task).map(paragraph => {
     const { start, end, slot, number } = paragraph;
     const boundaries = new Set([start, end]);
     for (const range of [...numbered, ...phraseRanges]) {
@@ -27,7 +29,6 @@ export function splitEssay(essay: string, issues: readonly TextIssue[], phraseRa
       const phrase = phraseRanges.some(range => range.start <= from && from < range.end);
       return { start: from, end: ordered[index + 1]!, issue: issue === -1 ? null : issue + 1, phrase };
     });
-    const labels = { intro: "Intro", "body-1": "Body 1", "body-2": "Body 2", conclusion: "Conclusion" };
-    return { ...paragraph, label: slot === "extra" ? "Paragraph " + number : labels[slot], pieces };
+    return { ...paragraph, label: slot === "extra" ? "Paragraph " + number : shapes[task].short[slot], pieces };
   });
 }

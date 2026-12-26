@@ -1,5 +1,7 @@
 .side { display: none; }
-.fold { margin-top: 16px; }
+.fold, .alone { margin-top: 16px; }
+/* A chart stretched over a wide page is harder to read. */
+.alone { max-width: 40rem; }
 .step { min-width: 0; }
 @media (width >= 1100px) {
   main.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 48px; max-width: var(--measure); width: calc(100% - 2 * var(--gutter)); }

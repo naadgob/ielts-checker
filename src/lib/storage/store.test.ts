@@ -32,7 +32,7 @@ it("round-trips independent plans, notes and a running timer by question ID", ()
   const timer = second.get("crime-1")!.timer;
   expect(remainingMs(timer, 61000)).toBe(2340000);
   expect(remainingMs(timer, 3000000)).toBe(0);
-  expect(resetTimer()).toEqual(draft().timer);
+  expect(resetTimer(2)).toEqual(draft().timer);
   expect(second.save(draft("crime-2"))).toEqual({ok:true});
   second.remove("crime-1");
   expect(second.get("crime-1")).toBeNull();

@@ -22,6 +22,6 @@ export function formatLeft(ms: number) {
   return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
 }
 
-export function resetTimer(task: Task = 2): TimerState {
+export function resetTimer(task: Task): TimerState {
   return { remainingMs: shapes[task].minutes * 60 * 1000, startedAt: null };
 }

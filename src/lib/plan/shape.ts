@@ -13,6 +13,12 @@ type Shape = {
   intro: readonly ("paraphrase" | "position")[];
   body: readonly ("topicSentence" | "explanation" | "example" | "link")[];
   minutes: number;
+  /** The fewest words the exam asks for. */
+  words: number;
+  /** Shown when the essay is still one long paragraph. */
+  enter: string;
+  /** The plan field which the third answer in Question can fill. */
+  fromQuestion: "position" | "summary";
 };
 
 export const shapes: Record<Task, Shape> = {
@@ -24,6 +30,9 @@ export const shapes: Record<Task, Shape> = {
     intro: ["paraphrase"],
     body: ["topicSentence", "explanation", "example"],
     minutes: 20,
+    words: 150,
+    enter: "Press Enter to start the overview.",
+    fromQuestion: "summary",
   },
   2: {
     slots: ["intro", "body-1", "body-2", "conclusion"],
@@ -33,5 +42,8 @@ export const shapes: Record<Task, Shape> = {
     intro: ["paraphrase", "position"],
     body: ["topicSentence", "explanation", "example", "link"],
     minutes: 40,
+    words: 250,
+    enter: "Press Enter to start Body 1.",
+    fromQuestion: "position",
   },
 };

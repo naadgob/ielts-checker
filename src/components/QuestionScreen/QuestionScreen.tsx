@@ -66,7 +66,7 @@ export function QuestionScreen({ topic, ids, question, number, total, alternativ
   const { title, intro, fields } = questionText(chart?.kind);
   const nextStep = stepsOf(taskOf(ids.questionId))[2]![1];
   const { draft, change, flush, status } = useDraft(ids.questionId);
-  const { running, clock } = useTimer(draft?.timer, timer => {
+  const { running, clock } = useTimer(taskOf(ids.questionId), draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
   });

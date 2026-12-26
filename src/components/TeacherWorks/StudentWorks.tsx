@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { stepsOf } from "@/lib/steps";
+import { taskOf } from "@/lib/tasks";
 import type { WorkRow } from "@/server/teacher-works";
 import { Band } from "../Band/Band";
 import { When } from "../When/When";
@@ -22,7 +24,7 @@ export function StudentWorks({ id, name, works }: { id: string; name: string; wo
                 {work.question && <span className={css.prompt}>{work.question.prompt}</span>}
               </span>
               <span className={css.meta}>
-                <span>{work.erased ? "Essay erased" : work.essay || !work.step ? `${work.words} ${work.words === 1 ? "word" : "words"}` : work.step}</span>
+                <span>{work.erased ? "Essay erased" : work.essay || !work.step ? `${work.words} ${work.words === 1 ? "word" : "words"}` : stepsOf(taskOf(work.questionId)).find(([id]) => id === work.step?.toLowerCase())?.[1]}</span>
                 <When iso={work.updatedAt} />
               </span>
             </Link>

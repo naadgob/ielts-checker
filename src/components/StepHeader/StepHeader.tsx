@@ -3,15 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { stepHref, stepsOf, type StepId, type StepIds } from "@/lib/steps";
-import { taskOf } from "@/lib/tasks";
+import { taskOf, type Task } from "@/lib/tasks";
 import { formatLeft, pauseTimer, remainingMs, resetTimer, startTimer } from "@/lib/storage/timer";
 import type { TimerState } from "@/types/draft";
 import css from "./StepHeader.module.css";
 
-const initialTimer = resetTimer();
-
-export function useTimer(timer: TimerState | undefined, onChange: (timer: TimerState) => void) {
-  const state = timer ?? initialTimer;
+export function useTimer(task: Task, timer: TimerState | undefined, onChange: (timer: TimerState) => void) {
+  const state = timer ?? resetTimer(task);
   const [now, setNow] = useState(0);
   const left = remainingMs(state, now);
   const running = state.startedAt !== null && left > 0;

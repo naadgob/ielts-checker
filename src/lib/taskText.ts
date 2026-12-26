@@ -1,3 +1,4 @@
+import type { Task } from "@/lib/tasks";
 import type { QuestionType, Task1, Task1Kind } from "@/types/content";
 
 /** The words of the screens where Task 1 and Task 2 differ. No kind means Task 2. */
@@ -126,3 +127,23 @@ export function planCopy(kind?: Task1Kind, type?: QuestionType) {
     },
   };
 }
+
+/** The names of the three answers of Question, in the teacher's page and the report. */
+export const analysisNames: Record<Task, { subject: string; keyIssue: string; position: string }> = {
+  1: { subject: "What it shows", keyIssue: "Units and time", position: "Main features" },
+  2: { subject: "General topic", keyIssue: "Key issue", position: "Position" },
+};
+
+/** The names of the plan fields. */
+export const planNames = {
+  1: { paraphrase: "Paraphrase", position: "Position", summary: "First main feature", answer: "Second main feature",
+    about: "Group", ideas: "Numbers", topicSentence: "Main point", explanation: "Exact numbers", example: "Comparison", link: "Link back" },
+  2: { paraphrase: "Paraphrase", position: "Position", summary: "Summary", answer: "Answer",
+    about: "About", ideas: "Ideas", topicSentence: "Topic sentence", explanation: "Explain", example: "Example", link: "Link back" },
+};
+
+/** The same names in the help panel of Write, where they speak to the student. */
+export const helpNames: typeof planNames = {
+  1: planNames[1],
+  2: { ...planNames[2], position: "Your position", answer: "Your answer", ideas: "Your ideas" },
+};

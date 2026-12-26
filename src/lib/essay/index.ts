@@ -1,6 +1,6 @@
 import type { AnalyzeEssayInput, EssayAnalysis, SentenceStructure, TextIssue } from "@/types/essay";
 import { countWords } from "./words";
-import { getOutline } from "./outline";
+import { getParagraphs } from "./outline";
 import { usesPhrase } from "./phrases";
 
 export { countWords, usesPhrase };
@@ -70,7 +70,7 @@ export function firstMissingStructure(ids: SentenceStructure[], found: EssayAnal
 }
 
 export function analyzeEssay({essay,question,phrases}: AnalyzeEssayInput): EssayAnalysis {
-  const paragraphs = getOutline(essay);
+  const paragraphs = getParagraphs(essay);
   const found: EssayAnalysis["structures"] = {simple:[], compound:[], complex:[], relative:[], passive:[], inversion:[]};
   const issues: TextIssue[] = [];
   for (const {start,end} of paragraphs) {

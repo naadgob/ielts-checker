@@ -1,9 +1,10 @@
 // No "server-only" here: scripts/compare-reviews.mjs loads this file too.
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { getOutline } from "@/lib/essay/outline";
+import { getParagraphs } from "@/lib/essay/outline";
 import { countWords } from "@/lib/essay/words";
 import { rawReviewSchema } from "@/types/review";
+import { reviewTask1Input, reviewTask1Prompt } from "../prompts/review-task1";
 import { reviewTask2Input, reviewTask2Prompt } from "../prompts/review-task2";
 import type { ReviewSource } from "./index";
 
@@ -41,16 +42,18 @@ function readAnswer(message: Anthropic.Message & { _request_id?: string | null }
 export function aiSource(client: Anthropic, spent: (usage: Usage) => void = () => {}): ReviewSource {
   return {
     id: "ai",
-    async run({ question, essay }) {
-      const paragraphs = getOutline(essay).map(({ start, end }) => essay.slice(start, end));
+    async run({ question, essay, data }) {
+      const paragraphs = getParagraphs(essay).map(({ start, end }) => essay.slice(start, end));
+      const words = countWords(essay);
       let message;
       try {
         // Not parse(): it throws on a cut-off answer, and the tokens of that answer are lost.
         message = await client.messages.create({
           model: "claude-sonnet-5-6",
           max_tokens: 16000,
-          system: reviewTask2Prompt,
-          messages: [{ role: "user", content: reviewTask2Input(question, paragraphs, countWords(essay)) }],
+          system: data === undefined ? reviewTask2Prompt : reviewTask1Prompt,
+          messages: [{ role: "user", content: data === undefined
+            ? reviewTask2Input(question, paragraphs, words) : reviewTask1Input(question, data, paragraphs, words) }],
           output_config: { effort: "medium", format: zodOutputFormat(rawReviewSchema) },
         // Both tries and the pause between them end before the route's 240 seconds.
         }, { signal: AbortSignal.timeout(220_000) });
