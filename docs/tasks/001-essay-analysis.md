@@ -11,7 +11,7 @@
 `src/lib/essay/index.ts` экспортирует чистые функции (типы в `src/types/essay.ts`, не менять):
 
 - `analyzeEssay(input: AnalyzeEssayInput): EssayAnalysis`
-- `countWords(text: string): number`: дешёвая, вызывается при каждом нажатии клавиши
+- `countWords(text: string): number`: уже есть в `words.ts` после 004, только переэкспортировать. `paragraphCount` считать через `getOutline` из `outline.ts`
 - `usesPhrase(text: string, phrase: string): boolean`: учитывает формы слов и одно слово внутри фразы
 
 Отправная точка: функции `rx`, `nw`, `sents`, `kinds`, `check` и таблицы `RE`, `SL`, `STOP` в `docs/reference/idea-to-essay.html`. Идеи брать можно, ошибки – нет.

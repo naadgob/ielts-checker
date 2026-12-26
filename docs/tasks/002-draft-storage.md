@@ -15,7 +15,7 @@
 - `createLocalDraftStore(storage: Storage): DraftStore`: ключ с версией формата; повреждённая запись не ломает остальные и не удаляется молча
 - `emptyDraft(questionId, now: Date): Draft`: таймер 40 минут, на паузе
 - Сохранённые фразы по темам: `getSavedPhrases(topicId)`, `toggleSavedPhrase(topicId, phrase)`
-- Таймер, чистые функции от времени: `startTimer`, `pauseTimer`, `resetTimer`, `remainingMs(timer, now)`. После перезагрузки запущенный таймер продолжает считать; ниже нуля не уходит.
+- Таймер: `startTimer`, `pauseTimer`, `remainingMs` уже есть в `timer.ts` после 004. Добавить `resetTimer`. После перезагрузки запущенный таймер продолжает считать; ниже нуля не уходит.
 
 ## Готово, когда
 
