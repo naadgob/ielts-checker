@@ -21,7 +21,12 @@
 .paper textarea::placeholder { color: var(--soft); opacity: 1; }
 .after { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
 .after p { font: var(--caption); color: var(--soft); }
-.hint { margin-top: 12px; }
+.hint { position: absolute; top: 100%; left: 0; right: 0; }
+.hint p { font: var(--caption); padding: 6px var(--gutter); background: var(--page); }
+@media (width >= 1100px) {
+  /* Only the essay column, so the side panel stays uncovered. */
+  .hint p { width: calc(min(var(--measure),100% - 2 * var(--gutter)) - 368px); margin-left: max(var(--gutter),(100% - var(--measure)) / 2); padding-inline: 0; }
+}
 .side { position: sticky; top: 100px; height: calc(100dvh - 100px); }
 .bottom { display: none; }
 .main dialog { position: fixed; margin: 0 0 0 auto; border: none; padding: 0; width: 320px; max-width: 100%; height: 100dvh; max-height: 100dvh; color: var(--ink); background: var(--panel); box-shadow: 0 0 24px color-mix(in srgb,var(--ink) 16%,transparent); }
@@ -35,6 +40,7 @@
   .status:not(:empty) { position: fixed; bottom: calc(68px + var(--safe)); background: var(--page); }
 }
 @media (width < 700px) {
+  .hint p { padding-block: 4px 0; }
   .page:has(dialog[open]) { padding-bottom: calc(60dvh + 24px); }
   .main dialog { margin: auto 0 0; width: 100%; height: 60dvh; }
   .work { padding-top: 24px; }

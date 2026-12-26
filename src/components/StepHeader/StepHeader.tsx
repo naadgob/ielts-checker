@@ -36,7 +36,7 @@ export function StepHeader({topic, clock, children}: {topic: string; clock: Reac
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   return <header className={css.header}>
-    <div className={css.inner}>
+    <div className={css.band}>
       <div className={css.row}>
         <a href="/" title={topic}><span aria-hidden>‹</span> {topic}</a>
         <nav aria-label="Steps" onBlur={() => setOpen(false)} onKeyDown={e => {
@@ -52,7 +52,9 @@ export function StepHeader({topic, clock, children}: {topic: string; clock: Reac
         </nav>
         {clock}
       </div>
-      {children}
+    </div>
+    <div className={css.under}>
+      <div className={css.inner}>{children}</div>
     </div>
   </header>;
 }

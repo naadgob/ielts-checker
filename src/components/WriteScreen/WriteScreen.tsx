@@ -18,6 +18,7 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
   const [notice, setNotice] = useState("");
   const editor = useRef<HTMLTextAreaElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const pointerScroll = useRef<number | null>(null);
@@ -36,7 +37,7 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
     const view = window.visualViewport;
     const rect = marker.current.getBoundingClientRect();
     const offset = view?.offsetTop ?? 0;
-    const top = offset + (aboveSheet ? 100 : innerWidth < 700 ? 56 : 112);
+    const top = offset + (aboveSheet ? 100 : innerWidth < 700 ? 56 : 112) + (hint.current?.offsetHeight ?? 0);
     const bottom = aboveSheet ? sheet.getBoundingClientRect().top - 12 : offset + (view?.height ?? innerHeight) - (innerWidth >= 1100 ? 16 : 104);
     if (rect.top < top) window.scrollBy(0, rect.top - top);
     else if (rect.bottom > bottom) window.scrollBy(0, rect.bottom - bottom);
@@ -78,7 +79,10 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
     const {selectionStart, selectionEnd, selectionDirection} = field;
     back.current = () => {
       if (from instanceof HTMLElement) from.focus({preventScroll: true});
-      if (from === field) field.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+      if (from === field) {
+        field.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+        select(field);
+      }
       window.scrollTo(0, y);
       requestAnimationFrame(() => window.scrollTo(0, y));
     };
@@ -110,6 +114,9 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
       onKeyDownCapture={() => { pointerScroll.current = null; }}>
     <StepHeader topic={topic} clock={clock}>
       <EssayLine parts={parts} current={current} jump={jump}/>
+      <div role="status" ref={hint} className={css.hint}>
+        {outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p>Press Enter to start Body 1.</p>}
+      </div>
     </StepHeader>
     <main className={css.main}>
       <div className={css.work}>
@@ -121,10 +128,10 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
             spellCheck={false} autoCorrect="off" aria-describedby="sample-note"
             onChange={e => { setText(e.target.value); select(e.target); }}
             onSelect={e => select(e.currentTarget)}
-            onFocus={e => { setTyping(true); select(e.currentTarget); }}
+            // No select() here: during focus Chrome has not restored the selection yet and reports 0.
+            onFocus={() => setTyping(true)}
             onBlur={() => setTyping(false)}/>
         </div>
-        {outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p className={css.hint}>Leave an empty line to start a new paragraph.</p>}
         <div className={css.after}><p id="sample-note">Sample: your text is not saved.</p>{next}</div>
         <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing. " : ""}{notice}</p>
       </div>

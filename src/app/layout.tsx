@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Commissioner, Literata } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -6,7 +6,14 @@ import "./globals.css";
 const ui = Commissioner({ subsets: ["latin", "cyrillic"], variable: "--font-ui" });
 const reading = Literata({ subsets: ["latin", "cyrillic"], axes: ["opsz"], variable: "--font-reading" });
 
-export const viewport = { interactiveWidget: "resizes-content", viewportFit: "cover" } as const;
+export const viewport: Viewport = {
+  interactiveWidget: "resizes-content",
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFDD33" },
+    { media: "(prefers-color-scheme: dark)", color: "#14171C" },
+  ],
+};
 export const metadata: Metadata = {
   title: "Idea to essay",
   icons: { icon: "data:," },

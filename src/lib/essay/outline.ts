@@ -12,16 +12,8 @@ const first: readonly ParagraphSlot[] = ["intro", "body-1", "body-2"];
 
 export function getOutline(essay: string): OutlineParagraph[] {
   const ranges: TextRange[] = [];
-  let previous: TextRange | undefined;
   for (const line of essay.matchAll(/[^\r\n]+/g)) {
-    if (!line[0].trim()) continue;
-    const end = line.index + line[0].length;
-    if (previous && /^\r?\n$/.test(essay.slice(previous.end, line.index))) {
-      previous.end = end;
-    } else {
-      previous = { start: line.index, end };
-      ranges.push(previous);
-    }
+    if (line[0].trim()) ranges.push({ start: line.index, end: line.index + line[0].length });
   }
   return ranges.map(({start, end}, i) => ({
     start, end, number: i + 1,
@@ -35,7 +27,7 @@ export function paragraphAt(essay: string, caret: number, outline: OutlineParagr
   if (index >= 0) return index;
   const last = outline.at(-1);
   if (!last) return 0;
-  return outline.length - (/\n[^\S\n]*\n/.test(essay.slice(last.end, caret)) ? 0 : 1);
+  return outline.length - (essay.slice(last.end, caret).includes("\n") ? 0 : 1);
 }
 
 export function activeSlot(essay: string, caret: number): ParagraphSlot {

@@ -1,6 +1,7 @@
 :root {
   color-scheme: light dark;
   --cover: light-dark(#FFDD33, #14171C);
+  --on-cover: light-dark(#14181F, #FFDD33);
   --page: light-dark(#FBFCFC, #1A1E24);
   --panel: light-dark(#EDF0F1, #242931);
   --ink: light-dark(#14181F, #EEF1F4);

@@ -20,7 +20,7 @@ type Props = {parts: ReturnType<typeof segments>; current: number; jump: (index:
 export function EssayLine({parts, current, jump}: Props) {
   const total = parts.reduce((sum, p) => sum + p.words, 0);
   return <div className={css.line}>
-    <span className={css.current}>{parts[current]?.label}</span>
+    <span className={css.current} data-slot={parts[current]?.slot}>{parts[current]?.label}</span>
     <div className={css.track} style={{gridTemplateColumns: parts.map(p => "minmax(32px," + p.size + "fr)").join(" ")}}>
       {parts.map(({label, slot, size, words}, i) =>
         <button key={i} aria-label={label + ", " + words + " words"} aria-current={i === current || undefined}
