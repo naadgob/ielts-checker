@@ -1,0 +1,241 @@
+{
+  "id": "celebrities",
+  "category": "People and society",
+  "name": "Celebrities",
+  "title": "The price of being famous",
+  "source": "Written for this site.",
+  "text": "Many teenagers dream of being famous, and social media makes the dream look close. Celebrities earn a high income, travel the world and receive attention wherever they go. Some use their fame well: they raise money for charity or draw attention to important issues such as health and education. A footballer who trains hard can be a positive role model for millions of children.\n\nBut life in the public eye has a cost. Famous people often give up their privacy, and one careless comment can damage their reputation overnight. Constant criticism online may also make them feel anxious and alone.\n\nThere is a wider question too. Some people today are famous for their talent, while others are known mainly for their wealth or appearance. Critics worry that such stars have a harmful influence on young people, who may begin to believe that hard work matters less than looking good.",
+  "collocations": [
+    {
+      "phrase": "earn a high income",
+      "meaning": "get a lot of money for work"
+    },
+    {
+      "phrase": "raise money for charity",
+      "meaning": "collect money to help others"
+    },
+    {
+      "phrase": "draw attention to important issues",
+      "meaning": "make people notice serious problems"
+    },
+    {
+      "phrase": "a positive role model",
+      "meaning": "someone who is a good example"
+    },
+    {
+      "phrase": "in the public eye",
+      "meaning": "seen and discussed by many people"
+    },
+    {
+      "phrase": "give up their privacy",
+      "meaning": "lose their private life"
+    },
+    {
+      "phrase": "damage their reputation",
+      "meaning": "make people think badly of them"
+    },
+    {
+      "phrase": "have a harmful influence on young people",
+      "meaning": "affect the young in a bad way"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Be famous",
+      "phrases": [
+        {
+          "phrase": "be in the public eye",
+          "example": "Actors are always in the public eye."
+        },
+        {
+          "phrase": "rise to fame",
+          "example": "She rose to fame at the age of 16."
+        },
+        {
+          "phrase": "become a household name",
+          "example": "The singer became a household name."
+        },
+        {
+          "phrase": "gain popularity",
+          "example": "The show is gaining popularity."
+        },
+        {
+          "phrase": "have a large following",
+          "example": "The athlete has a large following online."
+        }
+      ]
+    },
+    {
+      "meaning": "Good influence",
+      "phrases": [
+        {
+          "phrase": "be a positive role model",
+          "example": "A hard-working player is a positive role model."
+        },
+        {
+          "phrase": "inspire young people",
+          "example": "Champions inspire young people."
+        },
+        {
+          "phrase": "set a good example",
+          "example": "Famous people should set a good example."
+        },
+        {
+          "phrase": "use their fame for good",
+          "example": "Some stars use their fame for good."
+        },
+        {
+          "phrase": "draw attention to important issues",
+          "example": "Actors draw attention to important issues."
+        }
+      ]
+    },
+    {
+      "meaning": "Bad influence",
+      "phrases": [
+        {
+          "phrase": "have a harmful influence on",
+          "example": "Some stars have a harmful influence on children."
+        },
+        {
+          "phrase": "set a bad example",
+          "example": "A player who cheats sets a bad example."
+        },
+        {
+          "phrase": "promote an unhealthy lifestyle",
+          "example": "Some videos promote an unhealthy lifestyle."
+        },
+        {
+          "phrase": "create unrealistic expectations",
+          "example": "Edited photos create unrealistic expectations."
+        },
+        {
+          "phrase": "encourage people to copy bad behaviour",
+          "example": "Reality shows encourage people to copy bad behaviour."
+        }
+      ]
+    },
+    {
+      "meaning": "No private life",
+      "phrases": [
+        {
+          "phrase": "give up their privacy",
+          "example": "Famous people give up their privacy."
+        },
+        {
+          "phrase": "be followed by photographers",
+          "example": "The couple was followed by photographers."
+        },
+        {
+          "phrase": "face constant criticism",
+          "example": "Politicians face constant criticism."
+        },
+        {
+          "phrase": "live under pressure",
+          "example": "Young stars live under pressure."
+        },
+        {
+          "phrase": "have their private life exposed",
+          "example": "Many singers have their private life exposed."
+        }
+      ]
+    },
+    {
+      "meaning": "Lose a good name",
+      "phrases": [
+        {
+          "phrase": "damage their reputation",
+          "example": "One mistake can damage their reputation."
+        },
+        {
+          "phrase": "be involved in a scandal",
+          "example": "The actor was involved in a scandal."
+        },
+        {
+          "phrase": "lose public support",
+          "example": "The star lost public support."
+        },
+        {
+          "phrase": "fall from grace",
+          "example": "The champion fell from grace after the drug test."
+        },
+        {
+          "phrase": "be forgotten quickly",
+          "example": "Reality stars are often forgotten quickly."
+        }
+      ]
+    },
+    {
+      "meaning": "Money and success",
+      "phrases": [
+        {
+          "phrase": "earn a high income",
+          "example": "Top players earn a high income."
+        },
+        {
+          "phrase": "live a life of luxury",
+          "example": "Few artists live a life of luxury."
+        },
+        {
+          "phrase": "sign a sponsorship deal",
+          "example": "The runner signed a sponsorship deal."
+        },
+        {
+          "phrase": "raise money for charity",
+          "example": "The concert raised money for charity."
+        },
+        {
+          "phrase": "achieve success through hard work",
+          "example": "Most dancers achieve success through hard work."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of fame",
+      "points": [
+        "Famous people can inspire others to work hard",
+        "They can bring attention and money to good causes",
+        "They earn a lot and have many opportunities"
+      ]
+    },
+    "second": {
+      "label": "Negative side of fame",
+      "points": [
+        "They lose their privacy",
+        "They receive constant criticism",
+        "Some give young people the wrong idea of success"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "celebrities-1",
+      "type": "two-part",
+      "prompt": "Many young people today want to be famous. Why is this? Is it a positive or negative development?",
+      "example": {
+        "subject": "Being famous",
+        "keyIssue": "The reasons young people want fame, and whether this wish is good or bad",
+        "position": "It is mainly negative, because few people succeed and many ignore their studies."
+      }
+    },
+    {
+      "id": "celebrities-2",
+      "type": "opinion",
+      "prompt": "Some people say that celebrities are paid too much money. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Celebrities' pay",
+        "keyIssue": "Whether their pay is too high, not whether they are talented",
+        "position": "I agree in part: their pay is very high, but it reflects the money they bring in."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One positive effect of fame is that celebrities can support good causes.",
+    "explanation": "Because millions of people follow them, their message travels faster than an ordinary campaign.",
+    "example": "For instance, a popular singer who gives a free concert can raise money for a children's hospital in one evening.",
+    "link": "In this way, fame can bring real benefits to society."
+  },
+  "articleIds": []
+}

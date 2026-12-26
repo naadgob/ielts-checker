@@ -1,0 +1,454 @@
+{
+  "id": "how-can-parents-choose-good-educational-apps",
+  "title": "How can parents choose good educational apps?",
+  "source": {
+    "name": "The Conversation",
+    "url": "https://theconversation.com/educational-apps-for-children-what-parents-and-educators-should-look-for-and-ignore-231038"
+  },
+  "sections": [
+    {
+      "heading": "A difficult choice",
+      "text": "Parents and {educators} can choose from hundreds of thousands of educational apps. These apps bring in billions of dollars, and app stores keep a large part of the {revenue}. But a bad choice wastes both money and learning time. Two researchers from McGill University in Canada, Emma Liptrot and Adam Dubé, say that the information people see first in an app store is often {misleading}. Apple calls its store highly {curated}, but its {criteria} do not include standards for educational quality."
+    },
+    {
+      "heading": "Ignore the stars and reviews",
+      "text": "Many adults trust star ratings, but this method is {flawed}. Popular educational apps usually have more than four stars, even when experts are worried about their quality. Written reviews do not help much either. Most of them only praise the app and do not explain what it does. Many reviewers do not have the {expertise} to judge learning, and children may like an app without knowing if it teaches them anything."
+    },
+    {
+      "heading": "Ignore the top charts",
+      "text": "The lists of top apps are not a good guide. The {algorithms} behind them are {opaque}, and a high position does not show educational quality. Websites that review apps have limits too. Research shows that many of the apps they recommend still need {substantial} improvement, and only a {fraction} of all apps are ever reviewed."
+    },
+    {
+      "heading": "Look at what the app teaches and how",
+      "text": "The researchers suggest five {benchmarks}, which parents can look for in the app's description. The first is the {curriculum}. A good app will {specify} what it teaches, for example maths for grades 1 to 3. The second is the way it teaches. Some apps use {repetition} to help children remember facts, while others let children experiment and discover things. If the description explains neither, the app is probably not worth your time."
+    },
+    {
+      "heading": "Look for help, feedback and experts",
+      "text": "The third benchmark is {scaffolding}. A good app gives hints, divides a difficult task into small parts and can {adapt} to the child's level. The fourth is {informative} feedback: children should learn what they did wrong and why. The fifth is expert advice. It is a good sign if the company {consulted} teachers or researchers, because the {priorities} of app developers may be different from those of parents."
+    },
+    {
+      "heading": "Safety and shared responsibility",
+      "text": "Parents should also think about their children's personal data and their {exposure} to advertising. In another study, the researchers found that the five benchmarks helped parents to recognise good apps. However, parents should not have to do all the work. Apple and Google could change their stores so that this information is easy to find, and app stores, researchers, teachers and parents should {collaborate}."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "educators",
+      "partOfSpeech": "noun",
+      "meaning": "people whose job is to teach; teachers",
+      "example": "Parents and educators should work together."
+    },
+    {
+      "term": "revenue",
+      "partOfSpeech": "noun",
+      "meaning": "the money that a business receives",
+      "example": "The company's revenue doubled last year."
+    },
+    {
+      "term": "misleading",
+      "partOfSpeech": "adjective",
+      "meaning": "making people believe something that is not true",
+      "example": "The advert was misleading, because the toy was much smaller."
+    },
+    {
+      "term": "curated",
+      "partOfSpeech": "adjective",
+      "meaning": "chosen carefully by someone with good knowledge",
+      "example": "The library has a curated list of books for teenagers."
+    },
+    {
+      "term": "criteria",
+      "partOfSpeech": "noun",
+      "meaning": "the standards that you use to judge something (one criterion, two criteria)",
+      "example": "Price and safety are important criteria when you buy a car."
+    },
+    {
+      "term": "flawed",
+      "partOfSpeech": "adjective",
+      "meaning": "having mistakes or weak points",
+      "example": "The plan was flawed, so it did not work."
+    },
+    {
+      "term": "expertise",
+      "partOfSpeech": "noun",
+      "meaning": "special skill or knowledge in a subject",
+      "example": "She has expertise in child psychology."
+    },
+    {
+      "term": "opaque",
+      "partOfSpeech": "adjective",
+      "meaning": "difficult to understand or see through; not clear",
+      "example": "The rules for getting a place are opaque."
+    },
+    {
+      "term": "algorithms",
+      "partOfSpeech": "noun",
+      "meaning": "sets of steps that a computer follows to make decisions",
+      "example": "Algorithms choose the videos that you see."
+    },
+    {
+      "term": "substantial",
+      "partOfSpeech": "adjective",
+      "meaning": "large in amount or importance",
+      "example": "There was a substantial rise in prices."
+    },
+    {
+      "term": "fraction",
+      "partOfSpeech": "noun",
+      "meaning": "a small part of something",
+      "example": "Only a fraction of the students passed."
+    },
+    {
+      "term": "benchmarks",
+      "partOfSpeech": "noun",
+      "meaning": "standards that you can compare other things with",
+      "example": "The school uses national benchmarks to measure progress."
+    },
+    {
+      "term": "curriculum",
+      "partOfSpeech": "noun",
+      "meaning": "the subjects and skills that are taught at school",
+      "example": "Computer science is now part of the curriculum."
+    },
+    {
+      "term": "specify",
+      "partOfSpeech": "verb",
+      "meaning": "to say something clearly and exactly",
+      "example": "Please specify the size and colour."
+    },
+    {
+      "term": "repetition",
+      "partOfSpeech": "noun",
+      "meaning": "doing or saying the same thing many times",
+      "example": "We learn new words through repetition."
+    },
+    {
+      "term": "scaffolding",
+      "partOfSpeech": "noun",
+      "meaning": "help that a learner gets at first, until they can do the task alone (first meaning: the frame around a building during repairs)",
+      "example": "Hints are a kind of scaffolding for young learners."
+    },
+    {
+      "term": "adapt",
+      "partOfSpeech": "verb",
+      "meaning": "to change something so that it suits a person or situation",
+      "example": "Good teachers adapt their lessons to the class."
+    },
+    {
+      "term": "informative",
+      "partOfSpeech": "adjective",
+      "meaning": "giving useful information",
+      "example": "The talk was short but informative."
+    },
+    {
+      "term": "consulted",
+      "partOfSpeech": "verb",
+      "meaning": "asked someone with special knowledge for advice",
+      "example": "The designers consulted doctors before they made the app."
+    },
+    {
+      "term": "priorities",
+      "partOfSpeech": "noun",
+      "meaning": "the things that are most important to someone",
+      "example": "Safety and health are our priorities."
+    },
+    {
+      "term": "exposure",
+      "partOfSpeech": "noun",
+      "meaning": "being in contact with something, often something harmful",
+      "example": "Too much exposure to the sun is dangerous."
+    },
+    {
+      "term": "collaborate",
+      "partOfSpeech": "verb",
+      "meaning": "to work together to do something",
+      "example": "The two schools collaborate on a science project."
+    }
+  ],
+  "ideas": [
+    {
+      "title": "Popular does not mean educational",
+      "explanation": "Star ratings and top charts do not measure how much children learn.",
+      "inEssay": "A high rating shows that an app is popular, but it does not prove that children learn anything from it."
+    },
+    {
+      "title": "Not every app helps children to learn",
+      "explanation": "A badly chosen app wastes money and learning time.",
+      "inEssay": "Although technology can support learning, poorly designed apps may waste both time and money."
+    },
+    {
+      "title": "Good apps guide the learner",
+      "explanation": "They give hints, change the level and explain mistakes.",
+      "inEssay": "Well-designed apps can adapt to each child's level, which is difficult for a teacher with thirty pupils."
+    },
+    {
+      "title": "Experts should help to design apps",
+      "explanation": "Developers may care about different things from teachers and parents.",
+      "inEssay": "Educational software is more likely to be effective if teachers take part in its design."
+    },
+    {
+      "title": "Parents need to check safety",
+      "explanation": "Apps may collect data or show advertisements to children.",
+      "inEssay": "Before downloading an app, parents should check whether it protects their child's personal data."
+    },
+    {
+      "title": "Technology companies share the responsibility",
+      "explanation": "App stores could show clear information about educational quality.",
+      "inEssay": "App stores should make information about educational quality easy to find, so that parents can make informed decisions."
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Choose carefully",
+      "phrases": [
+        {
+          "phrase": "make an informed decision",
+          "example": "Clear information helps parents to make an informed decision."
+        },
+        {
+          "phrase": "choose wisely",
+          "example": "There are thousands of apps, so choose wisely."
+        },
+        {
+          "phrase": "weigh up the options",
+          "example": "We weighed up the options before we bought a tablet."
+        },
+        {
+          "phrase": "select suitable content",
+          "example": "Teachers select suitable content for each age group."
+        },
+        {
+          "phrase": "do some research",
+          "example": "Do some research before you pay for an app."
+        }
+      ]
+    },
+    {
+      "meaning": "Trust other people's opinions",
+      "phrases": [
+        {
+          "phrase": "rely on star ratings",
+          "example": "Many shoppers rely on star ratings."
+        },
+        {
+          "phrase": "trust online reviews",
+          "example": "You cannot always trust online reviews."
+        },
+        {
+          "phrase": "follow recommendations",
+          "example": "Parents often follow recommendations from friends."
+        },
+        {
+          "phrase": "be influenced by popularity",
+          "example": "Buyers are easily influenced by popularity."
+        },
+        {
+          "phrase": "take something at face value",
+          "example": "Do not take every advert at face value."
+        }
+      ]
+    },
+    {
+      "meaning": "Give a false idea",
+      "phrases": [
+        {
+          "phrase": "be misleading",
+          "example": "A high rating can be misleading."
+        },
+        {
+          "phrase": "create a false impression",
+          "example": "Paid reviews create a false impression of quality."
+        },
+        {
+          "phrase": "make false claims",
+          "example": "Some companies make false claims about their products."
+        },
+        {
+          "phrase": "hide the truth",
+          "example": "Advertisements sometimes hide the truth."
+        },
+        {
+          "phrase": "tell only half the story",
+          "example": "Star ratings tell only half the story."
+        }
+      ]
+    },
+    {
+      "meaning": "Be good for learning",
+      "phrases": [
+        {
+          "phrase": "support learning",
+          "example": "Simple games can support learning at home."
+        },
+        {
+          "phrase": "enhance learning",
+          "example": "Interactive maps enhance learning in geography."
+        },
+        {
+          "phrase": "have educational value",
+          "example": "Not every game has educational value."
+        },
+        {
+          "phrase": "develop key skills",
+          "example": "Puzzles develop key skills such as logic."
+        },
+        {
+          "phrase": "improve academic performance",
+          "example": "Regular reading improves academic performance."
+        }
+      ]
+    },
+    {
+      "meaning": "Be of poor quality",
+      "phrases": [
+        {
+          "phrase": "need substantial improvement",
+          "example": "Many school websites need substantial improvement.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "be poorly designed",
+          "example": "The app is poorly designed and hard to use."
+        },
+        {
+          "phrase": "fail to meet standards",
+          "example": "Some toys fail to meet safety standards."
+        },
+        {
+          "phrase": "lack educational content",
+          "example": "Many colourful games lack educational content."
+        },
+        {
+          "phrase": "be not worth your time",
+          "example": "An app full of adverts is not worth your time."
+        }
+      ]
+    },
+    {
+      "meaning": "Help a learner step by step",
+      "phrases": [
+        {
+          "phrase": "give hints",
+          "example": "A good teacher gives hints before the answer."
+        },
+        {
+          "phrase": "break a task into small steps",
+          "example": "Break a long essay task into small steps."
+        },
+        {
+          "phrase": "provide informative feedback",
+          "example": "Good software provides informative feedback.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "adapt to a child's level",
+          "example": "The exercises adapt to a child's level."
+        },
+        {
+          "phrase": "learn at your own pace",
+          "example": "Online courses let you learn at your own pace."
+        }
+      ]
+    },
+    {
+      "meaning": "Ways of learning",
+      "phrases": [
+        {
+          "phrase": "learn through repetition",
+          "example": "Children learn times tables through repetition."
+        },
+        {
+          "phrase": "memorise facts",
+          "example": "It is not enough to memorise facts for an exam."
+        },
+        {
+          "phrase": "learn through play",
+          "example": "Small children learn through play."
+        },
+        {
+          "phrase": "learn by doing",
+          "example": "In science lessons, pupils learn by doing."
+        },
+        {
+          "phrase": "encourage curiosity",
+          "example": "Museums encourage curiosity."
+        }
+      ]
+    },
+    {
+      "meaning": "Waste money or time",
+      "phrases": [
+        {
+          "phrase": "waste money on",
+          "example": "Parents waste money on apps that nobody uses."
+        },
+        {
+          "phrase": "be a waste of time",
+          "example": "Some online lessons are a waste of time."
+        },
+        {
+          "phrase": "get little benefit from",
+          "example": "Children get little benefit from watching passively."
+        },
+        {
+          "phrase": "spend a fortune on",
+          "example": "Some families spend a fortune on gadgets."
+        },
+        {
+          "phrase": "be poor value for money",
+          "example": "The full version is poor value for money."
+        }
+      ]
+    },
+    {
+      "meaning": "Keep children safe",
+      "phrases": [
+        {
+          "phrase": "protect children's privacy",
+          "example": "Laws should protect children's privacy."
+        },
+        {
+          "phrase": "collect personal data",
+          "example": "Free apps often collect personal data."
+        },
+        {
+          "phrase": "limit exposure to advertising",
+          "example": "Paid apps may limit exposure to advertising."
+        },
+        {
+          "phrase": "check the privacy settings",
+          "example": "Check the privacy settings before your child plays."
+        },
+        {
+          "phrase": "block inappropriate content",
+          "example": "A filter can block inappropriate content."
+        }
+      ]
+    },
+    {
+      "meaning": "Work together",
+      "phrases": [
+        {
+          "phrase": "collaborate with",
+          "example": "Developers should collaborate with teachers."
+        },
+        {
+          "phrase": "consult experts",
+          "example": "The government consulted experts before the change."
+        },
+        {
+          "phrase": "work closely with",
+          "example": "Schools work closely with parents."
+        },
+        {
+          "phrase": "join forces",
+          "example": "Two universities joined forces to test the app."
+        },
+        {
+          "phrase": "share responsibility for",
+          "example": "Families and schools share responsibility for education."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "agriculture",
+  "category": "Technology and nature",
+  "name": "Agriculture",
+  "title": "How will we feed everyone?",
+  "source": "Written for this site.",
+  "text": "The world's population is still growing, and all these people need food. To meet the growing demand, many farms have become large and modern. Machines do the work of many people, and chemical fertilisers help farmers to increase crop yields. Thanks to these methods, food in many countries is cheaper than it was in the past.\n\nIntensive farming also has a dark side. Pesticides can pollute rivers and kill useful insects such as bees. In some places, forests are cut down to make space for fields. Small farmers find it hard to compete with large companies, so many leave their villages and move to the city.\n\nClimate change makes the situation more difficult, because droughts and floods destroy harvests. Some scientists believe that genetically modified crops, which can grow in dry soil, are the answer. Others prefer organic farming and local food. Most agree on one thing: we should reduce food waste, because a large part of the food we produce is never eaten.",
+  "collocations": [
+    {
+      "phrase": "meet the growing demand",
+      "meaning": "produce as much as people need"
+    },
+    {
+      "phrase": "chemical fertilisers",
+      "meaning": "substances that help plants to grow"
+    },
+    {
+      "phrase": "increase crop yields",
+      "meaning": "grow more food on the same land"
+    },
+    {
+      "phrase": "intensive farming",
+      "meaning": "farming that tries to produce as much as possible"
+    },
+    {
+      "phrase": "pesticides",
+      "meaning": "chemicals that kill insects"
+    },
+    {
+      "phrase": "compete with large companies",
+      "meaning": "try to be as successful as big firms"
+    },
+    {
+      "phrase": "droughts",
+      "meaning": "long periods without rain"
+    },
+    {
+      "phrase": "destroy harvests",
+      "meaning": "ruin the crops farmers have grown"
+    },
+    {
+      "phrase": "genetically modified crops",
+      "meaning": "plants whose genes scientists have changed"
+    },
+    {
+      "phrase": "organic farming",
+      "meaning": "farming without artificial chemicals"
+    },
+    {
+      "phrase": "reduce food waste",
+      "meaning": "throw away less food"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Grow more food",
+      "phrases": [
+        {
+          "phrase": "increase crop yields",
+          "example": "Better seeds increase crop yields."
+        },
+        {
+          "phrase": "boost food production",
+          "example": "Technology boosts food production."
+        },
+        {
+          "phrase": "meet the growing demand for food",
+          "example": "Farmers must meet the growing demand for food."
+        },
+        {
+          "phrase": "make better use of land",
+          "example": "New methods make better use of land."
+        },
+        {
+          "phrase": "produce food on a large scale",
+          "example": "Big farms produce food on a large scale."
+        }
+      ]
+    },
+    {
+      "meaning": "Not enough food",
+      "phrases": [
+        {
+          "phrase": "suffer from hunger",
+          "example": "Millions of people suffer from hunger."
+        },
+        {
+          "phrase": "face food shortages",
+          "example": "Dry countries face food shortages."
+        },
+        {
+          "phrase": "lack access to fresh food",
+          "example": "Some city areas lack access to fresh food."
+        },
+        {
+          "phrase": "go hungry",
+          "example": "No child should go hungry."
+        },
+        {
+          "phrase": "depend on food aid",
+          "example": "After the flood, the region depended on food aid."
+        }
+      ]
+    },
+    {
+      "meaning": "Damage nature",
+      "phrases": [
+        {
+          "phrase": "pollute rivers and soil",
+          "example": "Pesticides pollute rivers and soil."
+        },
+        {
+          "phrase": "harm wildlife",
+          "example": "Chemicals harm wildlife."
+        },
+        {
+          "phrase": "cut down forests",
+          "example": "Companies cut down forests to create fields."
+        },
+        {
+          "phrase": "exhaust the soil",
+          "example": "Growing one crop for years exhausts the soil."
+        },
+        {
+          "phrase": "use up water supplies",
+          "example": "Cotton farms use up water supplies."
+        }
+      ]
+    },
+    {
+      "meaning": "Farm in a cleaner way",
+      "phrases": [
+        {
+          "phrase": "practise organic farming",
+          "example": "More farmers now practise organic farming."
+        },
+        {
+          "phrase": "adopt sustainable methods",
+          "example": "Farms should adopt sustainable methods."
+        },
+        {
+          "phrase": "use fewer chemicals",
+          "example": "Consumers want farmers to use fewer chemicals."
+        },
+        {
+          "phrase": "protect the environment",
+          "example": "Planting trees protects the environment."
+        },
+        {
+          "phrase": "save water",
+          "example": "Modern systems save water."
+        }
+      ]
+    },
+    {
+      "meaning": "Help farmers",
+      "phrases": [
+        {
+          "phrase": "support local farmers",
+          "example": "Buying at markets supports local farmers."
+        },
+        {
+          "phrase": "offer subsidies",
+          "example": "The state offers subsidies for new equipment."
+        },
+        {
+          "phrase": "guarantee fair prices",
+          "example": "The law should guarantee fair prices."
+        },
+        {
+          "phrase": "provide low-interest loans",
+          "example": "Banks could provide low-interest loans."
+        },
+        {
+          "phrase": "develop rural areas",
+          "example": "Good roads help to develop rural areas."
+        }
+      ]
+    },
+    {
+      "meaning": "Use food wisely",
+      "phrases": [
+        {
+          "phrase": "reduce food waste",
+          "example": "Smaller portions reduce food waste."
+        },
+        {
+          "phrase": "throw away less food",
+          "example": "Families should throw away less food."
+        },
+        {
+          "phrase": "buy locally grown produce",
+          "example": "Restaurants can buy locally grown produce."
+        },
+        {
+          "phrase": "eat seasonal food",
+          "example": "It is cheaper to eat seasonal food."
+        },
+        {
+          "phrase": "donate unsold food",
+          "example": "Supermarkets should donate unsold food."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of modern farming",
+      "points": [
+        "Produces more food for a growing population",
+        "Makes food cheaper",
+        "Machines make hard work easier",
+        "New crops can survive in difficult weather"
+      ]
+    },
+    "second": {
+      "label": "Negative side of modern farming",
+      "points": [
+        "Chemicals pollute water and soil",
+        "Small farmers lose their income",
+        "Forests are cut down for fields",
+        "People worry about the safety of modified food"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "agriculture-1",
+      "type": "discussion",
+      "prompt": "Some people think that genetically modified food is the best way to feed the world. Others believe it is dangerous. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Modified food",
+        "keyIssue": "Whether changed crops are a good way to feed people",
+        "position": "They can help in dry areas, as long as they are carefully tested."
+      }
+    },
+    {
+      "id": "agriculture-2",
+      "type": "problem-solution",
+      "prompt": "In many countries, fewer young people want to work in agriculture. Why is this happening, and what can be done about it?",
+      "example": {
+        "subject": "Young people and farming",
+        "keyIssue": "Why the young leave farms, and how to keep them",
+        "position": "The main reasons are low income and hard work, so governments should offer loans and modern equipment."
+      }
+    },
+    {
+      "id": "agriculture-3",
+      "type": "opinion",
+      "prompt": "Some people say that we should eat only food produced in our own country. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Local and imported food",
+        "keyIssue": "Whether all our food should be local",
+        "position": "I partly agree: local food supports farmers, but some countries cannot grow everything they need."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One major advantage of modern farming is that it produces more food.",
+    "explanation": "With machines and better seeds, farmers can grow larger harvests on the same area of land.",
+    "example": "For example, a farmer who uses modern watering systems can grow vegetables even in a dry summer.",
+    "link": "This helps countries to meet the growing demand for food."
+  },
+  "articleIds": []
+}

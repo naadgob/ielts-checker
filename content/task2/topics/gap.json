@@ -1,0 +1,265 @@
+{
+  "id": "gap",
+  "category": "People and society",
+  "name": "Rich and poor",
+  "title": "Why is the social gap growing?",
+  "source": "Written for this site.",
+  "text": "In almost every country, some people have far more than they need while others struggle to make ends meet. This social inequality affects more than money. Children from low-income families often go to weaker schools and live in areas with fewer opportunities, so many remain trapped in the cycle of poverty.\n\nThere are several ways to narrow the gap. Governments can increase taxes on the rich and use the money for schools, hospitals and social benefits. A higher minimum wage would help people in badly paid jobs. Most importantly, good free education gives talented young people the chance to climb the social ladder.\n\nSome people warn that high taxes may discourage hard work and push companies to leave the country. They also say that too much help can make people dependent on the state. Even so, a large gap is dangerous: it can increase crime and weaken trust between people.",
+  "collocations": [
+    {
+      "phrase": "struggle to make ends meet",
+      "meaning": "have hardly enough money to live"
+    },
+    {
+      "phrase": "social inequality",
+      "meaning": "unfair differences between groups of people"
+    },
+    {
+      "phrase": "low-income families",
+      "meaning": "families that earn little"
+    },
+    {
+      "phrase": "trapped in the cycle of poverty",
+      "meaning": "unable to stop being poor, like their parents"
+    },
+    {
+      "phrase": "narrow the gap",
+      "meaning": "make the difference smaller"
+    },
+    {
+      "phrase": "increase taxes on the rich",
+      "meaning": "make wealthy people pay more to the state"
+    },
+    {
+      "phrase": "social benefits",
+      "meaning": "money from the state for people who need it"
+    },
+    {
+      "phrase": "minimum wage",
+      "meaning": "the lowest pay that the law allows"
+    },
+    {
+      "phrase": "climb the social ladder",
+      "meaning": "move to a better position in society"
+    },
+    {
+      "phrase": "discourage hard work",
+      "meaning": "make people not want to work hard"
+    },
+    {
+      "phrase": "dependent on the state",
+      "meaning": "needing government money to live"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Have little money",
+      "phrases": [
+        {
+          "phrase": "live in poverty",
+          "example": "One in ten families lives in poverty."
+        },
+        {
+          "phrase": "struggle to make ends meet",
+          "example": "Single parents often struggle to make ends meet."
+        },
+        {
+          "phrase": "come from a low-income family",
+          "example": "Many of the pupils come from low-income families."
+        },
+        {
+          "phrase": "live below the poverty line",
+          "example": "Millions live below the poverty line."
+        },
+        {
+          "phrase": "lack basic necessities",
+          "example": "Some children lack basic necessities."
+        }
+      ]
+    },
+    {
+      "meaning": "Have a lot of money",
+      "phrases": [
+        {
+          "phrase": "be well off",
+          "example": "Their parents are well off."
+        },
+        {
+          "phrase": "live a life of luxury",
+          "example": "Film stars live a life of luxury."
+        },
+        {
+          "phrase": "belong to the upper class",
+          "example": "Few people belong to the upper class."
+        },
+        {
+          "phrase": "accumulate wealth",
+          "example": "Some families accumulate wealth over many years."
+        },
+        {
+          "phrase": "come from a privileged background",
+          "example": "Many leaders come from a privileged background."
+        }
+      ]
+    },
+    {
+      "meaning": "The gap gets bigger",
+      "phrases": [
+        {
+          "phrase": "widen the gap",
+          "example": "High fees widen the gap between rich and poor."
+        },
+        {
+          "phrase": "increase inequality",
+          "example": "Low wages increase inequality."
+        },
+        {
+          "phrase": "divide society",
+          "example": "Great differences in income divide society."
+        },
+        {
+          "phrase": "leave the poor behind",
+          "example": "Fast growth can leave the poor behind."
+        },
+        {
+          "phrase": "deepen social divisions",
+          "example": "Expensive housing deepens social divisions."
+        }
+      ]
+    },
+    {
+      "meaning": "The gap gets smaller",
+      "phrases": [
+        {
+          "phrase": "narrow the gap",
+          "example": "Good schools narrow the gap."
+        },
+        {
+          "phrase": "reduce inequality",
+          "example": "Fair taxes reduce inequality."
+        },
+        {
+          "phrase": "share wealth more fairly",
+          "example": "The state should share wealth more fairly."
+        },
+        {
+          "phrase": "create a fairer society",
+          "example": "Free health care creates a fairer society."
+        },
+        {
+          "phrase": "give everyone equal opportunities",
+          "example": "The law should give everyone equal opportunities."
+        }
+      ]
+    },
+    {
+      "meaning": "Help poor people",
+      "phrases": [
+        {
+          "phrase": "provide social benefits",
+          "example": "The state provides social benefits for large families."
+        },
+        {
+          "phrase": "raise the minimum wage",
+          "example": "The government raised the minimum wage."
+        },
+        {
+          "phrase": "build affordable housing",
+          "example": "Cities must build affordable housing."
+        },
+        {
+          "phrase": "donate to charity",
+          "example": "Many rich people donate to charity."
+        },
+        {
+          "phrase": "lift people out of poverty",
+          "example": "Small loans can lift people out of poverty."
+        }
+      ]
+    },
+    {
+      "meaning": "Move up in life",
+      "phrases": [
+        {
+          "phrase": "climb the social ladder",
+          "example": "Education helps people to climb the social ladder."
+        },
+        {
+          "phrase": "break the cycle of poverty",
+          "example": "A good job can break the cycle of poverty."
+        },
+        {
+          "phrase": "improve your living conditions",
+          "example": "Migrants hope to improve their living conditions."
+        },
+        {
+          "phrase": "achieve financial independence",
+          "example": "Young adults want to achieve financial independence."
+        },
+        {
+          "phrase": "fulfil your potential",
+          "example": "Every child should fulfil their potential."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Reasons to reduce the gap",
+      "points": [
+        "Children should have equal chances",
+        "A smaller gap makes society safer",
+        "Healthy and educated people help the economy",
+        "Nobody should live in poverty in a rich country"
+      ]
+    },
+    "second": {
+      "label": "Reasons for caution",
+      "points": [
+        "Very high taxes may stop people from working hard",
+        "Companies may move to another country",
+        "Some people may depend on benefits",
+        "Success should be rewarded"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "gap-1",
+      "type": "problem-solution",
+      "prompt": "The gap between the rich and the poor is becoming wider in many countries. What problems does this cause, and what solutions can you suggest?",
+      "example": {
+        "subject": "The gap between rich and poor",
+        "keyIssue": "The problems it causes and how to solve them",
+        "position": "It causes crime and unequal chances, so the state should invest in education."
+      }
+    },
+    {
+      "id": "gap-2",
+      "type": "opinion",
+      "prompt": "Some people think that the rich should pay much higher taxes than the poor. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Taxes",
+        "keyIssue": "Whether wealthy people should pay a larger share",
+        "position": "I agree, but the tax should not be so high that people stop investing."
+      }
+    },
+    {
+      "id": "gap-3",
+      "type": "discussion",
+      "prompt": "Some people believe that rich countries should help poor countries with food and education. Others think poor countries should solve their own problems. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "International aid",
+        "keyIssue": "Whether rich countries have a duty to help",
+        "position": "Rich countries should help, especially with education, because its effect lasts longer."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One effective way to narrow the social gap is to offer good education to everyone.",
+    "explanation": "People with qualifications can find better jobs, so they do not have to depend on their parents' income.",
+    "example": "For example, the daughter of a cleaner can become a doctor if her school is good and her studies are free.",
+    "link": "As a result, fewer families remain poor from one generation to the next."
+  },
+  "articleIds": []
+}

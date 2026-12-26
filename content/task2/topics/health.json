@@ -1,0 +1,265 @@
+{
+  "id": "health",
+  "category": "Education and health",
+  "name": "Health",
+  "title": "Who is responsible for our health?",
+  "source": "Written for this site.",
+  "text": "In many countries, people live longer than ever before, but they are not always healthier. Many of us have a sedentary lifestyle: we drive to work, sit at a desk and relax in front of a screen. Fast food is cheap and easy to find, so obesity is becoming more common, even among children. These habits increase the risk of heart disease and other chronic illnesses.\n\nSome people believe that the government should act. It could put a tax on sugary drinks, ban junk food adverts and raise awareness of healthy eating at school. Preventive measures like these may cost less than hospital care, so they would ease the burden on the healthcare system.\n\nOthers argue that adults should take responsibility for their own health. Nobody can be forced to exercise regularly or eat a balanced diet. Still, choices are easier when healthy food is affordable and streets are safe for walking. For this reason, both the state and the individual have a part to play.",
+  "collocations": [
+    {
+      "phrase": "sedentary lifestyle",
+      "meaning": "a way of life with a lot of sitting and little movement"
+    },
+    {
+      "phrase": "obesity",
+      "meaning": "being so overweight that it is dangerous"
+    },
+    {
+      "phrase": "heart disease",
+      "meaning": "an illness of the heart"
+    },
+    {
+      "phrase": "chronic illnesses",
+      "meaning": "illnesses that last for a long time"
+    },
+    {
+      "phrase": "raise awareness of",
+      "meaning": "help people to know about"
+    },
+    {
+      "phrase": "preventive measures",
+      "meaning": "actions that stop a problem before it starts"
+    },
+    {
+      "phrase": "ease the burden on the healthcare system",
+      "meaning": "give hospitals and doctors less work"
+    },
+    {
+      "phrase": "take responsibility for",
+      "meaning": "accept that something is your job"
+    },
+    {
+      "phrase": "exercise regularly",
+      "meaning": "do sport often"
+    },
+    {
+      "phrase": "balanced diet",
+      "meaning": "a healthy mix of different foods"
+    },
+    {
+      "phrase": "affordable",
+      "meaning": "not too expensive"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Live in a healthy way",
+      "phrases": [
+        {
+          "phrase": "lead a healthy lifestyle",
+          "example": "Doctors advise patients to lead a healthy lifestyle."
+        },
+        {
+          "phrase": "eat a balanced diet",
+          "example": "Children need to eat a balanced diet."
+        },
+        {
+          "phrase": "exercise regularly",
+          "example": "Adults should exercise regularly."
+        },
+        {
+          "phrase": "keep fit",
+          "example": "Cycling is a cheap way to keep fit."
+        },
+        {
+          "phrase": "look after your health",
+          "example": "It is important to look after your health."
+        }
+      ]
+    },
+    {
+      "meaning": "Live in an unhealthy way",
+      "phrases": [
+        {
+          "phrase": "have a sedentary lifestyle",
+          "example": "Office workers often have a sedentary lifestyle."
+        },
+        {
+          "phrase": "eat too much junk food",
+          "example": "Teenagers eat too much junk food."
+        },
+        {
+          "phrase": "be physically inactive",
+          "example": "Many adults are physically inactive."
+        },
+        {
+          "phrase": "neglect your health",
+          "example": "Busy people often neglect their health."
+        },
+        {
+          "phrase": "develop bad habits",
+          "example": "Children can develop bad habits at home."
+        }
+      ]
+    },
+    {
+      "meaning": "Become ill",
+      "phrases": [
+        {
+          "phrase": "suffer from chronic illnesses",
+          "example": "Many older people suffer from chronic illnesses."
+        },
+        {
+          "phrase": "develop heart disease",
+          "example": "Smokers are more likely to develop heart disease."
+        },
+        {
+          "phrase": "catch an infection",
+          "example": "Patients can catch an infection in hospital."
+        },
+        {
+          "phrase": "fall ill",
+          "example": "Many workers fall ill in winter."
+        },
+        {
+          "phrase": "have health problems",
+          "example": "Overweight children may have health problems later."
+        }
+      ]
+    },
+    {
+      "meaning": "Stop illness early",
+      "phrases": [
+        {
+          "phrase": "take preventive measures",
+          "example": "Schools should take preventive measures."
+        },
+        {
+          "phrase": "prevent disease",
+          "example": "Clean water prevents disease."
+        },
+        {
+          "phrase": "reduce the risk of illness",
+          "example": "Walking every day reduces the risk of illness."
+        },
+        {
+          "phrase": "have regular check-ups",
+          "example": "Adults should have regular check-ups."
+        },
+        {
+          "phrase": "detect problems early",
+          "example": "New machines help doctors to detect problems early."
+        }
+      ]
+    },
+    {
+      "meaning": "Make people know about health",
+      "phrases": [
+        {
+          "phrase": "raise awareness of healthy eating",
+          "example": "Posters raise awareness of healthy eating."
+        },
+        {
+          "phrase": "educate the public",
+          "example": "The state should educate the public about smoking."
+        },
+        {
+          "phrase": "run a health campaign",
+          "example": "The city ran a health campaign about sugar."
+        },
+        {
+          "phrase": "promote healthy habits",
+          "example": "Teachers can promote healthy habits."
+        },
+        {
+          "phrase": "warn people about the dangers",
+          "example": "Labels warn people about the dangers of alcohol."
+        }
+      ]
+    },
+    {
+      "meaning": "Help hospitals",
+      "phrases": [
+        {
+          "phrase": "ease the burden on the healthcare system",
+          "example": "Prevention eases the burden on the healthcare system."
+        },
+        {
+          "phrase": "improve access to medical care",
+          "example": "New clinics improve access to medical care."
+        },
+        {
+          "phrase": "invest in healthcare",
+          "example": "Governments should invest in healthcare."
+        },
+        {
+          "phrase": "cut waiting times",
+          "example": "More doctors would cut waiting times."
+        },
+        {
+          "phrase": "provide free treatment",
+          "example": "Some countries provide free treatment."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Reasons for government action",
+      "points": [
+        "Prevention is cheaper than hospital treatment",
+        "Children cannot always make healthy choices alone",
+        "Taxes on sugar can change what people buy",
+        "Poor families need affordable healthy food"
+      ]
+    },
+    "second": {
+      "label": "Reasons for personal responsibility",
+      "points": [
+        "Adults should be free to choose what they eat",
+        "Taxes on food hurt poor families most",
+        "Rules do not work if people do not want to change",
+        "Families teach habits better than laws do"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "health-1",
+      "type": "discussion",
+      "prompt": "Some people say that the government should be responsible for people's health. Others believe that individuals should take care of themselves. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Responsibility for health",
+        "keyIssue": "Who should be responsible, the state or each person",
+        "position": "Both are responsible, but the government must first make healthy choices easy and cheap."
+      }
+    },
+    {
+      "id": "health-2",
+      "type": "problem-solution",
+      "prompt": "The number of overweight children is increasing in many countries. What are the causes of this, and what solutions can you suggest?",
+      "example": {
+        "subject": "Children's health",
+        "keyIssue": "Why more children are overweight, and how to change this",
+        "position": "The main causes are fast food and lack of movement, so schools should offer healthy meals and daily sport."
+      }
+    },
+    {
+      "id": "health-3",
+      "type": "opinion",
+      "prompt": "Some people think that money should be spent on preventing illness rather than on treating it. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Prevention and treatment",
+        "keyIssue": "Which one should get more money, not whether hospitals are needed",
+        "position": "I mostly agree, because prevention saves money later, but sick people must still get care."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One strong reason for government action is that prevention costs less than treatment.",
+    "explanation": "If people eat well and stay active, fewer of them will need expensive care for heart disease.",
+    "example": "For example, a school that offers daily sport can help children to build habits that last all their lives.",
+    "link": "In this way, early action eases the burden on the healthcare system."
+  },
+  "articleIds": []
+}

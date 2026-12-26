@@ -1,0 +1,698 @@
+{
+  "id": "does-prison-really-stop-crime",
+  "title": "Does prison really stop crime?",
+  "source": {
+    "name": "JSTOR Daily",
+    "url": "https://daily.jstor.org/rethinking-prison-as-a-deterrent-to-future-crime/"
+  },
+  "sections": [
+    {
+      "heading": "How the US became “tough on crime”",
+      "text": "In the late 1960s, crime in the United States was growing at an {alarming} rate. Richard Nixon, who wanted to be president, said that society was too {lenient} and {permissive} towards criminals. From the 1970s, many {policymakers} shared this {mentality}. They supported harsher {penalties} and {mandatory} minimum sentences. This helped to push {incarceration} up to the highest level in the world {per capita}, with almost two million people behind bars."
+    },
+    {
+      "heading": "The theory: criminals think first",
+      "text": "The belief that prison will {deter} crime comes from the 18th century. Two thinkers, Beccaria and Bentham, described a {rational} criminal, who compares the costs and benefits and acts only if there is a {net gain}. If punishment is {swift}, certain and {proportional} to the {offence}, then {would-be} criminals should change their minds. This idea {fell out of favour}, but in the late 1960s the economist Gary Becker {revived} it, which helped to {spur} the strict laws that followed."
+    },
+    {
+      "heading": "What the studies found",
+      "text": "Research does not support the theory. In 2021, an analysis of 116 studies found that prison either made no difference to future crime or increased it slightly, compared with punishments outside prison, such as {probation}. Another review looked at cases that were given to judges at random. {Recidivism} was about the same after lenient judges and more {punitive} ones. As early as the 1930s, one sociologist saw prison as a place of {corruption}, where criminals teach each other new methods."
+    },
+    {
+      "heading": "Jail before the trial",
+      "text": "One situation did seem to make things worse: {pretrial detention}. The finding is {preliminary}, but this kind of jail time was {consistently} linked to more crime later. Even a short stay can have {devastating} {implications}, because people may lose their job or home. It also {disproportionately} affects poor people and minorities. Richer {defendants} can pay {bail} and go home, but poor ones have to wait in jail."
+    },
+    {
+      "heading": "When prison is still needed",
+      "text": "Closing every prison is not realistic. Prisons {sequester} criminals from the public and {incapacitate} dangerous people: they cannot hurt others outside while they are locked up. However, for {borderline} cases, such as minor or first-time offenders, prison can make the situation worse."
+    },
+    {
+      "heading": "What works better",
+      "text": "Reform {advocates} want {rehabilitation} in place of simple punishment. This includes education, {vocational} training and drug treatment. {Cognitive-behavioural} programmes seem to work best: they consistently cut reoffending by 15 percent or more. In Norway, rehabilitation is a {key component} of prison life, and one study found that time in prison there lowers the risk of future crime by 29 percent. Good programmes also prepare prisoners for {re-entry} into society."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "alarming",
+      "partOfSpeech": "adjective",
+      "meaning": "worrying or frightening",
+      "example": "Crime is rising at an alarming rate."
+    },
+    {
+      "term": "lenient",
+      "partOfSpeech": "adjective",
+      "meaning": "not strict; giving only a light punishment",
+      "example": "Some people think judges are too lenient."
+    },
+    {
+      "term": "permissive",
+      "partOfSpeech": "adjective",
+      "meaning": "allowing people to do almost anything",
+      "example": "Permissive parents set very few rules."
+    },
+    {
+      "term": "policymakers",
+      "partOfSpeech": "noun",
+      "meaning": "people in government who decide the rules and plans",
+      "example": "Policymakers should listen to experts."
+    },
+    {
+      "term": "mentality",
+      "partOfSpeech": "noun",
+      "meaning": "a way of thinking",
+      "example": "A “punish first” mentality rarely helps."
+    },
+    {
+      "term": "penalties",
+      "partOfSpeech": "noun",
+      "meaning": "punishments for breaking a law or rule",
+      "example": "Penalties for dangerous driving should be higher."
+    },
+    {
+      "term": "mandatory",
+      "partOfSpeech": "adjective",
+      "meaning": "that you must do or have, by law",
+      "example": "School is mandatory until the age of 16 in many places."
+    },
+    {
+      "term": "incarceration",
+      "partOfSpeech": "noun",
+      "meaning": "keeping someone in prison",
+      "example": "Incarceration costs the state a lot of money."
+    },
+    {
+      "term": "per capita",
+      "partOfSpeech": "phrase",
+      "meaning": "for each person in the population",
+      "example": "The country spends little per capita on education."
+    },
+    {
+      "term": "deter",
+      "partOfSpeech": "verb",
+      "meaning": "to make someone decide not to do something because they fear the result",
+      "example": "Cameras deter thieves."
+    },
+    {
+      "term": "rational",
+      "partOfSpeech": "adjective",
+      "meaning": "based on clear thinking, not feelings",
+      "example": "Angry people do not make rational choices."
+    },
+    {
+      "term": "net gain",
+      "partOfSpeech": "noun",
+      "meaning": "the profit that is left after you take away the costs",
+      "example": "Overall, the plan brought a net gain to the city."
+    },
+    {
+      "term": "swift",
+      "partOfSpeech": "adjective",
+      "meaning": "quick",
+      "example": "Victims want swift justice."
+    },
+    {
+      "term": "proportional",
+      "partOfSpeech": "adjective",
+      "meaning": "the right size compared with something else",
+      "example": "The punishment should be proportional to the crime."
+    },
+    {
+      "term": "offence",
+      "partOfSpeech": "noun",
+      "meaning": "a crime; something illegal (American spelling: offense)",
+      "example": "Driving without a licence is an offence."
+    },
+    {
+      "term": "would-be",
+      "partOfSpeech": "adjective",
+      "meaning": "hoping or planning to become something",
+      "example": "Alarms frighten would-be thieves."
+    },
+    {
+      "term": "fell out of favour",
+      "partOfSpeech": "phrase",
+      "meaning": "stopped being popular (fall out of favour)",
+      "example": "Physical punishment in schools fell out of favour."
+    },
+    {
+      "term": "revived",
+      "partOfSpeech": "verb",
+      "meaning": "brought back into use (revive)",
+      "example": "The city revived an old festival."
+    },
+    {
+      "term": "spur",
+      "partOfSpeech": "verb",
+      "meaning": "to make something happen faster or more strongly",
+      "example": "Public fear can spur new laws."
+    },
+    {
+      "term": "probation",
+      "partOfSpeech": "noun",
+      "meaning": "a time when an offender stays out of prison but must follow rules and be checked",
+      "example": "He got two years of probation instead of prison."
+    },
+    {
+      "term": "recidivism",
+      "partOfSpeech": "noun",
+      "meaning": "committing crimes again after being punished",
+      "example": "Education in prison reduces recidivism."
+    },
+    {
+      "term": "punitive",
+      "partOfSpeech": "adjective",
+      "meaning": "meant to punish, not to help",
+      "example": "Punitive measures do not solve poverty."
+    },
+    {
+      "term": "corruption",
+      "partOfSpeech": "noun",
+      "meaning": "bad or dishonest behaviour; becoming morally bad",
+      "example": "Here it means that prison makes people worse."
+    },
+    {
+      "term": "pretrial detention",
+      "partOfSpeech": "noun",
+      "meaning": "keeping a person in jail before the court decides if they are guilty",
+      "example": "Pretrial detention can last for months."
+    },
+    {
+      "term": "preliminary",
+      "partOfSpeech": "adjective",
+      "meaning": "early; not final yet",
+      "example": "These are only preliminary results."
+    },
+    {
+      "term": "consistently",
+      "partOfSpeech": "adverb",
+      "meaning": "in the same way every time",
+      "example": "Studies consistently show that training helps."
+    },
+    {
+      "term": "devastating",
+      "partOfSpeech": "adjective",
+      "meaning": "causing very great damage",
+      "example": "Losing a home is devastating for a family."
+    },
+    {
+      "term": "implications",
+      "partOfSpeech": "noun",
+      "meaning": "the possible results or effects of something",
+      "example": "The new law has serious implications for young people."
+    },
+    {
+      "term": "disproportionately",
+      "partOfSpeech": "adverb",
+      "meaning": "too much compared with others; unequally",
+      "example": "Fines disproportionately affect the poor."
+    },
+    {
+      "term": "defendants",
+      "partOfSpeech": "noun",
+      "meaning": "people in court who are accused of a crime",
+      "example": "Some defendants cannot pay for a lawyer."
+    },
+    {
+      "term": "bail",
+      "partOfSpeech": "noun",
+      "meaning": "money paid to the court so that an accused person can wait at home until the trial",
+      "example": "She was released on bail."
+    },
+    {
+      "term": "sequester",
+      "partOfSpeech": "verb",
+      "meaning": "to keep someone away from other people (formal)",
+      "example": "Prisons sequester dangerous people."
+    },
+    {
+      "term": "incapacitate",
+      "partOfSpeech": "verb",
+      "meaning": "to make someone unable to do something; here, unable to commit crimes in public",
+      "example": "Prison incapacitates violent offenders for a time."
+    },
+    {
+      "term": "borderline",
+      "partOfSpeech": "adjective",
+      "meaning": "not clearly one thing or the other",
+      "example": "In borderline cases, a fine may be enough."
+    },
+    {
+      "term": "advocates",
+      "partOfSpeech": "noun",
+      "meaning": "people who publicly support an idea",
+      "example": "Advocates of free education say it helps everyone."
+    },
+    {
+      "term": "rehabilitation",
+      "partOfSpeech": "noun",
+      "meaning": "helping someone return to a normal, healthy or honest life",
+      "example": "Rehabilitation prepares prisoners for life outside."
+    },
+    {
+      "term": "vocational",
+      "partOfSpeech": "adjective",
+      "meaning": "teaching the skills for a particular job",
+      "example": "Vocational courses teach cooking or building."
+    },
+    {
+      "term": "cognitive-behavioural",
+      "partOfSpeech": "adjective",
+      "meaning": "helping people change how they think, so that they act differently (American spelling: behavioral)",
+      "example": "Cognitive-behavioural therapy can help people control anger."
+    },
+    {
+      "term": "key component",
+      "partOfSpeech": "noun",
+      "meaning": "a very important part of something",
+      "example": "Trust is a key component of good policing."
+    },
+    {
+      "term": "re-entry",
+      "partOfSpeech": "noun",
+      "meaning": "going back into a place or group",
+      "example": "Work experience makes re-entry into society easier."
+    }
+  ],
+  "ideas": [
+    {
+      "title": "Prison does not usually stop people from reoffending",
+      "explanation": "A 2021 analysis of 116 studies found no case where time in prison lowered the risk of future crime.",
+      "inEssay": "Although prison punishes offenders, there is little evidence that it discourages them from committing further crimes."
+    },
+    {
+      "title": "Prison can make minor offenders worse",
+      "explanation": "They may learn from other criminals, and they can lose their job and home.",
+      "inEssay": "Sending first-time offenders to prison may do more harm than good, as they mix with experienced criminals."
+    },
+    {
+      "title": "Prison still protects the public",
+      "explanation": "Dangerous people cannot hurt others in society while they are locked up.",
+      "inEssay": "Prison remains necessary for violent criminals who pose a serious risk to public safety."
+    },
+    {
+      "title": "The system is not equally fair to everyone",
+      "explanation": "Poor people often stay in jail before trial because they cannot pay bail.",
+      "inEssay": "Strict policies tend to have a greater impact on the poor, who cannot afford to pay bail."
+    },
+    {
+      "title": "Rehabilitation works better than punishment alone",
+      "explanation": "Education and job training can cut reoffending by 10 percent or more, and some therapy programmes by about 15 to 30 percent.",
+      "inEssay": "Governments should invest in education and vocational training, since these help former prisoners to find work."
+    },
+    {
+      "title": "Other countries show that prison can work",
+      "explanation": "Norway builds study, work and treatment into prison life, and has less reoffending as a result.",
+      "inEssay": "Norway, for example, has reduced reoffending by offering prisoners education and meaningful work."
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Stop people from committing crime",
+      "phrases": [
+        {
+          "phrase": "deter crime",
+          "example": "Longer sentences do not always deter crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "discourage people from offending",
+          "example": "Street lighting can discourage people from offending.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "act as a deterrent",
+          "example": "Heavy fines act as a deterrent to drivers."
+        },
+        {
+          "phrase": "prevent crime",
+          "example": "Youth clubs help to prevent crime."
+        },
+        {
+          "phrase": "stop crime before it happens",
+          "example": "Good schools can stop crime before it happens."
+        }
+      ]
+    },
+    {
+      "meaning": "Make crime go down",
+      "phrases": [
+        {
+          "phrase": "reduce crime",
+          "example": "Creating jobs is one way to reduce crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "lower the crime rate",
+          "example": "More police officers may lower the crime rate."
+        },
+        {
+          "phrase": "curb crime",
+          "example": "The government took steps to curb crime."
+        },
+        {
+          "phrase": "tackle crime",
+          "example": "Cities need new ways to tackle crime."
+        },
+        {
+          "phrase": "bring crime under control",
+          "example": "It took ten years to bring crime under control."
+        }
+      ]
+    },
+    {
+      "meaning": "Make crime go up",
+      "phrases": [
+        {
+          "phrase": "lead to more crime",
+          "example": "High unemployment often leads to more crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "worsen crime",
+          "example": "Prison can worsen crime instead of solving it.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "fuel crime",
+          "example": "Poverty and drug use fuel crime."
+        },
+        {
+          "phrase": "push people into crime",
+          "example": "Debt can push people into crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "contribute to a rise in crime",
+          "example": "Inequality contributes to a rise in crime."
+        }
+      ]
+    },
+    {
+      "meaning": "Crime is growing",
+      "phrases": [
+        {
+          "phrase": "crime is rising at an alarming rate",
+          "example": "In some cities, crime is rising at an alarming rate.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "experience a crime wave",
+          "example": "The country experienced a crime wave in the 1960s.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "crime is on the rise",
+          "example": "Many people feel that crime is on the rise."
+        },
+        {
+          "phrase": "a sharp increase in crime",
+          "example": "There has been a sharp increase in online crime."
+        },
+        {
+          "phrase": "crime rates soar",
+          "example": "Crime rates soared during the crisis."
+        }
+      ]
+    },
+    {
+      "meaning": "Do something illegal",
+      "phrases": [
+        {
+          "phrase": "commit a crime",
+          "example": "Most people never commit a crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "break the law",
+          "example": "Anyone who breaks the law should be punished."
+        },
+        {
+          "phrase": "carry out an offence",
+          "example": "The offence was carried out by two teenagers."
+        },
+        {
+          "phrase": "engage in criminal activity",
+          "example": "Some teenagers engage in criminal activity out of boredom."
+        },
+        {
+          "phrase": "turn to crime",
+          "example": "Without a job, some young people turn to crime."
+        }
+      ]
+    },
+    {
+      "meaning": "Commit crime again",
+      "phrases": [
+        {
+          "phrase": "reoffend",
+          "example": "Prisoners with a job are less likely to reoffend.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "commit future crimes",
+          "example": "Training lowers the risk that they will commit future crimes.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "offend again",
+          "example": "Many offend again within a few years.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "return to a life of crime",
+          "example": "Without support, they may return to a life of crime."
+        },
+        {
+          "phrase": "fall back into criminal behaviour",
+          "example": "It is easy to fall back into criminal behaviour."
+        }
+      ]
+    },
+    {
+      "meaning": "Send someone to prison",
+      "phrases": [
+        {
+          "phrase": "put someone behind bars",
+          "example": "Judges should put violent criminals behind bars.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "incarcerate offenders",
+          "example": "The US incarcerates more offenders than other countries.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "sentence someone to prison",
+          "example": "He was sentenced to five years in prison.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "give someone a jail sentence",
+          "example": "Small crimes should not earn a jail sentence.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "impose a custodial sentence",
+          "example": "The court imposed a custodial sentence.",
+          "note": "very formal"
+        }
+      ]
+    },
+    {
+      "meaning": "Be in prison",
+      "phrases": [
+        {
+          "phrase": "serve time",
+          "example": "People who have served time struggle to find work.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "spend time behind bars",
+          "example": "Spending time behind bars can damage family life.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "serve a prison sentence",
+          "example": "She is serving a three-year prison sentence."
+        },
+        {
+          "phrase": "be held in jail",
+          "example": "Some people are held in jail before their trial.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "be locked up",
+          "example": "Dangerous criminals should be locked up.",
+          "note": "informal"
+        }
+      ]
+    },
+    {
+      "meaning": "Punish more strictly",
+      "phrases": [
+        {
+          "phrase": "introduce harsher penalties",
+          "example": "Some voters want the state to introduce harsher penalties.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "be tough on crime",
+          "example": "Politicians promise to be tough on crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "set mandatory minimum sentences",
+          "example": "The law sets mandatory minimum sentences for drug crimes.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "hand down longer sentences",
+          "example": "Judges were told to hand down longer sentences."
+        },
+        {
+          "phrase": "take a hard line on crime",
+          "example": "The new mayor takes a hard line on crime."
+        }
+      ]
+    },
+    {
+      "meaning": "Punish without prison",
+      "phrases": [
+        {
+          "phrase": "give an alternative sentence",
+          "example": "For minor crimes, courts can give an alternative sentence.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "put someone on probation",
+          "example": "First-time offenders are often put on probation.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "use electronic monitoring",
+          "example": "Electronic monitoring lets offenders stay at home.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "do community service",
+          "example": "Young offenders could do community service."
+        },
+        {
+          "phrase": "pay a fine",
+          "example": "For small offences, it is enough to pay a fine."
+        }
+      ]
+    },
+    {
+      "meaning": "Help offenders change",
+      "phrases": [
+        {
+          "phrase": "offer rehabilitation programmes",
+          "example": "Every prison should offer rehabilitation programmes.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "prepare prisoners for re-entry into society",
+          "example": "Job training prepares prisoners for re-entry into society.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "reintegrate offenders into society",
+          "example": "Charities help to reintegrate offenders into society."
+        },
+        {
+          "phrase": "provide vocational training",
+          "example": "Prisons should provide vocational training.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "give offenders a second chance",
+          "example": "Employers can give offenders a second chance."
+        }
+      ]
+    },
+    {
+      "meaning": "Keep people safe",
+      "phrases": [
+        {
+          "phrase": "improve public safety",
+          "example": "Better street lighting improves public safety.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "protect the public",
+          "example": "The main job of the police is to protect the public."
+        },
+        {
+          "phrase": "keep criminals off the streets",
+          "example": "Prison keeps dangerous criminals off the streets."
+        },
+        {
+          "phrase": "stop criminals from hurting others",
+          "example": "Prison stops violent criminals from hurting others.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "safeguard the community",
+          "example": "Laws exist to safeguard the community.",
+          "note": "formal"
+        }
+      ]
+    },
+    {
+      "meaning": "Live without crime",
+      "phrases": [
+        {
+          "phrase": "live a law-abiding life",
+          "example": "A steady job helps people to live a law-abiding life.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "obey the law",
+          "example": "Most citizens obey the law."
+        },
+        {
+          "phrase": "stay out of trouble",
+          "example": "Sport helps teenagers to stay out of trouble."
+        },
+        {
+          "phrase": "turn their lives around",
+          "example": "With support, prisoners can turn their lives around."
+        },
+        {
+          "phrase": "become productive members of society",
+          "example": "Education helps them become productive members of society."
+        }
+      ]
+    },
+    {
+      "meaning": "Say what research shows",
+      "phrases": [
+        {
+          "phrase": "a large body of research shows that",
+          "example": "A large body of research shows that prison alone does not work.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "evidence suggests that",
+          "example": "Evidence suggests that education reduces reoffending.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "studies have found that",
+          "example": "Studies have found that therapy is effective.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "be linked to",
+          "example": "Poverty is often linked to crime.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "there is little evidence that",
+          "example": "There is little evidence that longer sentences help."
+        }
+      ]
+    }
+  ]
+}

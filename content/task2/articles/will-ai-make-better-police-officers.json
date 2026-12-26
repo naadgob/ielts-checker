@@ -1,0 +1,489 @@
+{
+  "id": "will-ai-make-better-police-officers",
+  "title": "Will AI make better police officers?",
+  "source": {
+    "name": "The Conversation",
+    "url": "https://theconversation.com/will-ai-tools-make-better-police-officers-277258"
+  },
+  "sections": [
+    {
+      "heading": "From instinct to data",
+      "text": "Police officers often have to decide quickly, under severe {time constraints} and without all the facts. Many trust their {instinct}. This is not just {guesswork}, because it comes from training and years of real experience. Now, however, many police forces also use AI. Some {algorithms} {forecast} crime {hotspots}, and other systems judge how likely an offender is to commit another crime."
+    },
+    {
+      "heading": "Why the police want AI",
+      "text": "Police forces around the world are {integrating} AI into daily work. It can study far more data than one officer could. In England, one tool helps control rooms to {allocate} resources, and another estimates the risk of a person reoffending or {perpetrating} a crime. The government also hopes that AI will save money and make the police more efficient."
+    },
+    {
+      "heading": "When AI gets it wrong",
+      "text": "AI has sometimes {flagged} the wrong people or places. In one case, West Midlands Police used an AI assistant when they decided to stop some football fans from travelling to a match. The AI gave false information about {alleged} trouble at earlier games, and even described a match that never took place. The police trusted it without proper {scrutiny}. Politicians were shocked that {unverified} information was used. The case showed a lack of {due diligence} and an {overreliance} on AI."
+    },
+    {
+      "heading": "The danger of unfair treatment",
+      "text": "Other tools have had {flaws} too. One database unfairly marked young black men as high-risk. For this reason, the authors call AI a {double-edged sword}: it can improve decisions, but it can also {reinforce} {bias} and {amplify} mistakes. The people who suffer most are often from poor and {marginalised} communities."
+    },
+    {
+      "heading": "Trust it, but check it",
+      "text": "The authors say that officers should trust and mistrust AI at the same time and stay {vigilant}. National police leaders agree that AI should support human judgment, not replace it. But even this rule can {backfire} if officers treat what AI says as {objective} truth. Training about bias would help them to question the results."
+    },
+    {
+      "heading": "Who watches the system?",
+      "text": "AI is now also used to look for possible {misconduct} by officers themselves, for example by studying sickness records and overtime. Supporters say this will rebuild public trust. Critics fear that it may confuse stress at work with bad behaviour, {eroding} {accountability} in place of improving it. In the end, the authors say, success depends on good {governance}. A careful human who checks the AI is an essential {safeguard}."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "time constraints",
+      "partOfSpeech": "noun",
+      "meaning": "limits on how much time you have",
+      "example": "Doctors work under time constraints."
+    },
+    {
+      "term": "instinct",
+      "partOfSpeech": "noun",
+      "meaning": "a feeling that tells you what to do without thinking",
+      "example": "Her instinct told her to leave."
+    },
+    {
+      "term": "guesswork",
+      "partOfSpeech": "noun",
+      "meaning": "trying to find an answer without enough facts",
+      "example": "Good planning is better than guesswork."
+    },
+    {
+      "term": "algorithms",
+      "partOfSpeech": "noun",
+      "meaning": "sets of rules a computer follows to solve a problem",
+      "example": "Algorithms choose the adverts we see."
+    },
+    {
+      "term": "forecast",
+      "partOfSpeech": "verb",
+      "meaning": "to say what will probably happen",
+      "example": "Experts forecast a rise in prices."
+    },
+    {
+      "term": "hotspots",
+      "partOfSpeech": "noun",
+      "meaning": "places where something, such as crime, happens a lot",
+      "example": "More officers were sent to crime hotspots."
+    },
+    {
+      "term": "integrating",
+      "partOfSpeech": "verb",
+      "meaning": "making something part of a larger thing (integrate)",
+      "example": "Schools are integrating tablets into lessons."
+    },
+    {
+      "term": "allocate",
+      "partOfSpeech": "verb",
+      "meaning": "to decide how to share out money, time or people",
+      "example": "The city should allocate more money to schools."
+    },
+    {
+      "term": "perpetrating",
+      "partOfSpeech": "verb",
+      "meaning": "doing something illegal or harmful (perpetrate, formal)",
+      "example": "He was accused of perpetrating a fraud."
+    },
+    {
+      "term": "flagged",
+      "partOfSpeech": "verb",
+      "meaning": "marked as important or as a possible problem (flag)",
+      "example": "The bank flagged a strange payment."
+    },
+    {
+      "term": "alleged",
+      "partOfSpeech": "adjective",
+      "meaning": "said to be true but not proved",
+      "example": "The alleged thief denied everything."
+    },
+    {
+      "term": "scrutiny",
+      "partOfSpeech": "noun",
+      "meaning": "very careful checking",
+      "example": "New laws need public scrutiny."
+    },
+    {
+      "term": "unverified",
+      "partOfSpeech": "adjective",
+      "meaning": "not checked to see if it is true",
+      "example": "Do not share unverified news."
+    },
+    {
+      "term": "due diligence",
+      "partOfSpeech": "noun",
+      "meaning": "the careful checks you should make before you act",
+      "example": "Buyers must do due diligence before they pay."
+    },
+    {
+      "term": "overreliance",
+      "partOfSpeech": "noun",
+      "meaning": "depending on something too much",
+      "example": "Overreliance on phones weakens our memory."
+    },
+    {
+      "term": "flaws",
+      "partOfSpeech": "noun",
+      "meaning": "faults or weak points",
+      "example": "The plan has serious flaws."
+    },
+    {
+      "term": "double-edged sword",
+      "partOfSpeech": "phrase",
+      "meaning": "something that has both good and bad effects",
+      "example": "Fame is a double-edged sword."
+    },
+    {
+      "term": "reinforce",
+      "partOfSpeech": "verb",
+      "meaning": "to make something stronger",
+      "example": "Adverts can reinforce old ideas about women."
+    },
+    {
+      "term": "bias",
+      "partOfSpeech": "noun",
+      "meaning": "an unfair opinion for or against someone",
+      "example": "Judges must show no bias."
+    },
+    {
+      "term": "amplify",
+      "partOfSpeech": "verb",
+      "meaning": "to make something bigger or stronger",
+      "example": "Social media can amplify false stories."
+    },
+    {
+      "term": "marginalised",
+      "partOfSpeech": "adjective",
+      "meaning": "treated as unimportant and left out of society",
+      "example": "The charity helps marginalised groups."
+    },
+    {
+      "term": "vigilant",
+      "partOfSpeech": "adjective",
+      "meaning": "always watching carefully for problems",
+      "example": "Parents should be vigilant online."
+    },
+    {
+      "term": "backfire",
+      "partOfSpeech": "verb",
+      "meaning": "to have the opposite result from the one you wanted",
+      "example": "Strict rules can backfire."
+    },
+    {
+      "term": "objective",
+      "partOfSpeech": "adjective",
+      "meaning": "based on facts, not on feelings or opinions",
+      "example": "We need an objective report."
+    },
+    {
+      "term": "misconduct",
+      "partOfSpeech": "noun",
+      "meaning": "bad or unacceptable behaviour at work",
+      "example": "The officer lost his job for misconduct."
+    },
+    {
+      "term": "eroding",
+      "partOfSpeech": "verb",
+      "meaning": "slowly making something weaker (erode)",
+      "example": "Scandals are eroding trust in politics."
+    },
+    {
+      "term": "accountability",
+      "partOfSpeech": "noun",
+      "meaning": "having to explain your actions and take the blame for mistakes",
+      "example": "The public wants more police accountability."
+    },
+    {
+      "term": "governance",
+      "partOfSpeech": "noun",
+      "meaning": "the way something is controlled and managed",
+      "example": "Good governance prevents corruption."
+    },
+    {
+      "term": "safeguard",
+      "partOfSpeech": "noun",
+      "meaning": "a rule or action that protects people from harm",
+      "example": "Passwords are a basic safeguard."
+    }
+  ],
+  "ideas": [
+    {
+      "title": "AI helps the police to use information better",
+      "explanation": "It can study large amounts of data and show where crime is likely to happen.",
+      "inEssay": "AI can analyse large volumes of data in seconds, which helps the police to use their resources more effectively."
+    },
+    {
+      "title": "AI can give false information",
+      "explanation": "One police force used AI-generated claims about a football match that never happened.",
+      "inEssay": "If AI-generated information is trusted without proper scrutiny, innocent people may be treated unfairly."
+    },
+    {
+      "title": "AI can make unfair treatment worse",
+      "explanation": "If the data is biased, the results are too, and poor communities suffer most.",
+      "inEssay": "AI tools may reinforce existing bias, which has a disproportionate effect on the poorest communities."
+    },
+    {
+      "title": "AI should support people, not replace them",
+      "explanation": "It works best when officers combine their own experience with the data.",
+      "inEssay": "Technology should support human judgment rather than replace it, especially when a person's freedom is at risk."
+    },
+    {
+      "title": "Clear rules and human checks are needed",
+      "explanation": "Officers need training to question AI, and a person should always check the result.",
+      "inEssay": "Governments should set clear guidelines so that a human being is always responsible for the final decision."
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Use AI at work",
+      "phrases": [
+        {
+          "phrase": "integrate AI into everyday work",
+          "example": "Many hospitals now integrate AI into everyday work.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "invest in AI tools",
+          "example": "Police forces are investing in AI tools.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "adopt new technology",
+          "example": "Small companies are slow to adopt new technology."
+        },
+        {
+          "phrase": "make use of AI",
+          "example": "Teachers can make use of AI to plan lessons."
+        },
+        {
+          "phrase": "introduce automated systems",
+          "example": "Some courts have introduced automated systems."
+        }
+      ]
+    },
+    {
+      "meaning": "Help people to decide",
+      "phrases": [
+        {
+          "phrase": "support decision-making",
+          "example": "Good data supports decision-making.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "improve decisions",
+          "example": "AI can improve decisions if it is used carefully.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "base decisions on strong evidence",
+          "example": "Judges should base decisions on strong evidence.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "make well-informed decisions",
+          "example": "Voters need facts to make well-informed decisions."
+        },
+        {
+          "phrase": "provide data-driven insights",
+          "example": "AI provides data-driven insights into crime.",
+          "fromArticle": true
+        }
+      ]
+    },
+    {
+      "meaning": "Depend on it too much",
+      "phrases": [
+        {
+          "phrase": "rely solely on AI",
+          "example": "Officers should not rely solely on AI.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "overreliance on technology",
+          "example": "Overreliance on technology can be dangerous.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "trust something without proper scrutiny",
+          "example": "The report was trusted without proper scrutiny.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "be too dependent on machines",
+          "example": "We are becoming too dependent on machines."
+        },
+        {
+          "phrase": "follow AI blindly",
+          "example": "Doctors must never follow AI blindly.",
+          "note": "informal"
+        }
+      ]
+    },
+    {
+      "meaning": "Treat people unfairly",
+      "phrases": [
+        {
+          "phrase": "reinforce existing biases",
+          "example": "Poor data can reinforce existing biases.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "unfairly label people",
+          "example": "The system unfairly labelled people as criminals.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "disproportionately affect poor communities",
+          "example": "These mistakes disproportionately affect poor communities.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "discriminate against minorities",
+          "example": "No system should discriminate against minorities."
+        },
+        {
+          "phrase": "lead to unequal treatment",
+          "example": "Biased data leads to unequal treatment."
+        }
+      ]
+    },
+    {
+      "meaning": "Check carefully",
+      "phrases": [
+        {
+          "phrase": "question AI outputs",
+          "example": "Officers should be trained to question AI outputs.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "require careful scrutiny",
+          "example": "AI advice requires careful scrutiny.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "maintain a vigilant mindset",
+          "example": "Officers must maintain a vigilant mindset.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "verify the information",
+          "example": "Journalists must verify the information first."
+        },
+        {
+          "phrase": "double-check the facts",
+          "example": "Always double-check the facts before you act."
+        }
+      ]
+    },
+    {
+      "meaning": "Have good and bad sides",
+      "phrases": [
+        {
+          "phrase": "be a double-edged sword",
+          "example": "Social media is a double-edged sword.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "have both benefits and drawbacks",
+          "example": "Online learning has both benefits and drawbacks."
+        },
+        {
+          "phrase": "bring opportunities as well as risks",
+          "example": "AI brings opportunities as well as risks."
+        },
+        {
+          "phrase": "come at a cost",
+          "example": "This progress comes at a cost."
+        },
+        {
+          "phrase": "be a mixed blessing",
+          "example": "Tourism can be a mixed blessing for a small town."
+        }
+      ]
+    },
+    {
+      "meaning": "Keep people in control",
+      "phrases": [
+        {
+          "phrase": "support rather than replace human judgment",
+          "example": "AI should support rather than replace human judgment.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "keep a human in the loop",
+          "example": "Hospitals should keep a human in the loop.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "set clear guidelines",
+          "example": "The government should set clear guidelines.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "regulate the use of AI",
+          "example": "New laws are needed to regulate the use of AI."
+        },
+        {
+          "phrase": "hold someone accountable for mistakes",
+          "example": "Someone must be held accountable for mistakes."
+        }
+      ]
+    },
+    {
+      "meaning": "Win or lose public trust",
+      "phrases": [
+        {
+          "phrase": "rebuild public trust",
+          "example": "Honest reports can rebuild public trust.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "raise standards",
+          "example": "Better training raises standards in the police.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "erode accountability",
+          "example": "Secret systems erode accountability.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "undermine public confidence",
+          "example": "Scandals undermine public confidence in the police."
+        },
+        {
+          "phrase": "damage the reputation of the police",
+          "example": "Such mistakes damage the reputation of the police."
+        }
+      ]
+    },
+    {
+      "meaning": "Predict crime",
+      "phrases": [
+        {
+          "phrase": "forecast crime hotspots",
+          "example": "The system forecasts crime hotspots in the city.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "monitor the likelihood of reoffending",
+          "example": "The tool monitors the likelihood of reoffending.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "flag high-risk offenders",
+          "example": "The software flags high-risk offenders."
+        },
+        {
+          "phrase": "identify patterns of crime",
+          "example": "Computers can identify patterns of crime."
+        },
+        {
+          "phrase": "anticipate criminal behaviour",
+          "example": "It is difficult to anticipate criminal behaviour."
+        }
+      ]
+    }
+  ]
+}

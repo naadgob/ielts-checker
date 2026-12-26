@@ -1,0 +1,265 @@
+{
+  "id": "economy",
+  "category": "Money and work",
+  "name": "Economy",
+  "title": "Does a richer country mean happier people?",
+  "source": "Written for this site.",
+  "text": "Governments often talk about economic growth as their main goal. When the economy grows, companies hire more workers and people have a higher standard of living. The state collects more taxes, so it can improve public services such as schools and hospitals. In poor countries, growth can lift millions of people out of poverty.\n\nHowever, money does not solve everything. In some rich countries, the cost of living rises faster than wages, and young people cannot afford a home. The benefits of growth may go mainly to the wealthy, which widens the income gap. Factories that produce more goods may also cause serious pollution.\n\nMany people now live in a consumer society, where success is measured by what we own. Some experts think that governments should also look at health, free time and education when they measure progress. A strong economy is important, but it is only one part of a good life.",
+  "collocations": [
+    {
+      "phrase": "economic growth",
+      "meaning": "when a country produces and earns more"
+    },
+    {
+      "phrase": "a higher standard of living",
+      "meaning": "a more comfortable life"
+    },
+    {
+      "phrase": "public services",
+      "meaning": "things the state provides, such as schools and buses"
+    },
+    {
+      "phrase": "lift millions of people out of poverty",
+      "meaning": "help them to stop being poor"
+    },
+    {
+      "phrase": "the cost of living",
+      "meaning": "how much money you need for food, home and so on"
+    },
+    {
+      "phrase": "wages",
+      "meaning": "money you get for work"
+    },
+    {
+      "phrase": "afford",
+      "meaning": "have enough money for"
+    },
+    {
+      "phrase": "widens the income gap",
+      "meaning": "makes the difference between rich and poor bigger"
+    },
+    {
+      "phrase": "cause serious pollution",
+      "meaning": "make air, water or land very dirty"
+    },
+    {
+      "phrase": "consumer society",
+      "meaning": "a society where buying things is very important"
+    },
+    {
+      "phrase": "measure progress",
+      "meaning": "find out how much better things are"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "The economy gets better",
+      "phrases": [
+        {
+          "phrase": "boost the economy",
+          "example": "Tourism boosts the economy."
+        },
+        {
+          "phrase": "stimulate economic growth",
+          "example": "Lower taxes can stimulate economic growth."
+        },
+        {
+          "phrase": "strengthen the economy",
+          "example": "New industries strengthen the economy."
+        },
+        {
+          "phrase": "attract foreign investment",
+          "example": "The country wants to attract foreign investment."
+        },
+        {
+          "phrase": "bring economic benefits",
+          "example": "The new railway will bring economic benefits."
+        }
+      ]
+    },
+    {
+      "meaning": "The economy gets worse",
+      "phrases": [
+        {
+          "phrase": "face an economic crisis",
+          "example": "Many countries faced an economic crisis."
+        },
+        {
+          "phrase": "go into recession",
+          "example": "The economy went into recession."
+        },
+        {
+          "phrase": "harm the economy",
+          "example": "High prices harm the economy."
+        },
+        {
+          "phrase": "slow down economic growth",
+          "example": "Corruption slows down economic growth."
+        },
+        {
+          "phrase": "lead to job losses",
+          "example": "The closure led to job losses."
+        }
+      ]
+    },
+    {
+      "meaning": "Have a better life",
+      "phrases": [
+        {
+          "phrase": "a higher standard of living",
+          "example": "Educated workers enjoy a higher standard of living."
+        },
+        {
+          "phrase": "improve people's quality of life",
+          "example": "Clean parks improve people's quality of life."
+        },
+        {
+          "phrase": "escape poverty",
+          "example": "Education helps families to escape poverty."
+        },
+        {
+          "phrase": "be financially secure",
+          "example": "Everyone wants to be financially secure."
+        },
+        {
+          "phrase": "live in comfort",
+          "example": "Few pensioners live in comfort."
+        }
+      ]
+    },
+    {
+      "meaning": "Not have enough money",
+      "phrases": [
+        {
+          "phrase": "struggle to make ends meet",
+          "example": "Large families struggle to make ends meet."
+        },
+        {
+          "phrase": "be unable to afford basic goods",
+          "example": "Some workers are unable to afford basic goods."
+        },
+        {
+          "phrase": "get into debt",
+          "example": "Young people often get into debt."
+        },
+        {
+          "phrase": "live on a low income",
+          "example": "Many artists live on a low income."
+        },
+        {
+          "phrase": "face financial difficulties",
+          "example": "Small shops face financial difficulties."
+        }
+      ]
+    },
+    {
+      "meaning": "Give people work",
+      "phrases": [
+        {
+          "phrase": "create jobs",
+          "example": "Small businesses create jobs."
+        },
+        {
+          "phrase": "provide employment opportunities",
+          "example": "Factories provide employment opportunities."
+        },
+        {
+          "phrase": "reduce unemployment",
+          "example": "Training programmes reduce unemployment."
+        },
+        {
+          "phrase": "hire more staff",
+          "example": "Hotels hire more staff in summer."
+        },
+        {
+          "phrase": "offer stable work",
+          "example": "The state offers stable work."
+        }
+      ]
+    },
+    {
+      "meaning": "Spend or save",
+      "phrases": [
+        {
+          "phrase": "spend money on",
+          "example": "Families spend a lot of money on food."
+        },
+        {
+          "phrase": "set money aside",
+          "example": "It is wise to set money aside every month."
+        },
+        {
+          "phrase": "manage your finances",
+          "example": "Schools should teach pupils to manage their finances."
+        },
+        {
+          "phrase": "make a profit",
+          "example": "Every company needs to make a profit."
+        },
+        {
+          "phrase": "cut costs",
+          "example": "The firm cut costs by using less paper."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of economic growth",
+      "points": [
+        "Creates new jobs and reduces unemployment",
+        "Gives the state more money for schools and hospitals",
+        "Helps people to escape poverty",
+        "Lets companies develop new technology"
+      ]
+    },
+    "second": {
+      "label": "Negative side of economic growth",
+      "points": [
+        "Damages the environment",
+        "May help only rich people",
+        "Encourages people to buy more than they need",
+        "Leads to stress and long working hours"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "economy-1",
+      "type": "discussion",
+      "prompt": "Many governments think that economic growth is their most important goal. Others believe that other types of progress are equally important. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Economic growth",
+        "keyIssue": "Whether growth should be the main goal",
+        "position": "Growth is necessary, but health, education and the environment are just as important."
+      }
+    },
+    {
+      "id": "economy-2",
+      "type": "problem-solution",
+      "prompt": "In some countries, many young people cannot find a job after finishing their studies. What are the causes of this, and what solutions can you suggest?",
+      "example": {
+        "subject": "Youth unemployment",
+        "keyIssue": "Why educated young people have no work, and what can help",
+        "position": "The main cause is a lack of practical skills, so universities should work more closely with companies."
+      }
+    },
+    {
+      "id": "economy-3",
+      "type": "development",
+      "prompt": "People today buy more things than they did in the past. Is this a positive or negative development?",
+      "example": {
+        "subject": "Consumer society",
+        "keyIssue": "The effect of buying more goods",
+        "position": "It is mostly negative, because it creates waste and debt, although it supports jobs."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One clear benefit of economic growth is that it creates jobs.",
+    "explanation": "When companies sell more goods, they need more workers, so fewer people are unemployed.",
+    "example": "For instance, a new factory in a small town may employ hundreds of local people and bring customers to nearby shops.",
+    "link": "As a result, families enjoy a higher standard of living."
+  },
+  "articleIds": []
+}

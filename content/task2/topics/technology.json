@@ -1,0 +1,259 @@
+{
+  "id": "technology",
+  "category": "Technology and nature",
+  "name": "Technology",
+  "title": "Does technology make life better?",
+  "source": "Written for this site.",
+  "text": "Technology has changed almost every part of our lives. We can pay bills, see a doctor and speak to relatives abroad without leaving home. In hospitals and factories, modern machines carry out dangerous or repetitive tasks, which saves time and reduces mistakes.\n\nAt the same time, many people have become heavily dependent on their devices. Some spend so long on their phones that they sleep badly and get little work done. Another worry is that automation will replace human workers. Drivers, cashiers and even office staff may lose their jobs to machines and artificial intelligence.\n\nThere is also the question of personal data. Many apps collect information about us, and criminals can steal it. Technology is only a tool, so its effect depends on how we use it. Schools should teach digital skills, and laws should protect users' privacy.",
+  "collocations": [
+    {
+      "phrase": "repetitive tasks",
+      "meaning": "jobs that are the same again and again"
+    },
+    {
+      "phrase": "heavily dependent on",
+      "meaning": "not able to live or work without"
+    },
+    {
+      "phrase": "devices",
+      "meaning": "machines such as phones and computers"
+    },
+    {
+      "phrase": "automation",
+      "meaning": "using machines in place of people"
+    },
+    {
+      "phrase": "replace human workers",
+      "meaning": "do the jobs of people"
+    },
+    {
+      "phrase": "artificial intelligence",
+      "meaning": "computers that can do things that need human thinking"
+    },
+    {
+      "phrase": "personal data",
+      "meaning": "private information about you"
+    },
+    {
+      "phrase": "digital skills",
+      "meaning": "the ability to use computers and the internet"
+    },
+    {
+      "phrase": "protect users' privacy",
+      "meaning": "keep private information safe"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Make life easier",
+      "phrases": [
+        {
+          "phrase": "save time and effort",
+          "example": "Washing machines save time and effort."
+        },
+        {
+          "phrase": "make life more convenient",
+          "example": "Online banking makes life more convenient."
+        },
+        {
+          "phrase": "improve efficiency",
+          "example": "New software improves efficiency."
+        },
+        {
+          "phrase": "simplify everyday tasks",
+          "example": "Apps simplify everyday tasks."
+        },
+        {
+          "phrase": "provide instant access to information",
+          "example": "The internet provides instant access to information."
+        }
+      ]
+    },
+    {
+      "meaning": "Depend on devices",
+      "phrases": [
+        {
+          "phrase": "be heavily dependent on",
+          "example": "We are heavily dependent on our phones."
+        },
+        {
+          "phrase": "be addicted to screens",
+          "example": "Some children are addicted to screens."
+        },
+        {
+          "phrase": "spend hours online",
+          "example": "Teenagers spend hours online."
+        },
+        {
+          "phrase": "be unable to live without",
+          "example": "Many people are unable to live without the internet."
+        },
+        {
+          "phrase": "be glued to your phone",
+          "example": "He is always glued to his phone."
+        }
+      ]
+    },
+    {
+      "meaning": "Machines do our jobs",
+      "phrases": [
+        {
+          "phrase": "replace human workers",
+          "example": "Robots may replace human workers."
+        },
+        {
+          "phrase": "automate repetitive tasks",
+          "example": "Factories automate repetitive tasks."
+        },
+        {
+          "phrase": "make jobs obsolete",
+          "example": "New technology can make some jobs obsolete."
+        },
+        {
+          "phrase": "reduce the need for staff",
+          "example": "Self-service tills reduce the need for staff."
+        },
+        {
+          "phrase": "take over dangerous work",
+          "example": "Robots take over dangerous work in mines."
+        }
+      ]
+    },
+    {
+      "meaning": "Risks to privacy",
+      "phrases": [
+        {
+          "phrase": "collect personal data",
+          "example": "Many apps collect personal data."
+        },
+        {
+          "phrase": "invade people's privacy",
+          "example": "Cameras can invade people's privacy."
+        },
+        {
+          "phrase": "steal sensitive information",
+          "example": "Criminals steal sensitive information."
+        },
+        {
+          "phrase": "be a victim of online fraud",
+          "example": "Older people can be victims of online fraud."
+        },
+        {
+          "phrase": "share information without permission",
+          "example": "No company should share information without permission."
+        }
+      ]
+    },
+    {
+      "meaning": "New ideas and progress",
+      "phrases": [
+        {
+          "phrase": "make technological progress",
+          "example": "The country has made technological progress."
+        },
+        {
+          "phrase": "develop innovative solutions",
+          "example": "Engineers develop innovative solutions."
+        },
+        {
+          "phrase": "keep pace with change",
+          "example": "Schools must keep pace with change."
+        },
+        {
+          "phrase": "transform the way we live",
+          "example": "The internet has transformed the way we live."
+        },
+        {
+          "phrase": "be at the forefront of innovation",
+          "example": "The city is at the forefront of innovation."
+        }
+      ]
+    },
+    {
+      "meaning": "Use it wisely",
+      "phrases": [
+        {
+          "phrase": "limit screen time",
+          "example": "Parents should limit screen time."
+        },
+        {
+          "phrase": "teach digital skills",
+          "example": "Schools should teach digital skills."
+        },
+        {
+          "phrase": "protect your data",
+          "example": "Strong passwords protect your data."
+        },
+        {
+          "phrase": "use technology responsibly",
+          "example": "Pupils must learn to use technology responsibly."
+        },
+        {
+          "phrase": "find a healthy balance",
+          "example": "It is important to find a healthy balance."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of technology",
+      "points": [
+        "Saves time at home and at work",
+        "Helps doctors to find and treat illnesses",
+        "Connects people who live far apart",
+        "Gives everyone access to information"
+      ]
+    },
+    "second": {
+      "label": "Negative side of technology",
+      "points": [
+        "People may lose their jobs to machines",
+        "Personal information can be stolen",
+        "Too much screen time harms health",
+        "Older people may feel left behind"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "technology-1",
+      "type": "discussion",
+      "prompt": "Some people think that modern technology has made our lives easier. Others believe it has made them more complicated. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Technology in daily life",
+        "keyIssue": "Whether it makes life easier or harder",
+        "position": "It makes life easier in general, as long as we control how much we use it."
+      }
+    },
+    {
+      "id": "technology-2",
+      "type": "development",
+      "prompt": "In the future, many jobs will be done by machines and artificial intelligence. Is this a positive or negative development?",
+      "example": {
+        "subject": "Machines and jobs",
+        "keyIssue": "The effect on people of machines doing their work",
+        "position": "It can be positive if workers are trained for new jobs."
+      }
+    },
+    {
+      "id": "technology-3",
+      "type": "opinion",
+      "prompt": "Some parents think that children should not use smartphones before the age of 12. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Children and smartphones",
+        "keyIssue": "Whether young children should have no smartphones",
+        "position": "I mostly agree, because young children need sleep, sport and real friends more."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One clear advantage of modern technology is that it saves people a great deal of time.",
+    "explanation": "Tasks that used to take hours, such as paying bills or sending documents, now take a few minutes.",
+    "example": "For example, a mother with small children can order food online and does not have to stand in a queue.",
+    "link": "As a result, people have more time for their families and hobbies."
+  },
+  "articleIds": [
+    "how-can-parents-choose-good-educational-apps"
+  ]
+}

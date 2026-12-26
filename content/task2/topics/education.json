@@ -1,0 +1,241 @@
+{
+  "id": "education",
+  "category": "Education and health",
+  "name": "Education",
+  "title": "Who should pay for a degree?",
+  "source": "Written for this site.",
+  "text": "In some countries, university is free. In others, students pay high tuition fees and start their working lives in debt. Those who support free education say that it gives everyone equal access to education. A talented student from a low-income family can become a doctor, and the whole country benefits from a skilled workforce.\n\nOthers point out that nothing is really free. If students do not pay, the government must, and this can place a heavy burden on taxpayers. When public money is limited, universities may have larger classes and older equipment. Some also believe that students value their studies more when they make a financial contribution.\n\nOnline classes may offer another answer. They reduce the cost of studying and allow people to learn at their own pace, even in small towns. On the other hand, they require self-discipline, and many learners miss face-to-face interaction with teachers and classmates.",
+  "collocations": [
+    {
+      "phrase": "high tuition fees",
+      "meaning": "a lot of money paid for teaching"
+    },
+    {
+      "phrase": "equal access to education",
+      "meaning": "the same chance for everyone to study"
+    },
+    {
+      "phrase": "a skilled workforce",
+      "meaning": "workers with good training"
+    },
+    {
+      "phrase": "place a heavy burden on taxpayers",
+      "meaning": "make people pay a lot of tax"
+    },
+    {
+      "phrase": "make a financial contribution",
+      "meaning": "pay part of the cost"
+    },
+    {
+      "phrase": "learn at their own pace",
+      "meaning": "study as fast or slowly as they need"
+    },
+    {
+      "phrase": "require self-discipline",
+      "meaning": "need control over your own habits"
+    },
+    {
+      "phrase": "face-to-face interaction",
+      "meaning": "meeting and talking in person"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Get knowledge",
+      "phrases": [
+        {
+          "phrase": "acquire knowledge",
+          "example": "Students acquire knowledge through reading."
+        },
+        {
+          "phrase": "gain practical skills",
+          "example": "Workshops help pupils to gain practical skills."
+        },
+        {
+          "phrase": "broaden your horizons",
+          "example": "Studying abroad broadens your horizons."
+        },
+        {
+          "phrase": "develop critical thinking",
+          "example": "Debates develop critical thinking."
+        },
+        {
+          "phrase": "learn at your own pace",
+          "example": "Online courses let you learn at your own pace."
+        }
+      ]
+    },
+    {
+      "meaning": "Finish your studies",
+      "phrases": [
+        {
+          "phrase": "obtain a degree",
+          "example": "She obtained a degree in law."
+        },
+        {
+          "phrase": "graduate from university",
+          "example": "He graduated from university last year."
+        },
+        {
+          "phrase": "complete a course",
+          "example": "Workers can complete a course in the evening."
+        },
+        {
+          "phrase": "gain a qualification",
+          "example": "Nurses must gain a qualification."
+        },
+        {
+          "phrase": "achieve academic success",
+          "example": "Good sleep helps pupils to achieve academic success."
+        }
+      ]
+    },
+    {
+      "meaning": "Do badly or leave",
+      "phrases": [
+        {
+          "phrase": "drop out of school",
+          "example": "Some teenagers drop out of school to work."
+        },
+        {
+          "phrase": "fall behind",
+          "example": "Pupils who miss lessons fall behind."
+        },
+        {
+          "phrase": "fail an exam",
+          "example": "Failing an exam is not the end of the world."
+        },
+        {
+          "phrase": "lack motivation",
+          "example": "Tired students lack motivation."
+        },
+        {
+          "phrase": "struggle with a subject",
+          "example": "Many children struggle with maths."
+        }
+      ]
+    },
+    {
+      "meaning": "Give everyone a chance",
+      "phrases": [
+        {
+          "phrase": "provide equal access to education",
+          "example": "The state should provide equal access to education."
+        },
+        {
+          "phrase": "offer scholarships",
+          "example": "Universities offer scholarships to talented students."
+        },
+        {
+          "phrase": "abolish tuition fees",
+          "example": "Some countries have abolished tuition fees."
+        },
+        {
+          "phrase": "remove financial barriers",
+          "example": "Loans remove financial barriers."
+        },
+        {
+          "phrase": "support students from low-income families",
+          "example": "Free meals support students from low-income families."
+        }
+      ]
+    },
+    {
+      "meaning": "Prepare for work",
+      "phrases": [
+        {
+          "phrase": "improve job prospects",
+          "example": "A second language improves job prospects."
+        },
+        {
+          "phrase": "prepare students for the workplace",
+          "example": "Schools should prepare students for the workplace."
+        },
+        {
+          "phrase": "create a skilled workforce",
+          "example": "Technical colleges create a skilled workforce."
+        },
+        {
+          "phrase": "get work experience",
+          "example": "Summer jobs help students to get work experience."
+        },
+        {
+          "phrase": "meet employers' needs",
+          "example": "Courses should meet employers' needs."
+        }
+      ]
+    },
+    {
+      "meaning": "Problems with cost",
+      "phrases": [
+        {
+          "phrase": "pay high tuition fees",
+          "example": "Foreign students pay high tuition fees."
+        },
+        {
+          "phrase": "graduate with debt",
+          "example": "Many young people graduate with debt."
+        },
+        {
+          "phrase": "place a heavy burden on taxpayers",
+          "example": "Free university places a heavy burden on taxpayers."
+        },
+        {
+          "phrase": "make a financial contribution",
+          "example": "Parents make a financial contribution."
+        },
+        {
+          "phrase": "cut the education budget",
+          "example": "It is a mistake to cut the education budget."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Reasons for free education",
+      "points": [
+        "Students from poor families get the same chance",
+        "The country has more trained specialists",
+        "Young people do not start work with large debts"
+      ]
+    },
+    "second": {
+      "label": "Reasons against free education",
+      "points": [
+        "Taxes may rise, even for people who never study",
+        "Quality may fall if there is not enough money",
+        "Some students may not take a free course seriously"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "education-1",
+      "type": "opinion",
+      "prompt": "Some people think that university education should be free for everyone. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Education fees",
+        "keyIssue": "Whether everyone should study free of charge, not whether university is useful",
+        "position": "I partly agree: it should be free for students who cannot afford it."
+      }
+    },
+    {
+      "id": "education-2",
+      "type": "advantages",
+      "prompt": "More and more students are taking classes online instead of in a classroom. Do the advantages of this outweigh the disadvantages?",
+      "example": {
+        "subject": "Online and offline classes",
+        "keyIssue": "Online classes compared with classroom lessons",
+        "position": "The advantages are greater for adults, but children still need a classroom."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "The main benefit of free university education is that it gives everyone an equal chance.",
+    "explanation": "When there are no fees, students are chosen for their ability and not for their parents' income.",
+    "example": "For example, a gifted student from a village could train as an engineer without borrowing money.",
+    "link": "As a result, both the student and the country gain from this policy."
+  },
+  "articleIds": []
+}

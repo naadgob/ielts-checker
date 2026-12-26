@@ -1,0 +1,27 @@
+/* Цвета и шрифты из прототипа учителя: маркеры на белом листе. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #18171d);
+  --ink: light-dark(#1b1a24, #f4f1ea);
+  --soft: light-dark(#5b5968, #b9b5c4);
+  --line: light-dark(#d9d7e0, #403e4b);
+  --yellow: light-dark(#ffe14a, #574b00);
+  --pink: light-dark(#ffc4d6, #6b2440);
+  --blue: light-dark(#bfe6ff, #174a68);
+  --orange: light-dark(#ffd2a1, #69400f);
+  --action: light-dark(#d4145a, #ff7aa5);
+  --on-action: light-dark(#fff, #2a0714);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-ui), system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.05; }
+h2 { font-size: 22px; line-height: 1.2; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.wrap { max-width: 1200px; margin: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.site-header { background: var(--yellow); padding-block: 24px; }
+.catalog { display: grid; gap: 32px; padding-block: 32px 64px; }
+.catalog section { display: grid; gap: 12px; }
+.catalog ul { list-style: none; padding: 0; }
+.catalog li { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.catalog span { color: var(--soft); white-space: nowrap; }

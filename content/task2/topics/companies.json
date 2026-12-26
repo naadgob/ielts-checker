@@ -1,0 +1,265 @@
+{
+  "id": "companies",
+  "category": "Money and work",
+  "name": "Companies and corporations",
+  "title": "Do big companies have too much power?",
+  "source": "Written for this site.",
+  "text": "Large multinational companies sell the same phones, coffee and trainers all over the world. They create many jobs, and because they produce goods on a large scale, their prices are often low. They can also afford to invest in research, which leads to new medicines and technology.\n\nHowever, small businesses find it difficult to survive when a giant company opens nearby. If one firm controls the whole market, customers have less choice. Some corporations move their factories to poorer countries, where they can pay low wages, and others avoid paying taxes.\n\nMany people therefore believe that companies should have social responsibility. In addition to making a profit, they should treat their employees fairly and reduce their impact on the environment. Customers have power too: when they stop buying from dishonest firms, those firms have to change.",
+  "collocations": [
+    {
+      "phrase": "multinational companies",
+      "meaning": "firms that work in many countries"
+    },
+    {
+      "phrase": "on a large scale",
+      "meaning": "in very large amounts"
+    },
+    {
+      "phrase": "invest in research",
+      "meaning": "pay for finding new ideas"
+    },
+    {
+      "phrase": "small businesses",
+      "meaning": "little companies"
+    },
+    {
+      "phrase": "controls the whole market",
+      "meaning": "has no real competition"
+    },
+    {
+      "phrase": "corporations",
+      "meaning": "very large companies"
+    },
+    {
+      "phrase": "pay low wages",
+      "meaning": "give workers little money"
+    },
+    {
+      "phrase": "avoid paying taxes",
+      "meaning": "find ways not to give money to the state"
+    },
+    {
+      "phrase": "social responsibility",
+      "meaning": "the duty to help society"
+    },
+    {
+      "phrase": "making a profit",
+      "meaning": "earning more than you spend"
+    },
+    {
+      "phrase": "treat their employees fairly",
+      "meaning": "be fair to workers"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Do well in business",
+      "phrases": [
+        {
+          "phrase": "make a profit",
+          "example": "The firm made a profit in its first year."
+        },
+        {
+          "phrase": "expand into new markets",
+          "example": "The company expanded into new markets."
+        },
+        {
+          "phrase": "increase sales",
+          "example": "Good service increases sales."
+        },
+        {
+          "phrase": "gain a competitive advantage",
+          "example": "Low costs give the firm a competitive advantage."
+        },
+        {
+          "phrase": "build a strong brand",
+          "example": "It takes years to build a strong brand."
+        }
+      ]
+    },
+    {
+      "meaning": "Do badly in business",
+      "phrases": [
+        {
+          "phrase": "go bankrupt",
+          "example": "Several airlines went bankrupt."
+        },
+        {
+          "phrase": "go out of business",
+          "example": "The bookshop went out of business."
+        },
+        {
+          "phrase": "lose customers",
+          "example": "Rude staff make a firm lose customers."
+        },
+        {
+          "phrase": "suffer financial losses",
+          "example": "The factory suffered financial losses."
+        },
+        {
+          "phrase": "struggle to survive",
+          "example": "Family shops struggle to survive."
+        }
+      ]
+    },
+    {
+      "meaning": "Have too much power",
+      "phrases": [
+        {
+          "phrase": "dominate the market",
+          "example": "Two companies dominate the market."
+        },
+        {
+          "phrase": "drive out small businesses",
+          "example": "Supermarkets drive out small businesses."
+        },
+        {
+          "phrase": "have a monopoly",
+          "example": "The state railway has a monopoly."
+        },
+        {
+          "phrase": "influence government decisions",
+          "example": "Large firms influence government decisions."
+        },
+        {
+          "phrase": "limit consumer choice",
+          "example": "One big seller limits consumer choice."
+        }
+      ]
+    },
+    {
+      "meaning": "Behave badly",
+      "phrases": [
+        {
+          "phrase": "exploit workers",
+          "example": "Some factories exploit workers."
+        },
+        {
+          "phrase": "avoid paying taxes",
+          "example": "Rich companies avoid paying taxes."
+        },
+        {
+          "phrase": "put profit before people",
+          "example": "A good firm never puts profit before people."
+        },
+        {
+          "phrase": "ignore safety rules",
+          "example": "The builder ignored safety rules."
+        },
+        {
+          "phrase": "harm the environment",
+          "example": "Oil companies can harm the environment."
+        }
+      ]
+    },
+    {
+      "meaning": "Behave well",
+      "phrases": [
+        {
+          "phrase": "show social responsibility",
+          "example": "Modern firms show social responsibility."
+        },
+        {
+          "phrase": "treat employees fairly",
+          "example": "Employers must treat employees fairly."
+        },
+        {
+          "phrase": "support charity projects",
+          "example": "The bank supports charity projects."
+        },
+        {
+          "phrase": "use sustainable materials",
+          "example": "The brand uses sustainable materials."
+        },
+        {
+          "phrase": "act in an ethical way",
+          "example": "Customers expect firms to act in an ethical way."
+        }
+      ]
+    },
+    {
+      "meaning": "Work together",
+      "phrases": [
+        {
+          "phrase": "work in partnership with",
+          "example": "The school works in partnership with local firms."
+        },
+        {
+          "phrase": "cooperate with other companies",
+          "example": "Small firms cooperate with other companies."
+        },
+        {
+          "phrase": "sign an agreement",
+          "example": "The two companies signed an agreement."
+        },
+        {
+          "phrase": "share resources",
+          "example": "Partners can share resources."
+        },
+        {
+          "phrase": "join forces",
+          "example": "Two airlines joined forces."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of large companies",
+      "points": [
+        "Create thousands of jobs",
+        "Offer lower prices",
+        "Invest money in new products",
+        "Bring new skills to other countries"
+      ]
+    },
+    "second": {
+      "label": "Negative side of large companies",
+      "points": [
+        "Push small shops out of business",
+        "May pay low wages in poorer countries",
+        "Have too much influence on politics",
+        "Care more about profit than nature"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "companies-1",
+      "type": "discussion",
+      "prompt": "Some people think that large international companies are good for the economy. Others believe they do more harm than good. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "International companies",
+        "keyIssue": "Their effect on a country's economy",
+        "position": "They are useful, but the law must protect workers and small firms."
+      }
+    },
+    {
+      "id": "companies-2",
+      "type": "opinion",
+      "prompt": "Some people say that companies should do more than make money: they should also help society. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Social responsibility",
+        "keyIssue": "Whether companies have duties apart from making a profit",
+        "position": "I agree, because companies use the roads, schools and nature that belong to everyone."
+      }
+    },
+    {
+      "id": "companies-3",
+      "type": "development",
+      "prompt": "In many towns, small local shops are closing because of large supermarkets. Is this a positive or negative development?",
+      "example": {
+        "subject": "Local shops and supermarkets",
+        "keyIssue": "The effect of supermarkets replacing small shops",
+        "position": "It is mainly negative, because the town loses jobs and its special character."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One negative effect of large corporations is that they can push small firms out of business.",
+    "explanation": "A big company can sell its goods more cheaply, and a family shop cannot offer the same prices.",
+    "example": "For example, when a supermarket opens near a village, the local bakery may lose half of its customers.",
+    "link": "As a result, local people have fewer places to shop and to work."
+  },
+  "articleIds": []
+}

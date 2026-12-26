@@ -1,0 +1,265 @@
+{
+  "id": "society",
+  "category": "People and society",
+  "name": "Society and community",
+  "title": "Do we still know our neighbours?",
+  "source": "Written for this site.",
+  "text": "In the past, most people lived near their relatives and knew everyone on their street. Neighbours looked after each other's children and shared food. This close-knit community gave people a sense of belonging, and nobody had to face problems alone.\n\nToday, many people live in large cities and hardly know the family next door. Long working hours and smartphones leave little time for face-to-face contact. As a result, more people suffer from social isolation, especially the elderly. At the same time, the gap between rich and poor is growing in many places, which can lead to social unrest.\n\nHowever, city life has advantages too. People from different backgrounds live side by side, and this cultural diversity can make them more tolerant. Local authorities can also strengthen community ties by building parks, libraries and sports centres where people of all ages can meet. When residents do voluntary work together, strangers can become friends.",
+  "collocations": [
+    {
+      "phrase": "close-knit community",
+      "meaning": "a group of people who know and help each other"
+    },
+    {
+      "phrase": "a sense of belonging",
+      "meaning": "the feeling that you are part of a group"
+    },
+    {
+      "phrase": "face-to-face contact",
+      "meaning": "meeting and talking in person"
+    },
+    {
+      "phrase": "suffer from social isolation",
+      "meaning": "feel alone, with little contact with others"
+    },
+    {
+      "phrase": "the gap between rich and poor",
+      "meaning": "the difference in money between groups of people"
+    },
+    {
+      "phrase": "social unrest",
+      "meaning": "protests and anger in society"
+    },
+    {
+      "phrase": "cultural diversity",
+      "meaning": "many cultures living in one place"
+    },
+    {
+      "phrase": "tolerant",
+      "meaning": "accepting people who are different"
+    },
+    {
+      "phrase": "local authorities",
+      "meaning": "the people who govern a town or area"
+    },
+    {
+      "phrase": "strengthen community ties",
+      "meaning": "make people in an area feel closer"
+    },
+    {
+      "phrase": "voluntary work",
+      "meaning": "work you do to help, without pay"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Feel part of a group",
+      "phrases": [
+        {
+          "phrase": "have a sense of belonging",
+          "example": "Clubs give teenagers a sense of belonging."
+        },
+        {
+          "phrase": "feel part of the community",
+          "example": "New residents want to feel part of the community."
+        },
+        {
+          "phrase": "fit in with others",
+          "example": "It can be hard to fit in with others at a new school."
+        },
+        {
+          "phrase": "build strong relationships",
+          "example": "Neighbours can build strong relationships over time."
+        },
+        {
+          "phrase": "be accepted by society",
+          "example": "Everyone wants to be accepted by society."
+        }
+      ]
+    },
+    {
+      "meaning": "Be alone too much",
+      "phrases": [
+        {
+          "phrase": "suffer from social isolation",
+          "example": "Many older people suffer from social isolation."
+        },
+        {
+          "phrase": "feel cut off from society",
+          "example": "People without the internet may feel cut off from society."
+        },
+        {
+          "phrase": "lack human contact",
+          "example": "People who work from home may lack human contact."
+        },
+        {
+          "phrase": "experience loneliness",
+          "example": "Students abroad often experience loneliness."
+        },
+        {
+          "phrase": "lose touch with friends",
+          "example": "Busy workers easily lose touch with friends."
+        }
+      ]
+    },
+    {
+      "meaning": "Bring people together",
+      "phrases": [
+        {
+          "phrase": "strengthen community ties",
+          "example": "Street festivals strengthen community ties."
+        },
+        {
+          "phrase": "bring people closer together",
+          "example": "Sport brings people closer together."
+        },
+        {
+          "phrase": "promote social cohesion",
+          "example": "Shared schools promote social cohesion."
+        },
+        {
+          "phrase": "encourage social interaction",
+          "example": "Parks encourage social interaction."
+        },
+        {
+          "phrase": "bridge the gap between generations",
+          "example": "Family meals bridge the gap between generations."
+        }
+      ]
+    },
+    {
+      "meaning": "Help other people",
+      "phrases": [
+        {
+          "phrase": "do voluntary work",
+          "example": "Many students do voluntary work at weekends."
+        },
+        {
+          "phrase": "support people in need",
+          "example": "Charities support people in need."
+        },
+        {
+          "phrase": "give back to the community",
+          "example": "Successful people should give back to the community."
+        },
+        {
+          "phrase": "lend a helping hand",
+          "example": "Good neighbours lend a helping hand."
+        },
+        {
+          "phrase": "care for the elderly",
+          "example": "Families often care for the elderly at home."
+        }
+      ]
+    },
+    {
+      "meaning": "Difference between rich and poor",
+      "phrases": [
+        {
+          "phrase": "the gap between rich and poor",
+          "example": "The gap between rich and poor is growing."
+        },
+        {
+          "phrase": "social inequality",
+          "example": "Free education reduces social inequality."
+        },
+        {
+          "phrase": "unequal distribution of wealth",
+          "example": "High taxes can reduce the unequal distribution of wealth."
+        },
+        {
+          "phrase": "live in poverty",
+          "example": "Millions of children live in poverty."
+        },
+        {
+          "phrase": "people from disadvantaged backgrounds",
+          "example": "The course helps people from disadvantaged backgrounds."
+        }
+      ]
+    },
+    {
+      "meaning": "Respect differences",
+      "phrases": [
+        {
+          "phrase": "value cultural diversity",
+          "example": "Big companies value cultural diversity."
+        },
+        {
+          "phrase": "be tolerant of others",
+          "example": "Children should learn to be tolerant of others."
+        },
+        {
+          "phrase": "respect other people's beliefs",
+          "example": "We should respect other people's beliefs."
+        },
+        {
+          "phrase": "treat everyone equally",
+          "example": "The law must treat everyone equally."
+        },
+        {
+          "phrase": "break down stereotypes",
+          "example": "Travel can break down stereotypes."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of modern city life",
+      "points": [
+        "People have more freedom and privacy",
+        "Different cultures meet and learn from each other",
+        "Cities offer more jobs, schools and hospitals",
+        "Online groups connect people with the same interests"
+      ]
+    },
+    "second": {
+      "label": "Negative side of modern city life",
+      "points": [
+        "Many people feel lonely, especially older people",
+        "Neighbours do not help each other as much as before",
+        "The difference between rich and poor is easy to see",
+        "People spend more time on screens than with family"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "society-1",
+      "type": "problem-solution",
+      "prompt": "In many cities, people do not know their neighbours, and the sense of community has been lost. Why is this happening, and what can be done about it?",
+      "example": {
+        "subject": "Community",
+        "keyIssue": "Why neighbours no longer know each other, and how to change this",
+        "position": "The main causes are long working hours and technology, so cities should create shared spaces and events."
+      }
+    },
+    {
+      "id": "society-2",
+      "type": "advantages",
+      "prompt": "In many countries, the number of older people is increasing. Do the advantages of this outweigh the disadvantages?",
+      "example": {
+        "subject": "Ageing population",
+        "keyIssue": "The effects on society of having more older people",
+        "position": "The advantages are smaller, because health care and pensions cost a lot, but older people still give a lot to their families."
+      }
+    },
+    {
+      "id": "society-3",
+      "type": "opinion",
+      "prompt": "Some people think that all teenagers should do unpaid work in their free time to help the local community. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Voluntary work",
+        "keyIssue": "Whether all teenagers should have to do it, not whether it is useful",
+        "position": "I partly agree: schools should encourage it, but forced work is not really voluntary."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One effective way to bring neighbours together is to create more shared public spaces.",
+    "explanation": "People are more likely to talk when they have a pleasant place to meet, such as a park or a library.",
+    "example": "For example, parents who take their children to the same playground every week often become friends.",
+    "link": "Therefore, investing in public spaces can strengthen community ties."
+  },
+  "articleIds": []
+}

@@ -1,0 +1,96 @@
+{
+  "id": "crime",
+  "category": "People and society",
+  "name": "Crime",
+  "title": "What really reduces crime?",
+  "source": "Written for this site.",
+  "text": "When people hear about a serious crime, many want one thing: a longer prison sentence. Prison certainly has a purpose. It keeps dangerous offenders away from the public, and the fear of losing their freedom may deter people from breaking the law. For victims, it is also a sign that justice has been done.\n\nHowever, prison does not always solve the problem. Inside, people who committed a minor offence may meet more experienced criminals. After their release, a criminal record makes it hard to find a job, so some of them reoffend. Prisons also cost taxpayers a great deal of money.\n\nMany experts therefore argue that society should tackle the root causes of crime, such as poverty, unemployment and a lack of education. For less serious crimes, community service can be a better answer: offenders repair some of the harm they have done while keeping their jobs and families. Education and training in prison can also rehabilitate offenders and help them return to normal life.",
+  "collocations": [
+    {
+      "phrase": "a prison sentence",
+      "meaning": "the time a court orders someone to spend in prison"
+    },
+    {
+      "phrase": "deter people from breaking the law",
+      "meaning": "make people afraid to commit a crime"
+    },
+    {
+      "phrase": "commit a minor offence",
+      "meaning": "do something illegal but not very serious"
+    },
+    {
+      "phrase": "a criminal record",
+      "meaning": "an official list of a person's crimes"
+    },
+    {
+      "phrase": "tackle the root causes of crime",
+      "meaning": "deal with the real reasons for crime"
+    },
+    {
+      "phrase": "community service",
+      "meaning": "unpaid work for the local area, given as a punishment"
+    },
+    {
+      "phrase": "repair some of the harm",
+      "meaning": "make up for part of the damage"
+    },
+    {
+      "phrase": "rehabilitate offenders",
+      "meaning": "help criminals return to a normal life"
+    }
+  ],
+  "phraseGroups": [],
+  "ideas": {
+    "first": {
+      "label": "Reasons to use prison",
+      "points": [
+        "Keeps dangerous people away from the public",
+        "Strong punishment may stop others from committing crimes",
+        "Gives victims a feeling of justice"
+      ]
+    },
+    "second": {
+      "label": "Reasons to use other solutions",
+      "points": [
+        "Community service is cheaper and helps the local area",
+        "Training helps former prisoners find work",
+        "Dealing with poverty and unemployment prevents crime early",
+        "Prison can turn minor offenders into serious criminals"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "crime-1",
+      "type": "discussion",
+      "prompt": "Some people think that the best way to reduce crime is to give longer prison sentences. Others believe there are better ways. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Crime and punishment",
+        "keyIssue": "The best way to reduce crime: longer sentences or other methods",
+        "position": "Long sentences are right for violent crime, but education and work reduce crime more in general."
+      }
+    },
+    {
+      "id": "crime-2",
+      "type": "problem-solution",
+      "prompt": "In many cities, crime among young people is increasing. What are the causes of this, and what solutions can you suggest?",
+      "example": {
+        "subject": "Youth crime",
+        "keyIssue": "Why young people commit crimes, and how to prevent it",
+        "position": "The main causes are boredom and unemployment, so cities should offer training and activities."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "An effective alternative to prison is to tackle the root causes of crime.",
+    "explanation": "Many people break the law because they have no qualifications and no legal way to earn enough money.",
+    "example": "For example, a teenager who leaves school early and cannot find a job may start stealing, while one who is offered training has a reason not to.",
+    "link": "Investing in education can therefore stop crime before it begins."
+  },
+  "articleIds": [
+    "does-prison-really-stop-crime",
+    "will-ai-make-better-police-officers",
+    "should-ai-help-with-police-interviews",
+    "should-parents-be-punished-for-their-childrens-crimes"
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "id": "how-can-parents-keep-children-under-13-safe-online",
+  "title": "How can parents keep children under 13 safe online?",
+  "source": {
+    "name": "The Conversation",
+    "url": "https://theconversation.com/kids-under-13-use-social-media-how-can-parents-help-keep-them-safe-online-238795"
+  },
+  "sections": [
+    {
+      "heading": "Young children are online too",
+      "text": "When this article was written, the Australian government had announced a social media {ban} for children, but it had not yet chosen the {minimum} age. Most of the discussion was about teenagers. However, a 2022 report showed that 22% of children aged 8 to 10 and 46% of children aged 11 to 13 used social media. Three researchers from the University of Wollongong also studied 44 parents of school-aged children. These parents saw social media as a part of daily life. They wanted children to learn to use it in a healthy way, and they wanted governments and schools to protect them."
+    },
+    {
+      "heading": "1. Know what your children use",
+      "text": "People often think only of TikTok, Instagram and Snapchat, but YouTube and Messenger Kids are social media too. Some young children use the account of a family member. Social media can help children to learn, find information and keep in touch, but they need {guidance} from parents or other {caregivers}. Families can go online together and talk about privacy and about {persuasive} {features}, which are made to keep people scrolling. They can also agree on rules for everyone, such as no phones in bedrooms."
+    },
+    {
+      "heading": "2. Set a good example",
+      "text": "Children notice how adults use their phones, so parents should {model} healthy habits. For example, they can take breaks and put their phones away during meals and conversations. They should also think before they post something about their children. Even young children can start to learn about {consent} and {respectful} sharing. Parents may ask schools and sports clubs not to post their child's photos or personal information."
+    },
+    {
+      "heading": "3. Learn how social media works",
+      "text": "Parents can help more if they understand the risks. {Recommender systems} decide what appears in our {feeds}. Companies collect data about users, and this allows {profiling}. {Moderation} does not catch everything, and reporting a bad post does not always help. Parents can find {evidence-informed} advice from Australia's online safety office and from a national research centre on children and technology."
+    },
+    {
+      "heading": "4. Ask for safer design",
+      "text": "The researchers say that many problems come from the design of the platforms, because companies put {profit} before safety. In the United Kingdom, a special {code} asks companies to think about the age of their users, and the researchers say that it has improved platforms. They want similar rules in Australia, so that services are safe for children {by default}. Parents can also talk to {policymakers} and support {principles} for a better internet for children. The aim is not only to protect children, but also to help them build {independence}."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ban",
+      "partOfSpeech": "noun",
+      "meaning": "an official rule that does not allow something",
+      "example": "There is a ban on smoking in restaurants."
+    },
+    {
+      "term": "minimum",
+      "partOfSpeech": "adjective",
+      "meaning": "the lowest that is allowed or possible",
+      "example": "The minimum age for driving is 18."
+    },
+    {
+      "term": "caregivers",
+      "partOfSpeech": "noun",
+      "meaning": "people who look after a child or a sick person",
+      "example": "The school sent a letter to all parents and caregivers."
+    },
+    {
+      "term": "guidance",
+      "partOfSpeech": "noun",
+      "meaning": "help and advice from someone with more experience",
+      "example": "New students need guidance from their teachers."
+    },
+    {
+      "term": "persuasive",
+      "partOfSpeech": "adjective",
+      "meaning": "able to make people do or believe something",
+      "example": "The seller was so persuasive that I bought two."
+    },
+    {
+      "term": "features",
+      "partOfSpeech": "noun",
+      "meaning": "special or important parts of something",
+      "example": "The new phone has many useful features."
+    },
+    {
+      "term": "model",
+      "partOfSpeech": "verb",
+      "meaning": "to show good behaviour so that other people can copy it",
+      "example": "Teachers should model polite behaviour."
+    },
+    {
+      "term": "consent",
+      "partOfSpeech": "noun",
+      "meaning": "permission to do something",
+      "example": "The doctor needs your consent before the operation."
+    },
+    {
+      "term": "respectful",
+      "partOfSpeech": "adjective",
+      "meaning": "showing that you care about other people's feelings and rights",
+      "example": "The discussion was calm and respectful."
+    },
+    {
+      "term": "recommender systems",
+      "partOfSpeech": "noun",
+      "meaning": "computer programs that choose what to show you next",
+      "example": "Recommender systems suggest films that you may like."
+    },
+    {
+      "term": "feeds",
+      "partOfSpeech": "noun",
+      "meaning": "the lists of posts and videos that you see on social media",
+      "example": "Our feeds are full of short videos."
+    },
+    {
+      "term": "profiling",
+      "partOfSpeech": "noun",
+      "meaning": "collecting facts about a person to guess what they are like or will do",
+      "example": "Companies use profiling to choose adverts for each user."
+    },
+    {
+      "term": "moderation",
+      "partOfSpeech": "noun",
+      "meaning": "checking posts and removing harmful ones",
+      "example": "Without moderation, the website was full of insults."
+    },
+    {
+      "term": "evidence-informed",
+      "partOfSpeech": "adjective",
+      "meaning": "using the results of research",
+      "example": "The school uses evidence-informed teaching methods."
+    },
+    {
+      "term": "profit",
+      "partOfSpeech": "noun",
+      "meaning": "the money that a business has left after it pays its costs",
+      "example": "The shop made a small profit."
+    },
+    {
+      "term": "code",
+      "partOfSpeech": "noun",
+      "meaning": "a set of rules for how people or companies must behave",
+      "example": "The company has a code of behaviour for its workers."
+    },
+    {
+      "term": "by default",
+      "partOfSpeech": "adverb phrase",
+      "meaning": "automatically, if nobody changes the setting",
+      "example": "The camera is off by default."
+    },
+    {
+      "term": "policymakers",
+      "partOfSpeech": "noun",
+      "meaning": "people who decide what a government will do",
+      "example": "Policymakers are discussing a new school law."
+    },
+    {
+      "term": "principles",
+      "partOfSpeech": "noun",
+      "meaning": "basic ideas or rules that guide what you do",
+      "example": "Fairness is one of the principles of our school."
+    },
+    {
+      "term": "independence",
+      "partOfSpeech": "noun",
+      "meaning": "the ability to live and decide without help from others",
+      "example": "Going to school alone gives children independence."
+    }
+  ],
+  "ideas": [
+    {
+      "title": "Many children start before 13",
+      "explanation": "Almost half of the 11 to 13-year-olds in an Australian report used social media.",
+      "inEssay": "Age limits alone are not enough, since many children under 13 already use social media."
+    },
+    {
+      "title": "Children copy adults",
+      "explanation": "Parents who always look at their phones teach their children to do the same.",
+      "inEssay": "Parents should set a good example by putting their phones away during meals and conversations."
+    },
+    {
+      "title": "Social media also has benefits",
+      "explanation": "It helps children to learn, find information and stay in touch.",
+      "inEssay": "With proper guidance, social media can help children to learn and to keep in touch with their relatives."
+    },
+    {
+      "title": "Parents must understand the technology",
+      "explanation": "It is hard to explain risks that you do not know about.",
+      "inEssay": "Parents who understand how platforms collect data can teach their children to protect their privacy."
+    },
+    {
+      "title": "Ask before you share",
+      "explanation": "Children should learn about permission, and adults should respect it too.",
+      "inEssay": "Parents should ask for their children's permission before posting photos of them online."
+    },
+    {
+      "title": "Safer design protects everyone",
+      "explanation": "Companies earn money from attention, so they may not put safety first.",
+      "inEssay": "Governments should require technology companies to put children's safety before profit."
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Keep children safe online",
+      "phrases": [
+        {
+          "phrase": "keep children safe online",
+          "example": "Schools and families must keep children safe online."
+        },
+        {
+          "phrase": "protect children from harm",
+          "example": "New laws protect children from harm."
+        },
+        {
+          "phrase": "ensure online safety",
+          "example": "Strict privacy settings help to ensure online safety."
+        },
+        {
+          "phrase": "reduce the risks",
+          "example": "Adult guidance reduces the risks."
+        },
+        {
+          "phrase": "create a safer internet",
+          "example": "Companies should help to create a safer internet."
+        }
+      ]
+    },
+    {
+      "meaning": "Do not allow it",
+      "phrases": [
+        {
+          "phrase": "impose a ban on",
+          "example": "The government imposed a ban on social media for children."
+        },
+        {
+          "phrase": "set a minimum age",
+          "example": "Many countries set a minimum age for social media."
+        },
+        {
+          "phrase": "introduce age restrictions",
+          "example": "The platform introduced age restrictions."
+        },
+        {
+          "phrase": "prohibit children from",
+          "example": "The law prohibits children from opening an account."
+        },
+        {
+          "phrase": "outlaw",
+          "example": "Some people want to outlaw phones in schools."
+        }
+      ]
+    },
+    {
+      "meaning": "Help and guide children",
+      "phrases": [
+        {
+          "phrase": "offer guidance",
+          "example": "Teachers can offer guidance on online safety."
+        },
+        {
+          "phrase": "go online together",
+          "example": "Parents and small children should go online together."
+        },
+        {
+          "phrase": "teach healthy habits",
+          "example": "Parents can teach healthy habits from an early age."
+        },
+        {
+          "phrase": "explain the risks",
+          "example": "Adults should explain the risks in simple words."
+        },
+        {
+          "phrase": "supervise online activity",
+          "example": "Someone should supervise the online activity of small children."
+        }
+      ]
+    },
+    {
+      "meaning": "Show good behaviour",
+      "phrases": [
+        {
+          "phrase": "model healthy use",
+          "example": "Parents should model healthy use of technology."
+        },
+        {
+          "phrase": "lead by example",
+          "example": "Good parents lead by example."
+        },
+        {
+          "phrase": "practise what you preach",
+          "example": "Practise what you preach: put your own phone away."
+        },
+        {
+          "phrase": "be a role model",
+          "example": "Every parent is a role model."
+        },
+        {
+          "phrase": "put devices away",
+          "example": "We put devices away during dinner."
+        }
+      ]
+    },
+    {
+      "meaning": "Respect privacy",
+      "phrases": [
+        {
+          "phrase": "ask for permission",
+          "example": "Ask for permission before you post a photo."
+        },
+        {
+          "phrase": "give consent",
+          "example": "A small child cannot really give consent."
+        },
+        {
+          "phrase": "respect a child's privacy",
+          "example": "Schools should respect a child's privacy."
+        },
+        {
+          "phrase": "think twice before posting",
+          "example": "Parents should think twice before posting baby photos."
+        },
+        {
+          "phrase": "keep personal information private",
+          "example": "Children must learn to keep personal information private."
+        }
+      ]
+    },
+    {
+      "meaning": "Keep people looking at the screen",
+      "phrases": [
+        {
+          "phrase": "keep users scrolling",
+          "example": "Endless videos keep users scrolling."
+        },
+        {
+          "phrase": "grab people's attention",
+          "example": "Bright pictures grab people's attention."
+        },
+        {
+          "phrase": "be designed to be addictive",
+          "example": "Some games are designed to be addictive."
+        },
+        {
+          "phrase": "encourage people to click",
+          "example": "Shocking titles encourage people to click."
+        },
+        {
+          "phrase": "hold a user's interest",
+          "example": "Personal recommendations hold a user's interest."
+        }
+      ]
+    },
+    {
+      "meaning": "Care more about money",
+      "phrases": [
+        {
+          "phrase": "put profit before safety",
+          "example": "Some companies put profit before safety."
+        },
+        {
+          "phrase": "be driven by profit",
+          "example": "Most platforms are driven by profit."
+        },
+        {
+          "phrase": "make money from",
+          "example": "Platforms make money from advertising."
+        },
+        {
+          "phrase": "act in their own interests",
+          "example": "Large firms often act in their own interests."
+        },
+        {
+          "phrase": "ignore the public good",
+          "example": "Businesses should not ignore the public good."
+        }
+      ]
+    },
+    {
+      "meaning": "Make companies act",
+      "phrases": [
+        {
+          "phrase": "demand better design",
+          "example": "Parents can demand better design from companies."
+        },
+        {
+          "phrase": "call for stricter rules",
+          "example": "Many experts call for stricter rules."
+        },
+        {
+          "phrase": "require companies to",
+          "example": "The law requires companies to protect data."
+        },
+        {
+          "phrase": "hold companies accountable",
+          "example": "Governments should hold companies accountable."
+        },
+        {
+          "phrase": "regulate social media",
+          "example": "It is not easy to regulate social media."
+        }
+      ]
+    },
+    {
+      "meaning": "Improve a little",
+      "phrases": [
+        {
+          "phrase": "be a step in the right direction",
+          "example": "The new law is a step in the right direction.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "make a difference",
+          "example": "Small changes at home can make a difference."
+        },
+        {
+          "phrase": "pave the way for",
+          "example": "This rule may pave the way for a safer internet."
+        },
+        {
+          "phrase": "be a good starting point",
+          "example": "A family plan is a good starting point."
+        },
+        {
+          "phrase": "bring about change",
+          "example": "Parents can bring about change if they speak up."
+        }
+      ]
+    },
+    {
+      "meaning": "Learn to manage alone",
+      "phrases": [
+        {
+          "phrase": "build independence",
+          "example": "Small tasks build independence.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "become self-reliant",
+          "example": "Teenagers gradually become self-reliant."
+        },
+        {
+          "phrase": "make responsible choices",
+          "example": "Children can learn to make responsible choices online."
+        },
+        {
+          "phrase": "gain confidence",
+          "example": "Children gain confidence when adults trust them."
+        },
+        {
+          "phrase": "think for yourself",
+          "example": "School should teach you to think for yourself."
+        }
+      ]
+    }
+  ]
+}

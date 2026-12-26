@@ -1,0 +1,265 @@
+{
+  "id": "art",
+  "category": "Culture and travel",
+  "name": "Art and culture",
+  "title": "Should the government pay for art?",
+  "source": "Written for this site.",
+  "text": "Art is part of everyday life. We listen to music on the way to work, watch films at home and walk past statues in the park. Many people say that art enriches our lives: it helps us to express emotions and see the world through other people's eyes. Children who draw, sing or act also develop their creativity, which is useful in any job.\n\nNot everyone agrees that governments should fund the arts. When hospitals are full and roads are in bad condition, spending public money on theatres may look like a luxury. Some believe that artists should earn a living by selling their work, like everybody else.\n\nOn the other hand, without financial support, many museums would have to close or charge high prices, and only wealthy people could enjoy them. Traditional music and crafts might die out. Museums and galleries also attract tourists and bring money to local businesses. Supporters therefore see art as an investment and not as a waste of money.",
+  "collocations": [
+    {
+      "phrase": "enriches our lives",
+      "meaning": "makes our lives better and more interesting"
+    },
+    {
+      "phrase": "express emotions",
+      "meaning": "show what you feel"
+    },
+    {
+      "phrase": "develop their creativity",
+      "meaning": "become better at having new ideas"
+    },
+    {
+      "phrase": "fund the arts",
+      "meaning": "pay for music, theatre, painting and so on"
+    },
+    {
+      "phrase": "public money",
+      "meaning": "money that comes from taxes"
+    },
+    {
+      "phrase": "a luxury",
+      "meaning": "something nice that you do not really need"
+    },
+    {
+      "phrase": "earn a living",
+      "meaning": "get enough money to live"
+    },
+    {
+      "phrase": "financial support",
+      "meaning": "help in the form of money"
+    },
+    {
+      "phrase": "die out",
+      "meaning": "disappear completely"
+    },
+    {
+      "phrase": "attract tourists",
+      "meaning": "make visitors want to come"
+    },
+    {
+      "phrase": "an investment",
+      "meaning": "money spent now to bring a benefit later"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Pay for art",
+      "phrases": [
+        {
+          "phrase": "fund the arts",
+          "example": "The state should fund the arts."
+        },
+        {
+          "phrase": "support local artists",
+          "example": "Cafes can support local artists by showing their work."
+        },
+        {
+          "phrase": "provide financial support",
+          "example": "Companies provide financial support for concerts."
+        },
+        {
+          "phrase": "invest in culture",
+          "example": "Cities that invest in culture attract visitors."
+        },
+        {
+          "phrase": "sponsor an exhibition",
+          "example": "A bank sponsored the exhibition."
+        }
+      ]
+    },
+    {
+      "meaning": "Art is good for us",
+      "phrases": [
+        {
+          "phrase": "enrich our lives",
+          "example": "Music and books enrich our lives."
+        },
+        {
+          "phrase": "broaden our horizons",
+          "example": "Foreign films broaden our horizons."
+        },
+        {
+          "phrase": "lift our mood",
+          "example": "Songs can lift our mood."
+        },
+        {
+          "phrase": "give people pleasure",
+          "example": "Street art gives people pleasure."
+        },
+        {
+          "phrase": "provide an escape from daily life",
+          "example": "Novels provide an escape from daily life."
+        }
+      ]
+    },
+    {
+      "meaning": "Show feelings and ideas",
+      "phrases": [
+        {
+          "phrase": "express emotions",
+          "example": "Painting helps children to express emotions."
+        },
+        {
+          "phrase": "convey a message",
+          "example": "Good films convey a message."
+        },
+        {
+          "phrase": "reflect society",
+          "example": "Art reflects society."
+        },
+        {
+          "phrase": "share a personal view",
+          "example": "Writers share a personal view of the world."
+        },
+        {
+          "phrase": "tell a story",
+          "example": "Every photograph can tell a story."
+        }
+      ]
+    },
+    {
+      "meaning": "Become creative",
+      "phrases": [
+        {
+          "phrase": "develop creativity",
+          "example": "Drama lessons develop creativity."
+        },
+        {
+          "phrase": "stimulate the imagination",
+          "example": "Reading stimulates the imagination."
+        },
+        {
+          "phrase": "think outside the box",
+          "example": "Designers must think outside the box."
+        },
+        {
+          "phrase": "discover hidden talents",
+          "example": "School plays help pupils to discover hidden talents."
+        },
+        {
+          "phrase": "come up with original ideas",
+          "example": "Artists come up with original ideas."
+        }
+      ]
+    },
+    {
+      "meaning": "Keep culture alive",
+      "phrases": [
+        {
+          "phrase": "preserve cultural heritage",
+          "example": "Museums preserve cultural heritage."
+        },
+        {
+          "phrase": "pass on traditions",
+          "example": "Grandparents pass on traditions."
+        },
+        {
+          "phrase": "keep traditional crafts alive",
+          "example": "Markets keep traditional crafts alive."
+        },
+        {
+          "phrase": "protect national culture",
+          "example": "Some countries protect national culture by law."
+        },
+        {
+          "phrase": "celebrate local customs",
+          "example": "Festivals celebrate local customs."
+        }
+      ]
+    },
+    {
+      "meaning": "Not important enough",
+      "phrases": [
+        {
+          "phrase": "be seen as a luxury",
+          "example": "Theatre is often seen as a luxury."
+        },
+        {
+          "phrase": "be a low priority",
+          "example": "Art is a low priority in poor countries."
+        },
+        {
+          "phrase": "have more urgent needs",
+          "example": "Hospitals have more urgent needs."
+        },
+        {
+          "phrase": "be a waste of taxpayers' money",
+          "example": "Some call the statue a waste of taxpayers' money."
+        },
+        {
+          "phrase": "benefit only a few people",
+          "example": "Expensive operas benefit only a few people."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Reasons to pay for art",
+      "points": [
+        "Makes museums and concerts affordable for everyone",
+        "Keeps traditional music and crafts alive",
+        "Brings tourists and jobs",
+        "Helps children to become creative"
+      ]
+    },
+    "second": {
+      "label": "Reasons not to pay for art",
+      "points": [
+        "Health and education are more urgent",
+        "Not everyone goes to theatres or galleries",
+        "Artists can find private sponsors",
+        "It is hard to decide which art deserves money"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "art-1",
+      "type": "discussion",
+      "prompt": "Some people think that governments should spend money on the arts. Others believe this money should go to health and education. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Money for the arts",
+        "keyIssue": "Whether public money should go to art or to other services",
+        "position": "Health and education come first, but a small part of the budget should support art."
+      }
+    },
+    {
+      "id": "art-2",
+      "type": "opinion",
+      "prompt": "Some people say that art lessons at school are a waste of time. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Art at school",
+        "keyIssue": "Whether children need art lessons, not whether art is beautiful",
+        "position": "I disagree, because art develops creativity and gives children a rest from exams."
+      }
+    },
+    {
+      "id": "art-3",
+      "type": "development",
+      "prompt": "Fewer people visit museums today because they can see everything online. Is this a positive or negative development?",
+      "example": {
+        "subject": "Museums",
+        "keyIssue": "The change from visiting museums to looking online",
+        "position": "It is mainly negative, because a screen cannot replace seeing a real object."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One reason to support the arts with public money is that it makes culture available to everyone.",
+    "explanation": "Without this help, museums and theatres would have to raise their prices, and poorer families could not go.",
+    "example": "For example, a free gallery allows a child from a low-income family to see famous paintings.",
+    "link": "Therefore, public support for art helps to create a fairer society."
+  },
+  "articleIds": []
+}

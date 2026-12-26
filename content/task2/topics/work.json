@@ -1,0 +1,265 @@
+{
+  "id": "work",
+  "category": "Money and work",
+  "name": "Work and careers",
+  "title": "What makes a good job?",
+  "source": "Written for this site.",
+  "text": "We spend a large part of our lives at work, so choosing a career is an important decision. For some people, a high salary comes first. Others care more about job satisfaction: they want interesting tasks, friendly colleagues and the feeling that their work is useful.\n\nIn the past, many employees stayed with one company until they retired. This gave them job security and a clear path to promotion. Today, people change jobs more often to gain new experience and earn more. However, frequent changes can look bad to employers and may cause stress.\n\nWorking conditions have changed as well. Many people now work remotely and have flexible working hours, so they waste less time in traffic. On the other hand, it is harder to separate work from home. Without a good work-life balance, even people who love their jobs may suffer from burnout.",
+  "collocations": [
+    {
+      "phrase": "high salary",
+      "meaning": "good pay"
+    },
+    {
+      "phrase": "job satisfaction",
+      "meaning": "the good feeling you get from your work"
+    },
+    {
+      "phrase": "colleagues",
+      "meaning": "people you work with"
+    },
+    {
+      "phrase": "job security",
+      "meaning": "the feeling that you will not lose your job"
+    },
+    {
+      "phrase": "promotion",
+      "meaning": "a move to a higher position"
+    },
+    {
+      "phrase": "gain new experience",
+      "meaning": "learn by doing new things"
+    },
+    {
+      "phrase": "working conditions",
+      "meaning": "the hours, pay, place and safety of a job"
+    },
+    {
+      "phrase": "work remotely",
+      "meaning": "work from home or another place"
+    },
+    {
+      "phrase": "flexible working hours",
+      "meaning": "a timetable you can change"
+    },
+    {
+      "phrase": "work-life balance",
+      "meaning": "enough time for both work and private life"
+    },
+    {
+      "phrase": "burnout",
+      "meaning": "being extremely tired and unhappy because of work"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Get and do a job",
+      "phrases": [
+        {
+          "phrase": "apply for a job",
+          "example": "Hundreds of people applied for the job."
+        },
+        {
+          "phrase": "pursue a career in",
+          "example": "She wants to pursue a career in medicine."
+        },
+        {
+          "phrase": "earn a living",
+          "example": "He earns a living as a driver."
+        },
+        {
+          "phrase": "enter the job market",
+          "example": "Graduates enter the job market every summer."
+        },
+        {
+          "phrase": "be self-employed",
+          "example": "Many designers are self-employed."
+        }
+      ]
+    },
+    {
+      "meaning": "Move up at work",
+      "phrases": [
+        {
+          "phrase": "get a promotion",
+          "example": "She got a promotion after two years."
+        },
+        {
+          "phrase": "climb the career ladder",
+          "example": "Young workers want to climb the career ladder."
+        },
+        {
+          "phrase": "gain new experience",
+          "example": "Interns gain new experience."
+        },
+        {
+          "phrase": "develop professional skills",
+          "example": "Training develops professional skills."
+        },
+        {
+          "phrase": "take on more responsibility",
+          "example": "Managers take on more responsibility."
+        }
+      ]
+    },
+    {
+      "meaning": "Like your job",
+      "phrases": [
+        {
+          "phrase": "have job satisfaction",
+          "example": "Teachers often have high job satisfaction."
+        },
+        {
+          "phrase": "find your work rewarding",
+          "example": "Nurses find their work rewarding."
+        },
+        {
+          "phrase": "feel valued",
+          "example": "Employees want to feel valued."
+        },
+        {
+          "phrase": "enjoy good working conditions",
+          "example": "The staff enjoy good working conditions."
+        },
+        {
+          "phrase": "be motivated to work hard",
+          "example": "Praise makes people motivated to work hard."
+        }
+      ]
+    },
+    {
+      "meaning": "Lose or leave a job",
+      "phrases": [
+        {
+          "phrase": "be made redundant",
+          "example": "Fifty workers were made redundant."
+        },
+        {
+          "phrase": "lose your job",
+          "example": "Older workers fear losing their jobs."
+        },
+        {
+          "phrase": "resign from a position",
+          "example": "The director resigned from her position."
+        },
+        {
+          "phrase": "become unemployed",
+          "example": "Many people became unemployed last year."
+        },
+        {
+          "phrase": "change career",
+          "example": "He changed career at the age of forty."
+        }
+      ]
+    },
+    {
+      "meaning": "Problems at work",
+      "phrases": [
+        {
+          "phrase": "work long hours",
+          "example": "Doctors work long hours."
+        },
+        {
+          "phrase": "suffer from burnout",
+          "example": "Teachers may suffer from burnout."
+        },
+        {
+          "phrase": "be under pressure",
+          "example": "Managers are under pressure to cut costs."
+        },
+        {
+          "phrase": "have a heavy workload",
+          "example": "New staff often have a heavy workload."
+        },
+        {
+          "phrase": "be underpaid",
+          "example": "Many carers are underpaid."
+        }
+      ]
+    },
+    {
+      "meaning": "Work and free time",
+      "phrases": [
+        {
+          "phrase": "maintain a work-life balance",
+          "example": "It is hard to maintain a work-life balance."
+        },
+        {
+          "phrase": "have flexible working hours",
+          "example": "Parents like to have flexible working hours."
+        },
+        {
+          "phrase": "work remotely",
+          "example": "Programmers can work remotely."
+        },
+        {
+          "phrase": "take time off",
+          "example": "Workers should take time off when they are ill."
+        },
+        {
+          "phrase": "spend quality time with family",
+          "example": "Short days let people spend quality time with family."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Reasons to change jobs",
+      "points": [
+        "Learn new skills and meet new people",
+        "Earn a higher salary",
+        "Leave a boring or stressful job",
+        "Find work that fits your interests"
+      ]
+    },
+    "second": {
+      "label": "Reasons to stay in one job",
+      "points": [
+        "Keep a stable income",
+        "Have a better chance of promotion",
+        "Know the company and the team well",
+        "Avoid the stress of starting again"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "work-1",
+      "type": "opinion",
+      "prompt": "Some people think that job satisfaction is more important than a high salary. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Salary and job satisfaction",
+        "keyIssue": "Which of the two matters more",
+        "position": "I agree, once a person earns enough to live comfortably."
+      }
+    },
+    {
+      "id": "work-2",
+      "type": "advantages",
+      "prompt": "More and more people work from home. Do the advantages of this outweigh the disadvantages?",
+      "example": {
+        "subject": "Remote work",
+        "keyIssue": "Working from home compared with working in an office",
+        "position": "The advantages are greater for most people, but new workers need contact with colleagues."
+      }
+    },
+    {
+      "id": "work-3",
+      "type": "discussion",
+      "prompt": "Some people stay in one job all their lives, while others change jobs often. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Changing jobs",
+        "keyIssue": "Whether to stay in one job or change",
+        "position": "Changing jobs a few times is useful, but doing it too often is risky."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One important benefit of working from home is that it improves people's work-life balance.",
+    "explanation": "Workers do not have to travel, so they have more time for their families and for rest.",
+    "example": "For example, a father who used to spend two hours a day in traffic can now have breakfast with his children.",
+    "link": "As a result, employees feel happier and often work better."
+  },
+  "articleIds": []
+}

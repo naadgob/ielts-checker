@@ -1,0 +1,269 @@
+{
+  "id": "sport",
+  "category": "Education and health",
+  "name": "Sport",
+  "title": "What is sport really worth?",
+  "source": "Written for this site.",
+  "text": "Millions of people play sport, and even more watch it. Doing sport helps people to keep fit and relieve stress. Children who play in a team also learn to cooperate with others and to accept defeat. For many teenagers, a good coach is as important as a good teacher.\n\nProfessional sport, however, is big business. Countries spend huge sums to host international events such as the Olympic Games. Supporters say that these events boost tourism, create jobs and give people a feeling of national pride. Critics reply that new stadiums often stand empty afterwards, and that public money should go to schools and hospitals.\n\nThere are other worries too. Top athletes earn enormous salaries, while nurses and teachers earn far less. The pressure to win at all costs leads some athletes to take performance-enhancing drugs. Perhaps governments should pay more attention to grassroots sport, so that everyone has a chance to take part in physical activity.",
+  "collocations": [
+    {
+      "phrase": "keep fit",
+      "meaning": "stay healthy and strong"
+    },
+    {
+      "phrase": "relieve stress",
+      "meaning": "make worry and pressure smaller"
+    },
+    {
+      "phrase": "cooperate with others",
+      "meaning": "work well together with other people"
+    },
+    {
+      "phrase": "accept defeat",
+      "meaning": "lose without anger"
+    },
+    {
+      "phrase": "host international events",
+      "meaning": "organise world events in your country"
+    },
+    {
+      "phrase": "boost tourism",
+      "meaning": "bring more visitors"
+    },
+    {
+      "phrase": "national pride",
+      "meaning": "a good feeling about your own country"
+    },
+    {
+      "phrase": "enormous salaries",
+      "meaning": "very high pay"
+    },
+    {
+      "phrase": "win at all costs",
+      "meaning": "try to win in any way, even a bad one"
+    },
+    {
+      "phrase": "performance-enhancing drugs",
+      "meaning": "illegal medicines that make athletes stronger or faster"
+    },
+    {
+      "phrase": "grassroots sport",
+      "meaning": "sport for ordinary people, not professionals"
+    },
+    {
+      "phrase": "take part in physical activity",
+      "meaning": "do sport or exercise"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Do sport",
+      "phrases": [
+        {
+          "phrase": "take part in physical activity",
+          "example": "Adults should take part in physical activity every week."
+        },
+        {
+          "phrase": "do a sport regularly",
+          "example": "Children who do a sport regularly sleep better."
+        },
+        {
+          "phrase": "join a sports club",
+          "example": "Many teenagers join a sports club."
+        },
+        {
+          "phrase": "stay active",
+          "example": "Older people should stay active."
+        },
+        {
+          "phrase": "get enough exercise",
+          "example": "Few office workers get enough exercise."
+        }
+      ]
+    },
+    {
+      "meaning": "Good effects on body and mind",
+      "phrases": [
+        {
+          "phrase": "keep fit",
+          "example": "Swimming helps people to keep fit."
+        },
+        {
+          "phrase": "relieve stress",
+          "example": "Running relieves stress."
+        },
+        {
+          "phrase": "boost self-confidence",
+          "example": "Winning boosts self-confidence."
+        },
+        {
+          "phrase": "improve physical health",
+          "example": "Daily walks improve physical health."
+        },
+        {
+          "phrase": "build character",
+          "example": "Hard training builds character."
+        }
+      ]
+    },
+    {
+      "meaning": "Learn from a team",
+      "phrases": [
+        {
+          "phrase": "cooperate with others",
+          "example": "Team sports teach children to cooperate with others."
+        },
+        {
+          "phrase": "develop teamwork skills",
+          "example": "Football develops teamwork skills."
+        },
+        {
+          "phrase": "learn self-discipline",
+          "example": "Athletes learn self-discipline early."
+        },
+        {
+          "phrase": "accept defeat",
+          "example": "Children must learn to accept defeat."
+        },
+        {
+          "phrase": "show respect for opponents",
+          "example": "Players should show respect for opponents."
+        }
+      ]
+    },
+    {
+      "meaning": "Hold a big event",
+      "phrases": [
+        {
+          "phrase": "host an international event",
+          "example": "Few cities can host an international event."
+        },
+        {
+          "phrase": "stage the Olympic Games",
+          "example": "It costs billions to stage the Olympic Games."
+        },
+        {
+          "phrase": "attract visitors from abroad",
+          "example": "The event attracts visitors from abroad."
+        },
+        {
+          "phrase": "boost tourism",
+          "example": "Major competitions boost tourism."
+        },
+        {
+          "phrase": "build modern facilities",
+          "example": "The city built modern facilities for swimmers."
+        }
+      ]
+    },
+    {
+      "meaning": "Waste money",
+      "phrases": [
+        {
+          "phrase": "be a waste of public money",
+          "example": "Some see the stadium as a waste of public money."
+        },
+        {
+          "phrase": "spend huge sums on",
+          "example": "Countries spend huge sums on sport."
+        },
+        {
+          "phrase": "place a strain on the budget",
+          "example": "The event placed a strain on the budget."
+        },
+        {
+          "phrase": "go over budget",
+          "example": "Many big projects go over budget."
+        },
+        {
+          "phrase": "bring little long-term benefit",
+          "example": "Empty stadiums bring little long-term benefit."
+        }
+      ]
+    },
+    {
+      "meaning": "Break the rules",
+      "phrases": [
+        {
+          "phrase": "take performance-enhancing drugs",
+          "example": "Athletes who take performance-enhancing drugs should be banned."
+        },
+        {
+          "phrase": "cheat in competitions",
+          "example": "Some players cheat in competitions."
+        },
+        {
+          "phrase": "win at all costs",
+          "example": "Coaches should not teach children to win at all costs."
+        },
+        {
+          "phrase": "gain an unfair advantage",
+          "example": "Drugs give athletes an unfair advantage."
+        },
+        {
+          "phrase": "violate the rules",
+          "example": "Teams that violate the rules must pay a fine."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of big sports events",
+      "points": [
+        "Brings visitors and money to the country",
+        "Makes people proud of their country",
+        "Inspires young people to start a sport",
+        "New roads and stadiums stay after the event"
+      ]
+    },
+    "second": {
+      "label": "Negative side of big sports events",
+      "points": [
+        "Costs a huge amount of public money",
+        "Stadiums may not be used later",
+        "Prices rise for local people",
+        "Pressure to win can lead to cheating"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "sport-1",
+      "type": "discussion",
+      "prompt": "Some people think that hosting an international sports event is good for a country. Others think it is a waste of money. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "International sports events",
+        "keyIssue": "Whether hosting one is worth the money",
+        "position": "It is worth the money only if the buildings are useful to local people afterwards."
+      }
+    },
+    {
+      "id": "sport-2",
+      "type": "opinion",
+      "prompt": "Some people say that sport should be a compulsory subject at school. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Sport at school",
+        "keyIssue": "Whether every pupil should have to do sport",
+        "position": "I agree, because many children do no exercise at home."
+      }
+    },
+    {
+      "id": "sport-3",
+      "type": "opinion",
+      "prompt": "Professional athletes earn much more than people in important jobs such as nurses. Is this fair?",
+      "example": {
+        "subject": "Athletes' pay",
+        "keyIssue": "Whether the difference in pay is right",
+        "position": "It is not completely fair, but athletes have short careers and bring in a lot of money."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "The main benefit of hosting a sports event is that it can boost the local economy.",
+    "explanation": "Thousands of visitors need hotels, food and transport, so local businesses earn more.",
+    "example": "For example, a small restaurant near a stadium may serve twice as many customers during the event.",
+    "link": "As a result, both workers and shop owners gain from it."
+  },
+  "articleIds": []
+}

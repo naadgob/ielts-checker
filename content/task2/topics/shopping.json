@@ -1,0 +1,265 @@
+{
+  "id": "shopping",
+  "category": "Money and work",
+  "name": "Shopping",
+  "title": "Why do we buy so much?",
+  "source": "Written for this site.",
+  "text": "Shopping used to mean a trip to the market with a list. Today we can order almost anything at any time of day. Online shopping is convenient: we can compare prices, read customer reviews and have goods delivered to our door. For people who live far from a city, it offers a wider choice.\n\nHowever, buying is now so easy that many people buy on impulse. Special offers and free delivery persuade us to spend more than we planned, and some shoppers get into debt. We also cannot touch or try on the product, so many things are sent back. All this packaging and transport creates extra waste.\n\nThe change affects towns as well. When customers stay at home, high street shops close down and people lose a place to meet. Some shoppers now try to support local shops and buy only what they really need. Shopping less may be good for both our wallets and the planet.",
+  "collocations": [
+    {
+      "phrase": "convenient",
+      "meaning": "easy and quick to use"
+    },
+    {
+      "phrase": "compare prices",
+      "meaning": "look at which shop is cheaper"
+    },
+    {
+      "phrase": "customer reviews",
+      "meaning": "opinions written by people who bought something"
+    },
+    {
+      "phrase": "a wider choice",
+      "meaning": "more things to choose from"
+    },
+    {
+      "phrase": "buy on impulse",
+      "meaning": "buy without thinking first"
+    },
+    {
+      "phrase": "special offers",
+      "meaning": "lower prices for a short time"
+    },
+    {
+      "phrase": "get into debt",
+      "meaning": "owe money that is hard to pay back"
+    },
+    {
+      "phrase": "packaging",
+      "meaning": "boxes and plastic around a product"
+    },
+    {
+      "phrase": "high street shops",
+      "meaning": "shops in the centre of a town"
+    },
+    {
+      "phrase": "close down",
+      "meaning": "stop business for ever"
+    },
+    {
+      "phrase": "support local shops",
+      "meaning": "buy from small shops near you"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Buy online",
+      "phrases": [
+        {
+          "phrase": "order goods online",
+          "example": "Many families order goods online."
+        },
+        {
+          "phrase": "shop from home",
+          "example": "Older people can shop from home."
+        },
+        {
+          "phrase": "have goods delivered",
+          "example": "You can have goods delivered the next day."
+        },
+        {
+          "phrase": "read customer reviews",
+          "example": "Buyers read customer reviews first."
+        },
+        {
+          "phrase": "pay by card",
+          "example": "Most customers pay by card."
+        }
+      ]
+    },
+    {
+      "meaning": "Buy too much",
+      "phrases": [
+        {
+          "phrase": "buy on impulse",
+          "example": "Tired shoppers buy on impulse."
+        },
+        {
+          "phrase": "spend more than you can afford",
+          "example": "Credit cards make us spend more than we can afford."
+        },
+        {
+          "phrase": "go on a shopping spree",
+          "example": "She went on a shopping spree in the sales."
+        },
+        {
+          "phrase": "buy unnecessary goods",
+          "example": "Adverts make us buy unnecessary goods."
+        },
+        {
+          "phrase": "get into debt",
+          "example": "Young shoppers may get into debt."
+        }
+      ]
+    },
+    {
+      "meaning": "Spend less",
+      "phrases": [
+        {
+          "phrase": "compare prices",
+          "example": "It is wise to compare prices."
+        },
+        {
+          "phrase": "look for special offers",
+          "example": "Many students look for special offers."
+        },
+        {
+          "phrase": "stick to a budget",
+          "example": "Large families stick to a budget."
+        },
+        {
+          "phrase": "get good value for money",
+          "example": "Markets offer good value for money."
+        },
+        {
+          "phrase": "buy only what you need",
+          "example": "Try to buy only what you need."
+        }
+      ]
+    },
+    {
+      "meaning": "Shops lose business",
+      "phrases": [
+        {
+          "phrase": "close down",
+          "example": "Many small shops have closed down."
+        },
+        {
+          "phrase": "lose customers to online stores",
+          "example": "Bookshops lose customers to online stores."
+        },
+        {
+          "phrase": "face strong competition",
+          "example": "Local shops face strong competition."
+        },
+        {
+          "phrase": "be forced to cut staff",
+          "example": "The store was forced to cut staff."
+        },
+        {
+          "phrase": "leave town centres empty",
+          "example": "Shopping centres outside the city leave town centres empty."
+        }
+      ]
+    },
+    {
+      "meaning": "Support local shops",
+      "phrases": [
+        {
+          "phrase": "support local shops",
+          "example": "Residents want to support local shops."
+        },
+        {
+          "phrase": "shop locally",
+          "example": "If we shop locally, money stays in the town."
+        },
+        {
+          "phrase": "buy from small producers",
+          "example": "Some cafes buy from small producers."
+        },
+        {
+          "phrase": "keep the high street alive",
+          "example": "Markets keep the high street alive."
+        },
+        {
+          "phrase": "choose locally made products",
+          "example": "Tourists often choose locally made products."
+        }
+      ]
+    },
+    {
+      "meaning": "Reasons to choose a product",
+      "phrases": [
+        {
+          "phrase": "offer a wide choice",
+          "example": "Large stores offer a wide choice."
+        },
+        {
+          "phrase": "be good quality",
+          "example": "Handmade shoes are good quality."
+        },
+        {
+          "phrase": "be reasonably priced",
+          "example": "The food is reasonably priced."
+        },
+        {
+          "phrase": "meet customers' needs",
+          "example": "A good shop meets customers' needs."
+        },
+        {
+          "phrase": "provide good customer service",
+          "example": "Small shops often provide good customer service."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of online shopping",
+      "points": [
+        "Saves time and travel",
+        "Easy to compare prices",
+        "More choice, also for people in villages",
+        "Shops are open day and night"
+      ]
+    },
+    "second": {
+      "label": "Negative side of online shopping",
+      "points": [
+        "You cannot touch or try the product",
+        "People buy things they do not need",
+        "Creates packaging waste",
+        "Local shops lose customers"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "shopping-1",
+      "type": "advantages",
+      "prompt": "More and more people buy goods online instead of in shops. Do the advantages of this outweigh the disadvantages?",
+      "example": {
+        "subject": "Online shopping",
+        "keyIssue": "Buying online compared with buying in shops",
+        "position": "The advantages are greater for buyers, but town centres need support."
+      }
+    },
+    {
+      "id": "shopping-2",
+      "type": "two-part",
+      "prompt": "In many countries, shopping has become a popular free-time activity for young people. Why is this, and is it a positive or negative development?",
+      "example": {
+        "subject": "Shopping as a hobby",
+        "keyIssue": "The reasons for this hobby and whether it is good",
+        "position": "It is mainly negative, because it makes young people focus on owning things."
+      }
+    },
+    {
+      "id": "shopping-3",
+      "type": "opinion",
+      "prompt": "Some people think that shops should be closed on Sundays so that workers can rest. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Opening hours",
+        "keyIssue": "Whether all shops should close one day a week",
+        "position": "I disagree: shops can stay open if workers get another day off."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "The main advantage of online shopping is that it is convenient.",
+    "explanation": "People can buy what they need at any time, and they do not have to travel or stand in queues.",
+    "example": "For example, a busy nurse who finishes work at midnight can still order food and clothes from home.",
+    "link": "Therefore, it saves time for people with difficult timetables."
+  },
+  "articleIds": []
+}

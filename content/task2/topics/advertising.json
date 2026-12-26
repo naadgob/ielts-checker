@@ -1,0 +1,243 @@
+{
+  "id": "advertising",
+  "category": "Money and work",
+  "name": "Advertising",
+  "title": "Do adverts inform us or persuade us?",
+  "source": "Written for this site.",
+  "text": "Advertising is everywhere: on our phones, at bus stops and in the middle of our favourite videos. For companies, it is the quickest way to raise brand awareness and launch a new product. For customers, it can be useful too. A clear advert helps people compare prices and make an informed choice, and the money it brings in pays for many free websites and television channels.\n\nHowever, not all adverts are so helpful. Critics argue that they create artificial needs, persuading people to buy things they had never wanted before. This can encourage impulse buying and leave families with less money for what really matters. Advertisers also target young children, who cannot always tell the difference between a story and a sales message.\n\nFor this reason, some countries have introduced strict regulations on advertising to children. Supporters say this will protect vulnerable consumers. Opponents reply that parents, not governments, should teach children to think critically about what they see.",
+  "collocations": [
+    {
+      "phrase": "raise brand awareness",
+      "meaning": "help more people know a company's name"
+    },
+    {
+      "phrase": "launch a new product",
+      "meaning": "start selling something for the first time"
+    },
+    {
+      "phrase": "make an informed choice",
+      "meaning": "decide after getting the facts"
+    },
+    {
+      "phrase": "create artificial needs",
+      "meaning": "make people want things they do not really need"
+    },
+    {
+      "phrase": "encourage impulse buying",
+      "meaning": "make people buy without thinking first"
+    },
+    {
+      "phrase": "target young children",
+      "meaning": "aim a message at children"
+    },
+    {
+      "phrase": "introduce strict regulations",
+      "meaning": "bring in strong rules"
+    },
+    {
+      "phrase": "protect vulnerable consumers",
+      "meaning": "keep safe the buyers who are easy to influence"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Make a product known",
+      "phrases": [
+        {
+          "phrase": "raise brand awareness",
+          "example": "Sports events raise brand awareness."
+        },
+        {
+          "phrase": "promote a product",
+          "example": "Singers are paid to promote a product."
+        },
+        {
+          "phrase": "launch a campaign",
+          "example": "The company launched a campaign on social media."
+        },
+        {
+          "phrase": "reach a wide audience",
+          "example": "Television adverts reach a wide audience."
+        },
+        {
+          "phrase": "attract customers",
+          "example": "Low prices attract customers."
+        }
+      ]
+    },
+    {
+      "meaning": "Make people buy",
+      "phrases": [
+        {
+          "phrase": "persuade people to buy",
+          "example": "Adverts persuade people to buy new phones."
+        },
+        {
+          "phrase": "encourage impulse buying",
+          "example": "Sales encourage impulse buying."
+        },
+        {
+          "phrase": "influence consumer behaviour",
+          "example": "Reviews influence consumer behaviour."
+        },
+        {
+          "phrase": "create artificial needs",
+          "example": "Fashion adverts create artificial needs."
+        },
+        {
+          "phrase": "tempt shoppers",
+          "example": "Bright displays tempt shoppers."
+        }
+      ]
+    },
+    {
+      "meaning": "Hide the truth",
+      "phrases": [
+        {
+          "phrase": "mislead consumers",
+          "example": "False claims mislead consumers."
+        },
+        {
+          "phrase": "make false claims",
+          "example": "Some companies make false claims about their creams."
+        },
+        {
+          "phrase": "exaggerate the benefits",
+          "example": "Adverts often exaggerate the benefits."
+        },
+        {
+          "phrase": "hide the disadvantages",
+          "example": "The advert hides the disadvantages of the loan."
+        },
+        {
+          "phrase": "create unrealistic expectations",
+          "example": "Perfect photos create unrealistic expectations."
+        }
+      ]
+    },
+    {
+      "meaning": "Give useful information",
+      "phrases": [
+        {
+          "phrase": "inform the public",
+          "example": "Adverts can inform the public about new services."
+        },
+        {
+          "phrase": "make an informed choice",
+          "example": "Clear labels help us to make an informed choice."
+        },
+        {
+          "phrase": "compare prices",
+          "example": "Shoppers can compare prices online."
+        },
+        {
+          "phrase": "introduce new products",
+          "example": "Adverts introduce new products."
+        },
+        {
+          "phrase": "draw attention to",
+          "example": "Posters draw attention to road safety."
+        }
+      ]
+    },
+    {
+      "meaning": "Control adverts",
+      "phrases": [
+        {
+          "phrase": "introduce strict regulations",
+          "example": "The state should introduce strict regulations."
+        },
+        {
+          "phrase": "ban advertising to children",
+          "example": "Some countries ban advertising to children."
+        },
+        {
+          "phrase": "restrict junk food adverts",
+          "example": "New rules restrict junk food adverts."
+        },
+        {
+          "phrase": "protect vulnerable consumers",
+          "example": "The law must protect vulnerable consumers."
+        },
+        {
+          "phrase": "monitor advertising content",
+          "example": "An independent group monitors advertising content."
+        }
+      ]
+    },
+    {
+      "meaning": "Spend too much",
+      "phrases": [
+        {
+          "phrase": "waste money on",
+          "example": "Teenagers waste money on brands."
+        },
+        {
+          "phrase": "buy unnecessary things",
+          "example": "Many of us buy unnecessary things."
+        },
+        {
+          "phrase": "live beyond your means",
+          "example": "Credit cards let people live beyond their means."
+        },
+        {
+          "phrase": "get into debt",
+          "example": "Some shoppers get into debt."
+        },
+        {
+          "phrase": "become materialistic",
+          "example": "Children may become materialistic."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of advertising",
+      "points": [
+        "Gives people information about new products and prices",
+        "Pays for free media, such as websites, apps and TV channels",
+        "Creates jobs in design, film and marketing",
+        "Can promote good causes, such as road safety or healthy eating"
+      ]
+    },
+    "second": {
+      "label": "Negative side of advertising",
+      "points": [
+        "Makes people want things they do not need",
+        "Targets children, who are easy to influence",
+        "Can be misleading, for example by hiding the disadvantages of a product",
+        "Promotes an unrealistic picture of beauty and success"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "advertising-1",
+      "type": "opinion",
+      "prompt": "Some people believe that advertising aimed at children should be banned. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Advertising",
+        "keyIssue": "Whether adverts for children should be banned completely, not whether advertising in general is good or bad",
+        "position": "I mostly agree: young children cannot judge adverts, so a ban for under-12s is reasonable."
+      }
+    },
+    {
+      "id": "advertising-2",
+      "type": "development",
+      "prompt": "Advertising encourages people to buy things they do not need. Is this a positive or negative development?",
+      "example": {
+        "subject": "Advertising and shopping",
+        "keyIssue": "The effect of adverts on how much people buy",
+        "position": "It is mainly negative, because it leads to debt and waste."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One reason to restrict advertising to children is that they are too young to judge it fairly.",
+    "explanation": "Unlike adults, small children often believe everything they see on a screen, so they cannot make an informed choice.",
+    "example": "For example, a six-year-old who watches a colourful cereal advert may think the product is healthy, even if it is full of sugar.",
+    "link": "For this reason, limiting such adverts would protect vulnerable consumers."
+  },
+  "articleIds": []
+}

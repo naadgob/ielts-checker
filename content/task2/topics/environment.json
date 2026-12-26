@@ -1,0 +1,265 @@
+{
+  "id": "environment",
+  "category": "Technology and nature",
+  "name": "Environment",
+  "title": "Who should protect the planet?",
+  "source": "Written for this site.",
+  "text": "Our planet is under pressure. Cars and factories release greenhouse gases, which cause global warming. As a result, ice is melting, sea levels are rising and extreme weather is more common. Plastic waste fills the oceans, and many animals are losing their natural habitats.\n\nMany people think that only governments and large companies can solve these problems. They can invest in renewable energy, such as wind and solar power, and introduce heavy fines for companies that pollute. One new law can have a greater effect than the actions of thousands of people.\n\nNevertheless, individuals can make a difference as well. We can use public transport, recycle household waste and avoid single-use plastics. When many customers change their habits, companies follow them. In the end, protecting the environment is a shared responsibility.",
+  "collocations": [
+    {
+      "phrase": "greenhouse gases",
+      "meaning": "gases that keep heat close to the earth"
+    },
+    {
+      "phrase": "global warming",
+      "meaning": "the rise in the earth's temperature"
+    },
+    {
+      "phrase": "sea levels are rising",
+      "meaning": "the sea is getting higher"
+    },
+    {
+      "phrase": "extreme weather",
+      "meaning": "very strong storms, heat, rain or cold"
+    },
+    {
+      "phrase": "natural habitats",
+      "meaning": "the places where animals normally live"
+    },
+    {
+      "phrase": "renewable energy",
+      "meaning": "power from sources that do not run out"
+    },
+    {
+      "phrase": "heavy fines",
+      "meaning": "large amounts of money paid as a punishment"
+    },
+    {
+      "phrase": "public transport",
+      "meaning": "buses, trains and trams"
+    },
+    {
+      "phrase": "recycle household waste",
+      "meaning": "use rubbish from home again"
+    },
+    {
+      "phrase": "single-use plastics",
+      "meaning": "plastic things that are used once and thrown away"
+    },
+    {
+      "phrase": "shared responsibility",
+      "meaning": "a duty that belongs to everyone"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Harm nature",
+      "phrases": [
+        {
+          "phrase": "damage the environment",
+          "example": "Oil accidents damage the environment."
+        },
+        {
+          "phrase": "pollute the air",
+          "example": "Old lorries pollute the air."
+        },
+        {
+          "phrase": "destroy natural habitats",
+          "example": "New roads destroy natural habitats."
+        },
+        {
+          "phrase": "release greenhouse gases",
+          "example": "Power stations release greenhouse gases."
+        },
+        {
+          "phrase": "use up natural resources",
+          "example": "We are using up natural resources too quickly."
+        }
+      ]
+    },
+    {
+      "meaning": "Protect nature",
+      "phrases": [
+        {
+          "phrase": "protect the environment",
+          "example": "Strict laws protect the environment."
+        },
+        {
+          "phrase": "preserve natural resources",
+          "example": "We must preserve natural resources."
+        },
+        {
+          "phrase": "save endangered species",
+          "example": "Parks help to save endangered species."
+        },
+        {
+          "phrase": "combat climate change",
+          "example": "All countries must combat climate change."
+        },
+        {
+          "phrase": "live more sustainably",
+          "example": "Families can live more sustainably."
+        }
+      ]
+    },
+    {
+      "meaning": "Pollute less",
+      "phrases": [
+        {
+          "phrase": "cut carbon emissions",
+          "example": "Electric buses cut carbon emissions."
+        },
+        {
+          "phrase": "reduce your carbon footprint",
+          "example": "Eating less meat reduces your carbon footprint."
+        },
+        {
+          "phrase": "switch to renewable energy",
+          "example": "Many homes have switched to renewable energy."
+        },
+        {
+          "phrase": "use public transport",
+          "example": "Cheap tickets encourage people to use public transport."
+        },
+        {
+          "phrase": "save energy",
+          "example": "Turning off lights saves energy."
+        }
+      ]
+    },
+    {
+      "meaning": "Make less rubbish",
+      "phrases": [
+        {
+          "phrase": "recycle household waste",
+          "example": "Every family should recycle household waste."
+        },
+        {
+          "phrase": "avoid single-use plastics",
+          "example": "Cafes can avoid single-use plastics."
+        },
+        {
+          "phrase": "reuse old items",
+          "example": "It is easy to reuse old items such as jars."
+        },
+        {
+          "phrase": "reduce packaging",
+          "example": "Shops should reduce packaging."
+        },
+        {
+          "phrase": "dispose of waste properly",
+          "example": "Factories must dispose of waste properly."
+        }
+      ]
+    },
+    {
+      "meaning": "What governments can do",
+      "phrases": [
+        {
+          "phrase": "impose heavy fines",
+          "example": "The state imposes heavy fines on polluters."
+        },
+        {
+          "phrase": "introduce environmental laws",
+          "example": "Many countries have introduced environmental laws."
+        },
+        {
+          "phrase": "invest in green technology",
+          "example": "Governments should invest in green technology."
+        },
+        {
+          "phrase": "tax polluting companies",
+          "example": "It is fair to tax polluting companies."
+        },
+        {
+          "phrase": "set strict limits",
+          "example": "The law sets strict limits on emissions."
+        }
+      ]
+    },
+    {
+      "meaning": "Bad results of climate change",
+      "phrases": [
+        {
+          "phrase": "cause global warming",
+          "example": "Burning coal causes global warming."
+        },
+        {
+          "phrase": "lead to extreme weather",
+          "example": "Higher temperatures lead to extreme weather."
+        },
+        {
+          "phrase": "threaten human health",
+          "example": "Dirty air threatens human health."
+        },
+        {
+          "phrase": "raise sea levels",
+          "example": "Melting ice raises sea levels."
+        },
+        {
+          "phrase": "force people to leave their homes",
+          "example": "Floods force people to leave their homes."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "What governments and companies can do",
+      "points": [
+        "Pass laws against pollution",
+        "Invest in wind and solar energy",
+        "Make public transport cheap and comfortable",
+        "Fine companies that harm nature"
+      ]
+    },
+    "second": {
+      "label": "What individuals can do",
+      "points": [
+        "Use less water and electricity at home",
+        "Recycle and buy fewer new things",
+        "Walk, cycle or take the bus",
+        "Teach children to respect nature"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "environment-1",
+      "type": "opinion",
+      "prompt": "Some people think that environmental problems are too big for individuals to solve, and that only governments and large companies can act. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Responsibility for the environment",
+        "keyIssue": "Whether ordinary people can also help",
+        "position": "I partly agree: governments have the most power, but individual habits matter too."
+      }
+    },
+    {
+      "id": "environment-2",
+      "type": "problem-solution",
+      "prompt": "The amount of rubbish produced by households is increasing. Why is this happening, and what can be done to reduce it?",
+      "example": {
+        "subject": "Household waste",
+        "keyIssue": "The causes of more rubbish and ways to reduce it",
+        "position": "The main causes are packaging and cheap goods, so shops should use less plastic."
+      }
+    },
+    {
+      "id": "environment-3",
+      "type": "opinion",
+      "prompt": "Some people believe that the best way to reduce pollution from cars is to raise the price of petrol. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Traffic and pollution",
+        "keyIssue": "Whether expensive petrol is the best method",
+        "position": "I disagree, because better public transport would be fairer and more effective."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One effective measure that governments can take is to invest in renewable energy.",
+    "explanation": "Wind and solar power produce electricity without polluting the air.",
+    "example": "For instance, a city that puts solar panels on its schools needs less coal and pays lower bills.",
+    "link": "In this way, governments can cut emissions without reducing people's quality of life."
+  },
+  "articleIds": []
+}

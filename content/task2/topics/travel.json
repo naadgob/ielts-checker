@@ -1,0 +1,240 @@
+{
+  "id": "travel",
+  "category": "Culture and travel",
+  "name": "Travel",
+  "title": "Is tourism good for the places we visit?",
+  "source": "Written for this site.",
+  "text": "Cheap flights and online booking have made travelling easier than ever. For visitors, a trip abroad can broaden their horizons: they try new food, hear another language and learn about local customs. Many people come home with a better understanding of other cultures.\n\nTourism can also help the places that people visit. Hotels, restaurants and guides depend on foreign visitors, so tourism generates income and creates jobs. In some small towns, it is the main source of income for almost every family.\n\nHowever, mass tourism can cause problems. Popular cities become overcrowded, and rents rise until local residents have to move away. Visitors leave rubbish on beaches and may damage historic sites. Flights also contribute to climate change. For these reasons, some places now limit the number of visitors and promote responsible tourism.",
+  "collocations": [
+    {
+      "phrase": "broaden their horizons",
+      "meaning": "learn and experience new things"
+    },
+    {
+      "phrase": "local customs",
+      "meaning": "the traditions of a place"
+    },
+    {
+      "phrase": "generates income",
+      "meaning": "brings in money"
+    },
+    {
+      "phrase": "the main source of income",
+      "meaning": "the most important way to earn money"
+    },
+    {
+      "phrase": "mass tourism",
+      "meaning": "very large numbers of people visiting a place"
+    },
+    {
+      "phrase": "overcrowded",
+      "meaning": "too full of people"
+    },
+    {
+      "phrase": "local residents",
+      "meaning": "the people who live in a place"
+    },
+    {
+      "phrase": "damage historic sites",
+      "meaning": "harm important old places"
+    },
+    {
+      "phrase": "contribute to climate change",
+      "meaning": "help to make the climate problem worse"
+    },
+    {
+      "phrase": "limit the number of visitors",
+      "meaning": "allow only some people to come"
+    },
+    {
+      "phrase": "responsible tourism",
+      "meaning": "travelling in a way that does not harm places or people"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Learn by travelling",
+      "phrases": [
+        {
+          "phrase": "broaden your horizons",
+          "example": "Travelling alone broadens your horizons."
+        },
+        {
+          "phrase": "experience a different culture",
+          "example": "Exchange students experience a different culture."
+        },
+        {
+          "phrase": "learn about local customs",
+          "example": "Tourists should learn about local customs."
+        },
+        {
+          "phrase": "gain a new perspective",
+          "example": "Living abroad helps you to gain a new perspective."
+        },
+        {
+          "phrase": "meet people from all walks of life",
+          "example": "Travellers meet people from all walks of life."
+        }
+      ]
+    },
+    {
+      "meaning": "Help the local area",
+      "phrases": [
+        {
+          "phrase": "generate income",
+          "example": "Museums generate income for the city."
+        },
+        {
+          "phrase": "boost the local economy",
+          "example": "Festivals boost the local economy."
+        },
+        {
+          "phrase": "create employment",
+          "example": "New hotels create employment."
+        },
+        {
+          "phrase": "support local businesses",
+          "example": "Visitors support local businesses."
+        },
+        {
+          "phrase": "improve infrastructure",
+          "example": "Tourism helps to improve infrastructure."
+        }
+      ]
+    },
+    {
+      "meaning": "Harm the local area",
+      "phrases": [
+        {
+          "phrase": "damage historic sites",
+          "example": "Careless visitors damage historic sites."
+        },
+        {
+          "phrase": "disturb local residents",
+          "example": "Noisy bars disturb local residents."
+        },
+        {
+          "phrase": "push up prices",
+          "example": "Holiday flats push up prices."
+        },
+        {
+          "phrase": "become overcrowded",
+          "example": "The old town becomes overcrowded in summer."
+        },
+        {
+          "phrase": "leave litter behind",
+          "example": "Some campers leave litter behind."
+        }
+      ]
+    },
+    {
+      "meaning": "Travel with care",
+      "phrases": [
+        {
+          "phrase": "promote responsible tourism",
+          "example": "Guides promote responsible tourism."
+        },
+        {
+          "phrase": "respect local traditions",
+          "example": "Visitors must respect local traditions."
+        },
+        {
+          "phrase": "limit the number of visitors",
+          "example": "The island limits the number of visitors."
+        },
+        {
+          "phrase": "travel off-season",
+          "example": "It is cheaper to travel off-season."
+        },
+        {
+          "phrase": "choose eco-friendly transport",
+          "example": "More travellers choose eco-friendly transport."
+        }
+      ]
+    },
+    {
+      "meaning": "Go on a trip",
+      "phrases": [
+        {
+          "phrase": "travel abroad",
+          "example": "Young people love to travel abroad."
+        },
+        {
+          "phrase": "go sightseeing",
+          "example": "We went sightseeing in the capital."
+        },
+        {
+          "phrase": "visit tourist attractions",
+          "example": "Families visit tourist attractions in the holidays."
+        },
+        {
+          "phrase": "explore new places",
+          "example": "Trains let us explore new places."
+        },
+        {
+          "phrase": "take a break from routine",
+          "example": "Everyone needs to take a break from routine."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of tourism",
+      "points": [
+        "Creates jobs for local people",
+        "Helps people to understand other cultures",
+        "Gives money to protect historic places",
+        "Lets people rest from work"
+      ]
+    },
+    "second": {
+      "label": "Negative side of tourism",
+      "points": [
+        "Makes popular places crowded and noisy",
+        "Raises prices for local people",
+        "Planes and rubbish harm the environment",
+        "Local traditions may become a show for tourists"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "travel-1",
+      "type": "advantages",
+      "prompt": "International tourism brings many benefits to a country, but it also causes problems. Do the advantages outweigh the disadvantages?",
+      "example": {
+        "subject": "International tourism",
+        "keyIssue": "Its good and bad effects on the country that is visited",
+        "position": "The advantages are greater if the number of visitors is controlled."
+      }
+    },
+    {
+      "id": "travel-2",
+      "type": "discussion",
+      "prompt": "Some people think that visitors should follow the customs of the country they visit. Others believe the country should accept different behaviour. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Visitors and customs",
+        "keyIssue": "Who should adapt, the visitor or the country",
+        "position": "Visitors should respect local customs, but small mistakes should be forgiven."
+      }
+    },
+    {
+      "id": "travel-3",
+      "type": "opinion",
+      "prompt": "Some people say that it is not necessary to travel to learn about other countries, because we can use books, films and the internet. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Learning about other countries",
+        "keyIssue": "Whether travel is needed to understand a place",
+        "position": "I partly agree: the internet gives facts, but real experience gives a deeper understanding."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One major advantage of tourism is that it provides work for local people.",
+    "explanation": "Visitors need places to stay, meals and transport, and local people can offer all of these.",
+    "example": "For example, a family in a mountain village may earn more from renting a room than from farming.",
+    "link": "Therefore, tourism can improve the lives of people in poorer areas."
+  },
+  "articleIds": []
+}

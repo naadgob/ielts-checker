@@ -1,0 +1,265 @@
+{
+  "id": "history",
+  "category": "Culture and travel",
+  "name": "History",
+  "title": "Why learn about the past?",
+  "source": "Written for this site.",
+  "text": "At school, many pupils ask why they must learn dates and names of people who died long ago. One answer is that history helps us to understand the present. The borders, laws and languages we have today are the result of past events. When we know how wars began, we may also learn from past mistakes.\n\nHistory gives people a sense of national identity too. Visiting a historic site or hearing the stories of our ancestors shows us where we come from. This is why many countries protect old buildings and teach the national history first. However, history books are not always neutral. They may present a one-sided view, so students need to compare different sources and think critically.\n\nSome parents would prefer schools to focus on science and technology, because these subjects lead to well-paid jobs. Yet the skills are not so different. A historian must analyse evidence and build a strong argument, and these are skills that every employer values.",
+  "collocations": [
+    {
+      "phrase": "understand the present",
+      "meaning": "know why the world is as it is now"
+    },
+    {
+      "phrase": "past events",
+      "meaning": "things that happened before"
+    },
+    {
+      "phrase": "learn from past mistakes",
+      "meaning": "not do the same wrong things again"
+    },
+    {
+      "phrase": "a sense of national identity",
+      "meaning": "the feeling of belonging to a country"
+    },
+    {
+      "phrase": "historic site",
+      "meaning": "an important old place"
+    },
+    {
+      "phrase": "ancestors",
+      "meaning": "family members who lived long ago"
+    },
+    {
+      "phrase": "neutral",
+      "meaning": "not supporting any side"
+    },
+    {
+      "phrase": "one-sided view",
+      "meaning": "an opinion that shows only one part of the story"
+    },
+    {
+      "phrase": "think critically",
+      "meaning": "judge information carefully"
+    },
+    {
+      "phrase": "analyse evidence",
+      "meaning": "study facts closely"
+    },
+    {
+      "phrase": "build a strong argument",
+      "meaning": "give good reasons for an opinion"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Learn from the past",
+      "phrases": [
+        {
+          "phrase": "learn from past mistakes",
+          "example": "Countries should learn from past mistakes."
+        },
+        {
+          "phrase": "avoid repeating history",
+          "example": "Education helps us to avoid repeating history."
+        },
+        {
+          "phrase": "draw lessons from history",
+          "example": "Leaders can draw lessons from history."
+        },
+        {
+          "phrase": "look back on past events",
+          "example": "Older people like to look back on past events."
+        },
+        {
+          "phrase": "gain insight into the past",
+          "example": "Letters help us to gain insight into the past."
+        }
+      ]
+    },
+    {
+      "meaning": "Understand why things are so",
+      "phrases": [
+        {
+          "phrase": "understand the present",
+          "example": "History helps us to understand the present."
+        },
+        {
+          "phrase": "trace the origins of",
+          "example": "The book traces the origins of the conflict."
+        },
+        {
+          "phrase": "explain the causes of",
+          "example": "Historians explain the causes of wars."
+        },
+        {
+          "phrase": "put events into context",
+          "example": "Teachers should put events into context."
+        },
+        {
+          "phrase": "shed light on",
+          "example": "Old maps shed light on trade routes."
+        }
+      ]
+    },
+    {
+      "meaning": "Know who we are",
+      "phrases": [
+        {
+          "phrase": "a sense of national identity",
+          "example": "Shared stories create a sense of national identity."
+        },
+        {
+          "phrase": "be proud of your roots",
+          "example": "Children should be proud of their roots."
+        },
+        {
+          "phrase": "learn about your ancestors",
+          "example": "Many people want to learn about their ancestors."
+        },
+        {
+          "phrase": "share a common past",
+          "example": "People in the region share a common past."
+        },
+        {
+          "phrase": "keep memories alive",
+          "example": "Museums keep memories alive."
+        }
+      ]
+    },
+    {
+      "meaning": "Protect old things",
+      "phrases": [
+        {
+          "phrase": "preserve historic buildings",
+          "example": "The city preserves historic buildings."
+        },
+        {
+          "phrase": "restore old monuments",
+          "example": "Experts restore old monuments."
+        },
+        {
+          "phrase": "protect ancient sites",
+          "example": "Laws protect ancient sites."
+        },
+        {
+          "phrase": "save something from destruction",
+          "example": "Volunteers saved the church from destruction."
+        },
+        {
+          "phrase": "hand something down to future generations",
+          "example": "We must hand this knowledge down to future generations."
+        }
+      ]
+    },
+    {
+      "meaning": "Not the full truth",
+      "phrases": [
+        {
+          "phrase": "present a one-sided view",
+          "example": "Some textbooks present a one-sided view."
+        },
+        {
+          "phrase": "distort historical facts",
+          "example": "Films often distort historical facts."
+        },
+        {
+          "phrase": "leave out important details",
+          "example": "The article leaves out important details."
+        },
+        {
+          "phrase": "be open to interpretation",
+          "example": "Many events are open to interpretation."
+        },
+        {
+          "phrase": "be biased towards one side",
+          "example": "The report is biased towards one side."
+        }
+      ]
+    },
+    {
+      "meaning": "Think well about information",
+      "phrases": [
+        {
+          "phrase": "think critically",
+          "example": "Schools must teach pupils to think critically."
+        },
+        {
+          "phrase": "analyse evidence",
+          "example": "Students learn to analyse evidence."
+        },
+        {
+          "phrase": "compare different sources",
+          "example": "Good researchers compare different sources."
+        },
+        {
+          "phrase": "question what you read",
+          "example": "Readers should question what they read."
+        },
+        {
+          "phrase": "form your own opinion",
+          "example": "Debates help pupils to form their own opinion."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Reasons to study history",
+      "points": [
+        "Helps us to understand the world today",
+        "Shows mistakes that we should not repeat",
+        "Gives people a feeling of identity",
+        "Teaches people to check information"
+      ]
+    },
+    "second": {
+      "label": "Reasons to focus on other subjects",
+      "points": [
+        "Science and technology lead to more jobs",
+        "Lessons are often only dates to memorise",
+        "Books may show only one side",
+        "Information about the past is easy to find online"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "history-1",
+      "type": "discussion",
+      "prompt": "Some people think that history is one of the most important school subjects. Others believe that science and technology matter more today. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "History at school",
+        "keyIssue": "Whether history or science is more important for pupils",
+        "position": "Both matter: science prepares pupils for work, and history teaches them to judge information."
+      }
+    },
+    {
+      "id": "history-2",
+      "type": "discussion",
+      "prompt": "Some people say that old buildings should be protected. Others think they should be replaced with modern ones. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Old buildings",
+        "keyIssue": "Whether to keep or replace old buildings in cities",
+        "position": "Important historic buildings should be kept, but ordinary unsafe ones can be replaced."
+      }
+    },
+    {
+      "id": "history-3",
+      "type": "opinion",
+      "prompt": "Some people believe that children should learn the history of their own country before world history. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "National and world history",
+        "keyIssue": "Which one children should learn first",
+        "position": "I partly agree: local history is easier to understand, but it should be linked to world events."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One important reason to study history is that it teaches people to judge information.",
+    "explanation": "Students of history compare different sources and ask who wrote them and why.",
+    "example": "For example, a pupil who reads two reports of the same war will notice that each side tells a different story.",
+    "link": "This habit is useful today, when false news spreads quickly online."
+  },
+  "articleIds": []
+}

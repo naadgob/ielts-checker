@@ -1,0 +1,478 @@
+{
+  "id": "should-ai-help-with-police-interviews",
+  "title": "Should AI help with police interviews?",
+  "source": {
+    "name": "The Conversation",
+    "url": "https://theconversation.com/investigative-interviews-are-key-to-solving-crimes-should-ai-be-helping-police-with-their-inquiries-285874"
+  },
+  "sections": [
+    {
+      "heading": "Why interviews matter",
+      "text": "Police interviews collect information from victims, {witnesses} and {suspects}. The authors call them the {lifeblood} of the justice system. The way an interview is done affects how complete and reliable the information is, and also the {credibility} of everything that comes later, including the trial."
+    },
+    {
+      "heading": "What went wrong in the past",
+      "text": "For much of the 20th century, many police officers used {accusatory} methods of {interrogation}. They often looked for answers that agreed with what they already believed. This increased the risk of false {confessions} from innocent people, and evidence was often {compromised} from the beginning."
+    },
+    {
+      "heading": "Memory is not a video",
+      "text": "Human memory does not work like a recording. It is {reconstructive}, so it is {fallible} and open to {distortion}. {Leading questions}, news reports and other people's stories can all change a witness's {recall}. Two witnesses who talk to each other may {inadvertently} start to tell the same story, even about things that one of them never saw."
+    },
+    {
+      "heading": "How AI could help",
+      "text": "A study in 2001 found serious {deficits} in the way police in England and Wales did interviews, and lack of time is still a problem. AI may offer some help, but it has {pitfalls} too. Chatbots could do the first interviews, and automatic {transcription} could save officers a lot of time. During an interview, {prompts} could remind officers to ask open questions. Officers could also practise with AI {avatars}."
+    },
+    {
+      "heading": "Why AI could do harm",
+      "text": "The authors' research shows that {sycophantic} AI, which tends to {validate} what a person says and add to it, can make memories less accurate. Nobody knows yet how it affects {vulnerable} witnesses, such as children and people who have lived through {trauma}. {Contamination} may also grow as information passes through several AI systems. Another danger is that people {defer} to a confident computer and stop trusting their own judgment."
+    },
+    {
+      "heading": "Test first, then use",
+      "text": "Mistakes made by AI can {propagate} from one system to another, and some may appear only later, in court. Good interview methods took decades to develop and to test {empirically}. The authors are not against new technology. They want AI to meet the same scientific standards, with {robust} evidence that it works."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "witnesses",
+      "partOfSpeech": "noun",
+      "meaning": "people who saw a crime or accident",
+      "example": "Two witnesses saw the thief."
+    },
+    {
+      "term": "suspects",
+      "partOfSpeech": "noun",
+      "meaning": "people the police think may have done a crime",
+      "example": "The police questioned three suspects."
+    },
+    {
+      "term": "lifeblood",
+      "partOfSpeech": "noun",
+      "meaning": "the most important part, which keeps something working",
+      "example": "Tourism is the lifeblood of the island."
+    },
+    {
+      "term": "credibility",
+      "partOfSpeech": "noun",
+      "meaning": "how much people can believe or trust something",
+      "example": "False facts damage a writer's credibility."
+    },
+    {
+      "term": "accusatory",
+      "partOfSpeech": "adjective",
+      "meaning": "showing that you think someone is guilty",
+      "example": "She spoke in an accusatory voice."
+    },
+    {
+      "term": "interrogation",
+      "partOfSpeech": "noun",
+      "meaning": "long and serious questioning by the police",
+      "example": "The interrogation lasted five hours."
+    },
+    {
+      "term": "confessions",
+      "partOfSpeech": "noun",
+      "meaning": "statements in which people say they did a crime",
+      "example": "Some confessions are not true."
+    },
+    {
+      "term": "compromised",
+      "partOfSpeech": "adjective",
+      "meaning": "made weaker or less reliable",
+      "example": "The evidence was compromised by mistakes."
+    },
+    {
+      "term": "reconstructive",
+      "partOfSpeech": "adjective",
+      "meaning": "building something again from parts; memory puts pieces together each time",
+      "example": "Memory is reconstructive, so details can change."
+    },
+    {
+      "term": "fallible",
+      "partOfSpeech": "adjective",
+      "meaning": "able to make mistakes",
+      "example": "Every human being is fallible."
+    },
+    {
+      "term": "distortion",
+      "partOfSpeech": "noun",
+      "meaning": "a change that makes something untrue or unclear",
+      "example": "The film is a distortion of history."
+    },
+    {
+      "term": "leading questions",
+      "partOfSpeech": "noun",
+      "meaning": "questions that push a person towards one answer",
+      "example": "“He was tall, wasn't he?” is a leading question."
+    },
+    {
+      "term": "recall",
+      "partOfSpeech": "noun",
+      "meaning": "the ability to remember something",
+      "example": "Stress can affect recall."
+    },
+    {
+      "term": "inadvertently",
+      "partOfSpeech": "adverb",
+      "meaning": "by accident, without meaning to",
+      "example": "He inadvertently deleted the file."
+    },
+    {
+      "term": "deficits",
+      "partOfSpeech": "noun",
+      "meaning": "areas where something is missing or not good enough",
+      "example": "The study found deficits in teacher training."
+    },
+    {
+      "term": "pitfalls",
+      "partOfSpeech": "noun",
+      "meaning": "hidden problems or dangers",
+      "example": "One of the pitfalls of online shopping is fraud."
+    },
+    {
+      "term": "transcription",
+      "partOfSpeech": "noun",
+      "meaning": "writing down spoken words",
+      "example": "Transcription of the interview took two hours."
+    },
+    {
+      "term": "prompts",
+      "partOfSpeech": "noun",
+      "meaning": "short messages that help you know what to say or do",
+      "example": "The app gives prompts when you forget a word."
+    },
+    {
+      "term": "avatars",
+      "partOfSpeech": "noun",
+      "meaning": "computer images that look and act like people",
+      "example": "Students practise speaking with avatars."
+    },
+    {
+      "term": "sycophantic",
+      "partOfSpeech": "adjective",
+      "meaning": "agreeing with everything to please someone",
+      "example": "A sycophantic friend never tells you the truth."
+    },
+    {
+      "term": "validate",
+      "partOfSpeech": "verb",
+      "meaning": "to say or show that something is right",
+      "example": "Good friends do not validate every idea."
+    },
+    {
+      "term": "vulnerable",
+      "partOfSpeech": "adjective",
+      "meaning": "easy to hurt and needing protection",
+      "example": "Children are vulnerable online."
+    },
+    {
+      "term": "trauma",
+      "partOfSpeech": "noun",
+      "meaning": "deep shock and pain after a terrible experience",
+      "example": "War causes trauma in many children."
+    },
+    {
+      "term": "contamination",
+      "partOfSpeech": "noun",
+      "meaning": "making something no longer pure; here, false details mixing with a real memory",
+      "example": "Talking to other witnesses can cause contamination of memory."
+    },
+    {
+      "term": "defer",
+      "partOfSpeech": "verb",
+      "meaning": "to accept another opinion in place of your own (defer to)",
+      "example": "Young doctors often defer to older ones."
+    },
+    {
+      "term": "propagate",
+      "partOfSpeech": "verb",
+      "meaning": "to spread to more places",
+      "example": "Errors propagate quickly in a computer system."
+    },
+    {
+      "term": "empirically",
+      "partOfSpeech": "adverb",
+      "meaning": "using tests and real facts, not only ideas",
+      "example": "The method has been empirically tested."
+    },
+    {
+      "term": "robust",
+      "partOfSpeech": "adjective",
+      "meaning": "strong and reliable",
+      "example": "We need robust evidence before we decide."
+    }
+  ],
+  "ideas": [
+    {
+      "title": "Good interviews are essential for justice",
+      "explanation": "Poor questioning can lead to unreliable evidence and false confessions.",
+      "inEssay": "The way the police question people is crucial, as poor methods may lead innocent people to confess."
+    },
+    {
+      "title": "Human memory can easily be changed",
+      "explanation": "Questions, news and other witnesses can change what a person remembers.",
+      "inEssay": "Witnesses are not always reliable, since memory can be influenced by the media or by other people."
+    },
+    {
+      "title": "AI could save the police time",
+      "explanation": "It could do first interviews, write down speech and help to train officers.",
+      "inEssay": "By taking over routine tasks, AI could free up officers for more important work."
+    },
+    {
+      "title": "AI could make evidence less reliable",
+      "explanation": "AI that agrees with a witness can weaken the person's memory of the event.",
+      "inEssay": "AI may do more harm than good if it changes what witnesses remember."
+    },
+    {
+      "title": "New technology should be tested first",
+      "explanation": "AI is being introduced quickly, without strong scientific standards.",
+      "inEssay": "Before AI is widely used in the justice system, there should be robust evidence that it is safe."
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Find out who did a crime",
+      "phrases": [
+        {
+          "phrase": "solve crimes",
+          "example": "New technology helps the police to solve crimes.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "open up new lines of inquiry",
+          "example": "The video opened up new lines of inquiry.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "investigate a crime",
+          "example": "A team of ten officers investigated the crime."
+        },
+        {
+          "phrase": "gather evidence",
+          "example": "Officers spent weeks gathering evidence."
+        },
+        {
+          "phrase": "identify the offender",
+          "example": "Cameras helped to identify the offender."
+        }
+      ]
+    },
+    {
+      "meaning": "Get information from people",
+      "phrases": [
+        {
+          "phrase": "conduct an interview",
+          "example": "Two officers conducted the interview.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "obtain accurate accounts",
+          "example": "The aim is to obtain accurate accounts from victims.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "ask open questions",
+          "example": "Good interviewers ask open questions.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "question a suspect",
+          "example": "The police questioned the suspect for an hour."
+        },
+        {
+          "phrase": "take a statement",
+          "example": "An officer took a statement from the driver."
+        }
+      ]
+    },
+    {
+      "meaning": "Save time",
+      "phrases": [
+        {
+          "phrase": "free up officers",
+          "example": "Automatic reports free up officers for other work.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "take over time-consuming work",
+          "example": "Machines can take over time-consuming work.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "reduce the workload",
+          "example": "AI could reduce the workload of teachers."
+        },
+        {
+          "phrase": "speed up the process",
+          "example": "Online forms speed up the process."
+        },
+        {
+          "phrase": "automate routine tasks",
+          "example": "Many offices automate routine tasks."
+        }
+      ]
+    },
+    {
+      "meaning": "Make evidence weaker",
+      "phrases": [
+        {
+          "phrase": "compromise the reliability of evidence",
+          "example": "Poor questioning compromises the reliability of evidence.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "weaken memory",
+          "example": "Some AI tools may weaken memory.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "alter a witness's recall",
+          "example": "News reports can alter a witness's recall.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "distort the facts",
+          "example": "Tired witnesses may distort the facts."
+        },
+        {
+          "phrase": "cast doubt on the evidence",
+          "example": "The mistake cast doubt on the evidence."
+        }
+      ]
+    },
+    {
+      "meaning": "Make a bad result more likely",
+      "phrases": [
+        {
+          "phrase": "heighten the risk of",
+          "example": "Pressure heightens the risk of false confessions.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "lead to errors",
+          "example": "Tired staff and old systems lead to errors.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "increase the chance of",
+          "example": "Bad lighting increases the chance of accidents."
+        },
+        {
+          "phrase": "pose a danger to",
+          "example": "Biased systems pose a danger to justice."
+        },
+        {
+          "phrase": "have serious consequences for",
+          "example": "Such mistakes have serious consequences for victims."
+        }
+      ]
+    },
+    {
+      "meaning": "Punish the wrong person",
+      "phrases": [
+        {
+          "phrase": "extract a false confession",
+          "example": "Officers sometimes extracted a false confession.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "convict an innocent person",
+          "example": "Weak evidence can convict an innocent person."
+        },
+        {
+          "phrase": "a miscarriage of justice",
+          "example": "The case was a miscarriage of justice.",
+          "note": "formal"
+        },
+        {
+          "phrase": "be wrongly accused",
+          "example": "He was wrongly accused of theft."
+        },
+        {
+          "phrase": "be sent to prison by mistake",
+          "example": "Some people are sent to prison by mistake."
+        }
+      ]
+    },
+    {
+      "meaning": "Protect people at risk",
+      "phrases": [
+        {
+          "phrase": "protect vulnerable witnesses",
+          "example": "Courts must protect vulnerable witnesses."
+        },
+        {
+          "phrase": "support trauma survivors",
+          "example": "Special staff support trauma survivors."
+        },
+        {
+          "phrase": "meet the needs of victims",
+          "example": "The system should meet the needs of victims."
+        },
+        {
+          "phrase": "treat victims with respect",
+          "example": "Officers must treat victims with respect."
+        },
+        {
+          "phrase": "put the safety of children first",
+          "example": "Every interview should put the safety of children first."
+        }
+      ]
+    },
+    {
+      "meaning": "Be useful",
+      "phrases": [
+        {
+          "phrase": "make a positive difference",
+          "example": "AI could make a positive difference in schools.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "prove useful",
+          "example": "Translation tools prove useful in interviews.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "offer a potential solution",
+          "example": "Technology offers a potential solution to this problem.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "play a vital role",
+          "example": "Witnesses play a vital role in a trial."
+        },
+        {
+          "phrase": "be highly beneficial",
+          "example": "Regular training is highly beneficial."
+        }
+      ]
+    },
+    {
+      "meaning": "Ask for proof before change",
+      "phrases": [
+        {
+          "phrase": "require further research",
+          "example": "These tools require further research.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "meet scientific standards",
+          "example": "Every new method must meet scientific standards.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "insist on robust evidence",
+          "example": "Courts should insist on robust evidence.",
+          "fromArticle": true
+        },
+        {
+          "phrase": "introduce changes gradually",
+          "example": "It is safer to introduce changes gradually."
+        },
+        {
+          "phrase": "weigh the benefits against the risks",
+          "example": "Leaders must weigh the benefits against the risks."
+        }
+      ]
+    }
+  ]
+}

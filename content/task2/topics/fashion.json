@@ -1,0 +1,243 @@
+{
+  "id": "fashion",
+  "category": "Culture and travel",
+  "name": "Fashion",
+  "title": "Traditional dress and Western style",
+  "source": "Written for this site.",
+  "text": "In many countries, jeans and T-shirts have replaced the clothes that grandparents once wore every day. It is easy to see why. Western clothes are mass-produced, so they are affordable and simple to find. They are also practical: it is easier to catch a bus or work in an office in trousers than in a long, heavy robe. For many young people, wearing global brands is a way to follow the latest trends and express their individuality.\n\nYet something may be lost. Traditional clothing often carries a strong sense of identity. Its colours and patterns can show where a person comes from, and making it by hand keeps traditional crafts alive. When nobody buys these clothes, skilled workers lose their income and their knowledge can disappear within a generation.\n\nThere may be a middle way. Many people now wear Western clothes in daily life but choose national dress for weddings and holidays. Some designers also combine modern cuts with traditional patterns, which helps to preserve cultural heritage in a form that young people enjoy.",
+  "collocations": [
+    {
+      "phrase": "follow the latest trends",
+      "meaning": "wear what is popular now"
+    },
+    {
+      "phrase": "express their individuality",
+      "meaning": "show that they are different from others"
+    },
+    {
+      "phrase": "a strong sense of identity",
+      "meaning": "a clear feeling of who you are"
+    },
+    {
+      "phrase": "keep traditional crafts alive",
+      "meaning": "make sure handmade skills continue"
+    },
+    {
+      "phrase": "lose their income",
+      "meaning": "stop earning money"
+    },
+    {
+      "phrase": "wear Western clothes",
+      "meaning": "dress in jeans, suits, T-shirts and so on"
+    },
+    {
+      "phrase": "national dress",
+      "meaning": "the traditional clothes of a country"
+    },
+    {
+      "phrase": "preserve cultural heritage",
+      "meaning": "protect the traditions of a people"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Follow fashion",
+      "phrases": [
+        {
+          "phrase": "follow the latest trends",
+          "example": "Teenagers follow the latest trends."
+        },
+        {
+          "phrase": "keep up with fashion",
+          "example": "It is expensive to keep up with fashion."
+        },
+        {
+          "phrase": "wear designer labels",
+          "example": "Some people wear designer labels to impress others."
+        },
+        {
+          "phrase": "be influenced by celebrities",
+          "example": "Young people are influenced by celebrities."
+        },
+        {
+          "phrase": "dress fashionably",
+          "example": "You can dress fashionably on a small budget."
+        }
+      ]
+    },
+    {
+      "meaning": "Show who you are",
+      "phrases": [
+        {
+          "phrase": "express your individuality",
+          "example": "Clothes help you to express your individuality."
+        },
+        {
+          "phrase": "reflect your personality",
+          "example": "Colours can reflect your personality."
+        },
+        {
+          "phrase": "make a good impression",
+          "example": "A clean shirt makes a good impression."
+        },
+        {
+          "phrase": "stand out from the crowd",
+          "example": "Artists like to stand out from the crowd."
+        },
+        {
+          "phrase": "show your social status",
+          "example": "Expensive watches show your social status."
+        }
+      ]
+    },
+    {
+      "meaning": "Keep traditional clothes",
+      "phrases": [
+        {
+          "phrase": "preserve cultural heritage",
+          "example": "National dress preserves cultural heritage."
+        },
+        {
+          "phrase": "wear national dress",
+          "example": "Guests wear national dress at weddings."
+        },
+        {
+          "phrase": "keep traditions alive",
+          "example": "Schools can keep traditions alive."
+        },
+        {
+          "phrase": "take pride in your culture",
+          "example": "Dancers take pride in their culture."
+        },
+        {
+          "phrase": "pass skills down",
+          "example": "Craftspeople pass their skills down to their children."
+        }
+      ]
+    },
+    {
+      "meaning": "Traditions disappear",
+      "phrases": [
+        {
+          "phrase": "lose cultural identity",
+          "example": "Small nations fear losing their cultural identity."
+        },
+        {
+          "phrase": "be replaced by Western styles",
+          "example": "Traditional clothes are being replaced by Western styles."
+        },
+        {
+          "phrase": "die out",
+          "example": "Without support, these crafts may die out."
+        },
+        {
+          "phrase": "go out of fashion",
+          "example": "Long robes have gone out of fashion."
+        },
+        {
+          "phrase": "look the same everywhere",
+          "example": "Young people now look the same everywhere."
+        }
+      ]
+    },
+    {
+      "meaning": "Harm from fast fashion",
+      "phrases": [
+        {
+          "phrase": "create textile waste",
+          "example": "Cheap clothes create textile waste."
+        },
+        {
+          "phrase": "exploit factory workers",
+          "example": "Some brands exploit factory workers."
+        },
+        {
+          "phrase": "pollute the environment",
+          "example": "Clothing dyes pollute the environment."
+        },
+        {
+          "phrase": "encourage overconsumption",
+          "example": "Weekly sales encourage overconsumption."
+        },
+        {
+          "phrase": "end up in landfill",
+          "example": "Many T-shirts end up in landfill."
+        }
+      ]
+    },
+    {
+      "meaning": "Buy clothes wisely",
+      "phrases": [
+        {
+          "phrase": "buy second-hand clothes",
+          "example": "Students often buy second-hand clothes."
+        },
+        {
+          "phrase": "choose quality over quantity",
+          "example": "Smart shoppers choose quality over quantity."
+        },
+        {
+          "phrase": "support ethical brands",
+          "example": "Consumers can support ethical brands."
+        },
+        {
+          "phrase": "repair old clothes",
+          "example": "Our grandparents used to repair old clothes."
+        },
+        {
+          "phrase": "reduce waste",
+          "example": "Sharing clothes reduces waste."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of Western style",
+      "points": [
+        "Comfortable and practical for work, travel and sport",
+        "Cheaper, because the clothes are mass-produced",
+        "Lets people express their personality",
+        "Reduces visible differences between people from different countries"
+      ]
+    },
+    "second": {
+      "label": "Negative side of Western style",
+      "points": [
+        "Traditional clothes and national identity may disappear",
+        "Local craftspeople lose their jobs",
+        "People everywhere begin to look the same",
+        "Cheap, fast fashion creates a lot of waste"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "fashion-1",
+      "type": "development",
+      "prompt": "In many countries, people now wear Western-style clothes instead of their traditional clothing. Is this a positive or negative development?",
+      "example": {
+        "subject": "Clothing and fashion",
+        "keyIssue": "Western style replacing traditional clothes, not fashion in general",
+        "position": "It is mostly positive for daily life, as long as traditional dress is kept for special occasions."
+      }
+    },
+    {
+      "id": "fashion-2",
+      "type": "opinion",
+      "prompt": "Some people think that everyone should wear traditional clothes at national celebrations. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Traditional clothing",
+        "keyIssue": "Whether everyone should have to wear it at celebrations",
+        "position": "I partly agree: it should be encouraged, but people should be free to choose."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One positive effect of wearing Western style is that it is practical for modern life.",
+    "explanation": "Jeans, shirts and trainers are light and easy to wash, so people can move freely at work and on public transport.",
+    "example": "For instance, a nurse who works long shifts would find a traditional robe uncomfortable and even unsafe.",
+    "link": "Therefore, Western clothing makes everyday life easier for working people."
+  },
+  "articleIds": []
+}

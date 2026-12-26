@@ -1,0 +1,275 @@
+{
+  "id": "parents",
+  "category": "People and society",
+  "name": "Parents",
+  "title": "What makes a good parent today?",
+  "source": "Written for this site.",
+  "text": "Parents are a child's first teachers. By setting a good example, they teach children how to treat other people. Those who set clear boundaries and explain them help children to develop self-discipline, while warm words build a child's confidence. In this way, a caring home can lay the foundation for a happy life.\n\nHowever, raising children is not easy. Many mothers and fathers struggle to balance work and family life, so they have little time to talk to their children. Some try to replace attention with gifts, and spoil their children. Others become overprotective and make every decision for them, so the children do not learn to stand on their own two feet.\n\nParents are also not the only influence. As children grow, peer pressure becomes stronger, and teachers and the internet shape their opinions too. For this reason, many people believe that schools and the government should share the responsibility. Parenting courses, for example, could support families before serious problems appear.",
+  "collocations": [
+    {
+      "phrase": "setting a good example",
+      "meaning": "behaving in a way that others should copy"
+    },
+    {
+      "phrase": "set clear boundaries",
+      "meaning": "say clearly what is allowed and what is not"
+    },
+    {
+      "phrase": "develop self-discipline",
+      "meaning": "learn to control your own behaviour"
+    },
+    {
+      "phrase": "build a child's confidence",
+      "meaning": "help a child to believe in himself or herself"
+    },
+    {
+      "phrase": "lay the foundation for",
+      "meaning": "prepare the base for something in the future"
+    },
+    {
+      "phrase": "raising children",
+      "meaning": "taking care of children until they grow up"
+    },
+    {
+      "phrase": "balance work and family life",
+      "meaning": "have enough time for both a job and a family"
+    },
+    {
+      "phrase": "spoil their children",
+      "meaning": "give children everything, so they behave badly"
+    },
+    {
+      "phrase": "overprotective",
+      "meaning": "protecting someone too much"
+    },
+    {
+      "phrase": "stand on their own two feet",
+      "meaning": "be independent"
+    },
+    {
+      "phrase": "peer pressure",
+      "meaning": "the influence of friends of the same age"
+    },
+    {
+      "phrase": "share the responsibility",
+      "meaning": "be responsible together"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Bring up children",
+      "phrases": [
+        {
+          "phrase": "raise a child",
+          "example": "It takes patience to raise a child."
+        },
+        {
+          "phrase": "bring up children",
+          "example": "They brought up three children in a small flat."
+        },
+        {
+          "phrase": "care for a child",
+          "example": "Both parents should care for the child."
+        },
+        {
+          "phrase": "provide for a family",
+          "example": "He works two jobs to provide for his family."
+        },
+        {
+          "phrase": "meet a child's needs",
+          "example": "Good parents meet a child's needs."
+        }
+      ]
+    },
+    {
+      "meaning": "Teach good behaviour",
+      "phrases": [
+        {
+          "phrase": "set a good example",
+          "example": "Parents should set a good example at the table."
+        },
+        {
+          "phrase": "teach right from wrong",
+          "example": "Families teach children right from wrong."
+        },
+        {
+          "phrase": "instil good values in",
+          "example": "Grandparents often instil good values in children."
+        },
+        {
+          "phrase": "set clear boundaries",
+          "example": "Children feel safe when adults set clear boundaries."
+        },
+        {
+          "phrase": "teach good manners",
+          "example": "Parents teach good manners at an early age."
+        }
+      ]
+    },
+    {
+      "meaning": "Give love and support",
+      "phrases": [
+        {
+          "phrase": "give emotional support",
+          "example": "Teenagers need parents who give emotional support."
+        },
+        {
+          "phrase": "build a child's confidence",
+          "example": "Praise builds a child's confidence."
+        },
+        {
+          "phrase": "show affection",
+          "example": "Some fathers find it hard to show affection."
+        },
+        {
+          "phrase": "be there for",
+          "example": "Good parents are there for their children."
+        },
+        {
+          "phrase": "encourage a child to",
+          "example": "Parents should encourage a child to try new things."
+        }
+      ]
+    },
+    {
+      "meaning": "Be too strict or too soft",
+      "phrases": [
+        {
+          "phrase": "spoil a child",
+          "example": "Too many gifts can spoil a child."
+        },
+        {
+          "phrase": "give in to every demand",
+          "example": "Tired parents give in to every demand."
+        },
+        {
+          "phrase": "be overprotective",
+          "example": "Overprotective parents worry about everything."
+        },
+        {
+          "phrase": "put too much pressure on",
+          "example": "Some parents put too much pressure on their children."
+        },
+        {
+          "phrase": "control every decision",
+          "example": "Parents should not control every decision."
+        }
+      ]
+    },
+    {
+      "meaning": "Not give enough care",
+      "phrases": [
+        {
+          "phrase": "neglect a child",
+          "example": "It is a crime to neglect a child."
+        },
+        {
+          "phrase": "ignore warning signs",
+          "example": "The parents ignored warning signs."
+        },
+        {
+          "phrase": "have little time for",
+          "example": "Busy parents have little time for games."
+        },
+        {
+          "phrase": "fail to supervise",
+          "example": "Some adults fail to supervise their children online."
+        },
+        {
+          "phrase": "leave children unattended",
+          "example": "Never leave young children unattended near water."
+        }
+      ]
+    },
+    {
+      "meaning": "Become independent",
+      "phrases": [
+        {
+          "phrase": "stand on your own two feet",
+          "example": "University teaches you to stand on your own two feet."
+        },
+        {
+          "phrase": "make your own decisions",
+          "example": "Teenagers want to make their own decisions."
+        },
+        {
+          "phrase": "learn from your mistakes",
+          "example": "Children must be free to learn from their mistakes."
+        },
+        {
+          "phrase": "develop self-discipline",
+          "example": "Music lessons help children to develop self-discipline."
+        },
+        {
+          "phrase": "take responsibility for your actions",
+          "example": "Young adults must take responsibility for their actions."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Why parents have the main influence",
+      "points": [
+        "Children copy what their parents do",
+        "Parents spend the most time with young children",
+        "Rules at home teach self-control",
+        "Love and attention give children confidence"
+      ]
+    },
+    "second": {
+      "label": "Why parents are not the only influence",
+      "points": [
+        "Teenagers often listen more to their friends",
+        "Schools teach children how to behave in a group",
+        "The internet and social media shape opinions",
+        "Parents who work long hours need help from others"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "parents-1",
+      "type": "opinion",
+      "prompt": "In some countries, parents are punished when their children break the law. To what extent do you agree or disagree with this?",
+      "example": {
+        "subject": "Crimes by children",
+        "keyIssue": "Whether parents should be punished for them",
+        "position": "I partly agree: parents should answer for serious neglect, but most families need support, not fines."
+      }
+    },
+    {
+      "id": "parents-2",
+      "type": "discussion",
+      "prompt": "Some people think that parents should teach children how to be good members of society. Others believe that school is the place to learn this. Discuss both views and give your own opinion.",
+      "example": {
+        "subject": "Teaching children to be good members of society",
+        "keyIssue": "Whether this is the job of parents or schools",
+        "position": "Both matter, but parents come first because children copy them from an early age."
+      }
+    },
+    {
+      "id": "parents-3",
+      "type": "problem-solution",
+      "prompt": "In many families, both parents work and spend little time with their children. What problems does this cause, and what solutions can you suggest?",
+      "example": {
+        "subject": "Working parents",
+        "keyIssue": "The problems caused by little time together and how to solve them",
+        "position": "Children may feel lonely or behave badly, so employers should offer flexible hours."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "The main reason why parents have the greatest influence on behaviour is that children copy them.",
+    "explanation": "Young children spend most of their time at home, so they see every day how adults speak and solve problems.",
+    "example": "For example, a boy whose parents stay calm during an argument learns to discuss problems and not to fight.",
+    "link": "As a result, he is more likely to respect other people at school and later at work."
+  },
+  "articleIds": [
+    "should-parents-be-punished-for-their-childrens-crimes",
+    "should-parents-set-rules-about-alcohol",
+    "how-can-parents-help-children-use-social-media",
+    "how-can-parents-choose-good-educational-apps",
+    "how-can-parents-keep-children-under-13-safe-online"
+  ]
+}

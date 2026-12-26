@@ -1,0 +1,260 @@
+{
+  "id": "socialmedia",
+  "category": "Technology and nature",
+  "name": "Social media",
+  "title": "Are we closer or further apart?",
+  "source": "Written for this site.",
+  "text": "Billions of people use social media every day. It helps us to keep in touch with friends and family, wherever they live. Small businesses can reach new customers for free, and people with rare hobbies or illnesses can find others like them. News also spreads faster than it ever did on paper.\n\nBut this speed has a price. False stories can go viral before anyone checks the facts, and it is hard to stop the spread of misinformation. Many young users compare themselves with perfect photos and develop low self-esteem. Others become victims of cyberbullying, which may continue day and night.\n\nShould social media be banned for children? Some countries are already setting age limits. Others believe that education is a better answer: young people should learn to think before they post and to protect their mental health by taking regular breaks from the screen.",
+  "collocations": [
+    {
+      "phrase": "keep in touch with",
+      "meaning": "continue to talk to"
+    },
+    {
+      "phrase": "reach new customers",
+      "meaning": "find new people who buy"
+    },
+    {
+      "phrase": "go viral",
+      "meaning": "spread very quickly online"
+    },
+    {
+      "phrase": "the spread of misinformation",
+      "meaning": "false information reaching many people"
+    },
+    {
+      "phrase": "low self-esteem",
+      "meaning": "a bad opinion of yourself"
+    },
+    {
+      "phrase": "victims of cyberbullying",
+      "meaning": "people who are attacked online"
+    },
+    {
+      "phrase": "setting age limits",
+      "meaning": "deciding how old users must be"
+    },
+    {
+      "phrase": "mental health",
+      "meaning": "the health of your mind"
+    },
+    {
+      "phrase": "taking regular breaks",
+      "meaning": "stopping often to rest"
+    }
+  ],
+  "phraseGroups": [
+    {
+      "meaning": "Talk to people online",
+      "phrases": [
+        {
+          "phrase": "keep in touch with",
+          "example": "Students abroad keep in touch with their parents."
+        },
+        {
+          "phrase": "stay connected",
+          "example": "Video calls help us to stay connected."
+        },
+        {
+          "phrase": "interact with others online",
+          "example": "Players interact with others online."
+        },
+        {
+          "phrase": "build online communities",
+          "example": "Parents build online communities."
+        },
+        {
+          "phrase": "make friends around the world",
+          "example": "Gamers make friends around the world."
+        }
+      ]
+    },
+    {
+      "meaning": "Spread quickly",
+      "phrases": [
+        {
+          "phrase": "go viral",
+          "example": "The video went viral in one day."
+        },
+        {
+          "phrase": "reach millions of users",
+          "example": "One post can reach millions of users."
+        },
+        {
+          "phrase": "spread like wildfire",
+          "example": "The rumour spread like wildfire."
+        },
+        {
+          "phrase": "be widely shared",
+          "example": "The photo was widely shared."
+        },
+        {
+          "phrase": "attract a lot of attention",
+          "example": "The campaign attracted a lot of attention."
+        }
+      ]
+    },
+    {
+      "meaning": "False information",
+      "phrases": [
+        {
+          "phrase": "spread misinformation",
+          "example": "Some accounts spread misinformation."
+        },
+        {
+          "phrase": "mislead the public",
+          "example": "Edited photos mislead the public."
+        },
+        {
+          "phrase": "share fake news",
+          "example": "Many people share fake news by mistake."
+        },
+        {
+          "phrase": "fail to check the facts",
+          "example": "Users often fail to check the facts."
+        },
+        {
+          "phrase": "believe everything you read",
+          "example": "You should not believe everything you read."
+        }
+      ]
+    },
+    {
+      "meaning": "Bad effects on users",
+      "phrases": [
+        {
+          "phrase": "damage mental health",
+          "example": "Too much screen time can damage mental health."
+        },
+        {
+          "phrase": "lower self-esteem",
+          "example": "Perfect photos lower self-esteem."
+        },
+        {
+          "phrase": "be a victim of cyberbullying",
+          "example": "Any pupil can be a victim of cyberbullying."
+        },
+        {
+          "phrase": "feel pressure to look perfect",
+          "example": "Teenagers feel pressure to look perfect."
+        },
+        {
+          "phrase": "disrupt sleep",
+          "example": "Messages at night disrupt sleep."
+        }
+      ]
+    },
+    {
+      "meaning": "Good for business and ideas",
+      "phrases": [
+        {
+          "phrase": "reach new customers",
+          "example": "Small shops reach new customers online."
+        },
+        {
+          "phrase": "promote your business",
+          "example": "You can promote your business for free."
+        },
+        {
+          "phrase": "raise awareness of an issue",
+          "example": "Young activists raise awareness of an issue."
+        },
+        {
+          "phrase": "give people a voice",
+          "example": "Social media gives people a voice."
+        },
+        {
+          "phrase": "share knowledge",
+          "example": "Teachers share knowledge in short videos."
+        }
+      ]
+    },
+    {
+      "meaning": "Control its use",
+      "phrases": [
+        {
+          "phrase": "set age limits",
+          "example": "The government wants to set age limits."
+        },
+        {
+          "phrase": "take regular breaks",
+          "example": "Users should take regular breaks."
+        },
+        {
+          "phrase": "monitor children's activity",
+          "example": "Parents can monitor children's activity."
+        },
+        {
+          "phrase": "remove harmful content",
+          "example": "Companies must remove harmful content."
+        },
+        {
+          "phrase": "think before you post",
+          "example": "Everyone should think before they post."
+        }
+      ]
+    }
+  ],
+  "ideas": {
+    "first": {
+      "label": "Positive side of social media",
+      "points": [
+        "Keeps families and friends in contact",
+        "Gives small businesses free advertising",
+        "Spreads news and useful information quickly",
+        "Helps people to find support"
+      ]
+    },
+    "second": {
+      "label": "Negative side of social media",
+      "points": [
+        "False news spreads fast",
+        "Bullying can happen at any time",
+        "Young people compare themselves with others",
+        "It wastes time and disturbs sleep"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "socialmedia-1",
+      "type": "development",
+      "prompt": "Many people now get their news from social media. Is this a positive or negative development?",
+      "example": {
+        "subject": "News on social media",
+        "keyIssue": "The effect of getting news from social networks",
+        "position": "It is mainly negative, because nobody checks the facts before they are shared."
+      }
+    },
+    {
+      "id": "socialmedia-2",
+      "type": "opinion",
+      "prompt": "Some people think that social media should be banned for children under 16. To what extent do you agree or disagree?",
+      "example": {
+        "subject": "Children and social media",
+        "keyIssue": "Whether children under 16 should have no access at all",
+        "position": "I partly agree: there should be age limits, but older teenagers can learn to use it safely."
+      }
+    },
+    {
+      "id": "socialmedia-3",
+      "type": "advantages",
+      "prompt": "Social media has replaced face-to-face contact for many people. Do the advantages of this outweigh the disadvantages?",
+      "example": {
+        "subject": "Online communication",
+        "keyIssue": "Online contact compared with meeting in person",
+        "position": "The disadvantages are greater, because online contact is often shallow."
+      }
+    }
+  ],
+  "modelParagraph": {
+    "topicSentence": "One serious disadvantage of social media is that false information spreads very quickly.",
+    "explanation": "Users often share a story because it is surprising, and they do not check whether it is true.",
+    "example": "For instance, a false post about a medicine may reach thousands of people in one hour and put their health at risk.",
+    "link": "For this reason, social networks can do real harm to society."
+  },
+  "articleIds": [
+    "how-can-parents-help-children-use-social-media",
+    "how-can-parents-keep-children-under-13-safe-online"
+  ]
+}
