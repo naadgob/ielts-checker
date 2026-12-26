@@ -1,3 +1,4 @@
+import type { Review } from "@/types/review";
 import { expect, it } from "vitest";
 import { createLocalDraftStore, emptyDraft, startTimer, remainingMs, resetTimer } from "./index";
 
@@ -135,4 +136,37 @@ it("keeps the previous backup after repeated corruption", () => {
   }
   expect(storage.getItem(backup + ":1")).toBe("first");
   expect(store.list()).toEqual([draft()]);
+});
+
+it("stores only the latest valid review independently from its draft", () => {
+  const storage = memory();
+  const store = createLocalDraftStore(storage);
+  const draft = { ...emptyDraft("crime-2", new Date()), essay: "Student text." };
+  const key = "ielts:v1:review:crime-2";
+  const review = {
+    questionId: draft.questionId, question: "Question", essay: "Sample text.",
+    source: "sample" as const, createdAt: draft.updatedAt, band: 6, next: "Review your essay.",
+    criteria: Object.fromEntries(["task", "coherence", "vocabulary", "grammar"].map(id =>
+      [id, { band: 6, good: null, improve: null }])) as Review["criteria"],
+    corrections: [],
+  };
+  expect(store.save(draft)).toEqual({ ok: true });
+  storage.setItem(key, "broken");
+  expect(store.getReview(draft.questionId)).toBeNull();
+  expect(store.saveReview(review)).toEqual({ ok: true });
+  expect(storage.getItem("ielts:v1:broken:" + key)).toBe("broken");
+  const latest = { ...review, band: 6.5 };
+  expect(store.saveReview(latest)).toEqual({ ok: true });
+  expect(store.getReview(draft.questionId)).toEqual(latest);
+  expect(store.list()).toEqual([draft]);
+
+  const full = createLocalDraftStore(new Proxy(storage, {
+    get(target, property, receiver) {
+      if (property === "setItem") return () => { throw new DOMException("Full", "QuotaExceededError"); };
+      return Reflect.get(target, property, receiver);
+    },
+  }));
+  expect(full.saveReview(review)).toEqual({ ok: false, reason: "quota" });
+  expect(full.getReview(draft.questionId)).toEqual(latest);
+  expect(full.get(draft.questionId)).toEqual(draft);
 });
