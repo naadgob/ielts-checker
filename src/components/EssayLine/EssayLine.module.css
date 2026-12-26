@@ -1,6 +1,7 @@
 .line { position: relative; display: flex; align-items: center; gap: 1.5rem; font: var(--caption); }
 .current,.mobileBadges { display: none; }
 .staticPart { display: flex; flex-direction: column; justify-content: center; height: 44px; min-width: 0; color: var(--soft); }
+.staticPart:focus-visible { outline-offset: -3px; }
 .mobileBadges span { border-radius: 2px; padding-inline: 4px; font-weight: 600; }
 .mobileBadges [data-slot="body-1"] { background: var(--body1); }
 .mobileBadges [data-slot="body-2"] { background: var(--body2); }

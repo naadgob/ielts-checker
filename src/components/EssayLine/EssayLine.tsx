@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { OutlineParagraph, ParagraphSlot } from "@/lib/essay/outline";
 import css from "./EssayLine.module.css";
 
@@ -11,6 +12,7 @@ export type LinePart = {
   fill: number;
   detail: string;
   badge?: string;
+  href?: string;
 };
 
 export function segments(outline: OutlineParagraph[]): LinePart[] {
@@ -25,9 +27,9 @@ export function segments(outline: OutlineParagraph[]): LinePart[] {
   });
 }
 
-type Props = { parts: LinePart[]; total: string; current?: number; jump?: (index: number) => void };
+type Props = { parts: LinePart[]; total: string; current?: number; jump?: (index: number) => void; onNavigate?: () => void };
 
-export function EssayLine({ parts, total, current, jump }: Props) {
+export function EssayLine({ parts, total, current, jump, onNavigate }: Props) {
   const active = current === undefined ? null : parts[current];
   return <div className={css.line}>
     {active && <span className={css.current} data-slot={active.slot}>{active.label}</span>}
@@ -36,7 +38,7 @@ export function EssayLine({ parts, total, current, jump }: Props) {
         <span key={slot} data-slot={slot}>{label}: {badge}</span>)}
     </div>}
     <div className={css.track} style={{gridTemplateColumns: parts.map(p => "minmax(32px," + p.size + "fr)").join(" ")}}>
-      {parts.map(({ label, slot, fill, detail, badge }, i) => {
+      {parts.map(({ label, slot, fill, detail, badge, href }, i) => {
         const content = <>
           <span className={css.label} aria-hidden>{label}{badge === undefined ? "" : ": " + badge}</span>
           <span className={css.bar} aria-hidden><span style={{transform: "scaleX(" + fill + ")"}} /></span>
@@ -45,6 +47,8 @@ export function EssayLine({ parts, total, current, jump }: Props) {
           ? <button key={i} aria-label={label + ", " + detail} aria-current={i === current || undefined}
               onMouseDown={event => { if (document.activeElement?.tagName === "TEXTAREA") event.preventDefault(); }}
               onClick={() => jump(i)} data-slot={slot} title={label}>{content}</button>
+          : href ? <Link key={i} href={href} onNavigate={onNavigate} className={css.staticPart}
+              aria-label={label + (detail ? ", " + detail : "")} data-slot={slot}>{content}</Link>
           : <div key={i} data-slot={slot} className={css.staticPart}>
               <span className="sr-only">{label}{detail && ", " + detail}</span>{content}
             </div>;

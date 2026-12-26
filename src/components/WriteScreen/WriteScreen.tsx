@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { stepHref, type StepIds } from "@/lib/steps";
+import { practiceHref, stepHref, type StepIds } from "@/lib/steps";
+import { planLabels, planText } from "@/lib/plan/text";
 import type { TimerState } from "@/types/draft";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
 import { useSavedPhrases } from "../useSavedPhrases";
@@ -10,10 +11,10 @@ import { getOutline, paragraphAt } from "@/lib/essay/outline";
 import { Button } from "../Button/Button";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
-import { HelpPanel, type Sample, type Tab } from "../HelpPanel/HelpPanel";
+import { HelpPanel, type Tab } from "../HelpPanel/HelpPanel";
 import css from "./WriteScreen.module.css";
 
-export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; ids: StepIds; sample: Sample; phraseBook: [string, string][] }) {
+export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; ids: StepIds; question: string; phraseBook: [string, string][] }) {
   const { draft, change, flush, status } = useDraft(ids.questionId);
   const { phrases } = useSavedPhrases(ids.topicId);
   const text = draft?.essay ?? "";
@@ -24,6 +25,7 @@ export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; id
   const [typing, setTyping] = useState(false);
   const [wide, setWide] = useState(false);
   const [notice, setNotice] = useState("");
+  const [insertion, setInsertion] = useState<{ message: string; undo?: string }>();
   const editor = useRef<HTMLTextAreaElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const hint = useRef<HTMLDivElement>(null);
@@ -126,8 +128,31 @@ export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; id
     field?.select();
   }
 
+  function insertPlan() {
+    if (!draft) return;
+    const { text: planned, missing } = planText(draft.plan);
+    if (!planned) return;
+    const wholeLines = "\n" + text.replace(/\r\n/g, "\n") + "\n";
+    if (wholeLines.includes("\n" + planned + "\n")) {
+      setInsertion(previous => ({ ...previous, message: "Your plan is already in the essay." }));
+    } else {
+      const essay = !text.trim() ? planned : text + (text.endsWith("\n") ? "" : "\n") + planned;
+      change(previous => ({ ...previous, essay }));
+      const gaps = missing.length ? "Not planned yet: " + missing.map(slot => planLabels[slot]).join(", ") + ". " : "";
+      setInsertion({ message: "Your plan is in the essay. " + gaps + "Now improve and connect the sentences.", undo: text });
+    }
+    if (!wide) dialog.current?.close();
+  }
+
+  function undoInsertion() {
+    if (insertion?.undo === undefined) return;
+    const essay = insertion.undo;
+    change(previous => ({ ...previous, essay }));
+    setInsertion(undefined);
+  }
+
   const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
-  const help = {sample, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids)!, flush, slot: part.slot, label: part.label, tab, change: setTab};
+  const help = {question, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids)!, flush, slot: part.slot, label: part.label, tab, change: setTab};
   const next = <Button primary onClick={() => setNotice("Check is not ready yet.")}>Next: Check</Button>;
   const mobileEdit = typing && !wide;
   return <div className={css.page} data-typing={mobileEdit}
@@ -136,12 +161,15 @@ export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; id
     <StepHeader topic={topic} ids={ids} current="write" clock={clock} onNavigate={flush}>
       <EssayLine parts={parts} total={outline.reduce((sum, paragraph) => sum + paragraph.words, 0) + " / 250"} current={current} jump={jump}/>
       <div ref={hint} className={css.hint} onMouseDown={e => { if (typing) e.preventDefault(); }}>
-        {status === "error" ? saveStatus : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
+        {status === "error" ? saveStatus : insertion
+          ? <div className={css.insertion}><p role="status">{insertion.message}</p>
+            {insertion.undo !== undefined && <button type="button" onClick={undoInsertion}>Undo</button>}</div>
+          : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
       </div>
     </StepHeader>
     <main className={css.main}>
       <div className={css.work}>
-        <h1>{sample.question}</h1>
+        <h1>{question}</h1>
         <label htmlFor="essay" className="sr-only">Your essay</label>
         <div className={css.paper}>
           <div aria-hidden className={css.mirror}>{text.slice(0, caret)}<span ref={marker}>{"\u200b"}</span>{text.slice(caret)}{" "}</div>
@@ -149,6 +177,7 @@ export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; id
             spellCheck={false} autoCorrect="off" readOnly={!ready}
             onChange={e => {
               const essay = e.target.value;
+              setInsertion(undefined);
               change(previous => ({ ...previous, essay }));
               select(e.target);
             }}

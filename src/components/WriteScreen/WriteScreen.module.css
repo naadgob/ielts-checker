@@ -22,6 +22,8 @@
 .after { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
 
 .hint > div { padding-inline: var(--gutter); }
+.insertion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.insertion button { min-height: 44px; text-decoration: underline; font-weight: 600; }
 .hint { position: absolute; top: 100%; left: 0; right: 0; }
 .hint > p { font: var(--caption); padding: 6px var(--gutter); background: var(--page); }
 @media (width >= 1100px) {
