@@ -1,0 +1,151 @@
+{
+  "id": "task1-village",
+  "kind": "map",
+  "name": "A village by a river",
+  "prompt": "The maps show a village in 1995 and in 2025.",
+  "visuals": [
+    {
+      "type": "maps",
+      "title": "The village in 1995 and 2025",
+      "width": 100,
+      "height": 68,
+      "maps": [
+        {
+          "title": "1995",
+          "items": [
+            {
+              "label": "River",
+              "shape": "water",
+              "x": 0,
+              "y": 0,
+              "w": 100,
+              "h": 8
+            },
+            {
+              "label": "Farmland",
+              "shape": "open",
+              "x": 4,
+              "y": 11,
+              "w": 42,
+              "h": 18
+            },
+            {
+              "label": "Trees",
+              "shape": "trees",
+              "x": 54,
+              "y": 11,
+              "w": 42,
+              "h": 18
+            },
+            {
+              "label": "Main road",
+              "shape": "road",
+              "x": 0,
+              "y": 32,
+              "w": 100,
+              "h": 6
+            },
+            {
+              "label": "Houses",
+              "shape": "building",
+              "x": 6,
+              "y": 42,
+              "w": 30,
+              "h": 12
+            },
+            {
+              "label": "Shop",
+              "shape": "building",
+              "x": 42,
+              "y": 42,
+              "w": 14,
+              "h": 12
+            },
+            {
+              "label": "Field",
+              "shape": "open",
+              "x": 62,
+              "y": 42,
+              "w": 32,
+              "h": 22
+            }
+          ]
+        },
+        {
+          "title": "2025",
+          "items": [
+            {
+              "label": "River",
+              "shape": "water",
+              "x": 0,
+              "y": 0,
+              "w": 100,
+              "h": 8
+            },
+            {
+              "label": "New houses",
+              "shape": "building",
+              "x": 4,
+              "y": 11,
+              "w": 42,
+              "h": 18
+            },
+            {
+              "label": "Car park",
+              "shape": "road",
+              "x": 54,
+              "y": 11,
+              "w": 20,
+              "h": 18
+            },
+            {
+              "label": "Trees",
+              "shape": "trees",
+              "x": 78,
+              "y": 11,
+              "w": 18,
+              "h": 18
+            },
+            {
+              "label": "Main road",
+              "shape": "road",
+              "x": 0,
+              "y": 32,
+              "w": 100,
+              "h": 6
+            },
+            {
+              "label": "Houses",
+              "shape": "building",
+              "x": 6,
+              "y": 42,
+              "w": 30,
+              "h": 12
+            },
+            {
+              "label": "Supermarket",
+              "shape": "building",
+              "x": 42,
+              "y": 42,
+              "w": 14,
+              "h": 12
+            },
+            {
+              "label": "Sports centre",
+              "shape": "building",
+              "x": 62,
+              "y": 42,
+              "w": 32,
+              "h": 22
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How one village changed",
+    "keyIssue": "Two years, 1995 and 2025, so the past simple or: has been replaced",
+    "position": "The village became larger and lost its farmland and most of its trees, but the river, the main road and the old houses stayed the same."
+  }
+}

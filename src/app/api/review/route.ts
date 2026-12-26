@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { getTask } from "@/lib/content";
+import { taskPrompt } from "@/lib/taskText";
 import { isSameOrigin } from "@/server/auth/origin";
 import { loadContent } from "@/server/content";
 import { getStudent } from "@/server/auth/request";
@@ -7,6 +9,7 @@ import { reviewEssay } from "@/server/review";
 import { aiSource, createClient, studentKey } from "@/server/review/ai";
 import { limitedSource } from "@/server/review/limit";
 import { sampleSource } from "@/server/review/sample";
+import { visualText } from "@/server/review/visual-text";
 
 const requestSchema = z.strictObject({ questionId: z.string(), essay: z.string() });
 
@@ -29,12 +32,14 @@ export async function POST(request: Request) {
   if (!input.success) return new Response(null, { status: 400 });
 
   const { questionId, essay } = input.data;
-  const question = (await loadContent()).topics.flatMap(topic => topic.questions).find(item => item.id === questionId);
+  const task = getTask(questionId);
+  const question = task ? taskPrompt(task)
+    : (await loadContent()).topics.flatMap(topic => topic.questions).find(item => item.id === questionId)?.prompt;
   if (!question) return new Response(null, { status: 404 });
 
   const key = studentKey();
   const source = key
     ? limitedSource(await getDb(), student.id, spent => aiSource(createClient(key), spent))
     : sampleSource;
-  return Response.json(await reviewEssay({ questionId, question: question.prompt, essay }, source, new Date()));
+  return Response.json(await reviewEssay({ questionId, question, essay, data: task && visualText(task) }, source, new Date()));
 }

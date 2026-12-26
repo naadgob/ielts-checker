@@ -1,0 +1,53 @@
+{
+  "id": "task1-getting-to-work",
+  "kind": "line",
+  "name": "Getting to work",
+  "prompt": "The line graph shows the percentage of workers in one town who travelled to work by car, by bus and by bicycle between 1990 and 2020.",
+  "visuals": [
+    {
+      "type": "line",
+      "title": "How people travelled to work, 1990 to 2020",
+      "yTitle": "Workers (%)",
+      "x": [
+        "1990",
+        "2000",
+        "2010",
+        "2020"
+      ],
+      "series": [
+        {
+          "name": "Car",
+          "values": [
+            45,
+            56,
+            60,
+            52
+          ]
+        },
+        {
+          "name": "Bus",
+          "values": [
+            38,
+            27,
+            20,
+            18
+          ]
+        },
+        {
+          "name": "Bicycle",
+          "values": [
+            9,
+            8,
+            12,
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How workers in one town got to work",
+    "keyIssue": "Percentages of workers, from 1990 to 2020, so the past simple",
+    "position": "The car was always the most common choice, but the bus lost more than half of its share and cycling became more popular than the bus."
+  }
+}

@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import sample1 from "../../../content/task1/sample-review.json";
 import sample from "../../../content/task2/sample-review.json";
 import { POST } from "@/app/api/review/route";
 import { rawReviewSchema } from "@/types/review";
@@ -7,6 +8,7 @@ import { getDb, type Db } from "../db";
 import { addStudent } from "../students";
 import { aiSource, createClient, studentKey } from "./ai";
 import { reviewEssay } from "./index";
+import { reviewTask1Prompt } from "../prompts/review-task1";
 import { reviewTask2Input } from "../prompts/review-task2";
 import { siteLimit, studentLimit, takeCheck } from "./limit";
 import { reviewTask2Prompt } from "../prompts/review-task2";
@@ -31,9 +33,9 @@ let logged: ReturnType<typeof vi.spyOn>;
 const answers = (answer: () => Response | Promise<Response>) => api.mockImplementation(async () => answer());
 const checks = () => db.query<{ input_tokens: number | null; output_tokens: number | null }>(
   "select input_tokens, output_tokens from review_checks");
-const check = async (text = essay) => (await POST(new Request("http://site.test/api/review", {
+const check = async (text = essay, questionId = "crime-2") => (await POST(new Request("http://site.test/api/review", {
   method: "POST", headers: { host: "site.test", origin: "http://site.test", "Content-Type": "application/json" },
-  body: JSON.stringify({ questionId: "crime-2", essay: text }),
+  body: JSON.stringify({ questionId, essay: text }),
 }))).json();
 
 beforeAll(async () => {
@@ -80,6 +82,26 @@ describe("AI review", () => {
     expect(body.messages[0].content).toContain("Tom & Jerry say that 2 < 3 > 1.");
     expect(await checks()).toEqual([usage]);
     expect(logged).not.toHaveBeenCalled();
+  });
+
+  it("checks a Task 1 answer with its own prompt and the data in words", async () => {
+    answers(() => message(JSON.stringify(sample1.answer)));
+    const result = await check(sample1.essay, sample1.questionId);
+    expect(result).toMatchObject({ ok: true, review: { source: "ai", essay: sample1.essay, questionId: sample1.questionId } });
+    const body = JSON.parse(api.mock.calls[0]![1].body as string);
+    expect(body.system).toBe(reviewTask1Prompt);
+    expect(body.messages[0].content).toContain(`<task>${result.review.question}</task>\n<data>\nLine graph: `);
+    expect(body.messages[0].content).toContain(`<paragraph number="1">${sample1.essay.split("\n")[0]}</paragraph>`);
+    expect(await checks()).toEqual([usage]);
+  });
+
+  it("shows the Task 1 example for a Task 1 question without a key", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    const result = await check("word ".repeat(25), "task1-museums");
+    expect(result).toMatchObject({ ok: true,
+      review: { source: "sample", questionId: "task1-museums", essay: sample1.essay, band: 6.5 } });
+    expect(result.review.corrections).toHaveLength(sample1.answer.corrections.length);
+    expect(api).not.toHaveBeenCalled();
   });
 
   it("builds a schema with only the keywords the API takes", () => {

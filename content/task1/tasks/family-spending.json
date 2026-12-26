@@ -1,0 +1,77 @@
+{
+  "id": "task1-family-spending",
+  "kind": "pie",
+  "name": "Family spending",
+  "prompt": "The pie charts show how an average family in one country spent its money in 1990 and in 2020.",
+  "visuals": [
+    {
+      "type": "pies",
+      "title": "Family spending in 1990 and 2020 (%)",
+      "charts": [
+        {
+          "title": "1990",
+          "parts": [
+            {
+              "name": "Food",
+              "value": 32
+            },
+            {
+              "name": "Housing",
+              "value": 24
+            },
+            {
+              "name": "Transport",
+              "value": 14
+            },
+            {
+              "name": "Clothes",
+              "value": 12
+            },
+            {
+              "name": "Free time",
+              "value": 10
+            },
+            {
+              "name": "Other",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "title": "2020",
+          "parts": [
+            {
+              "name": "Food",
+              "value": 18
+            },
+            {
+              "name": "Housing",
+              "value": 34
+            },
+            {
+              "name": "Transport",
+              "value": 16
+            },
+            {
+              "name": "Clothes",
+              "value": 6
+            },
+            {
+              "name": "Free time",
+              "value": 17
+            },
+            {
+              "name": "Other",
+              "value": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "What families in one country spent their money on",
+    "keyIssue": "Percentages of all spending in 1990 and 2020, so the past simple",
+    "position": "Food was the largest part in 1990, but housing took its place by 2020, and families also spent a larger share on free time."
+  }
+}

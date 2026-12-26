@@ -1,0 +1,118 @@
+{
+  "questionId": "task1-getting-to-work",
+  "essay": "The line graph gives information about how workers in one town travelled to work by car, bus and bicycle from 1990 to 2020.\nOverall, the car was the most popular way to travel during the whole period. The bus became less popular, while more people started to cycle.\nIn 1990, 45% of workers went to work by car. This number rised to 60% in 2010, but then it fell to 52% in 2020. The bus was used by 38% of workers in the beginning. After that it fell in every year and it was only 18% in the end.\nThe bicycle was the less popular choice in 1990, with 9%. It stayed almost same in 2000, but after this year it increased sharply. By the year 2020, 22% of the workers used a bicycle, so it was more popular than bus. I think this is because cycling is good for health.",
+  "answer": {
+    "next": "Take your opinion out of the last paragraph. In Task 1 you only describe what the graph shows.",
+    "criteria": {
+      "task": {
+        "band": 6,
+        "good": {
+          "text": "Your overview gives the main changes and has no small details.",
+          "quote": {
+            "paragraph": 2,
+            "text": "the car was the most popular way to travel during the whole period"
+          }
+        },
+        "improve": {
+          "text": "Do not explain the reasons. The graph does not show them.",
+          "quote": {
+            "paragraph": 4,
+            "text": "I think this is because cycling is good for health"
+          }
+        }
+      },
+      "coherence": {
+        "band": 7,
+        "good": {
+          "text": "Each paragraph has one clear job: introduction, overview, then the details.",
+          "quote": null
+        },
+        "improve": {
+          "text": "Say exactly what you mean by “it”. The reader has to look back.",
+          "quote": {
+            "paragraph": 3,
+            "text": "it was only 18% in the end"
+          }
+        }
+      },
+      "vocabulary": {
+        "band": 6,
+        "good": {
+          "text": "You use different words for change.",
+          "quote": {
+            "paragraph": 4,
+            "text": "increased sharply"
+          }
+        },
+        "improve": {
+          "text": "Use “percentage” or “figure” for a number with %.",
+          "quote": {
+            "paragraph": 3,
+            "text": "This number"
+          }
+        }
+      },
+      "grammar": {
+        "band": 6,
+        "good": {
+          "text": "You use the past simple for finished years almost everywhere.",
+          "quote": null
+        },
+        "improve": {
+          "text": "Check irregular verbs and comparisons before you finish.",
+          "quote": {
+            "paragraph": 4,
+            "text": "the less popular choice"
+          }
+        }
+      }
+    },
+    "corrections": [
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "rised"
+        },
+        "corrected": "rose",
+        "why": "“Rise” is irregular: rise, rose, risen.",
+        "criterion": "grammar"
+      },
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "in the beginning"
+        },
+        "corrected": "at the beginning",
+        "why": "We say “at the beginning” for a point in time.",
+        "criterion": "vocabulary"
+      },
+      {
+        "quote": {
+          "paragraph": 4,
+          "text": "the less popular"
+        },
+        "corrected": "the least popular",
+        "why": "Use “the least” when you compare three or more things.",
+        "criterion": "grammar"
+      },
+      {
+        "quote": {
+          "paragraph": 4,
+          "text": "almost same"
+        },
+        "corrected": "almost the same",
+        "why": "“Same” needs “the” before it.",
+        "criterion": "grammar"
+      },
+      {
+        "quote": {
+          "paragraph": 4,
+          "text": "than bus"
+        },
+        "corrected": "than the bus",
+        "why": "Use “the” with a type of transport here.",
+        "criterion": "grammar"
+      }
+    ]
+  }
+}

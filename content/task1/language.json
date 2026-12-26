@@ -1,0 +1,294 @@
+[
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed",
+      "process",
+      "map"
+    ],
+    "meaning": "Starting the introduction",
+    "phrases": [
+      {
+        "phrase": "gives information about",
+        "example": "The line graph gives information about visits to three libraries."
+      },
+      {
+        "phrase": "compares",
+        "example": "The bar chart compares two age groups."
+      },
+      {
+        "phrase": "illustrates",
+        "example": "The diagram illustrates how bottles are recycled."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed",
+      "process",
+      "map"
+    ],
+    "meaning": "Starting the overview",
+    "phrases": [
+      {
+        "phrase": "Overall,",
+        "example": "Overall, the car was the most popular choice."
+      },
+      {
+        "phrase": "It is clear that",
+        "example": "It is clear that the village became much larger."
+      },
+      {
+        "phrase": "The most noticeable change is",
+        "example": "The most noticeable change is the fall in the use of buses."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "meaning": "Going up",
+    "phrases": [
+      {
+        "phrase": "rose from … to …",
+        "example": "The number rose from 20,000 to 70,000."
+      },
+      {
+        "phrase": "increased by",
+        "example": "Sales increased by 10%."
+      },
+      {
+        "phrase": "doubled",
+        "example": "The number of students doubled in ten years."
+      },
+      {
+        "phrase": "reached a peak of",
+        "example": "Car use reached a peak of 60% in 2010."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "meaning": "Going down",
+    "phrases": [
+      {
+        "phrase": "fell from … to …",
+        "example": "The figure fell from 38% to 18%."
+      },
+      {
+        "phrase": "decreased by",
+        "example": "Water use decreased by 12 litres."
+      },
+      {
+        "phrase": "a sharp fall in",
+        "example": "There was a sharp fall in visits after 2010."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "meaning": "Staying the same",
+    "phrases": [
+      {
+        "phrase": "remained stable at",
+        "example": "The figure remained stable at about 35,000."
+      },
+      {
+        "phrase": "hardly changed",
+        "example": "The number of visitors hardly changed."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "meaning": "How big or how fast",
+    "phrases": [
+      {
+        "phrase": "slightly",
+        "example": "The price rose slightly."
+      },
+      {
+        "phrase": "gradually",
+        "example": "The number increased gradually over the period."
+      },
+      {
+        "phrase": "significantly",
+        "example": "The share of coal fell significantly."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "meaning": "Comparing",
+    "phrases": [
+      {
+        "phrase": "twice as much … as",
+        "example": "Young people do twice as much sport as older people."
+      },
+      {
+        "phrase": "the highest figure",
+        "example": "Languages had the highest figure in 2025."
+      },
+      {
+        "phrase": "compared with",
+        "example": "Older people watch 22 hours of TV, compared with 9 hours for young people."
+      },
+      {
+        "phrase": "whereas",
+        "example": "Young people prefer social media, whereas older people watch TV."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "line",
+      "bar",
+      "pie",
+      "table",
+      "mixed"
+    ],
+    "meaning": "Giving numbers",
+    "phrases": [
+      {
+        "phrase": "accounted for",
+        "example": "Food accounted for 32% of spending."
+      },
+      {
+        "phrase": "just over",
+        "example": "Just over half of the workers went by car."
+      },
+      {
+        "phrase": "nearly",
+        "example": "Nearly a quarter of the electricity came from coal."
+      },
+      {
+        "phrase": "respectively",
+        "example": "The figures for cars and buses were 52% and 18% respectively."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "process"
+    ],
+    "meaning": "Order of the stages",
+    "phrases": [
+      {
+        "phrase": "The process begins when",
+        "example": "The process begins when people collect old bottles."
+      },
+      {
+        "phrase": "After that,",
+        "example": "After that, the bottles are washed."
+      },
+      {
+        "phrase": "Once",
+        "example": "Once the glass has melted, it is shaped into bottles."
+      },
+      {
+        "phrase": "The final stage is",
+        "example": "The final stage is the sale of the new bottles."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "process"
+    ],
+    "meaning": "What happens to things",
+    "phrases": [
+      {
+        "phrase": "is taken to",
+        "example": "The glass is taken to a factory."
+      },
+      {
+        "phrase": "are sorted by",
+        "example": "The bottles are sorted by colour."
+      },
+      {
+        "phrase": "is turned into",
+        "example": "Old glass is turned into new bottles."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "map"
+    ],
+    "meaning": "What changed",
+    "phrases": [
+      {
+        "phrase": "was replaced by",
+        "example": "The shop was replaced by a supermarket."
+      },
+      {
+        "phrase": "was built on",
+        "example": "A sports centre was built on the field."
+      },
+      {
+        "phrase": "were cut down",
+        "example": "Most of the trees were cut down to make a car park."
+      },
+      {
+        "phrase": "remained unchanged",
+        "example": "The main road remained unchanged."
+      }
+    ]
+  },
+  {
+    "kinds": [
+      "map"
+    ],
+    "meaning": "Where things are",
+    "phrases": [
+      {
+        "phrase": "to the north of",
+        "example": "The new houses are to the north of the main road."
+      },
+      {
+        "phrase": "next to",
+        "example": "The supermarket is next to the old houses."
+      },
+      {
+        "phrase": "on the other side of",
+        "example": "The car park is on the other side of the road."
+      }
+    ]
+  }
+]

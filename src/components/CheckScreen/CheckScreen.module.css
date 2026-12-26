@@ -18,6 +18,14 @@
 .section ul { padding-inline-start: 1.5rem; }
 .section button { margin-top: 8px; }
 .section textarea { width: 100%; }
+.checks { max-width: 34em; margin-top: 16px; }
+.checks h2 { font: var(--task); }
+.checks > p { color: var(--soft); font: var(--caption); }
+.checks ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.checks li { display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 8px; border-top: 1px solid var(--rule); }
+.checks li p { flex-basis: 100%; }
+.checks li[data-ok=false] strong { padding-inline: 8px; border-radius: 2px; background: var(--fix); }
+.checks a { display: inline-flex; align-items: center; min-height: 44px; }
 .lastResult { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
 .wideError,.barError { color: var(--error); }
 .barError { order: -1; flex-basis: 100%; }

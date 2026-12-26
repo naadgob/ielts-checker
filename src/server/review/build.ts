@@ -1,4 +1,4 @@
-import { getOutline } from "@/lib/essay/outline";
+import { getParagraphs } from "@/lib/essay/outline";
 import { countWords } from "@/lib/essay/words";
 import type { TextRange } from "@/types/essay";
 import {
@@ -12,7 +12,7 @@ export function overallBand(criteria: Record<CriterionId, { band: number }>): nu
   return Math.round(mean * 2) / 2;
 }
 
-function* findQuote(essay: string, outline: ReturnType<typeof getOutline>, quote: Quote): Generator<TextRange, void> {
+function* findQuote(essay: string, outline: ReturnType<typeof getParagraphs>, quote: Quote): Generator<TextRange, void> {
   const paragraph = outline[quote.paragraph - 1];
   if (!paragraph) return;
   const text = essay.slice(paragraph.start, paragraph.end);
@@ -33,7 +33,7 @@ export function buildReview({ answer, ...input }: Pick<Review, "questionId" | "q
 
   const { essay } = input;
   const raw = parsed.data;
-  const outline = getOutline(essay);
+  const outline = getParagraphs(essay);
   const note = (item: RawNote | null) => item && ({
     text: item.text, at: item.quote ? findQuote(essay, outline, item.quote).next().value ?? null : null,
   });

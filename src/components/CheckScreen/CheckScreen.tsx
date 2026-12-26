@@ -7,12 +7,15 @@ import { flushSync } from "react-dom";
 import { analyzeEssay, firstMissingStructure } from "@/lib/essay";
 import { findPhrase } from "@/lib/essay/phrases";
 import { numberedIssues, splitEssay } from "@/lib/essay/pieces";
+import { task1Checks } from "@/lib/essay/task1";
+import { shapes } from "@/lib/plan/shape";
+import { taskOf } from "@/lib/tasks";
 import { phraseKey } from "@/lib/content/reading";
 import { requestReview, reviewErrorMessages } from "@/lib/review/client";
 import { getReview, saveReview } from "@/lib/storage";
 import { buildReport } from "@/lib/plan/report";
 import { practiceHref, type StepIds } from "@/lib/steps";
-import type { IdeaPromptGroup, StructureInfo, QuestionType } from "@/types/content";
+import type { IdeaPromptGroup, StructureInfo, QuestionType, Task1 } from "@/types/content";
 import { Button } from "../Button/Button";
 import button from "../Button/Button.module.css";
 import { CopyText } from "../CopyText/CopyText";
@@ -27,14 +30,19 @@ import { StepIntro } from "../StepIntro/StepIntro";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
 import { useSavedPhrases } from "../useSavedPhrases";
+import { ChartFold } from "../Visual/ChartPage";
 import css from "./CheckScreen.module.css";
 
 type Props = {
-  topic: string; question: string; type: QuestionType; ids: StepIds; collocations: string[];
+  topic: string; question: string; type?: QuestionType; ids: StepIds; collocations: string[];
   structures: StructureInfo[]; promptGroups: IdeaPromptGroup[]; ai: boolean;
+  /** The Task 1 drawing. */
+  chart?: Task1;
 };
 
-export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai }: Props) {
+export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai, chart }: Props) {
+  const task = taskOf(ids.questionId);
+  const { words } = shapes[task];
   const { draft, change, flush } = useDraft(ids.questionId);
   const { phrases: saved } = useSavedPhrases(ids.topicId);
   const router = useRouter();
@@ -44,7 +52,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   const [hasResult, setHasResult] = useState(false);
   const [tab, setTab] = useState<"mistakes" | "sentences" | "words">("mistakes");
   const [chosen, setChosen] = useState<string | null>();
-  const { running, clock } = useTimer(draft?.timer, timer => {
+  const { running, clock } = useTimer(task, draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
   });
@@ -71,7 +79,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   const paragraphs = useMemo(() => splitEssay(essay, issues, saved.flatMap(phrase => {
     const range = findPhrase(essay, phrase);
     return range ? [range] : [];
-  })), [essay, issues, saved]);
+  }), task), [essay, issues, saved, task]);
   const used = new Set(analysis.usedPhrases.map(phraseKey));
   const savedKeys = new Set(saved.map(phraseKey));
   const unused = saved.filter(phrase => !used.has(phraseKey(phrase)));
@@ -119,7 +127,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
     setPending(false);
   }
 
-  const parts = segments(paragraphs).map((part, index) => {
+  const parts = segments(paragraphs, task).map((part, index) => {
     const paragraph = paragraphs[index];
     if (!paragraph) return part;
     const locations = issues.filter(issue => issue.start >= paragraph.start && issue.start < paragraph.end);
@@ -129,7 +137,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
 
   return <>
     <StepHeader topic={topic} current="check" ids={ids} clock={running ? clock : undefined} onNavigate={leaveCheck}>
-      {paragraphs.length > 0 && <EssayLine parts={parts} total={analysis.wordCount + " / 250"}
+      {paragraphs.length > 0 && <EssayLine parts={parts} total={analysis.wordCount + " / " + words}
         mobileStatus={issuesLabel(issueCount)} jump={index => {
           flushSync(() => setTab("mistakes"));
           jumpToParagraph(Math.min(index, paragraphs.length - 1));
@@ -139,6 +147,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
       <div className={shared.main}>
         <StepIntro title="Check your grammar and vocabulary" />
         <div className={css.question}><QuestionPanel prompt={question} fold /></div>
+        <ChartFold chart={chart} always />
         {draft && (!essay.trim() ? <>
           <p className={css.empty}>Write your essay first, then come back here.</p>
           <Link className={button.button + " " + button.primary + " " + css.next} href={write} onNavigate={leaveCheck}>Go to Write</Link>
@@ -160,7 +169,17 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
           <TabPanel id="mistakes" selected={tab}>
             <div className={shared.split + " " + css.essay}>
               <div>
-                {analysis.wordCount < 250 && <p className={css.words}>You have {analysis.wordCount} words. Aim for at least 250.</p>}
+                {analysis.wordCount < words && <p className={css.words}>You have {analysis.wordCount} words. Aim for at least {words}.</p>}
+                {chart && <section className={css.checks} aria-label="Task 1 hints">
+                  <h2>Task 1 hints</h2>
+                  <p>Quick checks without AI. They are not a score.</p>
+                  <ul>{task1Checks(essay, chart.kind).map(({ id, name, ok, range, hint }) => <li key={id} data-ok={ok}>
+                    <span>{name}</span><strong>{range ? "Found" : ok ? "None" : "Missing"}</strong>
+                    {!ok && <p>{hint}</p>}
+                    {!ok && range && <p><Link href={write + "?at=" + range.start + "&to=" + range.end} onNavigate={leaveCheck}>
+                      Fix “{essay.slice(range.start, range.end)}” in Write</Link></p>}
+                  </li>)}</ul>
+                </section>}
                 {issueCount ? <div className={shared.summary}>
                   <p>{issuesLabel(issueCount)}. Press a number in the text.</p>
                   <button type="button" className={shared.first} onClick={event => openIssue(1, event.currentTarget, true)}>

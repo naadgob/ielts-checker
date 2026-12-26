@@ -1,0 +1,62 @@
+{
+  "id": "task1-evening-courses",
+  "kind": "table",
+  "name": "Evening courses",
+  "prompt": "The table shows how many students took four evening courses at a college in 2010, 2015, 2020 and 2025.",
+  "visuals": [
+    {
+      "type": "table",
+      "title": "Students in four evening courses",
+      "first": "Course",
+      "columns": [
+        "2010",
+        "2015",
+        "2020",
+        "2025"
+      ],
+      "rows": [
+        {
+          "name": "Languages",
+          "values": [
+            120,
+            150,
+            210,
+            260
+          ]
+        },
+        {
+          "name": "Computing",
+          "values": [
+            90,
+            160,
+            230,
+            240
+          ]
+        },
+        {
+          "name": "Cooking",
+          "values": [
+            70,
+            75,
+            60,
+            80
+          ]
+        },
+        {
+          "name": "Art",
+          "values": [
+            110,
+            85,
+            60,
+            40
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How many students took four evening courses at a college",
+    "keyIssue": "Numbers of students in four years, from 2010 to 2025, so the past simple",
+    "position": "Languages and computing more than doubled and became the two largest courses, while art lost more than half of its students."
+  }
+}

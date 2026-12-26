@@ -53,7 +53,7 @@ details[open] > summary > .arrow { transform: rotate(180deg); }
 .savable > :last-child:not(:only-child) { grid-area: 1 / 2 / span 2; margin-block: -10px; }
 .savable > :only-child { justify-self: start; }
 .groups { list-style: none; padding: 0; }
-.action { min-height: 44px; padding: 4px 0; text-decoration: underline; text-underline-offset: .2em; }
+.action { min-width: 44px; min-height: 44px; padding: 4px 0; text-decoration: underline; text-underline-offset: .2em; }
 .action[aria-pressed=true],.panel mark { color: var(--ink); background: var(--phrase); border-radius: 2px; }
 .action[aria-pressed=true] { padding-inline: 8px; font-weight: 600; }
 .panel { align-self: start; position: sticky; top: 80px; background: var(--panel); padding: 16px; max-height: calc(100dvh - 96px); overflow-y: auto; overflow-wrap: anywhere; }

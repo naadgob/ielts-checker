@@ -1,0 +1,57 @@
+{
+  "id": "task1-museums",
+  "kind": "table",
+  "name": "Four museums",
+  "prompt": "The table shows the number of visitors to four museums in 2015 and 2025, and the price of a ticket in 2025.",
+  "visuals": [
+    {
+      "type": "table",
+      "title": "Visitors and ticket prices at four museums",
+      "first": "Museum",
+      "columns": [
+        "Visitors in 2015 (thousands)",
+        "Visitors in 2025 (thousands)",
+        "Ticket in 2025 ($)"
+      ],
+      "rows": [
+        {
+          "name": "Art",
+          "values": [
+            240,
+            310,
+            12
+          ]
+        },
+        {
+          "name": "History",
+          "values": [
+            180,
+            175,
+            8
+          ]
+        },
+        {
+          "name": "Science",
+          "values": [
+            150,
+            290,
+            10
+          ]
+        },
+        {
+          "name": "Transport",
+          "values": [
+            60,
+            45,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How many people visited four museums, and the cost of a ticket",
+    "keyIssue": "Thousands of visitors in 2015 and 2025, and dollars in 2025",
+    "position": "The art museum was the most popular in both years, the science museum grew the most, and the two museums with the most visitors in 2025 were also the most expensive."
+  }
+}

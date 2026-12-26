@@ -32,3 +32,17 @@ test("teacher content provides all six structure IDs exactly once", () => {
   const ids: SentenceStructure[] = ["simple", "compound", "complex", "relative", "passive", "inversion"];
   expect(getStructures().map(structure => structure.id)).toEqual(ids);
 });
+
+test("a Task 1 report has the labels and the order of Task 1", () => {
+  const draft = emptyDraft("task1-museums", new Date());
+  draft.analysis = { subject: "Visitors", keyIssue: "Thousands", position: "All rose" };
+  draft.ideaNotes = { "t1-highest": "Art, 90" };
+  draft.plan.conclusion.summary = "Overall, one.";
+  draft.plan.body[0] = { ...draft.plan.body[0], about: "rises", topicSentence: "Point." };
+  const report = buildReport({ topicName: "Museums", question: "Q", draft,
+    promptGroups: [{ id: "personal", title: "t", intro: "i", prompts: [{ id: "t1-highest", label: "Highest?", example: "e" }] }] });
+  expect(report).toContain("Task 1: Museums\nTask: Q");
+  expect(report).toContain("What it shows: Visitors\nUnits and time: Thousands\nMain features: All rose");
+  expect(report).toContain("MY NOTES\nHighest? Art, 90");
+  expect(report).toContain("Details 1: rises\nDetails 2: -\n\nOverall, one.\nPoint.");
+});

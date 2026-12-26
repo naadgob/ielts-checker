@@ -1,0 +1,47 @@
+{
+  "id": "task1-water-at-home",
+  "kind": "bar",
+  "name": "Water at home",
+  "prompt": "The bar chart shows how much water one person used at home each day for five purposes in 2000 and 2020.",
+  "visuals": [
+    {
+      "type": "bar",
+      "title": "Daily water use at home, 2000 and 2020",
+      "yTitle": "Litres per person a day",
+      "x": [
+        "Showers and baths",
+        "Toilet",
+        "Washing clothes",
+        "Cooking and drinking",
+        "Garden"
+      ],
+      "series": [
+        {
+          "name": "2000",
+          "values": [
+            52,
+            40,
+            24,
+            12,
+            10
+          ]
+        },
+        {
+          "name": "2020",
+          "values": [
+            44,
+            28,
+            16,
+            13,
+            19
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How much water a person used at home, and what for",
+    "keyIssue": "Litres per person a day in 2000 and 2020, so the past simple",
+    "position": "People used less water in total in 2020, and showers and baths took the most in both years, but water for the garden almost doubled."
+  }
+}

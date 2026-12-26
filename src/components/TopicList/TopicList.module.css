@@ -52,3 +52,5 @@
 @media (width < 1100px) {
   .categories > div > div { padding-bottom: 0; }
 }
+.tabs { padding-top: 16px; }
+.column ul.tasks { max-width: 40rem; }

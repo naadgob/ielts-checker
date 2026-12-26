@@ -4,17 +4,26 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { roleDetails } from "@/lib/plan/roles";
 import { formatBand } from "@/lib/review/criteria";
+import { shapes } from "@/lib/plan/shape";
+import { taskOf } from "@/lib/tasks";
+import { analysisNames, planNames } from "@/lib/taskText";
+import type { Task1 } from "@/types/content";
 import { countWords } from "@/lib/essay/words";
 import type { StudentWork as Work } from "@/server/teacher-works";
 import { Band } from "../Band/Band";
 import { CopyText } from "../CopyText/CopyText";
 import { Fold } from "../Fold/Fold";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
+import { ChartFold } from "../Visual/ChartPage";
 import { When } from "../When/When";
 import css from "./TeacherWorks.module.css";
 
 type Field = readonly [label: string, value: string];
-type Props = { work: Work; topic?: string; prompt?: string; ideaPrompts: { id: string; label: string }[] };
+type Props = {
+  work: Work; topic?: string; prompt?: string; ideaPrompts: { id: string; label: string }[];
+  /** The Task 1 drawing. */
+  chart?: Task1;
+};
 
 const words = (count: number) => `${count} ${count === 1 ? "word" : "words"}`;
 const written = (fields: Field[]) => fields.filter(([, value]) => value.trim());
@@ -31,27 +40,35 @@ function Section({ id, title, note, children }: { id: string; title: string; not
     open={open} onToggle={() => setOpen(!open)}>{children}</Fold>;
 }
 
-export function StudentWork({ work, topic, prompt, ideaPrompts }: Props) {
+export function StudentWork({ work, topic, prompt, ideaPrompts, chart }: Props) {
   const { student, draft, review, phrases, versions } = work;
   const { essay, plan, analysis, ideaNotes } = draft;
 
+  const task = taskOf(draft.questionId);
+  const { slots, labels: paragraphNames, intro, body: steps } = shapes[task];
+  const names = planNames[task];
+  const headings = analysisNames[task];
+
   const analysisFields = written([
-    ["General topic", analysis.subject], ["Key issue", analysis.keyIssue], ["Position", analysis.position],
+    [headings.subject, analysis.subject], [headings.keyIssue, analysis.keyIssue], [headings.position, analysis.position],
   ]);
   // Notes to questions that are gone from the content stay readable.
-  const labels = new Map([["idea", "What is the idea in this question?"], ...ideaPrompts.map(({ id, label }) => [id, label] as const)]);
+  const labels = new Map([...task === 2 ? [["idea", "What is the idea in this question?"] as const] : [],
+    ...ideaPrompts.map(({ id, label }) => [id, label] as const)]);
   const ideas = [...new Set([...labels.keys(), ...Object.keys(ideaNotes)])]
     .flatMap(id => ideaNotes[id]?.trim() ? [{ id, label: labels.get(id) ?? "Other idea", value: ideaNotes[id] }] : []);
-  const blocks = [
-    { slot: "intro", title: "Introduction", fields: written([["Paraphrase", plan.introduction.paraphrase], ["Position", plan.introduction.position]]) },
-    ...plan.body.map((body, index) => ({
-      slot: "body-" + (index + 1), title: "Body " + (index + 1), fields: written([
-        ["About", body.about], ["Side", body.role ? roleDetails[body.role][0] : ""], ["Ideas", body.ideas],
-        ["Topic sentence", body.topicSentence], ["Explain", body.explanation], ["Example", body.example], ["Link back", body.link],
-      ]),
-    })),
-    { slot: "conclusion", title: "Conclusion", fields: written([["Summary", plan.conclusion.summary], ["Answer", plan.conclusion.answer]]) },
-  ].filter(block => block.fields.length);
+  const bodyFields = (body: typeof plan.body[number]) => written([
+    [names.about, body.about], ["Side", body.role ? roleDetails[body.role][0] : ""], [names.ideas, body.ideas],
+    ...steps.map(key => [names[key], body[key]] as const),
+  ]);
+  const fields = {
+    intro: written(intro.map(key => [names[key], plan.introduction[key]] as const)),
+    "body-1": bodyFields(plan.body[0]),
+    "body-2": bodyFields(plan.body[1]),
+    conclusion: written([[names.summary, plan.conclusion.summary], [names.answer, plan.conclusion.answer]]),
+  };
+  const blocks = slots.map(slot => ({ slot, title: paragraphNames[slot], fields: fields[slot] }))
+    .filter(block => block.fields.length);
   const checked = review?.source === "ai" ? review : null;
 
   return <>
@@ -64,6 +81,7 @@ export function StudentWork({ work, topic, prompt, ideaPrompts }: Props) {
           {topic ? <>
             <h2>{topic}</h2>
             <QuestionPanel prompt={prompt!} />
+            <ChartFold chart={chart} always />
           </> : <h2>This question was removed.</h2>}
         </div>
 
@@ -84,10 +102,10 @@ export function StudentWork({ work, topic, prompt, ideaPrompts }: Props) {
         </section>
 
         <div className={css.side}>
-          {analysisFields.length > 0 && <Section id="analysis" title="Question analysis">
+          {analysisFields.length > 0 && <Section id="analysis" title={task === 1 ? "Task analysis" : "Question analysis"}>
             <Fields fields={analysisFields} />
           </Section>}
-          {ideas.length > 0 && <Section id="ideas" title="Ideas" note={ideas.length}>
+          {ideas.length > 0 && <Section id="ideas" title={task === 1 ? "Details" : "Ideas"} note={ideas.length}>
             <dl className={css.fields}>
               {ideas.map(idea => <div key={idea.id}><dt>{idea.label}</dt><dd>{idea.value}</dd></div>)}
             </dl>

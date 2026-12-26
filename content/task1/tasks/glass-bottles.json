@@ -1,0 +1,52 @@
+{
+  "id": "task1-glass-bottles",
+  "kind": "process",
+  "name": "Recycling glass bottles",
+  "prompt": "The diagram shows how used glass bottles are recycled.",
+  "visuals": [
+    {
+      "type": "process",
+      "title": "How glass bottles are recycled",
+      "cycle": true,
+      "stages": [
+        {
+          "title": "Collecting",
+          "text": "People put used bottles in special bins"
+        },
+        {
+          "title": "Transport",
+          "text": "Trucks take the bottles to a factory"
+        },
+        {
+          "title": "Sorting",
+          "text": "Workers sort them by colour: clear, green, brown"
+        },
+        {
+          "title": "Washing",
+          "text": "Labels and dirt are removed"
+        },
+        {
+          "title": "Breaking",
+          "text": "A machine breaks the glass into small pieces"
+        },
+        {
+          "title": "Melting",
+          "text": "The pieces melt in a very hot oven"
+        },
+        {
+          "title": "Shaping",
+          "text": "Hot glass is shaped into new bottles"
+        },
+        {
+          "title": "Filling",
+          "text": "New bottles are filled and sold in shops"
+        }
+      ]
+    }
+  ],
+  "example": {
+    "subject": "How old glass bottles become new ones",
+    "keyIssue": "Eight stages with no dates, so the present simple, often passive",
+    "position": "It is a cycle of eight stages: it begins when people throw bottles away and ends when new bottles are sold in shops."
+  }
+}

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { StudentWork } from "@/components/TeacherWorks/StudentWork";
-import { getIdeaPrompts } from "@/lib/content";
+import { getDetailPrompts, getIdeaPrompts, getTask } from "@/lib/content";
+import { taskPrompt } from "@/lib/taskText";
 import { requireTeacher } from "@/server/auth/request";
 import { loadContent } from "@/server/content";
 import { getDb } from "@/server/db";
@@ -12,10 +13,14 @@ export const metadata = privateMetadata;
 export default async function WorkPage({ params }: { params: Promise<{ id: string; questionId: string }> }) {
   await requireTeacher();
   const { id, questionId } = await params;
-  const { topics } = await loadContent(true);
-  const topic = topics.find(item => item.questions.some(question => question.id === questionId));
-  const work = await studentWork(await getDb(), id, questionId, () => topic?.id);
+  // The phrases of Task 1 are saved under its own id, those of Task 2 under the topic.
+  const task = getTask(questionId);
+  const topic = task ? undefined
+    : (await loadContent(true)).topics.find(item => item.questions.some(question => question.id === questionId));
+  const work = await studentWork(await getDb(), id, questionId, () => task ? task.id : topic?.id);
   if (!work) notFound();
-  return <StudentWork work={work} topic={topic?.name} prompt={topic?.questions.find(item => item.id === questionId)!.prompt}
-    ideaPrompts={getIdeaPrompts().flatMap(group => group.prompts.map(({ id, label }) => ({ id, label })))} />;
+  const prompts = task ? getDetailPrompts(task.kind) : getIdeaPrompts().flatMap(group => group.prompts);
+  return <StudentWork work={work} chart={task} topic={task ? "Task 1: " + task.name : topic?.name}
+    prompt={task ? taskPrompt(task) : topic?.questions.find(item => item.id === questionId)!.prompt}
+    ideaPrompts={prompts.map(({ id, label }) => ({ id, label }))} />;
 }

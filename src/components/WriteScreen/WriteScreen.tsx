@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { practiceHref, stepHref, type StepIds } from "@/lib/steps";
-import { planLabels, planText } from "@/lib/plan/text";
-import type { QuestionType } from "@/types/content";
+import { planText } from "@/lib/plan/text";
+import { shapes } from "@/lib/plan/shape";
+import { taskOf } from "@/lib/tasks";
+import { drawingNames } from "@/lib/taskText";
+import type { QuestionType, Task1 } from "@/types/content";
 import type { TimerState } from "@/types/draft";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
@@ -17,9 +20,16 @@ import button from "../Button/Button.module.css";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { HelpPanel, type Tab } from "../HelpPanel/HelpPanel";
+import { Visual } from "../Visual/Visual";
 import css from "./WriteScreen.module.css";
 
-export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: string; ids: StepIds; question: string; type: QuestionType; phraseBook: [string, string][] }) {
+export function WriteScreen({topic, ids, question, type, phraseBook, chart}: {
+  topic: string; ids: StepIds; question: string; type?: QuestionType; phraseBook: [string, string][];
+  /** The Task 1 drawing. */
+  chart?: Task1;
+}) {
+  const task = taskOf(ids.questionId);
+  const shape = shapes[task];
   const { draft, change, flush, status } = useDraft(ids.questionId);
   const { phrases } = useSavedPhrases(ids.topicId);
   const text = draft?.essay ?? "";
@@ -39,7 +49,7 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
   const page = useRef<HTMLDivElement>(null);
   const pointerScroll = useRef<number | null>(null);
   const back = useRef<() => void>(() => {});
-  const {clock, expired} = useTimer(draft?.timer, (timer: TimerState) => {
+  const {clock, expired} = useTimer(task, draft?.timer, (timer: TimerState) => {
     change(previous => ({ ...previous, timer }));
     flush();
   });
@@ -68,8 +78,8 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
       window.history.replaceState(window.history.state, "", url);
     }
   }, [ready, text]);
-  const outline = useMemo(() => getOutline(text), [text]);
-  const parts = segments(outline);
+  const outline = useMemo(() => getOutline(text, task), [text, task]);
+  const parts = segments(outline, task);
   const current = Math.min(paragraphAt(text, caret, outline), parts.length - 1);
   const part = parts[preview ?? current] ?? parts[0]!;
 
@@ -168,7 +178,7 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
 
   function insertPlan() {
     if (!draft) return;
-    const { text: planned, missing } = planText(draft.plan);
+    const { text: planned, missing } = planText(draft.plan, task);
     if (!planned) return;
     const wholeLines = "\n" + text.replace(/\r\n/g, "\n") + "\n";
     if (wholeLines.includes("\n" + planned + "\n")) {
@@ -176,7 +186,7 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
     } else {
       const essay = !text.trim() ? planned : text + (text.endsWith("\n") ? "" : "\n") + planned;
       change(previous => ({ ...previous, essay }));
-      const gaps = missing.length ? "Not planned yet: " + missing.map(slot => planLabels[slot]).join(", ") + ". " : "";
+      const gaps = missing.length ? "Not planned yet: " + missing.map(slot => shape.labels[slot]).join(", ") + ". " : "";
       setInsertion({ message: "Your plan is in the essay. " + gaps + "Now improve and connect the sentences.", undo: text });
     }
     if (!wide && dialog.current?.open) {
@@ -194,21 +204,21 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
   }
 
   const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
-  const help = {question, type, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids), flush, slot: part.slot, label: part.label, tab, change: setTab};
+  const help = {task, question, type, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids), flush, slot: part.slot, label: part.label, tab, change: setTab};
   const next = <Link className={button.button + " " + button.primary + " " + css.next}
-    href={practiceHref("check", ids.questionId)} onNavigate={flush}>Next: Check</Link>;
+    href={practiceHref("check", ids.questionId)} onNavigate={flush}><span><span className={css.nextWord}>Next: </span>Check</span></Link>;
   const mobileEdit = typing && !wide;
-  return <div className={css.page} data-typing={mobileEdit}
+  return <div className={css.page} data-typing={mobileEdit} data-chart={!!chart}
       onPointerDownCapture={() => { pointerScroll.current = window.scrollY; }}
       onKeyDownCapture={() => { pointerScroll.current = null; }}>
     <StepHeader topic={topic} ids={ids} current="write" clock={clock} onNavigate={flush}>
-      <EssayLine parts={parts} total={outline.reduce((sum, paragraph) => sum + paragraph.words, 0) + " / 250"} current={current} jump={jump}/>
+      <EssayLine parts={parts} total={outline.reduce((sum, paragraph) => sum + paragraph.words, 0) + " / " + shape.words} current={current} jump={jump}/>
       <div ref={hint} className={css.hint} onMouseDown={e => { if (typing) e.preventDefault(); }}>
         {status === "error" ? saveStatus : insertion
           ? <div className={css.insertion}><p role="status">{insertion.message}</p>
             {insertion.undo !== undefined && <button type="button" onClick={undoInsertion}>Undo</button>}</div>
           : fix ? <p role="status">Fix this: “{fix}”</p>
-          : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
+          : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">{shape.enter}</p>}
       </div>
     </StepHeader>
     <main className={css.main}>
@@ -236,7 +246,10 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
         <div className={css.after}><div>{status !== "error" && saveStatus}</div>{next}</div>
         <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing." : ""}</p>
       </div>
-      {wide ? <aside className={css.side}><HelpPanel {...help}/></aside> :
+      {wide ? <aside className={css.side}>
+        {chart && <div className={css.drawing} tabIndex={0}><Visual task={chart}/></div>}
+        <HelpPanel {...help}/>
+      </aside> :
         <dialog aria-labelledby="help-title" ref={dialog}
           onClick={event => {
             if (event.target !== event.currentTarget) return;
@@ -244,13 +257,14 @@ export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: st
             if (event.clientY < box.top || event.clientX < box.left) event.currentTarget.close();
           }}
           onClose={() => { setPreview(undefined); back.current(); }}>
-          <HelpPanel {...help} close={() => dialog.current?.close()}/>
+          <HelpPanel {...help} chart={chart} close={() => dialog.current?.close()}/>
         </dialog>}
     </main>
     <div className={css.bottom} onMouseDown={e => { if (typing) e.preventDefault(); }}>
       <Button ref={planButton} onClick={() => open("Plan")}>Plan</Button>
       <Button onClick={() => open("Phrases")}>Phrases</Button>
-      {clock}{next}
+      {chart && <Button onClick={() => open("Chart")}>{drawingNames[chart.kind]}</Button>}
+      <div className={css.clock}>{clock}</div>{next}
     </div>
   </div>;
 }

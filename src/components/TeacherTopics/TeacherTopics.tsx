@@ -64,6 +64,7 @@ export function TeacherTopics({ topics, articles }: { topics: Topic[]; articles:
         <a className={[button.button, button.primary, css.add].join(" ")} href="/teacher/topics/new">Add topic</a>
         <p role="status" className={css.notice}>{notice}</p>
         {error && <p role="alert" className={css.error}>{error}</p>}
+        <p>Task 1 charts cannot be edited here yet.</p>
 
         {[...categories].map(([category, list]) => <section key={category} className={css.category}>
           <h2>{category}</h2>
