@@ -31,10 +31,10 @@ import css from "./CheckScreen.module.css";
 
 type Props = {
   topic: string; question: string; type: QuestionType; ids: StepIds; collocations: string[];
-  structures: StructureInfo[]; promptGroups: IdeaPromptGroup[];
+  structures: StructureInfo[]; promptGroups: IdeaPromptGroup[]; ai: boolean;
 };
 
-export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups }: Props) {
+export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai }: Props) {
   const { draft, change, flush } = useDraft(ids.questionId);
   const { phrases: saved } = useSavedPhrases(ids.topicId);
   const router = useRouter();
@@ -83,7 +83,8 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   const foundCount = structures.filter(({ id }) => analysis.structures[id].length).length;
   const openStructure = chosen === undefined ? firstMissingStructure(structures.map(({ id }) => id), analysis.structures) : chosen;
   const written = Boolean(draft && essay.trim());
-  const scoreStatus = pending ? "Reading your essay…" : "An example for now";
+  const scoreStatus = pending ? "Checking your essay. It can take a minute."
+    : ai ? "AI reads your essay. An estimate, not an official score" : "An example for now";
   const scoreButton = (className?: string) =>
     <Button primary className={className} disabled={pending} onClick={submitReview}>Get my band score</Button>;
   const write = practiceHref("write", ids.questionId);
@@ -228,7 +229,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           <section className={css.section + " " + css.teacher}>
             <h2>Send it to your teacher</h2>
-            <p>Your work is saved only in this browser. Copy it and paste it into a message.</p>
+            <p>Your teacher can read your saved work here. You can also copy it and paste it into a message.</p>
             <CopyText label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>

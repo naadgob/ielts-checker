@@ -2,14 +2,21 @@ import { z } from "zod";
 import { isSameOrigin } from "@/server/auth/origin";
 import { loadContent } from "@/server/content";
 import { getStudent } from "@/server/auth/request";
+import { getDb } from "@/server/db";
 import { reviewEssay } from "@/server/review";
+import { aiSource, createClient, studentKey } from "@/server/review/ai";
+import { limitedSource } from "@/server/review/limit";
 import { sampleSource } from "@/server/review/sample";
 
 const requestSchema = z.strictObject({ questionId: z.string(), essay: z.string() });
 
+// An AI check can take minutes.
+export const maxDuration = 240;
+
 export async function POST(request: Request) {
-  // Before the body is read: a check will cost money.
-  if (!await getStudent()) return new Response(null, { status: 401 });
+  // Before the body is read: a check costs money.
+  const student = await getStudent();
+  if (!student) return new Response(null, { status: 401 });
   if (!isSameOrigin(request)) return new Response(null, { status: 403 });
 
   let body: unknown;
@@ -25,5 +32,9 @@ export async function POST(request: Request) {
   const question = (await loadContent()).topics.flatMap(topic => topic.questions).find(item => item.id === questionId);
   if (!question) return new Response(null, { status: 404 });
 
-  return Response.json(await reviewEssay({ questionId, question: question.prompt, essay }, sampleSource, new Date()));
+  const key = studentKey();
+  const source = key
+    ? limitedSource(await getDb(), student.id, spent => aiSource(createClient(key), spent))
+    : sampleSource;
+  return Response.json(await reviewEssay({ questionId, question: question.prompt, essay }, source, new Date()));
 }

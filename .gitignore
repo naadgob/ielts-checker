@@ -10,3 +10,5 @@ next-env.d.ts
 Thumbs.db
 .claude/settings.local.json
 .data/
+# Essays with the teacher's bands, for scripts/compare-reviews.mjs.
+graded/

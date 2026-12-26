@@ -18,7 +18,8 @@ export async function requestReview(input: { questionId: string; essay: string }
     controller.signal.addEventListener("abort", () => resolve(unavailable), { once: true });
   });
   signal?.addEventListener("abort", abort, { once: true });
-  const timeout = setTimeout(abort, 60_000);
+  // Longer than the server waits for the AI.
+  const timeout = setTimeout(abort, 230_000);
   const request = async () => {
     try {
       const response = await fetch("/api/review", {
