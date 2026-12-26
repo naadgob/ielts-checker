@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { paragraphRoles, type BodyParagraphPlan, type Draft } from "@/types/draft";
+import { reviewSchema, type Review } from "@/types/review";
 import { resetTimer } from "./timer";
 
 export { startTimer, pauseTimer, remainingMs, formatLeft, resetTimer } from "./timer";
@@ -15,6 +16,7 @@ export interface DraftStore {
 }
 
 const draftPrefix = "ielts:v1:draft:";
+const reviewPrefix = "ielts:v1:review:";
 const phrasePrefix = "ielts:v1:phrases:";
 const unavailable = {ok: false, reason: "unavailable"} as const;
 const string = z.string();
@@ -94,7 +96,12 @@ function update<T>(storage: Storage, key: string, validator: z.ZodType<T>, next:
   }
 }
 
-export function createLocalDraftStore(storage: Storage | null): DraftStore {
+interface ReviewStore {
+  getReview(questionId: string): Review | null;
+  saveReview(review: Review): SaveResult;
+}
+
+export function createLocalDraftStore(storage: Storage | null): DraftStore & ReviewStore {
   function read<T>(key: string, validator: z.ZodType<T>): T | null {
     try {
       const raw = storage?.getItem(key) ?? null;
@@ -138,6 +145,15 @@ export function createLocalDraftStore(storage: Storage | null): DraftStore {
         // The contract has no error channel for removal.
       }
     },
+    getReview(id) {
+      const review = read(reviewPrefix + id, reviewSchema);
+      return review?.questionId === id ? review : null;
+    },
+    saveReview(review) {
+      if (!storage || !reviewSchema.safeParse(review).success) return unavailable;
+      const forQuestion = reviewSchema.refine(old => old.questionId === review.questionId);
+      return update(storage, reviewPrefix + review.questionId, forQuestion, () => review);
+    },
     getSavedPhrases(id) {
       return read(phrasePrefix + id, phrases) ?? [];
     },
@@ -159,4 +175,12 @@ export function createBrowserDraftStore() {
   } catch {
     return createLocalDraftStore(null);
   }
+}
+
+export function getReview(questionId: string): Review | null {
+  return createBrowserDraftStore().getReview(questionId);
+}
+
+export function saveReview(review: Review): SaveResult {
+  return createBrowserDraftStore().saveReview(review);
 }
