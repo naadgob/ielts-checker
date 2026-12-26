@@ -193,6 +193,31 @@ it("rolls back a download if there is room for the draft but not its metadata", 
   expect(a.store.snapshot().known["draft:crime-1"]).toBe(1);
 });
 
+it("syncs the rest when one record is damaged, and restores that one from the server", async () => {
+  const remote = server(), a = device(remote.send), b = device(remote.send);
+  a.save(draft("good copy")); await a.run();
+  const key = "ielts:v2:a:draft:crime-1";
+  b.storage.setItem(key, "{broken"); b.save(draft("other", 1000, "crime-2"));
+  expect(clearStudent("a", b.storage)).toBe(false);
+  await b.run();
+  expect(remote.rows.get("draft:crime-2")?.value).toMatchObject({ essay: "other" });
+  expect(b.get("crime-1")?.essay).toBe("good copy");
+  expect(b.storage.getItem("ielts:v2:a:broken:" + key)).toBe("{broken");
+  // The same after an earlier sync, when the version is already known.
+  b.storage.setItem(key, "{broken again"); await b.run();
+  expect(b.get("crime-1")?.essay).toBe("good copy");
+});
+
+it("tries at once when the connection is back", async () => {
+  const remote = server(), a = device(remote.send);
+  a.save(draft("offline"));
+  remote.send.mockRejectedValueOnce(Error("network")); await a.run();
+  await a.run(); expect(remote.send).toHaveBeenCalledTimes(1);
+  a.retry(); await vi.advanceTimersByTimeAsync(0);
+  expect(remote.send).toHaveBeenCalledTimes(2);
+  expect(remote.rows.size).toBe(1);
+});
+
 it("isolates student lists, legacy data and an unsent sign-out", async () => {
   const remote = server(), a = device(remote.send), b = createLocalDraftStore(a.storage, "a:b");
   const legacy = createLocalDraftStore(a.storage);

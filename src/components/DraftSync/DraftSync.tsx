@@ -23,6 +23,8 @@ export function startDraftSync(student: string | undefined) {
     send: (request, keepalive) => fetch("/api/sync", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request), keepalive,
+      // A request that hangs would hold back all the next ones.
+      signal: AbortSignal.timeout(30_000),
     }),
     editing: id => !window.dispatchEvent(new CustomEvent("ielts:editing", { detail: id, cancelable: true })),
     onPull: () => window.dispatchEvent(new Event("ielts:sync")),
@@ -40,15 +42,17 @@ export function startDraftSync(student: string | undefined) {
     if (key.startsWith(prefix)) engine.changed(key.slice(prefix.length));
   };
   const run = () => void engine.run();
-  const visible = () => { if (document.visibilityState === "visible") run(); };
+  const online = () => engine.retry();
   const close = () => {
     window.dispatchEvent(new Event("ielts:flush"));
     void engine.run(true);
   };
+  // Phones often close a hidden page without "pagehide".
+  const visible = () => { if (document.visibilityState === "visible") run(); else close(); };
   run();
   window.addEventListener("ielts:local-save", saved);
   window.addEventListener("focus", run);
-  window.addEventListener("online", run);
+  window.addEventListener("online", online);
   window.addEventListener("pagehide", close);
   document.addEventListener("focusout", run);
   document.addEventListener("visibilitychange", visible);
@@ -56,7 +60,7 @@ export function startDraftSync(student: string | undefined) {
     engine.dispose();
     window.removeEventListener("ielts:local-save", saved);
     window.removeEventListener("focus", run);
-    window.removeEventListener("online", run);
+    window.removeEventListener("online", online);
     window.removeEventListener("pagehide", close);
     document.removeEventListener("focusout", run);
     document.removeEventListener("visibilitychange", visible);

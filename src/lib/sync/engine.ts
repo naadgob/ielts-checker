@@ -112,6 +112,8 @@ export function createSyncEngine({ store, send, now, editing, onPull, onStatus }
       if (again && !stopped) { again = false; schedule(0); }
     }
   }
+  /** The connection is back: no need to wait for the next try. */
+  function retry() { retryAt = 0; void run(); }
   function dispose() { stopped = true; clearTimeout(timer); clearTimeout(notice); }
-  return { run, changed, dispose };
+  return { run, changed, retry, dispose };
 }

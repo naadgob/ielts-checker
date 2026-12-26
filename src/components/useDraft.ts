@@ -24,7 +24,11 @@ export function useDraft(questionId: string) {
     setDraft(save.load());
 
     let deferred = false;
-    const editing = () => !!document.documentElement.dataset.student &&
+    // A cursor left in the field is not typing: back from another device, the student must see the newer text.
+    let typed = false;
+    const typing = () => { typed = true; };
+    const away = () => { typed = false; };
+    const editing = () => typed && !!document.documentElement.dataset.student &&
       !!document.activeElement?.closest("textarea, input, [contenteditable=true]");
     function refresh() {
       if (editing()) { deferred = true; return; }
@@ -41,12 +45,16 @@ export function useDraft(questionId: string) {
     }
     const blurred = () => { if (deferred) refresh(); };
     document.addEventListener("focusout", blurred);
+    document.addEventListener("input", typing, true);
+    window.addEventListener("blur", away);
     window.addEventListener("ielts:editing", protect);
     window.addEventListener("ielts:flush", save.flush);
 
     function visibility() {
-      if (document.visibilityState === "hidden") save.flush();
-      else refresh();
+      if (document.visibilityState === "hidden") {
+        save.flush();
+        away();
+      } else refresh();
     }
 
     window.addEventListener("pagehide", save.flush);
@@ -59,6 +67,8 @@ export function useDraft(questionId: string) {
       window.removeEventListener("ielts:sync", refresh);
       document.removeEventListener("visibilitychange", visibility);
       document.removeEventListener("focusout", blurred);
+      document.removeEventListener("input", typing, true);
+      window.removeEventListener("blur", away);
       window.removeEventListener("ielts:editing", protect);
       window.removeEventListener("ielts:flush", save.flush);
       autosave.current = null;
