@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { practiceHref, stepHref, type StepIds } from "@/lib/steps";
 import { planLabels, planText } from "@/lib/plan/text";
@@ -9,6 +10,7 @@ import { useSavedPhrases } from "../useSavedPhrases";
 import { useDraft } from "../useDraft";
 import { getOutline, paragraphAt } from "@/lib/essay/outline";
 import { Button } from "../Button/Button";
+import button from "../Button/Button.module.css";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { HelpPanel, type Tab } from "../HelpPanel/HelpPanel";
@@ -24,8 +26,8 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
   const [tab, setTab] = useState<Tab>("Plan");
   const [typing, setTyping] = useState(false);
   const [wide, setWide] = useState(false);
-  const [notice, setNotice] = useState("");
   const [insertion, setInsertion] = useState<{ message: string; undo?: string }>();
+  const [fix, setFix] = useState("");
   const editor = useRef<HTMLTextAreaElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const hint = useRef<HTMLDivElement>(null);
@@ -38,19 +40,41 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
     change(previous => ({ ...previous, timer }));
     flush();
   });
+  const positioned = useRef(false);
+  const revealIssue = useRef(false);
   useLayoutEffect(() => {
-    if (ready) editor.current?.setSelectionRange(0, 0);
-  }, [ready]);
+    if (!ready || positioned.current) return;
+    positioned.current = true;
+    const url = new URL(location.href);
+    const at = url.searchParams.get("at");
+    const to = url.searchParams.get("to");
+    const valid = at !== null && /^\d+$/.test(at) && Number(at) <= text.length;
+    const start = valid ? Number(at) : 0;
+    const end = valid && to !== null && /^\d+$/.test(to) && Number(to) > start && Number(to) <= text.length ? Number(to) : start;
+    editor.current?.setSelectionRange(start, end);
+    setCaret(start);
+    revealIssue.current = valid;
+    if (end > start) {
+      setFix(text.slice(start, end));
+      // The selection is visible only with focus. On a phone focus would open the keyboard.
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) editor.current?.focus({ preventScroll: true });
+    }
+    if (at !== null) {
+      url.searchParams.delete("at");
+      url.searchParams.delete("to");
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [ready, text]);
   const outline = useMemo(() => getOutline(text), [text]);
   const parts = segments(outline);
   const current = Math.min(paragraphAt(text, caret, outline), parts.length - 1);
   const part = parts[preview ?? current] ?? parts[0]!;
 
   // The mirror wraps like the textarea, including the empty line after Enter.
-  function reveal() {
+  function reveal(force = false) {
     const sheet = dialog.current;
     const aboveSheet = sheet?.open && innerWidth < 700;
-    if ((!aboveSheet && document.activeElement !== editor.current) || !marker.current) return;
+    if ((!force && !aboveSheet && document.activeElement !== editor.current) || !marker.current) return;
     const view = window.visualViewport;
     const rect = marker.current.getBoundingClientRect();
     const offset = view?.offsetTop ?? 0;
@@ -59,7 +83,17 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
     if (rect.top < top) window.scrollBy(0, rect.top - top);
     else if (rect.bottom > bottom) window.scrollBy(0, rect.bottom - bottom);
   }
-  useLayoutEffect(() => { reveal(); }, [caret, text]);
+  useLayoutEffect(() => {
+    if (!revealIssue.current) {
+      reveal();
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      revealIssue.current = false;
+      reveal(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [caret, text]);
 
   useEffect(() => {
     const media = matchMedia("(min-width: 1100px)");
@@ -71,7 +105,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
       style?.setProperty("--offset", (view?.offsetTop ?? 0) + "px");
       style?.setProperty("--keyboard", Math.max(0, innerHeight - (view?.height ?? innerHeight) - (view?.offsetTop ?? 0)) + "px");
     }
-    function resize() { update(); requestAnimationFrame(reveal); }
+    function resize() { update(); requestAnimationFrame(() => reveal()); }
     update();
     window.addEventListener("resize", resize);
     view?.addEventListener("resize", resize);
@@ -105,7 +139,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
     };
     box.showModal();
     box.querySelector("h2")?.focus({preventScroll: true});
-    requestAnimationFrame(reveal);
+    requestAnimationFrame(() => reveal());
   }
 
   function jump(i: number) {
@@ -115,7 +149,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
     editor.current?.focus({preventScroll: true});
     editor.current?.setSelectionRange(start, start);
     setCaret(start);
-    requestAnimationFrame(reveal);
+    requestAnimationFrame(() => reveal());
   }
 
   function select(field: HTMLTextAreaElement) {
@@ -157,8 +191,9 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
   }
 
   const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
-  const help = {question, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids)!, flush, slot: part.slot, label: part.label, tab, change: setTab};
-  const next = <Button primary onClick={() => setNotice("Check is not ready yet.")}>Next: Check</Button>;
+  const help = {question, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids), flush, slot: part.slot, label: part.label, tab, change: setTab};
+  const next = <Link className={button.button + " " + button.primary + " " + css.next}
+    href={practiceHref("check", ids.questionId)} onNavigate={flush}>Next: Check</Link>;
   const mobileEdit = typing && !wide;
   return <div className={css.page} data-typing={mobileEdit}
       onPointerDownCapture={() => { pointerScroll.current = window.scrollY; }}
@@ -169,6 +204,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
         {status === "error" ? saveStatus : insertion
           ? <div className={css.insertion}><p role="status">{insertion.message}</p>
             {insertion.undo !== undefined && <button type="button" onClick={undoInsertion}>Undo</button>}</div>
+          : fix ? <p role="status">Fix this: “{fix}”</p>
           : outline.length === 1 && (outline[0]?.words ?? 0) > 60 && <p role="status">Press Enter to start Body 1.</p>}
       </div>
     </StepHeader>
@@ -183,6 +219,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
             onChange={e => {
               const essay = e.target.value;
               setInsertion(undefined);
+              setFix("");
               change(previous => ({ ...previous, essay }));
               select(e.target);
             }}
@@ -192,7 +229,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
             onBlur={() => setTyping(false)}/>
         </div>
         <div className={css.after}><div>{status !== "error" && saveStatus}</div>{next}</div>
-        <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing. " : ""}{notice}</p>
+        <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing." : ""}</p>
       </div>
       {wide ? <aside className={css.side}><HelpPanel {...help}/></aside> :
         <dialog aria-labelledby="help-title" ref={dialog}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { glossaryEntries, phraseKey, readingHref, splitText, type Entry, type Reading } from "@/lib/content/reading";
 import { createBrowserDraftStore } from "@/lib/storage";
 import { getResume } from "@/lib/storage/resume";
@@ -9,6 +9,7 @@ import type { Topic } from "@/types/content";
 import { practiceHref } from "@/lib/steps";
 import button from "../Button/Button.module.css";
 import { StepHeader } from "../StepHeader/StepHeader";
+import { useInlinePanel } from "../useInlinePanel";
 import { useSavedPhrases } from "../useSavedPhrases";
 import { ReadingExtras, SavePhrase } from "./ReadingExtras";
 import css from "./ReadingScreen.module.css";
@@ -20,14 +21,13 @@ type Props = {
   book: [string, string][];
 };
 
-type Active = { entry: Entry; trigger: HTMLSpanElement; piece: string };
+type Active = { entry: Entry; piece: string };
 
 export function ReadingScreen({ topic, reading, readings, book }: Props) {
   const { phrases, saved, toggle, error } = useSavedPhrases(topic.id);
   const [questionId, setQuestionId] = useState(topic.questions[0]!.id);
-  const [active, setActive] = useState<Active | null>(null);
-  const panel = useRef<HTMLElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
+  const { active: selection, setActive, panel, heading, close } = useInlinePanel<Active>();
+  const active = selection?.value;
   const phraseBook = useMemo(() => new Map(book), [book]);
   const article = reading.kind === "article" ? reading.article : undefined;
   const entries = useMemo(() => article ? glossaryEntries(article) : topic.collocations, [article, topic]);
@@ -47,35 +47,9 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
     };
   }, [topic]);
 
-  useLayoutEffect(() => {
-    if (!active) return;
-    heading.current?.focus({ preventScroll: true });
-    if (!matchMedia("(width < 1100px)").matches || !panel.current) return;
-    const word = active.trigger.getBoundingClientRect();
-    const top = panel.current.getBoundingClientRect().top;
-    if (word.bottom + 12 > top) window.scrollBy(0, word.bottom + 12 - top);
-  }, [active]);
-
-  useEffect(() => {
-    if (!active) return;
-    function keydown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        close();
-      }
-    }
-    window.addEventListener("keydown", keydown);
-    return () => window.removeEventListener("keydown", keydown);
-  }, [active]);
-
-  function close() {
-    active?.trigger.focus({ preventScroll: true });
-    setActive(null);
-  }
-
   function open(entry: Entry, trigger: HTMLSpanElement, piece: string) {
     if (active?.piece === piece) close();
-    else setActive({ entry, trigger, piece });
+    else setActive({ value: { entry, piece }, trigger });
   }
 
   const index = readings.findIndex(item => item.id === reading.id);

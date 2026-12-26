@@ -13,6 +13,7 @@ export type LinePart = {
   detail: string;
   badge?: string;
   href?: string;
+  ticks?: number[];
 };
 
 export function segments(outline: OutlineParagraph[]): LinePart[] {
@@ -27,21 +28,25 @@ export function segments(outline: OutlineParagraph[]): LinePart[] {
   });
 }
 
-type Props = { parts: LinePart[]; total: string; current?: number; jump?: (index: number) => void; onNavigate?: () => void };
+type Props = { parts: LinePart[]; total: string; mobileStatus?: string; current?: number; jump?: (index: number) => void; onNavigate?: () => void };
 
-export function EssayLine({ parts, total, current, jump, onNavigate }: Props) {
+export function EssayLine({ parts, total, mobileStatus, current, jump, onNavigate }: Props) {
   const active = current === undefined ? null : parts[current];
   return <div className={css.line}>
     {active && <span className={css.current} data-slot={active.slot}>{active.label}</span>}
-    {!active && <div className={css.mobileBadges} aria-hidden>
+    {mobileStatus && <span className={css.current}>{mobileStatus}</span>}
+    {!active && !mobileStatus && <div className={css.mobileBadges} aria-hidden>
       {parts.filter(part => part.badge !== undefined).map(({ slot, label, badge }) =>
         <span key={slot} data-slot={slot}>{label}: {badge}</span>)}
     </div>}
     <div className={css.track} style={{gridTemplateColumns: parts.map(p => "minmax(32px," + p.size + "fr)").join(" ")}}>
-      {parts.map(({ label, slot, fill, detail, badge, href }, i) => {
+      {parts.map(({ label, slot, fill, detail, badge, href, ticks }, i) => {
         const content = <>
           <span className={css.label} aria-hidden>{label}{badge === undefined ? "" : ": " + badge}</span>
-          <span className={css.bar} aria-hidden><span style={{transform: "scaleX(" + fill + ")"}} /></span>
+          <span className={css.bar} aria-hidden>
+            <span style={{transform: "scaleX(" + fill + ")"}} />
+            {ticks?.map((tick, index) => <i key={index} className={css.tick} style={{left: tick * 100 + "%"}} />)}
+          </span>
         </>;
         return jump
           ? <button key={i} aria-label={label + ", " + detail} aria-current={i === current || undefined}

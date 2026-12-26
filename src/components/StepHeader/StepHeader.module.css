@@ -9,7 +9,6 @@
 .row ol { list-style: none; display: flex; padding: 0; gap: clamp(.75rem,2vw,2rem); margin: 0; color: var(--on-cover); }
 .row li > * { display: block; padding: 8px 0; min-height: 44px; }
 .row li { border-bottom: 3px solid transparent; }
-.row li:not([data-current]) > span { color: var(--soft); }
 .row li a { text-decoration: none; }
 .row li a:hover { text-decoration: underline; }
 .row li[data-current] { color: var(--on-cover); font-weight: 600; border-color: currentColor; }
