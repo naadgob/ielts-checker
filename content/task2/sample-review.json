@@ -1,0 +1,36 @@
+{
+  "questionId": "crime-1",
+  "essay": "Crime is a serious problem in many countries. Some people think longer prison sentences are the best answer, while others prefer different methods. This essay will discuss both views.\nOn the one hand, long sentences can protect society. When a violent offender is in prison, he cannot hurt other people. Long sentences can also deter people from breaking the law, because nobody want to lose twenty years of freedom. For example, a person who plans a robbery may stop if he knows the punishment. Families of victims also feel that justice has been done, and this is important for their future.\nIn the other hand, prison does not tackle the root causes of crime. Many people commit crimes because they are poor or did not finish school. If they learn a job, they can find work and live without crime. Community service is also useful, because offenders repair some of the harm. Schools can give young people many informations about the law. Another problem is that prisons are very expensive, and this money could pay for more teachers and doctors. Some prisoners meet other criminals there and become more dangerous.\nIn conclusion, long sentences are necessary for violent criminals, but I believe that education and work are better ways to reduce crime in general. Governments should to spend more money on training, both inside and outside prison. If people have a real chance to change, fewer of them will return to crime, and our streets will be safer for everyone.",
+  "answer": {
+    "next": "Give your opinion in the introduction too. Then the reader knows your position from the start.",
+    "criteria": {
+      "task": {
+        "band": 6,
+        "good": { "text": "You discuss both views, and your conclusion gives a clear opinion.", "quote": { "paragraph": 4, "text": "I believe that education and work are better ways to reduce crime in general" } },
+        "improve": { "text": "Your introduction does not say what you think. Add your opinion here.", "quote": { "paragraph": 1, "text": "This essay will discuss both views." } }
+      },
+      "coherence": {
+        "band": 6,
+        "good": { "text": "Each view has its own paragraph, so your essay is easy to follow.", "quote": null },
+        "improve": { "text": "Body 2 has too many ideas. Choose two and explain them more. The cost of prison could go.", "quote": { "paragraph": 3, "text": "Another problem is that prisons are very expensive" } }
+      },
+      "vocabulary": {
+        "band": 7,
+        "good": { "text": "You use topic phrases correctly.", "quote": { "paragraph": 3, "text": "tackle the root causes of crime" } },
+        "improve": { "text": "You use the word “crime” many times. Sometimes you can say “offending” or “breaking the law”.", "quote": { "paragraph": 3, "text": "live without crime" } }
+      },
+      "grammar": {
+        "band": 6,
+        "good": { "text": "You use complex sentences with “when”, “because” and “if”.", "quote": { "paragraph": 2, "text": "When a violent offender is in prison, he cannot hurt other people." } },
+        "improve": { "text": "Check the verb after words like “nobody” and “should”.", "quote": { "paragraph": 2, "text": "nobody want" } }
+      }
+    },
+    "corrections": [
+      { "quote": { "paragraph": 2, "text": "nobody want" }, "corrected": "nobody wants", "why": "“Nobody” is singular, so the verb needs -s.", "criterion": "grammar" },
+      { "quote": { "paragraph": 3, "text": "In the other hand" }, "corrected": "On the other hand", "why": "The fixed phrase is “on the other hand”.", "criterion": "coherence" },
+      { "quote": { "paragraph": 3, "text": "learn a job" }, "corrected": "learn a trade", "why": "We learn a trade or a skill, and we get a job.", "criterion": "vocabulary" },
+      { "quote": { "paragraph": 3, "text": "many informations" }, "corrected": "a lot of information", "why": "“Information” has no plural form, so we do not use “many” with it.", "criterion": "grammar" },
+      { "quote": { "paragraph": 4, "text": "should to spend" }, "corrected": "should spend", "why": "After “should”, use the verb without “to”.", "criterion": "grammar" }
+    ]
+  }
+}
