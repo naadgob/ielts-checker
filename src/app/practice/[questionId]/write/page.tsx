@@ -9,11 +9,7 @@ export default async function WritePage({ params }: { params: Promise<{ question
     const question = topic.questions.find(q => q.id === questionId);
     if (!question) continue;
     return <WriteScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }}
-      phraseBook={[...getPhraseBook(topic, getArticles())]} sample={{
-      question: question.prompt,
-      ideas: [topic.ideas.first.points, topic.ideas.second.points],
-      model: topic.modelParagraph,
-    }} />;
+      phraseBook={[...getPhraseBook(topic, getArticles())]} question={question.prompt} />;
   }
   notFound();
 }

@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ideaLines, noteTarget, sendNote, setNote, type BodyIndex } from "@/lib/plan/ideas";
+import { planSlots } from "@/lib/plan/text";
 import { practiceHref, type StepIds } from "@/lib/steps";
 import type { IdeaPromptGroup, Question } from "@/types/content";
 import type { Draft } from "@/types/draft";
 import { Button } from "../Button/Button";
+import button from "../Button/Button.module.css";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
@@ -76,7 +78,6 @@ export function IdeasScreen({ topic, ids, question, groups }: {
   topic: string; ids: StepIds; question: Question; groups: IdeaPromptGroup[];
 }) {
   const { draft, change, flush, status } = useDraft(ids.questionId);
-  const [notice, setNotice] = useState(false);
   const { running, clock } = useTimer(draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
@@ -84,9 +85,10 @@ export function IdeasScreen({ topic, ids, question, groups }: {
   const counts = indices.map(index => ideaLines(draft?.plan.body[index].ideas ?? "").length);
   const total = counts.reduce((sum, count) => sum + count, 0);
   const description = (count: number) => count + (count === 1 ? " idea" : " ideas");
+  const planHref = practiceHref("plan", ids.questionId);
   const parts = segments([]).map((part, index) => {
     const count = counts[index - 1];
-    return { ...part, detail: count === undefined ? "" : description(count), badge: count?.toString() };
+    return { ...part, detail: count === undefined ? "" : description(count), badge: count?.toString(), href: planHref + "#" + planSlots[index] };
   });
   const idea = draft?.ideaNotes.idea ?? "";
   const notes = [{ id: "idea", label: ideaLabel }, ...groups.flatMap(group => group.prompts)]
@@ -96,7 +98,7 @@ export function IdeasScreen({ topic, ids, question, groups }: {
 
   return <>
     <StepHeader topic={topic} current="ideas" ids={ids} clock={running ? clock : undefined} onNavigate={flush}>
-      <EssayLine parts={parts} total={description(total)} />
+      <EssayLine parts={parts} total={description(total)} onNavigate={flush} />
     </StepHeader>
     <main className={css.page}>
       <h1>{question.prompt}</h1>
@@ -115,10 +117,8 @@ export function IdeasScreen({ topic, ids, question, groups }: {
       </section>
       <SaveStatus status={status} item="ideas" text={notes} />
       <div className={css.next}>
-        <Button primary onClick={() => setNotice(true)}>Next: Plan</Button>
-        <Link href={practiceHref("write", ids.questionId)} onNavigate={flush}>Go to Write</Link>
+        <Link className={button.button + " " + button.primary} href={planHref} onNavigate={flush}>Next: Plan</Link>
       </div>
-      {notice && <p role="status">Plan is not ready yet.</p>}
     </main>
   </>;
 }

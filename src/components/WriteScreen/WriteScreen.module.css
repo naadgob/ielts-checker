@@ -22,11 +22,18 @@
 .after { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
 
 .hint > div { padding-inline: var(--gutter); }
+.insertion { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.insertion button { min-height: 44px; text-decoration: underline; font-weight: 600; }
 .hint { position: absolute; top: 100%; left: 0; right: 0; }
 .hint > p { font: var(--caption); padding: 6px var(--gutter); background: var(--page); }
 @media (width >= 1100px) {
   /* Only the essay column, so the side panel stays uncovered. */
   .hint > div, .hint > p { width: calc(min(var(--measure),100% - 2 * var(--gutter)) - 368px); margin-left: max(var(--gutter),(100% - var(--measure)) / 2); padding-inline: 0; }
+}
+.hint:has(.insertion) { position: static; }
+.hint > .insertion { width: auto; margin: 0; padding: 4px 0; background: var(--page); }
+@media (width >= 1100px) {
+  .hint > .insertion { width: calc(100% - 368px); }
 }
 .side { position: sticky; top: 100px; height: calc(100dvh - 100px); }
 .bottom { display: none; }

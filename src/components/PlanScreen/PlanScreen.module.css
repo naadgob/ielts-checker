@@ -1,0 +1,40 @@
+.page {
+  font: 1rem/1.5 var(--font-ui), sans-serif;
+  max-width: min(64ch, 100% - 2 * var(--gutter));
+  margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
+}
+.page h1 { font: var(--question); text-wrap: pretty; }
+.page h2 { margin-block: 24px 8px; font: 600 1.5rem/1.875rem var(--font-ui), sans-serif; }
+.block { margin-block: 24px; scroll-margin-top: 7rem; }
+.block h3 { padding: 8px 12px; background: var(--panel); font-size: 1.125rem; }
+.block[data-slot="body-1"] h3 { background: var(--body1); }
+.block[data-slot="body-2"] h3 { background: var(--body2); }
+.block h3 button,.summary { display: none; }
+.fields { display: grid; gap: 4px; min-width: 0; }
+.fields label { margin-top: 12px; }
+.fields textarea { scroll-margin-top: 7rem; }
+.roles { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+.roles legend { padding: 0; font-weight: 600; }
+.roles > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.roles .role { margin: 0; font-weight: 600; }
+.role span { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 6px; }
+.role input:checked + span { background: var(--ink); color: var(--page); }
+.role input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.clear,.usePosition button { min-height: 44px; text-decoration: underline; font-weight: 600; }
+.usePosition { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.fields > a { display: flex; align-items: center; width: fit-content; min-height: 44px; }
+.focus { margin-block: 12px 0; font-weight: 600; }
+.model summary { min-height: 44px; padding-block: 10px; font-weight: 600; }
+.model dl { display: grid; gap: 8px; background: var(--panel); margin: 0; padding: 12px; }
+.model dt { font-weight: 600; }
+.model dd { margin: 0; font: var(--reading); }
+.next { display: inline-flex; align-items: center; margin-top: 12px; }
+@media (width < 700px) {
+  .page { padding-top: 16px; }
+  .page h2 { font-size: 1.3125rem; line-height: 1.75rem; }
+  .block h3 { padding: 0; }
+  .block h3 span { display: none; }
+  .block h3 button { display: block; width: 100%; min-height: 44px; padding-inline: 12px; text-align: left; }
+  .block[data-open="false"] .fields { display: none; }
+  .block[data-open="false"] .summary { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 12px; }
+}

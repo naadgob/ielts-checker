@@ -1,3 +1,4 @@
+import { hasPlan } from "@/lib/plan/text";
 import { practiceHref } from "@/lib/steps";
 import { countWords } from "@/lib/essay/words";
 import type { Draft } from "@/types/draft";
@@ -19,7 +20,7 @@ export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic
 
   if (!latest) return null;
   const words = countWords(latest.essay);
-  const step = words ? "write" : Object.values(latest.ideaNotes).some(note => note.trim()) ? "ideas" : "question";
+  const step = words ? "write" : hasPlan(latest.plan) ? "plan" : Object.values(latest.ideaNotes).some(note => note.trim()) ? "ideas" : "question";
   return {
     topicName: names.get(latest.questionId)!,
     words, step,
