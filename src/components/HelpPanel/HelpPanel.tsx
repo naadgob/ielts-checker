@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { phraseKey } from "@/lib/content/reading";
 import type { Topic } from "@/types/content";
 import type { ParagraphSlot } from "@/lib/essay/outline";
 import { useRef } from "react";
@@ -8,7 +10,6 @@ export interface Sample {
   position: string;
   ideas: [string[], string[]];
   model: Topic["modelParagraph"];
-  phrases: Topic["collocations"];
 }
 const tabs = ["Plan", "Phrases"] as const;
 export type Tab = typeof tabs[number];
@@ -28,12 +29,13 @@ function Plan({sample, slot}: {sample: Sample; slot: ParagraphSlot}) {
   </div>)}</dl>;
 }
 
-type Props = {sample: Sample; slot: ParagraphSlot; label: string; tab: Tab; change: (tab: Tab) => void; close?: () => void};
-export function HelpPanel({sample, slot, label, tab, change, close}: Props) {
+type Props = {sample: Sample; slot: ParagraphSlot; label: string; tab: Tab; change: (tab: Tab) => void; close?: () => void; phrases: string[]; phraseBook: [string, string][]; readHref: string; flush: () => void};
+export function HelpPanel({sample, slot, label, tab, change, close, phrases, phraseBook, readHref, flush}: Props) {
   const list = useRef<HTMLDivElement>(null);
+  const book = new Map(phraseBook);
   return <div className={css.panel}>
     <div className={css.top}>
-      <h2 id="help-title" tabIndex={-1}>Sample plan</h2>
+      <h2 id="help-title" tabIndex={-1}>{tab === "Plan" ? "Sample plan" : "Your phrases"}</h2>
       {close && <button onClick={close}>Close</button>}
     </div>
     <div role="tablist" aria-label="Writing help" ref={list} className={css.tabs}
@@ -54,9 +56,10 @@ export function HelpPanel({sample, slot, label, tab, change, close}: Props) {
       <details><summary>Question</summary><p>{sample.question}</p></details>
     </section>
     <section role="tabpanel" aria-labelledby="Phrases" id="Phrases-content" hidden={tab !== "Phrases"} tabIndex={0}>
-      <dl>{sample.phrases.map(({phrase,meaning}) => <div key={phrase}>
-        <dt><mark>{phrase}</mark></dt><dd>{meaning}</dd>
-      </div>)}</dl>
+      {phrases.length ? <dl>{phrases.map(phrase => <div key={phrase}>
+        <dt><mark>{phrase}</mark></dt>
+        {book.has(phraseKey(phrase)) && <dd>{book.get(phraseKey(phrase))}</dd>}
+      </div>)}</dl> : <p>No phrases yet. Save them in <Link href={readHref} onNavigate={flush}>Read</Link>.</p>}
     </section>
   </div>;
 }

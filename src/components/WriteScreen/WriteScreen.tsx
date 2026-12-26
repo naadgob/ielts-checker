@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { StepIds } from "@/lib/steps";
+import { stepHref, type StepIds } from "@/lib/steps";
 import type { TimerState } from "@/types/draft";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
+import { useSavedPhrases } from "../useSavedPhrases";
 import { useDraft } from "../useDraft";
 import { getOutline, paragraphAt } from "@/lib/essay/outline";
 import { Button } from "../Button/Button";
@@ -12,8 +13,9 @@ import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { HelpPanel, type Sample, type Tab } from "../HelpPanel/HelpPanel";
 import css from "./WriteScreen.module.css";
 
-export function WriteScreen({topic, ids, sample}: {topic: string; ids: StepIds; sample: Sample}) {
+export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; ids: StepIds; sample: Sample; phraseBook: [string, string][] }) {
   const { draft, change, flush, status } = useDraft(ids.questionId);
+  const { phrases } = useSavedPhrases(ids.topicId);
   const text = draft?.essay ?? "";
   const ready = draft !== null;
   const [caret, setCaret] = useState(0);
@@ -125,7 +127,7 @@ export function WriteScreen({topic, ids, sample}: {topic: string; ids: StepIds; 
   }
 
   const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
-  const help = {sample, slot: part.slot, label: part.label, tab, change: setTab};
+  const help = {sample, phrases, phraseBook, readHref: stepHref("read", ids)!, flush, slot: part.slot, label: part.label, tab, change: setTab};
   const next = <Button primary onClick={() => setNotice("Check is not ready yet.")}>Next: Check</Button>;
   const mobileEdit = typing && !wide;
   return <div className={css.page} data-typing={mobileEdit}

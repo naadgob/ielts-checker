@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getTopics } from "@/lib/content";
+import { getArticles, getTopics } from "@/lib/content";
+import { getPhraseBook } from "@/lib/content/reading";
 import { WriteScreen } from "@/components/WriteScreen/WriteScreen";
 
 export default async function WritePage({ params }: { params: Promise<{ questionId: string }> }) {
@@ -7,12 +8,12 @@ export default async function WritePage({ params }: { params: Promise<{ question
   for (const topic of getTopics()) {
     const question = topic.questions.find(q => q.id === questionId);
     if (!question) continue;
-    return <WriteScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }} sample={{
+    return <WriteScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }}
+      phraseBook={[...getPhraseBook(topic, getArticles())]} sample={{
       question: question.prompt,
       position: question.example.position,
       ideas: [topic.ideas.first.points, topic.ideas.second.points],
       model: topic.modelParagraph,
-      phrases: topic.collocations.slice(0, 4),
     }} />;
   }
   notFound();
