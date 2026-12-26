@@ -1,0 +1,43 @@
+.page { padding: 8px var(--gutter) 32px; }
+.form, .end { max-width: 48rem; margin-inline: auto; overflow-wrap: anywhere; }
+.fields, .area { display: grid; gap: 8px; min-width: 0; }
+.fields { gap: 16px; justify-items: stretch; }
+.fields > button { justify-self: start; }
+.area label { font-weight: 600; }
+.select { display: grid; gap: 8px; }
+.select label { font-weight: 600; }
+.select select {
+  width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1px solid var(--edge);
+  border-radius: 6px; background: var(--page); color: var(--ink); font: var(--text); font-size: 1rem;
+}
+.area [aria-invalid="true"], .select [aria-invalid="true"], .fields input[aria-invalid="true"] { border: 2px solid var(--error); }
+.error, .problem { color: var(--error); }
+.problem { margin-top: 16px; font-weight: 600; }
+.note { color: var(--soft); font: var(--caption); }
+.hidden { margin-block: 8px; padding: 12px; background: var(--panel); border-radius: 6px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; }
+
+.rows { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.rows:empty { display: none; }
+.rows > li { display: grid; gap: 12px; min-width: 0; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.rows > li > button { justify-self: start; }
+/* A list inside a row, such as the phrases of a group, stands to the right. */
+.rows .rows { margin-left: 12px; }
+.rowName { font: var(--task); }
+.quiet { min-height: 44px; min-width: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; justify-self: stretch; }
+.ask p { flex-basis: 100%; }
+
+.more summary { min-height: 44px; padding-block: 10px; }
+.more > div { padding-block: 8px; }
+.checks, .side { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.checks legend, .side legend { margin-bottom: 8px; padding: 0; font: var(--task); }
+.checks { gap: 0; }
+.checks label { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.checks input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.side button { justify-self: start; }
+.pair { display: grid; gap: 12px; }
+.end { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 48px; }
+@media (width >= 700px) {
+  .pair { grid-template-columns: 1fr 1fr; }
+}

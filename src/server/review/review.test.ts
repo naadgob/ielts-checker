@@ -7,6 +7,8 @@ import { sampleSource } from "./sample";
 
 // Access to the route is tested in src/app/access.test.ts.
 vi.mock("@/server/auth/request", () => ({ getStudent: async () => ({ id: "student" }) }));
+// The route reads the questions with the teacher's edits.
+process.env.DATABASE_URL = "pglite:memory";
 
 const now = new Date("2026-12-26T12:00:00Z");
 const at = { questionId: "crime-2", question: "Student question", source: "ai", createdAt: now.toISOString() } as const;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { practiceHref, stepHref, type StepIds } from "@/lib/steps";
 import { planLabels, planText } from "@/lib/plan/text";
+import type { QuestionType } from "@/types/content";
 import type { TimerState } from "@/types/draft";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
@@ -18,7 +19,7 @@ import { EssayLine, segments } from "../EssayLine/EssayLine";
 import { HelpPanel, type Tab } from "../HelpPanel/HelpPanel";
 import css from "./WriteScreen.module.css";
 
-export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; ids: StepIds; question: string; phraseBook: [string, string][] }) {
+export function WriteScreen({topic, ids, question, type, phraseBook}: {topic: string; ids: StepIds; question: string; type: QuestionType; phraseBook: [string, string][] }) {
   const { draft, change, flush, status } = useDraft(ids.questionId);
   const { phrases } = useSavedPhrases(ids.topicId);
   const text = draft?.essay ?? "";
@@ -193,7 +194,7 @@ export function WriteScreen({topic, ids, question, phraseBook}: {topic: string; 
   }
 
   const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
-  const help = {question, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids), flush, slot: part.slot, label: part.label, tab, change: setTab};
+  const help = {question, type, plan: draft?.plan, planHref: practiceHref("plan", ids.questionId), insertPlan, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids), flush, slot: part.slot, label: part.label, tab, change: setTab};
   const next = <Link className={button.button + " " + button.primary + " " + css.next}
     href={practiceHref("check", ids.questionId)} onNavigate={flush}>Next: Check</Link>;
   const mobileEdit = typing && !wide;

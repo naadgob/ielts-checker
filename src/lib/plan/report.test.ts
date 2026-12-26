@@ -4,7 +4,7 @@ import { emptyDraft } from "@/lib/storage";
 import type { SentenceStructure } from "@/types/essay";
 import { buildReport } from "./report";
 
-const options = { topicName: "Crime", question: "What affects crime?", promptGroups: getIdeaPrompts() };
+const options = { topicName: "Crime", question: "What affects crime?", type: "problem-solution" as const, promptGroups: getIdeaPrompts() };
 
 test("the report includes the student's work and preserves the essay exactly", () => {
   const draft = emptyDraft("crime-1", new Date());

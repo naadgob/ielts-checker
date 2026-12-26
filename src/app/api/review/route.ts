@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { getTopics } from "@/lib/content";
 import { isSameOrigin } from "@/server/auth/origin";
+import { loadContent } from "@/server/content";
 import { getStudent } from "@/server/auth/request";
 import { reviewEssay } from "@/server/review";
 import { sampleSource } from "@/server/review/sample";
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   if (!input.success) return new Response(null, { status: 400 });
 
   const { questionId, essay } = input.data;
-  const question = getTopics().flatMap(topic => topic.questions).find(item => item.id === questionId);
+  const question = (await loadContent()).topics.flatMap(topic => topic.questions).find(item => item.id === questionId);
   if (!question) return new Response(null, { status: 404 });
 
   return Response.json(await reviewEssay({ questionId, question: question.prompt, essay }, sampleSource, new Date()));

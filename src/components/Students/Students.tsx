@@ -118,7 +118,7 @@ export function Students({ students, former }: { students: Active[]; former: For
   }
 
   return <>
-    <Band title="Students">
+    <Band title="Students" current="students">
       <form action={signOutAction}><button type="submit" className={css.quiet}>Sign out</button></form>
     </Band>
     <main className={css.page}>

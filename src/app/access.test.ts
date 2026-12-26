@@ -1,15 +1,20 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { blankArticle, blankTopic } from "@/lib/content/form";
 import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
 import { getDb, type Db } from "@/server/db";
 import { addStudent, listStudents, type Student } from "@/server/students";
 import { POST as join } from "./api/join/route";
 import { POST as review } from "./api/review/route";
 import TeacherPage from "./teacher/page";
+import ArticlePage from "./teacher/articles/[id]/page";
+import TopicPage from "./teacher/topics/[id]/page";
+import TopicsPage from "./teacher/topics/page";
 import StudentPage from "./teacher/students/[id]/page";
 import WorkPage from "./teacher/students/[id]/[questionId]/page";
 import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction } from "./teacher/actions";
 import { GET as backup } from "./teacher/backup/route";
 import { signInAction } from "./teacher/sign-in/actions";
+import { saveArticleAction, saveTopicAction, setHiddenAction, undoChangesAction } from "./teacher/topics/actions";
 
 const request = vi.hoisted(() => ({ jar: new Map<string, string>(), headers: new Map<string, string>(), options: new Map<string, unknown>() }));
 
@@ -95,6 +100,9 @@ describe("the teacher's pages", () => {
     () => TeacherPage(),
     () => StudentPage({ params: Promise.resolve({ id: anna.id }) }),
     () => WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "crime-1" }) }),
+    () => TopicsPage(),
+    () => TopicPage({ params: Promise.resolve({ id: "new" }) }),
+    () => ArticlePage({ params: Promise.resolve({ id: "new" }) }),
   ];
 
   it("send a visitor and a student to the sign-in and give them no copy", async () => {
@@ -156,5 +164,35 @@ describe("teacher actions", () => {
     expect(request.jar.size).toBe(0);
     process.env.TEACHER_PASSWORD = password;
     log.mockRestore();
+  });
+});
+
+describe("the teacher's actions on the content", () => {
+  const actions = [
+    () => saveTopicAction(null, 0, blankTopic()), () => saveTopicAction("crime", 0, blankTopic()),
+    () => saveArticleAction(null, 0, blankArticle()), () => setHiddenAction("topic", "crime", true),
+    () => undoChangesAction("topic", "crime", 0),
+  ];
+  const stored = () => db.query("select * from content_items");
+
+  it("refuse a visitor and a student without leaving the form, and change nothing", async () => {
+    for (const signedIn of [false, true]) {
+      if (signedIn) await signInAsAnna();
+      for (const action of actions) expect(await action()).toEqual({ ok: false, error: expect.stringContaining("Sign in again") });
+    }
+    expect(await stored()).toEqual([]);
+  });
+
+  it("check the teacher's input on the server", async () => {
+    request.jar.set("teacher", await createTeacherSession(db, password));
+    for (const action of [
+      () => saveTopicAction("crime", -1, blankTopic()), () => saveTopicAction("crime", 0, { name: "x" }),
+      () => saveTopicAction("crime", 0, null), () => saveArticleAction(null, 0, { ...blankArticle(), extra: 1 }),
+      () => setHiddenAction("student", "crime", true), () => undoChangesAction("topic", "", 0),
+    ]) expect(await action()).toMatchObject({ ok: false });
+    expect(await saveTopicAction(null, 0, blankTopic())).toMatchObject({ ok: false, fields: expect.any(Array) });
+    expect(await stored()).toEqual([]);
+    expect(await setHiddenAction("topic", "crime", true)).toEqual({ ok: true });
+    expect(await stored()).toHaveLength(1);
   });
 });

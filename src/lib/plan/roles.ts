@@ -1,5 +1,5 @@
 import type { QuestionType } from "@/types/content";
-import type { ParagraphRole } from "@/types/draft";
+import { paragraphRoles, type ParagraphRole } from "@/types/draft";
 
 export const roleQuestions: Record<QuestionType, string> = {
   opinion: "Which side is it on?",
@@ -33,4 +33,9 @@ export function focusSentence(role: ParagraphRole | null, about: string): string
   const combined = [focus, subject].filter(Boolean).join(": ");
   if (!combined) return "Choose what this paragraph is about.";
   return "This paragraph is only about " + combined + (/[.!?]$/.test(combined) ? "" : ".");
+}
+
+/** Null when the question's type has no such role: the teacher may have changed the type. */
+export function knownRole(role: ParagraphRole | null, type: QuestionType) {
+  return role && paragraphRoles[type].includes(role) ? role : null;
 }

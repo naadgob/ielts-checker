@@ -12,7 +12,7 @@ import { requestReview, reviewErrorMessages } from "@/lib/review/client";
 import { getReview, saveReview } from "@/lib/storage";
 import { buildReport } from "@/lib/plan/report";
 import { practiceHref, type StepIds } from "@/lib/steps";
-import type { IdeaPromptGroup, StructureInfo } from "@/types/content";
+import type { IdeaPromptGroup, StructureInfo, QuestionType } from "@/types/content";
 import { Button } from "../Button/Button";
 import button from "../Button/Button.module.css";
 import { CopyText } from "../CopyText/CopyText";
@@ -30,11 +30,11 @@ import { useSavedPhrases } from "../useSavedPhrases";
 import css from "./CheckScreen.module.css";
 
 type Props = {
-  topic: string; question: string; ids: StepIds; collocations: string[];
+  topic: string; question: string; type: QuestionType; ids: StepIds; collocations: string[];
   structures: StructureInfo[]; promptGroups: IdeaPromptGroup[];
 };
 
-export function CheckScreen({ topic, question, ids, collocations, structures, promptGroups }: Props) {
+export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups }: Props) {
   const { draft, change, flush } = useDraft(ids.questionId);
   const { phrases: saved } = useSavedPhrases(ids.topicId);
   const router = useRouter();
@@ -230,7 +230,7 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
             <h2>Send it to your teacher</h2>
             <p>Your work is saved only in this browser. Copy it and paste it into a message.</p>
             <CopyText label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
-              text={buildReport({ topicName: topic, question, draft, promptGroups })} />
+              text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>
           <div className={css.bottom} data-error={Boolean(error)}>
             <StepBar status={scoreStatus} live>
