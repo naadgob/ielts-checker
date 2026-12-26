@@ -1,0 +1,126 @@
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
+import { getDb, type Db } from "@/server/db";
+import { addStudent, listStudents, type Student } from "@/server/students";
+import { POST as join } from "./api/join/route";
+import { POST as review } from "./api/review/route";
+import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction } from "./teacher/actions";
+import { signInAction } from "./teacher/sign-in/actions";
+
+const request = vi.hoisted(() => ({ jar: new Map<string, string>(), headers: new Map<string, string>(), options: new Map<string, unknown>() }));
+
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (name: string) => request.jar.has(name) ? { name, value: request.jar.get(name)! } : undefined,
+    set: (name: string, value: string, options: unknown) => { request.jar.set(name, value); request.options.set(name, options); },
+    delete: (name: string) => { request.jar.delete(name); },
+  }),
+  headers: async () => ({ get: (name: string) => request.headers.get(name) ?? null }),
+}));
+vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
+
+const password = "test password 123";
+let db: Db;
+let anna: Student;
+
+beforeAll(async () => {
+  process.env.DATABASE_URL = "pglite:memory";
+  process.env.TEACHER_PASSWORD = password;
+  db = await getDb();
+  anna = await addStudent(db, "Anna");
+});
+beforeEach(() => {
+  request.jar.clear();
+  request.headers.clear();
+  request.options.clear();
+});
+
+const own = { host: "site.test", origin: "http://site.test" };
+const essay = "Some people think that longer prison sentences are the best way to reduce crime, but I think that education and support work much better.";
+const reviewRequest = (headers: Record<string, string> = own) => new Request("http://site.test/api/review", {
+  method: "POST", headers: { ...headers, "Content-Type": "application/json" },
+  body: JSON.stringify({ questionId: "nothing", essay }),
+});
+const joinRequest = (code: string, headers: Record<string, string> = own) => new Request("http://site.test/api/join", {
+  method: "POST", headers, body: new URLSearchParams({ code }),
+});
+const signInAsAnna = async () => request.jar.set("student", (await signInWithCode(db, anna.code))!.token);
+const redirectTo = (path: string) => ({ digest: expect.stringContaining(`;${path};`) });
+
+describe("POST /api/review", () => {
+  it("answers 401 without a student sign-in and does not read the body", async () => {
+    const sent = reviewRequest();
+    expect((await review(sent)).status).toBe(401);
+    expect(sent.bodyUsed).toBe(false);
+    request.jar.set("teacher", await createTeacherSession(db, password));
+    expect((await review(reviewRequest())).status).toBe(401);
+  });
+
+  it("works as before for a student, and refuses another origin", async () => {
+    await signInAsAnna();
+    // An unknown question: the request got past the sign-in.
+    expect((await review(reviewRequest())).status).toBe(404);
+    expect((await review(reviewRequest({ host: "site.test", origin: "http://evil.test" }))).status).toBe(403);
+  });
+});
+
+describe("POST /api/join", () => {
+  it.each([{ host: "site.test", origin: "http://evil.test" }, { host: "site.test", origin: "null" }, { host: "site.test" }])(
+    "answers 403 for %o", async headers => {
+      expect((await join(joinRequest(anna.code, headers as Record<string, string>))).status).toBe(403);
+      expect(request.jar.size).toBe(0);
+    });
+
+  it("sets an http-only cookie and sends to the start", async () => {
+    request.headers.set("x-forwarded-proto", "https");
+    const response = await join(joinRequest(anna.code.toLowerCase()));
+    expect([response.status, response.headers.get("location")]).toEqual([303, "/"]);
+    expect(request.jar.get("student")).toBeTruthy();
+    expect(request.options.get("student")).toEqual({ httpOnly: true, sameSite: "lax", path: "/", secure: true, maxAge: 365 * 86400 });
+  });
+
+  it("does not sign in with a wrong code", async () => {
+    const response = await join(joinRequest("AAAAAAAAAAAA"));
+    expect(response.headers.get("location")).toBe("/join/unknown");
+    expect(request.jar.size).toBe(0);
+  });
+});
+
+describe("teacher actions", () => {
+  it("all send a visitor and a student to the sign-in and change nothing", async () => {
+    const before = await listStudents(db);
+    for (const signedIn of [false, true]) {
+      if (signedIn) await signInAsAnna();
+      for (const action of [
+        () => addStudentAction("Eve"), () => renewCodeAction(anna.id), () => setRemovedAction(anna.id, true), () => signOutAction(),
+      ]) await expect(action()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
+    }
+    expect(await listStudents(db)).toEqual(before);
+  });
+
+  it("signs in with the password, adds a student and signs out", async () => {
+    const form = new FormData();
+    form.set("password", "wrong");
+    expect(await signInAction({ error: "", attempt: 0 }, form)).toEqual({ error: "Wrong password. Try again.", attempt: 1 });
+    form.set("password", password);
+    await expect(signInAction({ error: "", attempt: 1 }, form)).rejects.toMatchObject(redirectTo("/teacher"));
+    expect(request.options.get("teacher")).toMatchObject({ httpOnly: true, secure: false, maxAge: 30 * 86400 });
+    expect(await addStudentAction("  Boris ")).toMatchObject({ ok: true, name: "Boris" });
+    expect(await addStudentAction(" ")).toMatchObject({ ok: false });
+    const token = request.jar.get("teacher")!;
+    await expect(signOutAction()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
+    request.jar.set("teacher", token);
+    await expect(addStudentAction("Eve")).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
+  });
+
+  it("stays closed with a short password", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    process.env.TEACHER_PASSWORD = "short";
+    const form = new FormData();
+    form.set("password", "short");
+    expect((await signInAction({ error: "", attempt: 0 }, form)).error).toContain("closed");
+    expect(request.jar.size).toBe(0);
+    process.env.TEACHER_PASSWORD = password;
+    log.mockRestore();
+  });
+});
