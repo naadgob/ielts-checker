@@ -18,12 +18,12 @@ it("maps network, HTTP and JSON failures to unavailable", async () => {
   for (let i = 0; i < 4; i++) expect(await requestReview(input)).toEqual(unavailable);
 });
 
-it("aborts at sixty seconds, even if the request never settles", async () => {
+it("aborts after the server has given up, even if the request never settles", async () => {
   vi.useFakeTimers();
   const fetch = vi.fn(() => new Promise(() => {}));
   vi.stubGlobal("fetch", fetch);
   const result = requestReview(input);
-  await vi.advanceTimersByTimeAsync(60_000);
+  await vi.advanceTimersByTimeAsync(230_000);
   expect(fetch).toHaveBeenCalledWith("/api/review", expect.objectContaining({ signal: expect.any(AbortSignal) }));
   expect(await result).toEqual(unavailable);
 });

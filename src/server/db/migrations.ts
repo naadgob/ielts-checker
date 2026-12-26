@@ -64,6 +64,17 @@ export const steps: readonly (readonly string[])[] = [
     )`,
     `create index content_history_item on content_history (kind, item_id, id)`,
   ],
+  [
+    // One row for each paid AI check: the limits count them. Without tokens the check is still running.
+    `create table review_checks (
+      id bigint generated always as identity primary key,
+      student_id uuid not null references students (id) on delete cascade,
+      at timestamptz not null,
+      input_tokens integer,
+      output_tokens integer
+    )`,
+    `create index review_checks_at on review_checks (at)`,
+  ],
 ];
 
 export async function migrate(db: Db) {

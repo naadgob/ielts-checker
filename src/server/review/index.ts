@@ -7,6 +7,9 @@ export interface ReviewSource {
   run(input: { question: string; essay: string }): Promise<{ question: string; essay: string; answer: unknown }>;
 }
 
+/** Thrown by a source when no check is left. */
+export class LimitReached extends Error {}
+
 export async function reviewEssay(
   { questionId, question, essay }: { questionId: string; question: string; essay: string },
   source: ReviewSource,
@@ -18,8 +21,8 @@ export async function reviewEssay(
   let response;
   try {
     response = await source.run({ question, essay });
-  } catch {
-    return { ok: false, reason: "unavailable" };
+  } catch (error) {
+    return { ok: false, reason: error instanceof LimitReached ? "limit" : "unavailable" };
   }
   return buildReview({ ...response, questionId, source: source.id, createdAt: now.toISOString() });
 }
