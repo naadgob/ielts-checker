@@ -30,12 +30,14 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
 
   // The mirror wraps like the textarea, including the empty line after Enter.
   function reveal() {
-    if (document.activeElement !== editor.current || !marker.current) return;
+    const sheet = dialog.current;
+    const aboveSheet = sheet?.open && innerWidth < 700;
+    if ((!aboveSheet && document.activeElement !== editor.current) || !marker.current) return;
     const view = window.visualViewport;
     const rect = marker.current.getBoundingClientRect();
     const offset = view?.offsetTop ?? 0;
-    const top = offset + (innerWidth < 700 ? 56 : 112);
-    const bottom = offset + (view?.height ?? innerHeight) - (innerWidth >= 1100 ? 16 : 104);
+    const top = offset + (aboveSheet ? 100 : innerWidth < 700 ? 56 : 112);
+    const bottom = aboveSheet ? sheet.getBoundingClientRect().top - 12 : offset + (view?.height ?? innerHeight) - (innerWidth >= 1100 ? 16 : 104);
     if (rect.top < top) window.scrollBy(0, rect.top - top);
     else if (rect.bottom > bottom) window.scrollBy(0, rect.bottom - bottom);
   }
@@ -82,6 +84,7 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
     };
     box.showModal();
     box.querySelector("h2")?.focus({preventScroll: true});
+    requestAnimationFrame(reveal);
   }
 
   function jump(i: number) {
@@ -126,7 +129,13 @@ export function WriteScreen({topic, sample}: {topic: string; sample: Sample}) {
         <p role="status" className={css.status}>{expired ? "Time is up. You can keep writing. " : ""}{notice}</p>
       </div>
       {wide ? <aside className={css.side}><HelpPanel {...help}/></aside> :
-        <dialog aria-labelledby="help-title" ref={dialog} onClose={() => { setPreview(undefined); back.current(); }}>
+        <dialog aria-labelledby="help-title" ref={dialog}
+          onClick={event => {
+            if (event.target !== event.currentTarget) return;
+            const box = event.currentTarget.getBoundingClientRect();
+            if (event.clientY < box.top || event.clientX < box.left) event.currentTarget.close();
+          }}
+          onClose={() => { setPreview(undefined); back.current(); }}>
           <HelpPanel {...help} close={() => dialog.current?.close()}/>
         </dialog>}
     </main>
