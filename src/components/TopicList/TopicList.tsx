@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createBrowserDraftStore } from "@/lib/storage";
-import { getResume, type ResumeTopic } from "@/lib/storage/resume";
+import { getResume, getResumeHref, type ResumeTopic } from "@/lib/storage/resume";
 import { stepHref } from "@/lib/steps";
 import css from "./TopicList.module.css";
 
@@ -37,7 +37,7 @@ export function TopicList({ topics }: { topics: CoverTopic[] }) {
       <h1>Idea to essay</h1>
       <p>Choose a topic. Read, collect good phrases, plan one focused idea at a time, then write.</p>
       <div className={css.resume}>
-        {resume && <Link href={`/practice/${resume.questionId}/write`}>
+        {resume && <Link href={getResumeHref(resume)}>
           Continue: {resume.topicName}{resume.words > 0 && `, ${resume.words} ${resume.words === 1 ? "word" : "words"}`}
         </Link>}
       </div>

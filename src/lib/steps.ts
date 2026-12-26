@@ -10,7 +10,11 @@ export const steps = [
 export type StepId = typeof steps[number][0];
 export type StepIds = { topicId: string; questionId: string };
 
+export function practiceHref(step: "question" | "write", questionId: string) {
+  return `/practice/${questionId}/${step}`;
+}
+
 export function stepHref(step: StepId, ids: StepIds): string | null {
   if (step === "read") return `/topics/${ids.topicId}/read`;
-  return step === "write" ? `/practice/${ids.questionId}/write` : null;
+  return step === "write" || step === "question" ? practiceHref(step, ids.questionId) : null;
 }

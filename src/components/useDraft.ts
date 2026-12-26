@@ -8,11 +8,14 @@ import type { Draft } from "@/types/draft";
 export function useDraft(questionId: string) {
   const autosave = useRef<ReturnType<typeof createAutosave> | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
+  const [hadDraft, setHadDraft] = useState<boolean | null>(null);
   const [status, setStatus] = useState<SaveStatus>("idle");
 
   useEffect(() => {
+    const store = createBrowserDraftStore();
+    setHadDraft(store.get(questionId) !== null);
     const save = createAutosave({
-      store: createBrowserDraftStore(),
+      store,
       questionId,
       now: () => new Date(),
       onStatus: next => {
@@ -50,5 +53,5 @@ export function useDraft(questionId: string) {
   }, []);
   const flush = useCallback(() => autosave.current?.flush(), []);
 
-  return { draft, status, change, flush };
+  return { draft, hadDraft, status, change, flush };
 }

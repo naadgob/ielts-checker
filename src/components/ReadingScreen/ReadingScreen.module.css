@@ -44,6 +44,7 @@
 .panelTitle { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .panelTitle h2:focus { outline: none; }
 .example { font-family: var(--font-reading), serif; }
+.nextLink { display: inline-flex; align-items: center; text-decoration: none; }
 .next { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .error { color: var(--error); }
 .layout > .error { position: fixed; inset: auto var(--gutter) var(--safe); width: fit-content; max-width: calc(100% - 2 * var(--gutter)); padding: 8px 16px; background: var(--panel); z-index: 3; }

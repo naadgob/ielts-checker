@@ -11,7 +11,6 @@ export default async function WritePage({ params }: { params: Promise<{ question
     return <WriteScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }}
       phraseBook={[...getPhraseBook(topic, getArticles())]} sample={{
       question: question.prompt,
-      position: question.example.position,
       ideas: [topic.ideas.first.points, topic.ideas.second.points],
       model: topic.modelParagraph,
     }} />;

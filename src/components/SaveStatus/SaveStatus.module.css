@@ -11,3 +11,4 @@
 }
 .error button { color: var(--ink); }
 .error p:empty { display: none; }
+.error textarea { width: 100%; padding: 8px; border: 1px solid var(--edge); background: var(--page); color: var(--ink); }

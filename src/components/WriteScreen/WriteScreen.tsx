@@ -127,7 +127,7 @@ export function WriteScreen({topic, ids, sample, phraseBook}: {topic: string; id
   }
 
   const saveStatus = <SaveStatus status={status} item="essay" text={text} select={selectEssay} />;
-  const help = {sample, phrases, phraseBook, readHref: stepHref("read", ids)!, flush, slot: part.slot, label: part.label, tab, change: setTab};
+  const help = {sample, position: draft?.analysis.position ?? "", phrases, phraseBook, readHref: stepHref("read", ids)!, flush, slot: part.slot, label: part.label, tab, change: setTab};
   const next = <Button primary onClick={() => setNotice("Check is not ready yet.")}>Next: Check</Button>;
   const mobileEdit = typing && !wide;
   return <div className={css.page} data-typing={mobileEdit}
