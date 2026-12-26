@@ -1,0 +1,2 @@
+.page { padding: 32px var(--gutter); }
+.form { display: grid; gap: 16px; max-width: 24rem; margin-inline: auto; }

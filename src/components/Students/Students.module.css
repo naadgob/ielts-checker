@@ -1,0 +1,29 @@
+.page { padding: 24px var(--gutter) 32px; }
+.column { max-width: 48rem; margin-inline: auto; overflow-wrap: anywhere; }
+.add { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.add > div { flex: 1 1 16rem; }
+/* Level with the field, under its label. */
+.add > button { margin-top: calc(1.5rem + 8px); }
+.notice { margin-block: 12px; }
+.notice:empty { margin-block: 0 24px; }
+.error { margin-bottom: 12px; color: var(--error); }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { border-bottom: 1px solid var(--rule); }
+/* The fold draws its own line under the last one. */
+.former li:last-child { border-bottom: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-block: 8px; }
+.name { flex: 1 1 10rem; min-width: 0; font: var(--task); }
+.row > p, .row > textarea { flex-basis: 100%; order: 1; }
+.row > p:empty { position: absolute; }
+.row > textarea {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px;
+  background: var(--page); font-size: 1rem; resize: vertical;
+}
+.question { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 8px 16px; }
+.question p { flex-basis: 100%; }
+.quiet { min-height: 44px; min-width: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.count { color: var(--soft); font: var(--caption); }
+@media (width < 700px) {
+  .add > button { width: 100%; margin-top: 0; }
+  .name { flex-basis: 100%; }
+}

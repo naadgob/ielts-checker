@@ -1,11 +1,17 @@
 import { z } from "zod";
 import { getTopics } from "@/lib/content";
+import { isSameOrigin } from "@/server/auth/origin";
+import { getStudent } from "@/server/auth/request";
 import { reviewEssay } from "@/server/review";
 import { sampleSource } from "@/server/review/sample";
 
 const requestSchema = z.strictObject({ questionId: z.string(), essay: z.string() });
 
 export async function POST(request: Request) {
+  // Before the body is read: a check will cost money.
+  if (!await getStudent()) return new Response(null, { status: 401 });
+  if (!isSameOrigin(request)) return new Response(null, { status: 403 });
+
   let body: unknown;
   try {
     body = await request.json();

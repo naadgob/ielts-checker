@@ -5,6 +5,9 @@ import { buildReview, overallBand } from "./build";
 import { reviewEssay, type ReviewSource } from "./index";
 import { sampleSource } from "./sample";
 
+// Access to the route is tested in src/app/access.test.ts.
+vi.mock("@/server/auth/request", () => ({ getStudent: async () => ({ id: "student" }) }));
+
 const now = new Date("2026-12-26T12:00:00Z");
 const at = { questionId: "crime-2", question: "Student question", source: "ai", createdAt: now.toISOString() } as const;
 const correction = (text: string, paragraph = 1, corrected = "fixed") =>
@@ -96,7 +99,9 @@ it("enforces the student input limits before running the source and maps source 
 });
 
 it("returns 400 for invalid request bodies, 404 for an unknown question and 200 for review results", async () => {
-  const post = (body: string) => POST(new Request("http://localhost/api/review", { method: "POST", body }));
+  const post = (body: string) => POST(new Request("http://localhost/api/review", {
+    method: "POST", body, headers: { host: "localhost", origin: "http://localhost" },
+  }));
   expect((await post("invalid")).status).toBe(400);
   expect((await post(JSON.stringify({ questionId: "crime-2", essay: "", extra: true }))).status).toBe(400);
   expect((await post(JSON.stringify({ questionId: "missing", essay: "" }))).status).toBe(404);

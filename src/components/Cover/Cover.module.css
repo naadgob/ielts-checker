@@ -1,0 +1,8 @@
+.cover { padding: 24px var(--gutter) 20px; background: var(--cover); color: var(--ink); }
+.column { max-width: var(--measure); margin-inline: auto; overflow-wrap: anywhere; }
+.column h1 { font: var(--title); }
+.column h1 + p { margin-top: 4px; }
+.page { padding: 32px var(--gutter); }
+.content { display: grid; justify-items: start; gap: 16px; }
+.content h2 { font: var(--step); }
+@media (width < 700px) { .content > form, .content > form > button { width: 100%; } }
