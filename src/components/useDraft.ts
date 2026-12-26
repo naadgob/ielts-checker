@@ -23,23 +23,54 @@ export function useDraft(questionId: string) {
     autosave.current = save;
     setDraft(save.load());
 
+    let deferred = false;
+    // A cursor left in the field is not typing: back from another device, the student must see the newer text.
+    let typed = false;
+    const typing = () => { typed = true; };
+    const away = () => { typed = false; };
+    const editing = () => typed && !!document.documentElement.dataset.student &&
+      !!document.activeElement?.closest("textarea, input, [contenteditable=true]");
     function refresh() {
+      if (editing()) { deferred = true; return; }
+      deferred = false;
       const updated = save.refresh();
       if (updated) setDraft(updated);
     }
 
+    function protect(event: Event) {
+      if ((event as CustomEvent<string>).detail === "draft:" + questionId && editing()) {
+        save.flush();
+        event.preventDefault();
+      }
+    }
+    const blurred = () => { if (deferred) refresh(); };
+    document.addEventListener("focusout", blurred);
+    document.addEventListener("input", typing, true);
+    window.addEventListener("blur", away);
+    window.addEventListener("ielts:editing", protect);
+    window.addEventListener("ielts:flush", save.flush);
+
     function visibility() {
-      if (document.visibilityState === "hidden") save.flush();
-      else refresh();
+      if (document.visibilityState === "hidden") {
+        save.flush();
+        away();
+      } else refresh();
     }
 
     window.addEventListener("pagehide", save.flush);
     window.addEventListener("focus", refresh);
+    window.addEventListener("ielts:sync", refresh);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       window.removeEventListener("pagehide", save.flush);
       window.removeEventListener("focus", refresh);
+      window.removeEventListener("ielts:sync", refresh);
       document.removeEventListener("visibilitychange", visibility);
+      document.removeEventListener("focusout", blurred);
+      document.removeEventListener("input", typing, true);
+      window.removeEventListener("blur", away);
+      window.removeEventListener("ielts:editing", protect);
+      window.removeEventListener("ielts:flush", save.flush);
       autosave.current = null;
       save.dispose();
     };

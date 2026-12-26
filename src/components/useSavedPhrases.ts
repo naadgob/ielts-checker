@@ -12,9 +12,11 @@ export function useSavedPhrases(topicId: string) {
     function refresh() { setPhrases(createBrowserDraftStore().getSavedPhrases(topicId)); }
     refresh();
     window.addEventListener("storage", refresh);
+    window.addEventListener("ielts:sync", refresh);
     window.addEventListener("focus", refresh);
     return () => {
       window.removeEventListener("storage", refresh);
+      window.removeEventListener("ielts:sync", refresh);
       window.removeEventListener("focus", refresh);
     };
   }, [topicId]);

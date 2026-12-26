@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Commissioner, Literata } from "next/font/google";
 import type { ReactNode } from "react";
+import { DraftSync } from "@/components/DraftSync/DraftSync";
 import "./globals.css";
 
 const ui = Commissioner({ subsets: ["latin", "cyrillic"], variable: "--font-ui" });
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${ui.variable} ${reading.variable}`}>
-      <body>{children}</body>
+      <body><DraftSync />{children}</body>
     </html>
   );
 }
