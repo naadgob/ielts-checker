@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { z } from "zod";
-import { articleSchema, topicSchema, type Article, type Topic } from "@/types/content";
+import { z } from "zod";
+import { articleSchema, ideaPromptGroupSchema, topicSchema, type Article, type IdeaPromptGroup, type Topic } from "@/types/content";
 
 const root = path.join(process.cwd(), "content", "task2");
 
@@ -30,3 +30,7 @@ export function getTopics(): Topic[] {
   return topics;
 }
 export const getArticles = (): Article[] => load("articles", articleSchema);
+
+export function getIdeaPrompts(): IdeaPromptGroup[] {
+  return z.array(ideaPromptGroupSchema).parse(JSON.parse(readFileSync(path.join(root, "idea-prompts.json"), "utf8")));
+}

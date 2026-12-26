@@ -1,0 +1,20 @@
+.label { display: block; font-weight: 600; }
+.hint { color: var(--soft); font: var(--caption); margin-block: 4px 8px; }
+.input { display: grid; }
+.input textarea,.mirror {
+  grid-area: 1/1; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--edge);
+  border-radius: 6px; font: var(--reading); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.mirror { visibility: hidden; }
+.input textarea {
+  resize: none; overflow: hidden; background: var(--page);
+  background-image: linear-gradient(var(--marker, transparent), var(--marker, transparent));
+  background-repeat: no-repeat; background-size: 0% 100%;
+}
+.input[data-marker="1"] { --marker: var(--body1); }
+.input[data-marker="2"] { --marker: var(--body2); }
+.input[data-marker] textarea { background-size: 100% 100%; color: var(--ink); }
+.input textarea::placeholder { color: var(--soft); opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .input[data-marker] textarea { transition: background-size 180ms ease-out; }
+}

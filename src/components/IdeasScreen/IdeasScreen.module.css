@@ -1,0 +1,28 @@
+.page {
+  font: 1rem/1.5 var(--font-ui), sans-serif;
+  max-width: min(64ch, 100% - 2 * var(--gutter));
+  margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
+}
+.page h1 { font: var(--question); text-wrap: pretty; }
+.content { margin-block: 24px; }
+.content h2 { font: 600 1.5rem/1.875rem var(--font-ui), sans-serif; margin-bottom: 8px; }
+.note { margin-top: 20px; }
+.note label { margin-bottom: 4px; }
+.note textarea { scroll-margin-top: 7rem; }
+.group { border-top: 1px solid var(--edge); margin-top: 24px; }
+.group summary { min-height: 44px; padding-block: 10px; }
+.group h3 { display: inline; font-size: 1.125rem; }
+.example summary { font-weight: 600; }
+.example dl { display: grid; gap: 8px; background: var(--panel); margin: 0; padding: 12px; }
+.example dt { font-weight: 600; }
+.example dd { font: var(--reading); margin: 0; }
+.targets,.next { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+.targets button { width: 7rem; min-height: 44px; padding-inline: 4px; }
+.targets button[aria-pressed="true"][data-body="1"] { background: var(--body1); }
+.targets button[aria-pressed="true"][data-body="2"] { background: var(--body2); }
+.empty { margin-top: 4px; font: var(--caption); }
+.next a { display: flex; align-items: center; min-height: 44px; }
+@media (width < 700px) {
+  .page { padding-top: 16px; }
+  .content h2 { font-size: 1.3125rem; line-height: 1.75rem; }
+}

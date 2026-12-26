@@ -17,13 +17,16 @@ export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic
     }
   }
 
-  return latest ? {
+  if (!latest) return null;
+  const words = countWords(latest.essay);
+  const step = words ? "write" : Object.values(latest.ideaNotes).some(note => note.trim()) ? "ideas" : "question";
+  return {
     topicName: names.get(latest.questionId)!,
-    words: countWords(latest.essay),
+    words, step,
     questionId: latest.questionId,
-  } : null;
+  } as const;
 }
 
-export function getResumeHref({ words, questionId }: { words: number; questionId: string }) {
-  return practiceHref(words ? "write" : "question", questionId);
+export function getResumeHref({ step, questionId }: Pick<NonNullable<ReturnType<typeof getResume>>, "step" | "questionId">) {
+  return practiceHref(step, questionId);
 }

@@ -5,7 +5,8 @@ import { useState } from "react";
 import { practiceHref, type StepIds } from "@/lib/steps";
 import type { Question } from "@/types/content";
 import type { Draft } from "@/types/draft";
-import { Button } from "../Button/Button";
+import button from "../Button/Button.module.css";
+import { TextField } from "../TextField/TextField";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
@@ -30,13 +31,8 @@ function AnalysisField({ field, analysis, example, change }: {
   const value = analysis?.[id] ?? "";
 
   return <div className={css.field}>
-    <label htmlFor={id}>{label}</label>
-    <p id={id + "-hint"} className={css.hint}>{hint}</p>
-    <div className={css.input}>
-      <div aria-hidden className={css.mirror}>{value}{" "}</div>
-      <textarea id={id} rows={rows} value={value} placeholder={placeholder} readOnly={!analysis}
-        aria-describedby={id + "-hint"} onChange={event => change(event.target.value)} />
-    </div>
+    <TextField id={id} label={label} hint={hint} rows={rows} value={value} placeholder={placeholder}
+      readOnly={!analysis} onChange={event => change(event.target.value)} />
     <button type="button" className={css.exampleToggle} aria-expanded={show} aria-controls={id + "-example"}
       onClick={() => setShow(!show)}>{show ? "Hide example" : "Show example"}</button>
     <div className={css.example} id={id + "-example"} hidden={!show}>
@@ -50,7 +46,6 @@ type Props = { topic: string; ids: StepIds; question: Question; alternatives: Pi
 
 export function QuestionScreen({ topic, ids, question, alternatives }: Props) {
   const { draft, hadDraft, change, flush, status } = useDraft(ids.questionId);
-  const [notice, setNotice] = useState(false);
   const { running, clock } = useTimer(draft?.timer, timer => {
     change(previous => ({ ...previous, timer }));
     flush();
@@ -77,10 +72,9 @@ export function QuestionScreen({ topic, ids, question, alternatives }: Props) {
       </section>
       <SaveStatus status={status} item="answers" text={answers} />
       <div className={css.next}>
-        <Button primary onClick={() => setNotice(true)}>Next: Ideas</Button>
-        <Link href={practiceHref("write", ids.questionId)} onNavigate={flush}>Go to Write</Link>
+        <Link className={button.button + " " + button.primary} href={practiceHref("ideas", ids.questionId)}
+          onNavigate={flush}>Next: Ideas</Link>
       </div>
-      {notice && <p className={css.notice} role="status">Ideas is not ready yet.</p>}
     </main>
   </>;
 }
