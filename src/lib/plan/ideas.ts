@@ -1,3 +1,4 @@
+import type { IdeaPromptGroup, Question } from "@/types/content";
 import type { Draft } from "@/types/draft";
 
 export type BodyIndex = 0 | 1;
@@ -50,4 +51,14 @@ export function sendNote(draft: Draft, noteId: string, target: BodyIndex | null)
   if (ideaLines(existing).some(line => inline(line) === note)) return draft;
   const separator = existing && !existing.endsWith("\n") ? (existing.includes("\r\n") ? "\r\n" : "\n") : "";
   return updateIdeas(draft, target, existing + separator + note);
+}
+
+export function startIdeas(draft: Draft, groups: IdeaPromptGroup[], type: Question["type"]): {
+  group: IdeaPromptGroup["id"]; prompt: string | null;
+} {
+  const written = (id: string) => !!draft.ideaNotes[id]?.trim();
+  const preferred = type === "problem-solution" ? "perspectives" : "personal";
+  const started = groups.filter(group => group.prompts.some(({ id }) => written(id)));
+  const group = (started.length === 1 ? started[0] : groups.find(item => item.id === preferred)) ?? groups[0]!;
+  return { group: group.id, prompt: group.prompts.find(({ id }) => !written(id))?.id ?? null };
 }

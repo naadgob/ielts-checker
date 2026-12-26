@@ -2,7 +2,7 @@
 .current,.mobileBadges { display: none; }
 .staticPart { display: flex; flex-direction: column; justify-content: center; height: 44px; min-width: 0; color: var(--soft); }
 .staticPart:focus-visible { outline-offset: -3px; }
-.mobileBadges span { border-radius: 2px; padding-inline: 4px; font-weight: 600; }
+.mobileBadges span { border-radius: 2px; padding: 2px 8px; font-weight: 600; }
 .mobileBadges [data-slot="body-1"] { background: var(--body1); }
 .mobileBadges [data-slot="body-2"] { background: var(--body2); }
 .track { display: grid; gap: 4px; flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
@@ -23,8 +23,9 @@
 @media (width < 700px) {
   .current,.count { display: block; position: absolute; top: 4px; pointer-events: none; }
   .current { margin-left: -4px; max-width: calc(100% - 5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mobileBadges { display: flex; gap: 4px; position: absolute; top: 4px; }
+  .mobileBadges { display: flex; gap: 6px; position: absolute; top: 2px; }
   .count { right: 0; font-size: .875rem; }
+  .count.wideOnly { display: none; }
   .label { display: none; }
   .bar { margin-top: 20px; }
 }

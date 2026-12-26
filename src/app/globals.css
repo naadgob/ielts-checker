@@ -19,7 +19,13 @@
   --measure: 70rem;
   --caption: .875rem/1.25rem var(--font-ui), sans-serif;
   --reading: 1.1875rem/2rem var(--font-reading), serif;
-  --question: 600 1.5rem/2.125rem var(--font-reading), serif;
+  --article: 600 2.25rem/2.75rem var(--font-reading), serif;
+  --rule: light-dark(#D5DADE, #363D47);
+  --title: 700 3rem/3.375rem var(--font-ui), sans-serif;
+  --step: 700 2.25rem/2.625rem var(--font-ui), sans-serif;
+  --section: 700 1.625rem/2rem var(--font-ui), sans-serif;
+  --task: 600 1.25rem/1.75rem var(--font-ui), sans-serif;
+  --prompt: 600 1.25rem/1.875rem var(--font-reading), serif;
   --safe: env(safe-area-inset-bottom, 0px);
   scroll-padding-block: 7rem 6rem;
 }
@@ -33,5 +39,12 @@ a { text-underline-offset: .2em; }
 h1,h2,h3,p,ul,dl,dd { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (width < 700px) {
-  :root { --reading: 1.125rem/1.8125rem var(--font-reading), serif; --question: 600 1.3125rem/1.875rem var(--font-reading), serif; }
+  :root { --reading: 1.125rem/1.8125rem var(--font-reading), serif; }
+  :root {
+    --title: 700 2.25rem/2.625rem var(--font-ui), sans-serif;
+    --step: 700 1.875rem/2.25rem var(--font-ui), sans-serif;
+    --section: 700 1.5rem/1.875rem var(--font-ui), sans-serif;
+    --article: 600 1.75rem/2.25rem var(--font-reading), serif;
+    --prompt: 600 1.125rem/1.625rem var(--font-reading), serif;
+  }
 }

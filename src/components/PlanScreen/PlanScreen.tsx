@@ -8,7 +8,10 @@ import { practiceHref, type StepIds } from "@/lib/steps";
 import type { Question, Topic } from "@/types/content";
 import { paragraphRoles, type BodyParagraphPlan, type Draft } from "@/types/draft";
 import { EssayLine, segments } from "../EssayLine/EssayLine";
+import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
 import { SaveStatus } from "../SaveStatus/SaveStatus";
+import { StepBar } from "../StepBar/StepBar";
+import { StepIntro } from "../StepIntro/StepIntro";
 import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { TextField } from "../TextField/TextField";
 import { useDraft } from "../useDraft";
@@ -31,6 +34,7 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
   flush: State["flush"]; update: (patch: Partial<BodyParagraphPlan>) => void;
 }) {
   const role = body.role && paragraphRoles[question.type].includes(body.role) ? body.role : null;
+  const sentence = focusSentence(role, body.about);
   return <>
     <TextField id={slot + "-about"} label="What is this paragraph about?" placeholder="For example: wearing Western style"
       rows={2} value={body.about} onChange={event => update({ about: event.target.value })} />
@@ -55,11 +59,13 @@ function BodyFields({ body, slot, question, ideasHref, flush, update }: {
       placeholder="Your notes from the Ideas step appear here" rows={2}
       value={body.ideas} onChange={event => update({ ideas: event.target.value })} />
     {!body.ideas.trim() && <Link href={ideasHref} onNavigate={flush}>Get ideas</Link>}
-    <p className={css.focus}>{focusSentence(role, body.about)}</p>
-    {peel.map(([key, label, placeholder]) =>
-      <TextField key={key} id={slot + "-" + key} label={label} rows={2} value={body[key]}
-        placeholder={key === "topicSentence" && role ? roleDetails[role][2] : placeholder}
-        onChange={event => update({ [key]: event.target.value })} />)}
+    <div className={css.peel}>
+      {sentence && <p className={css.focus}>{sentence}</p>}
+      {peel.map(([key, label, placeholder], index) =>
+        <TextField key={key} number={index + 1} compact id={slot + "-" + key} label={label} rows={2} value={body[key]}
+          placeholder={key === "topicSentence" && role ? roleDetails[role][2] : placeholder}
+          onChange={event => update({ [key]: event.target.value })} />)}
+    </div>
   </>;
 }
 
@@ -100,11 +106,12 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
   }, [pending]);
 
   const total = progress.filter(value => value === 1).length;
-  const parts = segments([]).map((part, index) => {
-    const fill = progress[index] ?? 0;
+  const counts = progress.map((fill, index) => {
     const fields = index === 1 || index === 2 ? 4 : 2;
-    return { ...part, label: planLabels[planSlots[index]!], fill, detail: fill * fields + " of " + fields + " parts" };
+    return fill * fields + " of " + fields;
   });
+  const parts = segments([]).map((part, index) =>
+    ({ ...part, label: planLabels[planSlots[index]!], fill: progress[index] ?? 0, detail: counts[index] + " parts" }));
   const summaries = [
     plan.introduction.paraphrase,
     plan.body[0].topicSentence || plan.body[0].about,
@@ -133,10 +140,11 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
       <EssayLine parts={parts} total={total + " of 4 planned"} current={current} jump={jump} />
     </StepHeader>
     <main className={css.page}>
-      <h1>{question.prompt}</h1>
-      <h2>Plan your essay</h2>
-      <p>Each body paragraph has one job.{["opinion", "advantages", "development"].includes(question.type)
-        && " If it is about the positive side, everything in it stays on the positive side."}</p>
+      <StepIntro title="Plan your essay">
+        Each body paragraph has one job.{["opinion", "advantages", "development"].includes(question.type)
+          && " If it is about the positive side, everything in it stays on the positive side."}
+      </StepIntro>
+      <div className={css.question}><QuestionPanel prompt={question.prompt} fold /></div>
       {planSlots.map((slot, index) => {
         const bodyIndex = slot === "body-1" ? 0 : 1;
         return <div key={slot}>
@@ -149,11 +157,14 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
               if (!event.currentTarget.contains(event.relatedTarget)) setCurrent(undefined);
             }}>
             <h3 tabIndex={-1}>
-              <span>{planLabels[slot]}</span>
+              <span className={css.title}>{planLabels[slot]}<span className={css.count}>{counts[index]}</span></span>
               <button type="button" aria-expanded={open === index} aria-controls={slot + "-fields"}
-                onClick={() => open === index ? setOpen(-1) : jump(index)}>{planLabels[slot]}</button>
+                onClick={() => open === index ? setOpen(-1) : jump(index)}>
+                <span>{planLabels[slot]}</span><span className={css.count}>{counts[index]}</span>
+                <svg aria-hidden width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+              </button>
             </h3>
-            <p className={css.summary}>{summaries[index]?.trim() || "Not planned yet"}</p>
+            {summaries[index]?.trim() && <p className={css.summary}>{summaries[index]}</p>}
             <div id={slot + "-fields"} className={css.fields}>
               {slot === "intro" ? <>
                 <TextField id="paraphrase" label="Say the question in your own words" placeholder="These days, …"
@@ -181,8 +192,10 @@ function LoadedPlan({ topic, ids, question, model, draft, change, flush, status 
         </div>;
       })}
       <SaveStatus status={status} item="plan" text={planText(plan).text} />
-      <Link className={button.button + " " + button.primary + " " + css.next}
-        href={practiceHref("write", ids.questionId)} onNavigate={flush}>Next: Write</Link>
+      <StepBar>
+        <Link className={button.button + " " + button.primary}
+          href={practiceHref("write", ids.questionId)} onNavigate={flush}>Next: Write</Link>
+      </StepBar>
     </main>
   </>;
 }
@@ -192,6 +205,6 @@ export function PlanScreen(props: Props) {
   if (state.draft) return <LoadedPlan {...props} {...state} draft={state.draft} />;
   return <>
     <StepHeader topic={props.topic} current="plan" ids={props.ids} />
-    <main className={css.page} aria-busy="true"><h1>{props.question.prompt}</h1></main>
+    <main className={css.page} aria-busy="true"><StepIntro title="Plan your essay" /></main>
   </>;
 }

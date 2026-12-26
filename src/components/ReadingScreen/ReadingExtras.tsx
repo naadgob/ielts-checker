@@ -12,6 +12,10 @@ export function SavePhrase({ phrase, saved, toggle }: PhraseActions & { phrase: 
   </button>;
 }
 
+const Arrow = () => <svg aria-hidden className={css.arrow} width="16" height="16" viewBox="0 0 16 16">
+  <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+</svg>;
+
 function Entries({ entries, ...actions }: PhraseActions & { entries: Entry[] }) {
   return <dl className={css.entries}>
     {entries.map(entry => <div key={entry.phrase}>
@@ -34,8 +38,12 @@ function PhraseGroups({ groups, ...actions }: PhraseActions & { groups: PhraseGr
       setTesting(!testing);
       setRevealed(new Set());
     }}>{testing ? "Show all phrases" : "Hide the phrases and test me"}</button>
-    {groups.map((group, index) => <details key={index} open={index === 0}>
-      <summary>{group.meaning}</summary>
+    {groups.map((group, index) => <details key={index} className={css.group} open={index === 0}>
+      <summary>
+        <span className={css.meaning}>{group.meaning}</span>
+        <span className={css.amount}>{group.phrases.length} {group.phrases.length === 1 ? "phrase" : "phrases"}</span>
+        <Arrow />
+      </summary>
       <ul className={css.groups}>
         {group.phrases.map(({ phrase, example, fromArticle, note }, number) => {
           const id = index + ":" + number;
@@ -61,7 +69,7 @@ export function ReadingExtras({ article, topic, entries, ...actions }: PhraseAct
   return <>
     {article ? <>
       <details className={css.extra}>
-        <summary>All {entries.length} words with meanings and examples</summary>
+        <summary><h2>All {entries.length} words with meanings and examples</h2><Arrow /></summary>
         <Entries entries={[...entries].sort((a, b) => a.phrase.localeCompare(b.phrase, "en"))} {...actions} />
       </details>
       {!!article.ideas.length && <section className={css.extra}>

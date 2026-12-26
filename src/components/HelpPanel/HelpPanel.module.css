@@ -7,7 +7,7 @@
 .tabs button { border-bottom: 3px solid transparent; color: var(--soft); }
 .tabs button[aria-selected=true] { border-color: var(--ink); color: var(--ink); }
 .panel section { overflow-y: auto; overscroll-behavior: contain; padding: 24px 4px; margin-inline: -4px; }
-.panel h3 { font: 600 1.5rem/1.875rem var(--font-ui); margin-bottom: 24px; }
+.panel h3 { font: var(--task); margin-bottom: 24px; }
 .panel mark { color: var(--ink); border-radius: 2px; background: transparent; position: relative; isolation: isolate; }
 .panel mark::before { position: absolute; content: ""; inset: 0 -3px; background: var(--phrase); z-index: -1; border-radius: 2px; transform-origin: left; }
 .panel h3 mark::before { background: transparent; }
@@ -28,6 +28,5 @@
 .panel summary { line-height: 44px; }
 .panel details p { font-family: var(--font-reading),serif; }
 @media (width < 700px) {
-  .panel h3 { font-size: 1.3125rem; line-height: 1.75rem; }
   .panel button { min-height: 48px; }
 }

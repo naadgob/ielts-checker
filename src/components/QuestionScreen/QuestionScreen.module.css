@@ -1,23 +1,21 @@
 .page {
-  font: var(--reading); max-width: min(64ch, 100% - 2 * var(--gutter)); margin-inline: auto;
-  padding-block: 32px 72px; overflow-wrap: anywhere;
+  max-width: min(64ch, 100% - 2 * var(--gutter));
+  margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
 }
-.page h1 { font: var(--question); text-wrap: pretty; }
-.questions,.analysis,.next { font: 1rem/1.5 var(--font-ui), sans-serif; }
-.questions { margin-top: 16px; border-block: 1px solid var(--edge); }
-.questions summary { padding-block: 10px; font-weight: 600; }
-.questions ul { padding: 0 0 12px 24px; }
-.questions a { display: inline-block; padding-block: 8px; font: var(--reading); }
-.analysis { margin-block: 24px; }
-.analysis h2 { font: 600 1.5rem/1.875rem var(--font-ui), sans-serif; margin-bottom: 8px; }
-.field { margin-top: 20px; }
-.exampleToggle { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.question { margin-top: 16px; }
+.another { display: block; min-height: 44px; margin-bottom: -12px; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
+.others { list-style: none; margin: 12px 0 -12px; padding: 0; }
+.others li { border-top: 1px solid var(--rule); }
+.others a { display: block; padding-block: 12px; font: var(--prompt); font-weight: 400; }
+.others[hidden] { display: none; }
+.field { padding-block: 20px 8px; }
+.field + .field { border-top: 1px solid var(--rule); }
+.exampleToggle { min-height: 44px; margin-top: 4px; text-decoration: underline; text-underline-offset: .2em; }
 .example { background: var(--panel); padding: 12px; }
 .example p { color: var(--soft); font: var(--caption); }
 .example blockquote { font: var(--reading); margin: 4px 0 0; }
-.next { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
-.next a { display: flex; align-items: center; min-height: 44px; }
 @media (width < 700px) {
-  .page { padding-top: 16px; }
-  .analysis h2 { font-size: 1.3125rem; line-height: 1.75rem; }
+  .page { padding-block: 20px 0; }
+  .field { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
 }
+@media (width < 700px) and (height < 500px) { .page { padding-bottom: 24px; } }

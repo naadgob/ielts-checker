@@ -8,6 +8,7 @@ import { getResume } from "@/lib/storage/resume";
 import type { Topic } from "@/types/content";
 import { practiceHref } from "@/lib/steps";
 import button from "../Button/Button.module.css";
+import { StepBar } from "../StepBar/StepBar";
 import { StepHeader } from "../StepHeader/StepHeader";
 import { useInlinePanel } from "../useInlinePanel";
 import { useSavedPhrases } from "../useSavedPhrases";
@@ -28,6 +29,7 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
   const [questionId, setQuestionId] = useState(topic.questions[0]!.id);
   const { active: selection, setActive, panel, heading, close } = useInlinePanel<Active>();
   const active = selection?.value;
+  const [listed, setListed] = useState(false);
   const phraseBook = useMemo(() => new Map(book), [book]);
   const article = reading.kind === "article" ? reading.article : undefined;
   const entries = useMemo(() => article ? glossaryEntries(article) : topic.collocations, [article, topic]);
@@ -62,12 +64,11 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
       <article className={css.reading}>
         {readings.length > 1 && <div className={css.readingNav}>
           <p>Reading {index + 1} of {readings.length}</p>
-          <details>
-            <summary>All readings</summary>
-            <ul>{readings.map(({ id, title }, position) =>
-              <li key={id}><Link href={readingHref(topic.id, position === 0 ? undefined : id)}
-                aria-current={id === reading.id ? "page" : undefined}>{title}</Link></li>)}</ul>
-          </details>
+          <button type="button" className={css.action} aria-expanded={listed} aria-controls="readings"
+            onClick={() => setListed(!listed)}>All readings</button>
+          <ul id="readings" hidden={!listed}>{readings.map(({ id, title }, position) =>
+            <li key={id}><Link href={readingHref(topic.id, position === 0 ? undefined : id)}
+              aria-current={id === reading.id ? "page" : undefined}>{title}</Link></li>)}</ul>
         </div>}
         <h1>{reading.title}</h1>
         <p className={css.source}>{article ? <>
@@ -94,7 +95,9 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
         </div>
         <ReadingExtras topic={topic} article={article} entries={entries} {...actions} />
         <div className={css.next}>
-          <Link href={practiceHref("question", questionId)} className={[button.button, button.primary, css.nextLink].join(" ")}>Next: Question</Link>
+          <StepBar status={phrases.length ? phrases.length + (phrases.length === 1 ? " phrase saved" : " phrases saved") : "No phrases saved yet"}>
+            <Link href={practiceHref("question", questionId)} className={button.button + " " + button.primary}>Next: Question</Link>
+          </StepBar>
         </div>
       </article>
       <aside ref={panel} className={css.panel} data-active={Boolean(active)} aria-label={active ? "Meaning" : "Saved phrases"}>

@@ -18,3 +18,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .input[data-marker] textarea { transition: background-size 180ms ease-out; }
 }
+.task { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; font: var(--task); }
+.task.compact { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--ink); color: var(--page); font: 600 .875rem/1 var(--font-ui), sans-serif; }
+.taskHint { margin: 0 0 12px 40px; color: var(--soft); }
