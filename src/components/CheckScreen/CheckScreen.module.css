@@ -1,8 +1,3 @@
-.layout {
-  width: min(var(--measure), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 32px 72px;
-  font: 1rem/1.5 var(--font-ui), sans-serif; overflow-wrap: anywhere;
-}
-.main { width: min(64ch, 100%); margin-inline: auto; }
 .question { margin-top: 16px; }
 .words,.empty { margin-top: 8px; }
 .next { display: inline-flex; align-items: center; margin-top: 12px; }
@@ -10,18 +5,6 @@
 .section { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); }
 .section h2 { margin-bottom: 8px; font: var(--section); }
 .section h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; margin-top: 8px; }
-.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 12px 16px; background: var(--panel); }
-.first { min-height: 44px; margin-block: -10px; text-decoration: underline; text-underline-offset: .2em; }
-.paragraph { margin-top: 16px; }
-.paragraph h3 { font: var(--caption); font-weight: 600; margin-bottom: 4px; }
-.paragraph h3 mark { color: var(--ink); padding-inline: 4px; border-radius: 2px; }
-.paragraph mark[data-slot="body-1"] { background: var(--body1); }
-.paragraph mark[data-slot="body-2"] { background: var(--body2); }
-.paragraph mark[data-slot="intro"],.paragraph mark[data-slot="extra"],.paragraph mark[data-slot="conclusion"] { background: var(--panel); }
-.paragraph p,.quote { font: var(--reading); white-space: pre-wrap; }
-.issue { background: var(--fix); text-decoration: underline 2px var(--fix-line); text-underline-offset: .15em; cursor: pointer; }
-.issue sup { font: 600 .875rem/1 var(--font-ui), sans-serif; padding-inline: 3px; }
-.phrase { background: var(--phrase); color: var(--ink); padding: 0; }
 .structures { list-style: none; padding: 0; }
 .structures > li { padding-block: 12px; }
 .structures > li + li { border-top: 1px solid var(--rule); }
@@ -34,24 +17,6 @@
 .section ul:not(.structures) { padding-inline-start: 1.5rem; }
 .section button { margin-top: 8px; }
 .section textarea { width: 100%; }
-.panel { background: var(--panel); padding: 12px 16px; }
-.panelTop,.actions { display: flex; gap: 8px; align-items: center; }
-.panelTop { justify-content: space-between; }
-.panelTop button,.panel a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
-.panelTop h2 { font-size: 1rem; line-height: 1.5rem; }
-.actions button { min-height: 44px; }
-.actions button:disabled { opacity: .65; }
-@media (width >= 1100px) {
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
-  .main { margin-inline: 0; }
-  .panel { position: sticky; top: 112px; max-height: calc(100dvh - 124px); overflow: auto; }
-  .first { display: none; }
-}
-@media (width < 1100px) {
-  .panel { position: fixed; inset: auto 0 0; z-index: 4; box-shadow: 0 0 24px color-mix(in srgb, var(--ink) 16%, transparent); max-height: 55dvh; overflow: auto; padding: 8px var(--gutter) calc(12px + var(--safe)); }
-  .layout[data-open="true"] { padding-bottom: calc(55dvh + 24px); }
-}
-@media (width < 700px) {
-  .layout { padding-top: 20px; }
-  .summary { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-}
+.reviewHint { color: var(--soft); margin-top: 4px; }
+.lastResult { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+.reviewError { color: var(--error); }

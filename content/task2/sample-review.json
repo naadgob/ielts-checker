@@ -26,7 +26,7 @@
       }
     },
     "corrections": [
-      { "quote": { "paragraph": 2, "text": "nobody want" }, "corrected": "nobody wants", "why": "“Nobody” is singular, so the verb needs -s.", "criterion": "grammar" },
+      { "quote": { "paragraph": 2, "text": "nobody want" }, "corrected": "nobody wants", "why": "“Nobody” is singular, so we say “wants”.", "criterion": "grammar" },
       { "quote": { "paragraph": 3, "text": "In the other hand" }, "corrected": "On the other hand", "why": "The fixed phrase is “on the other hand”.", "criterion": "coherence" },
       { "quote": { "paragraph": 3, "text": "learn a job" }, "corrected": "learn a trade", "why": "We learn a trade or a skill, and we get a job.", "criterion": "vocabulary" },
       { "quote": { "paragraph": 3, "text": "many informations" }, "corrected": "a lot of information", "why": "“Information” has no plural form, so we do not use “many” with it.", "criterion": "grammar" },

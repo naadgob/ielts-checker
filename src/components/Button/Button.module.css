@@ -2,6 +2,7 @@
   padding: 0 1rem;
   min-height: 40px;
   font-weight: 600;
+  text-decoration: none;
   border: 1px solid var(--edge);
   border-radius: 6px;
 }

@@ -39,8 +39,10 @@ export function buildReview({ answer, ...input }: Pick<Review, "questionId" | "q
   });
   const criterion = ({ band, good, improve }: RawCriterion) => ({ band, good: note(good), improve: note(improve) });
   const corrections: Correction[] = [];
+  let found = false;
   for (const { quote, corrected, why, criterion: id } of raw.corrections) {
-    if (quote.text === corrected || countWords(quote.text) > 12 || countWords(corrected) > 12) continue;
+    found ||= !findQuote(essay, outline, quote).next().done;
+    if (!corrected.trim() || !why.trim() || quote.text === corrected || countWords(quote.text) > 12 || countWords(corrected) > 12) continue;
     for (const range of findQuote(essay, outline, quote)) {
       if (corrections.some(item => range.start < item.end && item.start < range.end)) continue;
       corrections.push({ ...range, corrected, why, criterion: id });
@@ -48,7 +50,7 @@ export function buildReview({ answer, ...input }: Pick<Review, "questionId" | "q
     }
     if (corrections.length === 10) break;
   }
-  if (raw.corrections.length && !corrections.length) return badAnswer;
+  if (raw.corrections.length && !found) return badAnswer;
 
   const review = reviewSchema.safeParse({
     ...input,
