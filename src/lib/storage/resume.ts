@@ -1,3 +1,4 @@
+import { practiceHref } from "@/lib/steps";
 import { countWords } from "@/lib/essay/words";
 import type { Draft } from "@/types/draft";
 
@@ -21,4 +22,8 @@ export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic
     words: countWords(latest.essay),
     questionId: latest.questionId,
   } : null;
+}
+
+export function getResumeHref({ words, questionId }: { words: number; questionId: string }) {
+  return practiceHref(words ? "write" : "question", questionId);
 }

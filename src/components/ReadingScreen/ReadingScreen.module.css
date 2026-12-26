@@ -5,7 +5,8 @@
 .reading { min-width: 0; max-width: 64ch; overflow-wrap: anywhere; font: var(--reading); }
 .reading h1 { font: 600 clamp(1.5rem, 3vw, 2.25rem)/1.3 var(--font-reading), serif; text-wrap: pretty; }
 .reading h2,.panel h2 { font: 600 1.5rem/1.875rem var(--font-ui), sans-serif; }
-.readingNav,.source,.instruction,.extra,.panel,.next { font: 1rem/1.5 var(--font-ui), sans-serif; }
+.readingNav,.source,.instruction,.extra,.panel,.nextLink { display: inline-flex; align-items: center; text-decoration: none; }
+.next { font: 1rem/1.5 var(--font-ui), sans-serif; }
 .readingNav { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-bottom: 16px; }
 .readingNav p,.source,.instruction { color: var(--soft); font: var(--caption); }
 .readingNav details[open] { flex-basis: 100%; }
@@ -44,6 +45,7 @@
 .panelTitle { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .panelTitle h2:focus { outline: none; }
 .example { font-family: var(--font-reading), serif; }
+.nextLink { display: inline-flex; align-items: center; text-decoration: none; }
 .next { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .error { color: var(--error); }
 .layout > .error { position: fixed; inset: auto var(--gutter) var(--safe); width: fit-content; max-width: calc(100% - 2 * var(--gutter)); padding: 8px 16px; background: var(--panel); z-index: 3; }

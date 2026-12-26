@@ -1,0 +1,16 @@
+import { notFound } from "next/navigation";
+import { QuestionScreen } from "@/components/QuestionScreen/QuestionScreen";
+import { getTopics } from "@/lib/content";
+
+export default async function QuestionPage({ params }: { params: Promise<{ questionId: string }> }) {
+  const { questionId } = await params;
+  for (const topic of getTopics()) {
+    const question = topic.questions.find(item => item.id === questionId);
+    if (question) {
+      return <QuestionScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }}
+        question={question} alternatives={topic.questions.filter(item => item.id !== questionId)
+          .map(({ id, prompt }) => ({ id, prompt }))} />;
+    }
+  }
+  notFound();
+}

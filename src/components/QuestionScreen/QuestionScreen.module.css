@@ -1,0 +1,34 @@
+.page {
+  font: var(--reading); max-width: min(64ch, 100% - 2 * var(--gutter)); margin-inline: auto;
+  padding-block: 32px 72px; overflow-wrap: anywhere;
+}
+.page h1 { font: var(--question); text-wrap: pretty; }
+.questions,.analysis,.next,.notice { font: 1rem/1.5 var(--font-ui), sans-serif; }
+.questions { margin-top: 16px; border-block: 1px solid var(--edge); }
+.questions summary { padding-block: 10px; font-weight: 600; }
+.questions ul { padding: 0 0 12px 24px; }
+.questions a { display: inline-block; padding-block: 8px; font: var(--reading); }
+.analysis { margin-block: 24px; }
+.analysis h2 { font: 600 1.5rem/1.875rem var(--font-ui), sans-serif; margin-bottom: 8px; }
+.field { margin-top: 20px; }
+.field label { display: block; font-weight: 600; }
+.hint { color: var(--soft); font: var(--caption); margin-block: 4px 8px; }
+.input { display: grid; }
+.input textarea,.mirror {
+  grid-area: 1/1; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--edge);
+  border-radius: 6px; font: var(--reading); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.mirror { visibility: hidden; }
+.input textarea { resize: none; overflow: hidden; background: var(--page); }
+.input textarea::placeholder { color: var(--soft); opacity: 1; }
+.exampleToggle { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.example { background: var(--panel); padding: 12px; }
+.example p { color: var(--soft); font: var(--caption); }
+.example blockquote { font: var(--reading); margin: 4px 0 0; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.next a { display: flex; align-items: center; min-height: 44px; }
+.notice { margin-top: 8px; }
+@media (width < 700px) {
+  .page { padding-top: 16px; }
+  .analysis h2 { font-size: 1.3125rem; line-height: 1.75rem; }
+}

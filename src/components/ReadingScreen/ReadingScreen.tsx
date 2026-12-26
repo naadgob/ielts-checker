@@ -6,7 +6,8 @@ import { glossaryEntries, phraseKey, readingHref, splitText, type Entry, type Re
 import { createBrowserDraftStore } from "@/lib/storage";
 import { getResume } from "@/lib/storage/resume";
 import type { Topic } from "@/types/content";
-import { Button } from "../Button/Button";
+import { practiceHref } from "@/lib/steps";
+import button from "../Button/Button.module.css";
 import { StepHeader } from "../StepHeader/StepHeader";
 import { useSavedPhrases } from "../useSavedPhrases";
 import { ReadingExtras, SavePhrase } from "./ReadingExtras";
@@ -25,7 +26,6 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
   const { phrases, saved, toggle, error } = useSavedPhrases(topic.id);
   const [questionId, setQuestionId] = useState(topic.questions[0]!.id);
   const [active, setActive] = useState<Active | null>(null);
-  const [notice, setNotice] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const phraseBook = useMemo(() => new Map(book), [book]);
@@ -120,8 +120,7 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
         </div>
         <ReadingExtras topic={topic} article={article} entries={entries} {...actions} />
         <div className={css.next}>
-          <Button primary onClick={() => setNotice(true)}>Next: Question</Button>
-          {notice && <p role="status">Question is not ready yet.</p>}
+          <Link href={practiceHref("question", questionId)} className={[button.button, button.primary, css.nextLink].join(" ")}>Next: Question</Link>
         </div>
       </article>
       <aside ref={panel} className={css.panel} data-active={Boolean(active)} aria-label={active ? "Meaning" : "Saved phrases"}>

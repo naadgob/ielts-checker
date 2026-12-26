@@ -7,18 +7,17 @@ import css from "./HelpPanel.module.css";
 
 export interface Sample {
   question: string;
-  position: string;
   ideas: [string[], string[]];
   model: Topic["modelParagraph"];
 }
 const tabs = ["Plan", "Phrases"] as const;
 export type Tab = typeof tabs[number];
 
-function Plan({sample, slot}: {sample: Sample; slot: ParagraphSlot}) {
+function Plan({sample, slot, position}: {sample: Sample; slot: ParagraphSlot; position: string}) {
   if (slot === "extra") return <p>No plan for this paragraph.</p>;
   const model = slot === "body-2" ? sample.model : undefined;
   const fields: [string, string | string[] | undefined][] =
-    slot === "intro" ? [["Paraphrase", undefined], ["Your position", sample.position]] :
+    slot === "intro" ? [["Paraphrase", undefined], ["Your position", position.trim()]] :
     slot === "conclusion" ? [["Summary", undefined], ["Your answer", undefined]] :
     [["Your ideas", sample.ideas[slot === "body-1" ? 0 : 1]], ["Topic sentence", model?.topicSentence],
       ["Explain", model?.explanation], ["Example", model?.example], ["Link back", model?.link]];
@@ -29,8 +28,8 @@ function Plan({sample, slot}: {sample: Sample; slot: ParagraphSlot}) {
   </div>)}</dl>;
 }
 
-type Props = {sample: Sample; slot: ParagraphSlot; label: string; tab: Tab; change: (tab: Tab) => void; close?: () => void; phrases: string[]; phraseBook: [string, string][]; readHref: string; flush: () => void};
-export function HelpPanel({sample, slot, label, tab, change, close, phrases, phraseBook, readHref, flush}: Props) {
+type Props = {sample: Sample; position: string; slot: ParagraphSlot; label: string; tab: Tab; change: (tab: Tab) => void; close?: () => void; phrases: string[]; phraseBook: [string, string][]; readHref: string; flush: () => void};
+export function HelpPanel({sample, position, slot, label, tab, change, close, phrases, phraseBook, readHref, flush}: Props) {
   const list = useRef<HTMLDivElement>(null);
   const book = new Map(phraseBook);
   return <div className={css.panel}>
@@ -52,7 +51,7 @@ export function HelpPanel({sample, slot, label, tab, change, close, phrases, phr
     </div>
     <section key={label} role="tabpanel" aria-labelledby="Plan" id="Plan-content" hidden={tab !== "Plan"} tabIndex={0}>
       <h3><mark data-slot={slot}>{label}</mark></h3>
-      <Plan slot={slot} sample={sample}/>
+      <Plan slot={slot} sample={sample} position={position}/>
       <details><summary>Question</summary><p>{sample.question}</p></details>
     </section>
     <section role="tabpanel" aria-labelledby="Phrases" id="Phrases-content" hidden={tab !== "Phrases"} tabIndex={0}>
