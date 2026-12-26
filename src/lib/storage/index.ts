@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { paragraphRoles, type BodyParagraphPlan, type Draft } from "@/types/draft";
+import type { BodyParagraphPlan, Draft } from "@/types/draft";
 import { reviewSchema, type Review } from "@/types/review";
+import { draftSchema } from "./schema";
+import { studentPrefix } from "../sync/store";
 import { resetTimer } from "./timer";
 
 export { startTimer, pauseTimer, remainingMs, formatLeft, resetTimer } from "./timer";
@@ -15,30 +17,9 @@ export interface DraftStore {
   toggleSavedPhrase(topicId: string, phrase: string): SaveResult;
 }
 
-const draftPrefix = "ielts:v1:draft:";
-const reviewPrefix = "ielts:v1:review:";
-const phrasePrefix = "ielts:v1:phrases:";
+export { draftSchema } from "./schema";
 const unavailable = {ok: false, reason: "unavailable"} as const;
-const string = z.string();
-const paragraph = z.strictObject({
-  about: string,
-  role: z.enum(Object.values(paragraphRoles).flat()).nullable(),
-  ideas: string, topicSentence: string, explanation: string, example: string, link: string,
-});
-const schema: z.ZodType<Draft> = z.strictObject({
-  questionId: string.min(1),
-  analysis: z.strictObject({subject: string, keyIssue: string, position: string}),
-  ideaNotes: z.record(string, string),
-  plan: z.strictObject({
-    introduction: z.strictObject({paraphrase: string, position: string}),
-    body: z.tuple([paragraph, paragraph]),
-    conclusion: z.strictObject({summary: string, answer: string}),
-  }),
-  essay: string,
-  timer: z.strictObject({remainingMs: z.number().nonnegative(), startedAt: z.number().nonnegative().nullable()}),
-  updatedAt: z.iso.datetime({offset:true}),
-});
-const phrases = z.array(string);
+const phrases = z.array(z.string());
 
 export function emptyDraft(questionId: string, now: Date): Draft {
   const body = (): BodyParagraphPlan => ({
@@ -69,7 +50,8 @@ function parse<T>(raw: string, validator: z.ZodType<T>): T | undefined {
 
 // Keep the latest damaged value at the documented key without losing earlier backups.
 function backup(storage: Storage, key: string, raw: string) {
-  const name = "ielts:v1:broken:" + key;
+  const name = key.startsWith("ielts:v1:") ? "ielts:v1:broken:" + key :
+    key.slice(0, key.indexOf(":", "ielts:v2:".length) + 1) + "broken:" + key;
   const previous = storage.getItem(name);
   if (previous === raw) return;
   if (previous !== null) {
@@ -87,6 +69,7 @@ function update<T>(storage: Storage, key: string, validator: z.ZodType<T>, next:
     if (raw !== null && old === undefined) backup(storage, key, raw);
     // Replace only after backup succeeds. A failed setItem leaves the original intact.
     storage.setItem(key, JSON.stringify(next(old ?? null)));
+    if (key.startsWith("ielts:v2:") && typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ielts:local-save", { detail: key }));
     return {ok:true};
   } catch (error) {
     if (error instanceof Error && ["QuotaExceededError","NS_ERROR_DOM_QUOTA_REACHED"].includes(error.name)) {
@@ -101,7 +84,9 @@ interface ReviewStore {
   saveReview(review: Review): SaveResult;
 }
 
-export function createLocalDraftStore(storage: Storage | null): DraftStore & ReviewStore {
+export function createLocalDraftStore(storage: Storage | null, student?: string): DraftStore & ReviewStore {
+  const prefix = student ? studentPrefix(student) : "ielts:v1:";
+  const draftPrefix = prefix + "draft:", reviewPrefix = prefix + "review:", phrasePrefix = prefix + "phrases:";
   function read<T>(key: string, validator: z.ZodType<T>): T | null {
     try {
       const raw = storage?.getItem(key) ?? null;
@@ -112,16 +97,16 @@ export function createLocalDraftStore(storage: Storage | null): DraftStore & Rev
   }
 
   function get(id: string) {
-    const draft = read(draftPrefix + id, schema);
+    const draft = read(draftPrefix + id, draftSchema);
     return draft?.questionId === id ? draft : null;
   }
 
   return {
     get,
     save(draft) {
-      if (!storage || !schema.safeParse(draft).success) return unavailable;
+      if (!storage || !draftSchema.safeParse(draft).success) return unavailable;
       const key = draftPrefix + draft.questionId;
-      const forQuestion = schema.refine(old => old.questionId === draft.questionId);
+      const forQuestion = draftSchema.refine(old => old.questionId === draft.questionId);
       return update(storage, key, forQuestion, () => draft);
     },
     list() {
@@ -171,11 +156,13 @@ export function createLocalDraftStore(storage: Storage | null): DraftStore & Rev
 
 export function createBrowserDraftStore() {
   try {
-    return createLocalDraftStore(window.localStorage);
+    return createLocalDraftStore(window.localStorage, document.documentElement.dataset.student);
   } catch {
     return createLocalDraftStore(null);
   }
 }
+
+export { clearStudent } from "../sync/store";
 
 export function getReview(questionId: string): Review | null {
   return createBrowserDraftStore().getReview(questionId);

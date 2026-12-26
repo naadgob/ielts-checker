@@ -24,7 +24,12 @@ import css from "./ResultScreen.module.css";
 export function ResultScreen({ topic, ids }: { topic: string; ids: StepIds }) {
   const { draft } = useDraft(ids.questionId);
   const [review, setReview] = useState<Review | null | undefined>();
-  useEffect(() => setReview(getReview(ids.questionId)), [ids.questionId]);
+  useEffect(() => {
+    const refresh = () => setReview(getReview(ids.questionId));
+    refresh();
+    window.addEventListener("ielts:sync", refresh);
+    return () => window.removeEventListener("ielts:sync", refresh);
+  }, [ids.questionId]);
 
   const check = practiceHref("check", ids.questionId);
   return <>

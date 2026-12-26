@@ -50,12 +50,15 @@ export function CheckScreen({ topic, question, ids, collocations, structures, pr
   });
 
   useEffect(() => {
-    setHasResult(Boolean(getReview(ids.questionId)));
+    const refresh = () => setHasResult(Boolean(getReview(ids.questionId)));
+    refresh();
+    window.addEventListener("ielts:sync", refresh);
     const cancel = () => request.current?.abort();
     window.addEventListener("pagehide", cancel);
     return () => {
       cancel();
       request.current = null;
+      window.removeEventListener("ielts:sync", refresh);
       window.removeEventListener("pagehide", cancel);
     };
   }, [ids.questionId]);

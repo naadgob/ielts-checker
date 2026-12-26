@@ -51,9 +51,11 @@ export function TopicList({ topics }: { topics: CoverTopic[] }) {
     refresh();
     window.addEventListener("pageshow", refresh);
     window.addEventListener("storage", refresh);
+    window.addEventListener("ielts:sync", refresh);
     return () => {
       window.removeEventListener("pageshow", refresh);
       window.removeEventListener("storage", refresh);
+      window.removeEventListener("ielts:sync", refresh);
     };
   }, []);
 

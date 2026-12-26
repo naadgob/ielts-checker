@@ -1,6 +1,8 @@
 "use client";
 
+import { useParams } from "next/navigation";
 import type { SaveStatus as Status } from "@/lib/storage/autosave";
+import { useSyncStatus } from "../DraftSync/DraftSync";
 import { CopyText } from "../CopyText/CopyText";
 import css from "./SaveStatus.module.css";
 
@@ -12,8 +14,16 @@ type Props = {
 };
 
 export function SaveStatus({ status, item, text, select }: Props) {
+  const { questionId } = useParams<{ questionId: string }>();
+  const sync = useSyncStatus("draft:" + questionId);
+  const messages = {
+    saved: "Saved",
+    offline: "Saved on this device. It will sync when you are online.",
+    unauthorized: "Saved on this device. Open your personal link again to sync.",
+    switched: "Saved on this device. Reload this page.",
+  };
   if (status === "idle" || status === "saving") return null;
-  if (status === "saved") return <p className={css.saved}>Saved</p>;
+  if (status === "saved") return <p className={css.saved}>{messages[sync]}</p>;
 
   return <div className={css.error}>
     <p role="alert">Not saved. Copy your {item} before you close this page.</p>
