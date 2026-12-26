@@ -23,7 +23,8 @@
 @media (width < 700px) {
   .current,.count { display: block; position: absolute; top: 4px; pointer-events: none; }
   .current { margin-left: -4px; max-width: calc(100% - 5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mobileBadges { display: flex; gap: 6px; position: absolute; top: 2px; }
+  /* The badges lie over the links, which take the press. */
+  .mobileBadges { display: flex; gap: 6px; position: absolute; top: 2px; pointer-events: none; }
   .count { right: 0; font-size: .875rem; }
   .count.wideOnly { display: none; }
   .label { display: none; }

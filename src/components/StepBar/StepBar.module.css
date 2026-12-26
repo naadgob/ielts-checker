@@ -7,7 +7,10 @@
   .bar { justify-content: space-between; }
   .bar a { min-height: 48px; margin-left: auto; }
 }
-@media (width >= 700px) { .status:not([role]) { display: none; } }
+@media (width >= 700px) {
+  .bar { justify-content: flex-end; }
+  .status:not([role]) { display: none; }
+}
 @media (width < 700px) and (height >= 500px) {
   .slot { height: calc(69px + var(--safe)); }
   /* The delay keeps the bar from covering a button between press and release, right after a field loses focus. */

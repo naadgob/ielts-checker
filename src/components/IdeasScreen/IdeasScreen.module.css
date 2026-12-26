@@ -6,22 +6,18 @@
 .idea { background: var(--panel); padding: 12px 16px; }
 .idea label { margin-bottom: 8px; }
 .ideaCaption { color: var(--soft); font: var(--caption); margin-bottom: 2px; }
-.answer { display: flex; align-items: flex-start; gap: 16px; }
-.answer p { flex: 1; min-width: 0; font: var(--reading); white-space: pre-wrap; }
+.answer { display: flex; align-items: center; gap: 16px; }
+.answer p { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: var(--reading); }
 .textButton { min-width: 44px; min-height: 44px; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
 .answer .textButton { flex: none; margin-block: -8px; text-align: right; }
 .done { display: block; margin: 4px 0 -12px auto; text-align: right; }
-.tabs { display: flex; align-items: flex-end; gap: 24px; margin-top: 12px; border-bottom: 1px solid var(--edge); }
-.tabs button { min-width: 0; min-height: 48px; padding-block: 8px; border-bottom: 4px solid transparent; color: var(--soft); text-align: left; }
-.tabs button[aria-selected="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.tabs { margin-top: 32px; }
 .intro { padding-block: 12px; }
-.items { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.items { list-style: none; margin: 0 0 8px; padding: 0; border-bottom: 1px solid var(--rule); }
 .item { border-top: 1px solid var(--rule); }
 .item h3 { font: inherit; }
 .question { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding-block: 8px; text-align: left; }
-.number { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--panel); font: 600 .875rem/1 var(--font-ui), sans-serif; }
 .label { flex: 1; min-width: 0; }
-.item[data-open="true"] .number { background: var(--ink); color: var(--page); }
 .item[data-open="true"] .label { font: var(--task); }
 .status { flex: none; padding: 2px 8px; border-radius: 2px; background: var(--panel); font: var(--caption); font-weight: 600; }
 .status[data-body="1"] { background: var(--body1); }
@@ -39,8 +35,9 @@
 .example blockquote { font: var(--reading); margin: 4px 0 0; }
 @media (width < 700px) {
   .page { padding-block: 20px 0; }
-  .idea, .tabs, .items .item { padding-inline: var(--gutter); }
-  .idea, .tabs, .items { margin-inline: calc(-1 * var(--gutter)); }
+  .idea, .items .item { padding-inline: var(--gutter); }
+  .idea, .items { margin-inline: calc(-1 * var(--gutter)); }
+  .tabs { margin-top: 16px; }
 }
 @media (width < 360px) { .targets > span { flex-basis: 100%; } .targets { justify-content: flex-start; } }
 @media (width < 700px) and (height < 500px) { .page { padding-bottom: 24px; } }

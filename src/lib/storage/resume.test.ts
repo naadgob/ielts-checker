@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { emptyDraft } from "./index";
-import { getResume, getResumeHref } from "./resume";
+import { getOpenCategory, getResume, getResumeHref } from "./resume";
 
 const topics = [{ name: "Crime", questions: [{ id: "crime-1" }, { id: "crime-2" }] }];
 const draft = (id: string, day: number, essay = "") => ({
@@ -43,4 +43,14 @@ it("finds the newest draft of one topic only", () => {
   expect(getResume(drafts, [all[0]!])).toMatchObject({ questionId: "crime-1", words: 2, step: "write" });
   expect(getResume(drafts, [all[1]!])).toMatchObject({ questionId: "health-1", words: 0, step: "question" });
   expect(getResume([drafts[0]!], [all[1]!])).toBeNull();
+});
+
+it("opens the category of the essay to continue, else the first, and none before storage is read", () => {
+  const all = [
+    { name: "Crime", category: "Society", questions: [{ id: "crime-1" }] },
+    { name: "Health", category: "Life", questions: [{ id: "health-1" }] },
+  ];
+  expect(getOpenCategory(null, all)).toBeNull();
+  expect(getOpenCategory([], all)).toBe("Society");
+  expect(getOpenCategory([draft("health-1", 2)], all)).toBe("Life");
 });

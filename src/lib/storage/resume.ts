@@ -31,3 +31,10 @@ export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic
 export function getResumeHref({ step, questionId }: Pick<NonNullable<ReturnType<typeof getResume>>, "step" | "questionId">) {
   return practiceHref(step, questionId);
 }
+
+/** The category to open on the start page. None until the browser has been read. */
+export function getOpenCategory(drafts: Draft[] | null, topics: (ResumeTopic & { category: string })[]) {
+  if (!drafts) return null;
+  const name = getResume(drafts, topics)?.topicName;
+  return (topics.find(topic => topic.name === name) ?? topics[0])?.category ?? null;
+}
