@@ -11,6 +11,7 @@ export default function Home() {
         <div className="wrap">
           <h1>Idea to essay</h1>
           <p>IELTS Writing Task 2 practice</p>
+          <a href="/practice/crime-1/write">Open the Write sample</a>
         </div>
       </header>
       <main className="wrap catalog">
