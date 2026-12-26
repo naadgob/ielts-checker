@@ -1,0 +1,23 @@
+import { expect, it } from "vitest";
+import { criterionIds } from "@/types/review";
+import { criteriaInfo, formatBand, shortenQuote } from "./criteria";
+
+it("shows a decimal place on overall bands", () => {
+  expect(formatBand(6)).toBe("6.0");
+  expect(formatBand(6.5)).toBe("6.5");
+});
+
+it("keeps short quotes and truncates longer quotes at a word boundary", () => {
+  const exact = "abcde ".repeat(9) + "abcdef";
+  expect(shortenQuote(exact)).toBe(exact);
+  expect(shortenQuote(exact + "ghijk")).toBe("abcde ".repeat(9).trimEnd() + "…");
+  expect(shortenQuote("a".repeat(61))).toBe("a".repeat(59) + "…");
+});
+
+it("has a name and learner explanation for all four criteria", () => {
+  expect(Object.keys(criteriaInfo)).toEqual(criterionIds);
+  for (const { name, description } of Object.values(criteriaInfo)) {
+    expect(name).not.toBe("");
+    expect(description).toMatch(/\?$/);
+  }
+});
