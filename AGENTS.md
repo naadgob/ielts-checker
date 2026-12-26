@@ -9,7 +9,7 @@
 ## Роли
 
 - **Claude**: тимлид. Архитектура, интерфейс, контент, промпты, слияние в `main`.
-- **Astra (Codex)**: `src/lib/essay`, `src/lib/storage`, `src/server` (кроме `prompts/`).
+- **Astra (Codex)**: `docs/design`, `src/lib/essay`, `src/lib/storage`, `src/server` (кроме `prompts/`).
 
 ## Правила
 

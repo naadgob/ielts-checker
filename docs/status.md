@@ -8,5 +8,7 @@
 | Изучить прототип | Claude | – | готово | [prototype.md](prototype.md) |
 | Согласовать роли и этапы | пользователь | – | готово | [team.md](team.md) |
 | Этап 0: каркас, типы, контент, GitHub | Claude | main | готово | 21 тема, 58 вопросов, 8 статей в `content/task2` |
-| 001 Анализ эссе | Astra | astra/essay-analysis | ждёт | [задача](tasks/001-essay-analysis.md) |
+| 003 Референсы дизайна | Astra | – | ждёт | [задача](tasks/003-design-references.md), отправляет пользователь |
+| Экраны этапа 1 | Claude | – | ждёт | после выбора направления дизайна |
+| 001 Анализ эссе | Astra | astra/essay-analysis | ждёт | [задача](tasks/001-essay-analysis.md), после 003 |
 | 002 Черновики и таймер | Astra | astra/draft-storage | ждёт | [задача](tasks/002-draft-storage.md), после 001 |
