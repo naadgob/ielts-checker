@@ -8,6 +8,7 @@ import { stepHref, steps } from "@/lib/steps";
 import type { Draft } from "@/types/draft";
 import { Fold } from "../Fold/Fold";
 import plaque from "../Plaque.module.css";
+import { SignOut } from "../SignOut/SignOut";
 import css from "./TopicList.module.css";
 
 type CoverTopic = ResumeTopic & { id: string; category: string };
@@ -39,7 +40,7 @@ function TopicRow({ topic, drafts }: { topic: CoverTopic; drafts: Draft[] }) {
   </li>;
 }
 
-export function TopicList({ topics }: { topics: CoverTopic[] }) {
+export function TopicList({ topics, student }: { topics: CoverTopic[]; student: { id: string; name: string } }) {
   const [drafts, setDrafts] = useState<Draft[] | null>(null);
   // Undefined until the student presses a category.
   const [picked, setPicked] = useState<string | null>();
@@ -95,6 +96,7 @@ export function TopicList({ topics }: { topics: CoverTopic[] }) {
             <ul>{entries.map(topic => <TopicRow key={topic.id} topic={topic} drafts={drafts ?? []} />)}</ul>
           </Fold>)}
         </div>
+        <SignOut id={student.id} name={student.name} />
       </div>
     </div>
   </main>;

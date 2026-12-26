@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Commissioner, Literata } from "next/font/google";
 import type { ReactNode } from "react";
 import { DraftSync } from "@/components/DraftSync/DraftSync";
+import { getStudent } from "@/server/auth/request";
+import { fonts } from "./fonts";
 import "./globals.css";
-
-const ui = Commissioner({ subsets: ["latin", "cyrillic"], variable: "--font-ui" });
-const reading = Literata({ subsets: ["latin", "cyrillic"], axes: ["opsz"], variable: "--font-reading" });
 
 export const viewport: Viewport = {
   interactiveWidget: "resizes-content",
@@ -21,9 +19,12 @@ export const metadata: Metadata = {
   description: "IELTS Writing Task 2 practice",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // The browser keeps and sends the work under this id. If the database fails here,
+  // the failure page is shown: a page without the id would look as if all the work was gone.
+  const student = await getStudent();
   return (
-    <html lang="en" className={`${ui.variable} ${reading.variable}`}>
+    <html lang="en" className={fonts} data-student={student?.id}>
       <body><DraftSync />{children}</body>
     </html>
   );

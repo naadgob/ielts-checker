@@ -3,7 +3,7 @@ import { equalValue } from "./resolve";
 
 export function studentPrefix(id: string) { return "ielts:v2:" + encodeURIComponent(id) + ":"; }
 
-export const recordId = (row: SyncChange | SyncItem) => row.kind + ":" + row.key;
+export const recordId = (row: Pick<SyncItem, "kind" | "key">) => row.kind + ":" + row.key;
 
 export function syncStore(storage: Storage, student: string) {
   const prefix = studentPrefix(student);
@@ -47,6 +47,9 @@ export function syncStore(storage: Storage, student: string) {
     // The same key as for a damaged record found while saving.
     if (damaged) storage.setItem(prefix + "broken:" + prefix + id, oldRaw!);
     const changed = !damaged && !equalValue(local, original?.value ?? null);
+    // Typed here while a text from another device was on its way: it was not written from that text.
+    // With the old base the server sees two devices that disagree, and keeps the one that loses.
+    if (changed && !equalValue(item.value, original?.value ?? null)) return false;
     // A focused editor can already have keystrokes that haven't reached storage.
     if (!changed && editing && !equalValue(local, item.value)) return false;
     const replace = !changed && !equalValue(local, item.value);
@@ -73,12 +76,19 @@ export function syncStore(storage: Storage, student: string) {
   return { snapshot, apply, rejectedBatches, rememberRejected };
 }
 
+/** False when something of this student is only in this browser, or the browser cannot be read. */
+export function allSent(id: string, storage?: Storage): boolean {
+  try {
+    const { changes, damaged } = syncStore(storage ?? window.localStorage, id).snapshot();
+    return !changes.length && !damaged;
+  } catch { return false; }
+}
+
 export function clearStudent(id: string, storage?: Storage): boolean {
   if (!id) return false;
   try {
     const local = storage ?? window.localStorage;
-    const { changes, damaged } = syncStore(local, id).snapshot();
-    if (changes.length || damaged) return false;
+    if (!allSent(id, local)) return false;
     const prefix = studentPrefix(id);
     const keys = Array.from({ length: local.length }, (_, i) => local.key(i));
     for (const key of keys) if (key?.startsWith(prefix)) local.removeItem(key);

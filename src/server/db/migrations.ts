@@ -20,6 +20,29 @@ export const steps: readonly (readonly string[])[] = [
     `create table login_failures (ip_hash text not null, at timestamptz not null)`,
     `create index login_failures_ip on login_failures (ip_hash, at)`,
   ],
+  [
+    // "json", not "jsonb": jsonb refuses \\u0000 and half an emoji, and one such essay would stop the sync for good.
+    `create table works (
+      student_id uuid not null references students (id) on delete cascade,
+      kind text not null,
+      key text not null,
+      version integer not null,
+      value json not null,
+      updated_at timestamptz not null,
+      primary key (student_id, kind, key)
+    )`,
+    `create table work_history (
+      id bigint generated always as identity primary key,
+      student_id uuid not null references students (id) on delete cascade,
+      kind text not null,
+      key text not null,
+      version integer not null,
+      value json not null,
+      conflict boolean not null,
+      saved_at timestamptz not null
+    )`,
+    `create index work_history_work on work_history (student_id, kind, key, conflict, id)`,
+  ],
 ];
 
 export async function migrate(db: Db) {

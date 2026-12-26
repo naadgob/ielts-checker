@@ -24,4 +24,15 @@ describe("database", () => {
     })).rejects.toThrow("stop");
     expect(await db.query("select * from students")).toEqual([]);
   });
+
+  it("adds the works tables to a database that already has students", async () => {
+    const db = await getDb();
+    await db.query("drop table works, work_history");
+    await db.query("delete from schema_version where version > 1");
+    await db.query("insert into students (name, code) values ($1, $2)", ["Kate", "BBBBBBBBBBBB"]);
+    await migrate(db);
+    expect(await db.query("select name from students")).toEqual([{ name: "Kate" }]);
+    expect(await db.query("select * from works")).toEqual([]);
+    expect(await db.query("select * from work_history")).toEqual([]);
+  });
 });

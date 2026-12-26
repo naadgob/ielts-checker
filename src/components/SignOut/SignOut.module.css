@@ -1,0 +1,8 @@
+.line, .question { margin-top: 16px; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; color: var(--soft); }
+.line > span { min-width: 0; }
+.link { min-height: 44px; min-width: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.question { display: grid; gap: 12px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The start page on a laptop still fits one screen; the 44px link keeps its own air. */
+@media (width >= 1100px) { .line { margin-top: 0; } }
