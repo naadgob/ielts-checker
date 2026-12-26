@@ -48,8 +48,13 @@ it.each(["{","null","{}",JSON.stringify(draft("other"))])("preserves unreadable 
   store.save(draft("crime-2"));
   expect(store.list()).toEqual([draft("crime-2")]);
   expect(store.get("crime-1")).toBeNull();
-  expect(store.save(draft())).toEqual({ok:false,reason:"unavailable"});
-  expect(storage.getItem(key)).toBe(raw);
+  const backup = "ielts:v1:broken:" + key;
+  expect(storage.getItem(backup)).toBeNull();
+  const fresh = {...draft(), essay:"new work"};
+  expect(store.save(fresh)).toEqual({ok:true});
+  expect(storage.getItem(backup)).toBe(raw);
+  expect(store.get("crime-1")).toEqual(fresh);
+  expect(store.list()).toHaveLength(2);
 });
 
 it("keeps phrases separate by topic across reloads", () => {
@@ -63,8 +68,9 @@ it("keeps phrases separate by topic across reloads", () => {
   expect(store.getSavedPhrases("crime")).toEqual([]);
   const key = storage.key(0)!;
   storage.setItem(key,"broken");
-  expect(store.toggleSavedPhrase("crime","new")).toEqual({ok:false,reason:"unavailable"});
-  expect(storage.getItem(key)).toBe("broken");
+  expect(store.toggleSavedPhrase("crime","new")).toEqual({ok:true});
+  expect(storage.getItem("ielts:v1:broken:" + key)).toBe("broken");
+  expect(store.getSavedPhrases("crime")).toEqual(["new"]);
 });
 
 it("reports quota without losing the previous draft", () => {
@@ -86,4 +92,47 @@ it("handles denied access", () => {
   expect(store.getSavedPhrases("t")).toEqual([]);
   expect(store.toggleSavedPhrase("t","a")).toEqual({ok:false,reason:"unavailable"});
   expect(() => store.remove("q")).not.toThrow();
+});
+
+it.each(["draft", "phrases"])("preserves %s if either write fails", type => {
+  const storage = memory();
+  const store = createLocalDraftStore(storage);
+  const save = () => type === "draft" ? store.save(draft()) : store.toggleSavedPhrase("crime","new");
+  save();
+  const key = storage.key(0)!;
+  const backup = "ielts:v1:broken:" + key;
+  storage.setItem(key,"bad JSON");
+  const set = storage.setItem;
+  storage.setItem = (name,value) => {
+    if (name === backup) throw new DOMException("blocked","SecurityError");
+    set(name,value);
+  };
+  expect(save()).toEqual({ok:false,reason:"unavailable"});
+  expect(storage.getItem(key)).toBe("bad JSON");
+  expect(storage.getItem(backup)).toBeNull();
+  storage.setItem = (name,value) => {
+    if (name === key) throw new DOMException("full","QuotaExceededError");
+    set(name,value);
+  };
+  expect(save()).toEqual({ok:false,reason:"quota"});
+  expect(storage.getItem(key)).toBe("bad JSON");
+  expect(storage.getItem(backup)).toBe("bad JSON");
+  storage.setItem = set;
+  expect(save()).toEqual({ok:true});
+  expect(storage.length).toBe(2);
+});
+
+it("keeps the previous backup after repeated corruption", () => {
+  const storage = memory();
+  const store = createLocalDraftStore(storage);
+  store.save(draft());
+  const key = storage.key(0)!;
+  const backup = "ielts:v1:broken:" + key;
+  for (const raw of ["first","second"]) {
+    storage.setItem(key,raw);
+    expect(store.save(draft())).toEqual({ok:true});
+    expect(storage.getItem(backup)).toBe(raw);
+  }
+  expect(storage.getItem(backup + ":1")).toBe("first");
+  expect(store.list()).toEqual([draft()]);
 });

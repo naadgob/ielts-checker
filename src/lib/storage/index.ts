@@ -57,9 +57,34 @@ export function emptyDraft(questionId: string, now: Date): Draft {
   };
 }
 
-function write(storage: Storage, key: string, data: Draft | string[]): SaveResult {
+function parse<T>(raw: string, validator: z.ZodType<T>): T | undefined {
   try {
-    storage.setItem(key, JSON.stringify(data));
+    return validator.safeParse(JSON.parse(raw)).data;
+  } catch {
+    return undefined;
+  }
+}
+
+// Keep the latest damaged value at the documented key without losing earlier backups.
+function backup(storage: Storage, key: string, raw: string) {
+  const name = "ielts:v1:broken:" + key;
+  const previous = storage.getItem(name);
+  if (previous === raw) return;
+  if (previous !== null) {
+    let index = 1;
+    while (storage.getItem(name + ":" + index) !== null) index++;
+    storage.setItem(name + ":" + index, previous);
+  }
+  storage.setItem(name, raw);
+}
+
+function update<T>(storage: Storage, key: string, validator: z.ZodType<T>, next: (old: T | null) => T): SaveResult {
+  try {
+    const raw = storage.getItem(key);
+    const old = raw === null ? null : parse(raw, validator);
+    if (raw !== null && old === undefined) backup(storage, key, raw);
+    // Replace only after backup succeeds. A failed setItem leaves the original intact.
+    storage.setItem(key, JSON.stringify(next(old ?? null)));
     return {ok:true};
   } catch (error) {
     if (error instanceof Error && ["QuotaExceededError","NS_ERROR_DOM_QUOTA_REACHED"].includes(error.name)) {
@@ -70,14 +95,12 @@ function write(storage: Storage, key: string, data: Draft | string[]): SaveResul
 }
 
 export function createLocalDraftStore(storage: Storage): DraftStore {
-  // null = empty slot, undefined = unreadable. Never replace unreadable data on autosave.
-  function read<T>(key: string, validator: z.ZodType<T>): T | null | undefined {
+  function read<T>(key: string, validator: z.ZodType<T>): T | null {
     try {
       const raw = storage.getItem(key);
-      if (raw === null) return null;
-      return validator.safeParse(JSON.parse(raw)).data;
+      return raw === null ? null : parse(raw, validator) ?? null;
     } catch {
-      return undefined;
+      return null;
     }
   }
 
@@ -91,9 +114,8 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
     save(draft) {
       if (!schema.safeParse(draft).success) return unavailable;
       const key = draftPrefix + draft.questionId;
-      const old = read(key, schema);
-      if (old !== null && old?.questionId !== draft.questionId) return unavailable;
-      return write(storage, key, draft);
+      const forQuestion = schema.refine(old => old.questionId === draft.questionId);
+      return update(storage, key, forQuestion, () => draft);
     },
     list() {
       const drafts: Draft[] = [];
@@ -121,11 +143,11 @@ export function createLocalDraftStore(storage: Storage): DraftStore {
     },
     toggleSavedPhrase(id, phrase) {
       const key = phrasePrefix + id;
-      const old = read(key, phrases);
-      if (old === undefined) return unavailable;
-      const saved = new Set(old);
-      if (!saved.delete(phrase)) saved.add(phrase);
-      return write(storage, key, [...saved]);
+      return update(storage, key, phrases, old => {
+        const saved = new Set(old);
+        if (!saved.delete(phrase)) saved.add(phrase);
+        return [...saved];
+      });
     },
   };
 }
