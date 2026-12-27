@@ -1,3 +1,6 @@
+import ScoresPage from "./teacher/students/[id]/scores/page";
+import MistakesPage from "./teacher/students/[id]/mistakes/page";
+import EssaysPage from "./teacher/students/[id]/essays/page";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { blankArticle, blankTopic } from "@/lib/content/form";
 import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
@@ -98,7 +101,7 @@ describe("POST /api/join", () => {
 describe("the teacher's pages", () => {
   const pages = () => [
     () => TeacherPage(),
-    () => StudentPage({ params: Promise.resolve({ id: anna.id }) }),
+    ...[StudentPage, ScoresPage, MistakesPage, EssaysPage].map(page => () => page({ params: Promise.resolve({ id: anna.id }) })),
     () => WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "crime-1" }) }),
     () => TopicsPage(),
     () => TopicPage({ params: Promise.resolve({ id: "new" }) }),
@@ -122,7 +125,9 @@ describe("the teacher's pages", () => {
     expect((await response.json()).format).toBe(1);
     const missing = { digest: expect.stringContaining("404") };
     for (const id of ["nobody", "00000000-0000-0000-0000-000000000000"]) {
-      await expect(StudentPage({ params: Promise.resolve({ id }) })).rejects.toMatchObject(missing);
+      for (const page of [StudentPage, ScoresPage, MistakesPage, EssaysPage]) {
+        await expect(page({ params: Promise.resolve({ id }) })).rejects.toMatchObject(missing);
+      }
     }
     await expect(WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "nothing" }) })).rejects.toMatchObject(missing);
   });
