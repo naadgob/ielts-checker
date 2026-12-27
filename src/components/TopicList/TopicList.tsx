@@ -9,12 +9,11 @@ import { taskOf } from "@/lib/tasks";
 import { kindNames } from "@/lib/taskText";
 import type { Task1Kind } from "@/types/content";
 import type { Draft } from "@/types/draft";
-import { Places } from "../Band/Band";
+import { StudentTop } from "../Band/Band";
 import { Fold } from "../Fold/Fold";
 import plaque from "../Plaque.module.css";
 import { SignOut } from "../SignOut/SignOut";
 import { TabPanel, Tabs } from "../Tabs/Tabs";
-import { ThemeSwitch } from "../ThemeSwitch/ThemeSwitch";
 import css from "./TopicList.module.css";
 
 type CoverTopic = ResumeTopic & { id: string; category: string };
@@ -36,8 +35,10 @@ export function Resume({ resume }: { resume: NonNullable<ReturnType<typeof getRe
   </Link>;
 }
 
-function TopicRow({ topic, total, drafts }: { topic: ResumeTopic & { id: string }; total: string; drafts: Draft[] }) {
-  const resume = getResume(drafts, [topic]);
+type RowProps = { topic: ResumeTopic & { id: string }; total: string; drafts: Draft[]; submitted: ReadonlySet<string> };
+
+function TopicRow({ topic, total, drafts, submitted }: RowProps) {
+  const resume = getResume(drafts, [topic], submitted);
   const href = resume ? getResumeHref(resume)
     : stepHref("read", { topicId: topic.id, questionId: topic.questions[0]!.id });
   return <li>
@@ -58,10 +59,13 @@ type TabId = keyof typeof tabs;
 type Props = {
   topics: CoverTopic[];
   tasks: { id: string; name: string; kind: Task1Kind }[];
+  /** Ids of the questions with a submitted essay. */
+  submitted: string[];
   student: { id: string; name: string };
 };
 
-export function TopicList({ topics, tasks, student }: Props) {
+export function TopicList({ topics, tasks, submitted: submittedIds, student }: Props) {
+  const submitted = new Set(submittedIds);
   const drafts = useDraftList();
   // Undefined until the student presses a category.
   const [picked, setPicked] = useState<string | null>();
@@ -76,14 +80,14 @@ export function TopicList({ topics, tasks, student }: Props) {
 
   // Task 1 has no topics: each task goes to the list as a topic of one question.
   const entries = tasks.map(({ id, name, kind }) => ({ id, name, kind, questions: [{ id }] }));
-  const resume = drafts && getResume(drafts, [...topics, ...entries.map(entry => ({ ...entry, name: "Task 1: " + entry.name }))]);
+  const resume = drafts && getResume(drafts, [...topics, ...entries.map(entry => ({ ...entry, name: "Task 1: " + entry.name }))], submitted);
   const tab: TabId = pickedTab ?? (resume && taskOf(resume.questionId) === 1 ? "task1" : "task2");
   const { task, start } = tabs[tab];
   const open = picked === undefined ? getOpenCategory(drafts, topics) : picked;
 
   return <main>
     <div className={css.cover}>
-      <div className={css.places}><Places current="home" /></div>
+      <div className={css.places}><StudentTop current="home" /></div>
       <div className={css.inner}>
         <div className={css.head}>
           <h1>Idea to essay</h1>
@@ -110,18 +114,17 @@ export function TopicList({ topics, tasks, student }: Props) {
             {[...categories].map(([category, entries], index) => <Fold key={category} id={`category-${index}`} title={category}
               note={<span className={css.total}>{count(entries.length, "topic")}</span>} wideOpen
               open={open === category} onToggle={() => setPicked(open === category ? null : category)}>
-              <ul>{entries.map(topic => <TopicRow key={topic.id} topic={topic} total={count(topic.questions.length, "question")} drafts={drafts ?? []} />)}</ul>
+              <ul>{entries.map(topic => <TopicRow key={topic.id} topic={topic} total={count(topic.questions.length, "question")} drafts={drafts ?? []} submitted={submitted} />)}</ul>
             </Fold>)}
           </div>
         </TabPanel>
         <TabPanel id="task1" selected={tab}>
           <h2>{tabs.task1.heading}</h2>
           <ul className={css.tasks}>{entries.map(entry =>
-            <TopicRow key={entry.id} topic={entry} total={kindNames[entry.kind]} drafts={drafts ?? []} />)}</ul>
+            <TopicRow key={entry.id} topic={entry} total={kindNames[entry.kind]} drafts={drafts ?? []} submitted={submitted} />)}</ul>
         </TabPanel>
         <div className={css.foot}>
           <SignOut id={student.id} name={student.name} />
-          <ThemeSwitch />
         </div>
       </div>
     </div>

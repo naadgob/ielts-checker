@@ -9,13 +9,12 @@ import { getResume } from "@/lib/storage/resume";
 import { taskOf } from "@/lib/tasks";
 import type { MyWorkData } from "@/server/student-profile";
 import type { Submission } from "@/types/submission";
-import { Places } from "../Band/Band";
+import { StudentTop } from "../Band/Band";
 import button from "../Button/Button.module.css";
 import plaque from "../Plaque.module.css";
 import { SignOut } from "../SignOut/SignOut";
 import { essayCount } from "../StudentProfile/WorkList";
 import { TabPanel, Tabs } from "../Tabs/Tabs";
-import { ThemeSwitch } from "../ThemeSwitch/ThemeSwitch";
 import { Resume } from "../TopicList/TopicList";
 import { useDraftList } from "../useDraftList";
 import { Essays } from "./Essays";
@@ -76,13 +75,10 @@ export function MyWork({ student, questions, submissions, work }: Props) {
   const empty = entries?.length === 0 && !scores && !work.started.some(id => linked.has(id));
   const checks = new Map(scores?.checks.map(({ review }) => [review.questionId, review]));
   const unfinished = new Set(entries?.filter(entry => entry.group === "unfinished").map(entry => entry.questionId));
-  const found = drafts && getResume(drafts.filter(draft => unfinished.has(draft.questionId)),
+  const resume = drafts && getResume(drafts.filter(draft => unfinished.has(draft.questionId)),
     questions.map(({ questionId, topic }) => ({
       name: (taskOf(questionId) === 1 ? "Task 1: " : "") + topic, questions: [{ id: questionId }],
-    })));
-  // A new attempt keeps its plan: the plaque leads where the row does.
-  const again = entries?.some(entry => entry.questionId === found?.questionId && entry.kind === "new-attempt");
-  const resume = found && again ? { ...found, step: "write" as const } : found;
+    })), new Set(submissions.map(item => item.questionId)));
   const focus = rows[0];
   const latest = scores?.checks[0]?.review, first = scores?.checks.at(-1)?.review;
 
@@ -102,7 +98,7 @@ export function MyWork({ student, questions, submissions, work }: Props) {
     <div className={css.cover}>
       <div className={css.column}>
         <h1 className="sr-only">My work</h1>
-        <Places current="work" />
+        <StudentTop current="work" />
         <div className={css.head}>
           {scores ? <div className={css.average}>
             <p className={css.big}>{formatBand(scores.band)}</p>
@@ -152,7 +148,6 @@ export function MyWork({ student, questions, submissions, work }: Props) {
         </>}
         <div className={css.foot}>
           <SignOut id={student.id} name={student.name} />
-          <ThemeSwitch />
         </div>
       </div>
     </div>

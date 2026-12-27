@@ -37,6 +37,13 @@ it("resumes the furthest step with student work", () => {
   }
 });
 
+it("takes a new attempt of a submitted essay to Write", () => {
+  const work = draft("crime-1", 1);
+  work.plan.body[0].role = "agree";
+  expect(getResume([work], topics, new Set(["crime-1"]))).toMatchObject({ words: 0, step: "write" });
+  expect(getResume([work], topics, new Set(["crime-2"]))).toMatchObject({ step: "plan" });
+});
+
 it("finds the newest draft of one topic only", () => {
   const all = [...topics, { name: "Health", questions: [{ id: "health-1" }] }];
   const drafts = [draft("crime-1", 1, "one two"), draft("health-1", 3)];

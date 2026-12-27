@@ -1,5 +1,6 @@
 .cover { padding: 24px var(--gutter) 20px; background: var(--cover); color: var(--ink); }
 .column { max-width: var(--measure); margin-inline: auto; overflow-wrap: anywhere; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .column h1 { font: var(--title); }
 .column h1 + p { margin-top: 4px; }
 .page { padding: 32px var(--gutter); }

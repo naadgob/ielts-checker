@@ -87,6 +87,11 @@ export async function studentSubmissions(db: Db, studentId: string): Promise<Sub
   return rows.map(toSubmission);
 }
 
+export async function submittedQuestions(db: Db, studentId: string): Promise<string[]> {
+  const rows = await db.query<{ question_id: string }>("select distinct question_id from submissions where student_id = $1", [studentId]);
+  return rows.map(row => row.question_id);
+}
+
 export async function latestStudentSubmissions(db: Db, studentId: string): Promise<Submission[]> {
   const rows = await db.query<Row>(
     `select distinct on (question_id) * from submissions where student_id = $1 order by question_id, ${newest}`, [studentId]);
