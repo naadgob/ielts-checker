@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../Button/Button";
@@ -10,6 +11,8 @@ import { submissionMinWords } from "@/lib/submissions";
 import type { Submission, SubmitResult } from "@/types/submission";
 import css from "./CheckScreen.module.css";
 
+/** Asked here and on "My work" before the page is emptied. */
+export const newAttemptQuestion = "Your essay stays in My work. The page and the timer start again. Your ideas and plan stay.";
 const unavailable = "Not submitted. Check your connection and try again.";
 const messages = {
   "too-short": "Write at least 20 words first.",
@@ -21,9 +24,10 @@ const messages = {
 type Props = {
   initial: Submission | null; questionId: string; promptVersion: string;
   essay: string; count: number; target: number; flush: () => void; startAttempt: (saved: Submission) => boolean;
+  leave: () => void;
 };
 
-export function SubmitEssay({ initial, questionId, promptVersion, essay, count, target, flush, startAttempt }: Props) {
+export function SubmitEssay({ initial, questionId, promptVersion, essay, count, target, flush, startAttempt, leave }: Props) {
   const [sent, setSent] = useState<{ submission: Submission; previous: string | undefined } | null>(null);
   // Refreshing the page data can bring a review or a newer attempt from another device.
   const latest = sent && initial?.id === sent.previous && initial?.id !== sent.submission.id ? sent.submission : initial;
@@ -79,16 +83,19 @@ export function SubmitEssay({ initial, questionId, promptVersion, essay, count, 
 
   return <>
     <h2>Submit to your teacher</h2>
-    {latest && same ? <p role="status">{latest.reviewedAt
-      ? <>Reviewed by your teacher <When iso={latest.reviewedAt} day />.</>
-      : <>Submitted <When iso={latest.submittedAt} />. Your teacher has not reviewed it yet.</>}</p>
+    {latest && same ? <>
+      <p role="status">{latest.reviewedAt
+        ? <>Reviewed by your teacher <When iso={latest.reviewedAt} day />.</>
+        : <>Submitted <When iso={latest.submittedAt} />. Your teacher has not reviewed it yet.</>}</p>
+      <Link className={css.myWork} href="/my-work" onNavigate={leave}>See it in My work</Link>
+    </>
       : <>
         <p>{latest ? "You changed your essay after you submitted it." : "Your teacher will see that this essay is ready."}</p>
         {count >= submissionMinWords && count < target && <p className={css.submitHint}>{count} of {target} words. You can still submit it.</p>}
         <Button onClick={submit} disabled={pending}>{pending ? "Submitting…" : latest ? "Submit again" : "Submit my essay"}</Button>
       </>}
     {latest && same && (askAttempt === latest.id
-      ? <Question action="Start again" text="Your essay stays in My essays. The page and the timer start again. Your ideas and plan stay."
+      ? <Question action="Start again" text={newAttemptQuestion}
         confirm={() => {
           if (!startAttempt(latest)) {
             setAskAttempt(undefined);

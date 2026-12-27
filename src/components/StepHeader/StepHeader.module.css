@@ -3,7 +3,9 @@
 .band { background: var(--cover); color: var(--on-cover); }
 .inner { max-width: var(--measure); margin: auto; }
 .row { max-width: var(--measure); margin-inline: auto; display: flex; gap: 1rem; align-items: center; justify-content: space-between; height: 56px; }
-.topic { line-height: 56px; font-weight: 600; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.back { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+.topic { flex: none; line-height: 56px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.name { min-width: 0; line-height: 56px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .topic:hover { text-decoration: underline; }
 .topic span { font-size: 1.3125rem; }
 .row nav button { display: none; }
@@ -37,6 +39,7 @@
   .header { border: none; margin: 0; }
   .row { height: 44px; gap: .5rem; }
   .topic { line-height: 44px; }
+  .name { display: none; }
   .row :focus-visible { outline-offset: -3px; }
   .row nav { position: relative; flex: none; }
   .row nav button { display: flex; align-items: center; gap: 4px; height: 44px; }

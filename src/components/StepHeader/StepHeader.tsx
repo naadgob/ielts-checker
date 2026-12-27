@@ -58,7 +58,10 @@ export function StepHeader({ topic, current, ids, clock, children, onNavigate }:
   return <header className={css.header}>
     <div className={css.band}>
       <div className={css.row}>
-        <Link className={css.topic} href="/" title={topic} onNavigate={onNavigate}><span aria-hidden>‹</span> {topic}</Link>
+        <div className={css.back}>
+          <Link className={css.topic} href="/" onNavigate={onNavigate}><span aria-hidden>‹</span> Topics</Link>
+          <span className={css.name} title={topic}>{topic}</span>
+        </div>
         <nav aria-label="Steps" onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }} onKeyDown={event => {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { formatBand } from "@/lib/review/criteria";
+import type { CriterionId, Review } from "@/types/review";
 import type { Profile, ProfileWork, WorkStatus } from "@/server/student-profile";
 import { Fold } from "../Fold/Fold";
 import { Tabs, TabPanel } from "../Tabs/Tabs";
@@ -25,6 +26,30 @@ export function EssayTabs({ id, works }: { id: string; works: ProfileWork[] }) {
   </>;
 }
 
+/** The question's own page, or undefined where there is nothing to open. */
+type Href = (questionId: string) => string | undefined;
+
+function Source({ href, children }: { href: string | undefined; children: ReactNode }) {
+  return href ? <Link className={css.smallLink} href={href} prefetch={false}>{children}</Link>
+    : <span className={css.smallLink}>{children}</span>;
+}
+
+export function CriterionAdvice({ criterion, checks, titles, href }: {
+  criterion: CriterionId; checks: { review: Pick<Review, "questionId" | "createdAt" | "criteria"> }[];
+  titles: Profile["titles"]; href: Href;
+}) {
+  const advice = checks.filter(({ review }) => review.criteria[criterion].improve);
+  return <>
+    <p className={css.note}>{advice.length ? "What AI advised to improve" : "No advice from AI here."}</p>
+    {advice.map(({ review }) => <div className={css.example} key={review.questionId}>
+      <p>{review.criteria[criterion].improve?.text}</p>
+      <Source href={href(review.questionId)}>
+        {titles[review.questionId]}, <When iso={review.createdAt} day /> · band {review.criteria[criterion].band}
+      </Source>
+    </div>)}
+  </>;
+}
+
 export function ScoreCriteria({ id, scores, titles }: {
   id: string; scores: NonNullable<Profile["scores"]>; titles: Profile["titles"];
 }) {
@@ -32,20 +57,11 @@ export function ScoreCriteria({ id, scores, titles }: {
   const [open, setOpen] = useState<string | null>(weakest);
   return <section>
     <h2>By criterion</h2>
-    {scores.criteria.map(({ id: key, band }) => {
-      const advice = scores.checks.filter(({ review }) => review.criteria[key].improve);
-      return <Fold key={key} id={"criterion-" + key} title={criterionLabels[key]}
-        note={<span className={css.count}>{formatBand(band)}</span>} open={open === key}
-        onToggle={() => setOpen(open === key ? null : key)}>
-        <p className={css.note}>{advice.length ? "What AI advised to improve" : "No advice from AI here."}</p>
-        {advice.map(({ review }) => <div className={css.example} key={review.questionId}>
-          <p>{review.criteria[key].improve?.text}</p>
-          <Link className={css.smallLink} href={essayHref(id, review.questionId)} prefetch={false}>
-            {titles[review.questionId]}, <When iso={review.createdAt} day /> · band {review.criteria[key].band}
-          </Link>
-        </div>)}
-      </Fold>;
-    })}
+    {scores.criteria.map(({ id: key, band }) => <Fold key={key} id={"criterion-" + key} title={criterionLabels[key]}
+      note={<span className={css.count}>{formatBand(band)}</span>} open={open === key}
+      onToggle={() => setOpen(open === key ? null : key)}>
+      <CriterionAdvice criterion={key} checks={scores.checks} titles={titles} href={question => essayHref(id, question)} />
+    </Fold>)}
   </section>;
 }
 
@@ -59,25 +75,29 @@ function More({ count, children }: { count: number; children: ReactNode }) {
   </>;
 }
 
+export function RuleExamples({ examples, href }: { examples: Profile["mistakes"]["rules"][number]["examples"]; href: Href }) {
+  const render = ({ work, before, mark, after, message }: typeof examples[number], i: number) =>
+    <div className={css.example} key={i}>
+      {message !== examples[0]?.message && <p className={css.sub}>{message}</p>}
+      <p className={css.quote}>{before}<mark>{mark}</mark>{after}</p>
+      <Source href={href(work.questionId)}>
+        {work.title}, <When iso={work.date} day />
+      </Source>
+    </div>;
+  return <>
+    <p className={css.sub}>{examples[0]?.message}</p>
+    {examples.slice(0, 2).map(render)}
+    {examples.length > 2 && <More count={examples.length - 2}>{examples.slice(2).map(render)}</More>}
+  </>;
+}
+
 export function MistakeRules({ id, rules }: { id: string; rules: Profile["mistakes"]["rules"] }) {
   const [open, setOpen] = useState<string | null>(rules[0]?.id ?? null);
   return <section aria-label="Mistake rules">
-    {rules.map(({ id: rule, title, examples }, index) => {
-      const render = ({ work, before, mark, after, message }: typeof examples[number], i: number) =>
-        <div className={css.example} key={i}>
-          {message !== examples[0]?.message && <p className={css.sub}>{message}</p>}
-          <p className={css.quote}>{before}<mark>{mark}</mark>{after}</p>
-          <Link className={css.smallLink} href={essayHref(id, work.questionId)} prefetch={false}>
-            {work.title}, <When iso={work.date} day />
-          </Link>
-        </div>;
-      return <Fold key={rule} id={"rule-" + index} title={title}
-        note={<span className={css.count}>{examples.length}</span>} open={open === rule}
-        onToggle={() => setOpen(open === rule ? null : rule)}>
-        <p className={css.sub}>{examples[0]?.message}</p>
-        {examples.slice(0, 2).map(render)}
-        {examples.length > 2 && <More count={examples.length - 2}>{examples.slice(2).map(render)}</More>}
-      </Fold>;
-    })}
+    {rules.map(({ id: rule, title, examples }, index) => <Fold key={rule} id={"rule-" + index} title={title}
+      note={<span className={css.count}>{examples.length}</span>} open={open === rule}
+      onToggle={() => setOpen(open === rule ? null : rule)}>
+      <RuleExamples examples={examples} href={question => essayHref(id, question)} />
+    </Fold>)}
   </section>;
 }

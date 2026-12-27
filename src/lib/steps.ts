@@ -23,6 +23,8 @@ export function practiceHref(step: Exclude<StepId, "read">, questionId: string) 
   return `/practice/${questionId}/${step}`;
 }
 
+export const resultHref = (questionId: string) => `/practice/${questionId}/result`;
+
 export function stepHref(step: StepId, ids: StepIds): string {
   // Task 1 has no topics: its first step belongs to the question.
   if (step === "read") return taskOf(ids.questionId) === 1 ? `/practice/${ids.questionId}/read` : `/topics/${ids.topicId}/read`;

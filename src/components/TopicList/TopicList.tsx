@@ -9,6 +9,7 @@ import { taskOf } from "@/lib/tasks";
 import { kindNames } from "@/lib/taskText";
 import type { Task1Kind } from "@/types/content";
 import type { Draft } from "@/types/draft";
+import { Places } from "../Band/Band";
 import { Fold } from "../Fold/Fold";
 import plaque from "../Plaque.module.css";
 import { SignOut } from "../SignOut/SignOut";
@@ -20,7 +21,7 @@ type CoverTopic = ResumeTopic & { id: string; category: string };
 
 const count = (number: number, noun: string) => `${number} ${noun}${number === 1 ? "" : "s"}`;
 
-function Resume({ resume }: { resume: NonNullable<ReturnType<typeof getResume>> }) {
+export function Resume({ resume }: { resume: NonNullable<ReturnType<typeof getResume>> }) {
   const task = taskOf(resume.questionId);
   const steps = stepsOf(task);
   const index = steps.findIndex(([step]) => step === resume.step);
@@ -58,10 +59,9 @@ type Props = {
   topics: CoverTopic[];
   tasks: { id: string; name: string; kind: Task1Kind }[];
   student: { id: string; name: string };
-  submitted: boolean;
 };
 
-export function TopicList({ topics, tasks, student, submitted }: Props) {
+export function TopicList({ topics, tasks, student }: Props) {
   const drafts = useDraftList();
   // Undefined until the student presses a category.
   const [picked, setPicked] = useState<string | null>();
@@ -83,11 +83,11 @@ export function TopicList({ topics, tasks, student, submitted }: Props) {
 
   return <main>
     <div className={css.cover}>
+      <div className={css.places}><Places current="home" /></div>
       <div className={css.inner}>
         <div className={css.head}>
           <h1>Idea to essay</h1>
           <p>IELTS Writing, one step at a time</p>
-          {(resume || submitted) && <Link className={css.essays} href="/essays">My essays</Link>}
           {drafts && !resume && <div className={css.path}>
             <ol className={css.steps}>
               {stepsOf(task).map(([step, label], index) => <li key={step}><span>{index + 1}</span> <strong>{label}</strong></li>)}
