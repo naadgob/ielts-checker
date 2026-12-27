@@ -49,3 +49,8 @@
   .bottom[data-error="true"] { padding-bottom: 52px; }
 }
 .structures summary { min-height: 44px; line-height: 44px; }
+
+.submitHint { margin-top: 4px; color: var(--soft); font: var(--caption); }
+.submitError { margin-top: 8px; color: var(--error); }
+.section .submitCopy { display: flex; margin-top: 0; padding-inline: 0; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+.attempt { min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }

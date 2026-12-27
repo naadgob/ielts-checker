@@ -34,3 +34,13 @@
   .add > button { width: 100%; margin-top: 0; }
   .name { flex-basis: 100%; }
 }
+
+.queue { margin-bottom: var(--block); }
+.queue h2 { font: var(--section); margin-bottom: 8px; }
+.queue h2 .count { margin-left: 4px; }
+.queueRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; min-height: 54px; text-decoration: none; }
+.queueRow strong { display: block; font: var(--task); }
+.queueRow span span, .queueMeta { display: block; color: var(--soft); font: var(--caption); }
+.queueMeta { text-align: right; font-variant-numeric: tabular-nums; }
+.queueMeta time { display: block; }
+@media (hover: hover) { .queueRow:hover strong { text-decoration: underline; } }

@@ -105,5 +105,5 @@ it("puts students with at least seven full days first and sorts the remaining st
 
 it("has no question ids that shadow the three profile routes", () => {
   const ids = [...getTasks(), ...getTopics().flatMap(topic => topic.questions)].map(({ id }) => id);
-  for (const route of ["scores", "mistakes", "essays"]) expect(ids).not.toContain(route);
+  for (const route of ["scores", "mistakes", "essays", "submitted"]) expect(ids).not.toContain(route);
 });

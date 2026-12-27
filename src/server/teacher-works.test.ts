@@ -141,7 +141,7 @@ describe("the copy of all work", () => {
     const codes = await db.query<{ code: string }>("select code from students");
     for (const { code } of codes) expect(text).not.toContain(code);
     const copy = JSON.parse(text);
-    expect(Object.keys(copy.students[0])).toEqual(["id", "name", "createdAt", "removedAt", "works"]);
+    expect(Object.keys(copy.students[0])).toEqual(["id", "name", "createdAt", "removedAt", "works", "submissions"]);
     expect([copy.format, copy.createdAt, copy.students.length]).toEqual([1, day(27).toISOString(), 2]);
 
     const { client, target, result } = await restoreInto(text);

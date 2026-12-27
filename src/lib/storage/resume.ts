@@ -5,6 +5,13 @@ import type { Draft } from "@/types/draft";
 
 export type ResumeTopic = { name: string; questions: readonly { id: string }[] };
 
+export function getDraftResume(draft: Draft) {
+  const words = countWords(draft.essay);
+  const step = words ? "write" : hasPlan(draft.plan) ? "plan"
+    : Object.values(draft.ideaNotes).some(note => note.trim()) ? "ideas" : "question";
+  return { words, step } as const;
+}
+
 export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic[]) {
   const names = new Map(topics.flatMap(topic =>
     topic.questions.map(({ id }) => [id, topic.name] as const),
@@ -19,11 +26,9 @@ export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic
   }
 
   if (!latest) return null;
-  const words = countWords(latest.essay);
-  const step = words ? "write" : hasPlan(latest.plan) ? "plan" : Object.values(latest.ideaNotes).some(note => note.trim()) ? "ideas" : "question";
   return {
     topicName: names.get(latest.questionId)!,
-    words, step,
+    ...getDraftResume(latest),
     questionId: latest.questionId,
   } as const;
 }

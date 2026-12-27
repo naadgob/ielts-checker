@@ -3,6 +3,10 @@ import type { Db } from "./db";
 
 type StudentRecord = { id: string; name: string; created_at: string; removed_at: string | null };
 type ContentRecord = { kind: string; id: string; value: string | null; hidden: boolean; version: number; updated_at: string };
+type SubmissionRecord = {
+  id: string; question_id: string; topic: string; question: string; essay: string;
+  submitted_at: string; reviewed_at: string | null;
+};
 type WorkRecord = { kind: string; key: string; version: number; value: string; updated_at: string };
 
 /** As text: a JS Date would cut the microseconds off. */
@@ -24,7 +28,12 @@ async function readPieces(db: Db, now: Date) {
       const meta = JSON.stringify({ kind: work.kind, key: work.key, version: work.version, updatedAt: work.updated_at });
       return `${meta.slice(0, -1)},"value":${work.value}}`;
     });
-    pieces.push(`${index ? "," : ""}${head.slice(0, -1)},"works":[${list.join(",")}]}`);
+    const submissions = await db.query<SubmissionRecord>(
+      `select s.id, s.question_id, s.topic, s.question, s.essay, ${time("s.submitted_at")}, ${time("s.reviewed_at")}
+       from submissions s where s.student_id = $1 order by s.submitted_at, s.id`, [student.id]);
+    const saved = submissions.map(row => ({ id: row.id, questionId: row.question_id, topic: row.topic, question: row.question,
+      essay: row.essay, submittedAt: row.submitted_at, reviewedAt: row.reviewed_at }));
+    pieces.push(`${index ? "," : ""}${head.slice(0, -1)},"works":[${list.join(",")}],"submissions":${JSON.stringify(saved)}}`);
   }
   const content = await db.query<ContentRecord>(
     `select c.kind, c.id, c.value::text as value, c.hidden, c.version, ${time("c.updated_at")} from content_items c order by c.kind, c.id`);

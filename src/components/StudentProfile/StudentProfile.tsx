@@ -61,7 +61,7 @@ function Overview({ profile, base }: { profile: Profile; base: string }) {
       <Heading title="Essays">
         {works.length > 0 && <Link className={css.link} href={base + "/essays"}>All {works.length} {works.length === 1 ? "work" : "works"}</Link>}
       </Heading>
-      {works.length > 0 && <p className={css.note}>{count.finished} finished · {count.short} too short · {count.unwritten} not written yet</p>}
+      {works.length > 0 && <p className={css.note}>{count.finished} full length · {count.short} too short · {count.unwritten} not written yet</p>}
       <WorkList id={student.id} works={works.slice(0, 3)} />
     </section>
   </>;

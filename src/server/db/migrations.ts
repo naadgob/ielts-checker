@@ -80,6 +80,19 @@ export const steps: readonly (readonly string[])[] = [
     `create table database_id (id uuid primary key default gen_random_uuid())`,
     `insert into database_id default values`,
   ],
+  [
+    `create table submissions (
+      id uuid primary key default gen_random_uuid(),
+      student_id uuid not null references students (id) on delete cascade,
+      question_id text not null,
+      topic text not null,
+      question text not null,
+      essay text not null,
+      submitted_at timestamptz not null,
+      reviewed_at timestamptz
+    )`,
+    `create index submissions_student on submissions (student_id, question_id, submitted_at)`,
+  ],
 ];
 
 export async function migrate(db: Db) {

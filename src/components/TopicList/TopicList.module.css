@@ -55,3 +55,4 @@
 .tabs { padding-top: 16px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: 16px; }
 .column ul.tasks { max-width: 40rem; }
+.essays { display: inline-flex; align-items: center; min-height: 44px; }
