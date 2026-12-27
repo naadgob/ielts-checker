@@ -28,6 +28,7 @@ export function startDraftSync(student: string | undefined) {
     }),
     editing: id => !window.dispatchEvent(new CustomEvent("ielts:editing", { detail: id, cancelable: true })),
     onPull: () => window.dispatchEvent(new Event("ielts:sync")),
+    onSynced: () => window.dispatchEvent(new Event("ielts:synced")),
     onStatus: (next, ids = []) => {
       if (status !== next || ids.length !== overdue.size || ids.some(id => !overdue.has(id))) {
         overdue = new Set(ids);

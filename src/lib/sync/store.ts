@@ -33,7 +33,16 @@ export function syncStore(storage: Storage, student: string) {
       if (previous) known[id] = previous.version;
       if (!previous || !equalValue(entry.value, previous.value)) changes.push(entry);
     }
-    return { student, entries, known, changes, damaged };
+    const database = read("database");
+    return { student, database: typeof database === "string" ? database : "", entries, known, changes, damaged };
+  }
+
+  /** Another database, for example a restored copy: what the old one had confirmed must be sent again. */
+  function useDatabase(id: string) {
+    if (read("database") === id) return;
+    const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i));
+    for (const key of keys) if (key?.startsWith(prefix + "sync:")) storage.removeItem(key);
+    storage.setItem(prefix + "database", JSON.stringify(id));
   }
 
   function apply(item: SyncItem, original: SyncChange | undefined, editing: boolean) {
@@ -73,7 +82,7 @@ export function syncStore(storage: Storage, student: string) {
     if (batches.length) storage.setItem(prefix + "rejected", JSON.stringify(batches));
     else storage.removeItem(prefix + "rejected");
   }
-  return { snapshot, apply, rejectedBatches, rememberRejected };
+  return { snapshot, useDatabase, apply, rejectedBatches, rememberRejected };
 }
 
 /** False when something of this student is only in this browser, or the browser cannot be read. */

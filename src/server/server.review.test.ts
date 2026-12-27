@@ -1,8 +1,9 @@
 ﻿import { PGlite } from "@electric-sql/pglite";
-import { beforeAll, expect, it } from "vitest";
+import { beforeAll, expect, it, vi } from "vitest";
 import { emptyDraft } from "@/lib/storage";
+import { createSyncEngine } from "@/lib/sync/engine";
 import { allSent, clearStudent, syncStore } from "@/lib/sync/store";
-import type { SyncChange } from "@/types/sync";
+import type { SyncChange, SyncRequest } from "@/types/sync";
 import { restore } from "../../scripts/restore.mjs";
 import { backupStream } from "./backup";
 import { getDb, type Db } from "./db";
@@ -44,7 +45,7 @@ async function withCopy(run: (target: Db) => Promise<void>) {
   }
 }
 
-it("restores both tasks, owners, phrases, versions and content together to millisecond precision", async () => {
+it("restores both tasks, owners, phrases, versions and content together", async () => {
   const a = await addStudent(db, "Алия");
   const b = await addStudent(db, "Tim");
   for (const person of [a, b]) {
@@ -87,23 +88,82 @@ function memory(): Storage {
   };
 }
 
-it("reproduces 027: a browser ahead of a restored database can clear the only newer copy", async () => {
-  const { id } = await addStudent(db, "Restore");
-  await save(db, id, draft("crime-1", "before backup", 0));
-  await withCopy(async target => {
-    const storage = memory();
-    const store = syncStore(storage, id);
-    const later = await save(db, id, draft("crime-1", "after backup", 1));
-    expect(store.apply(later!.items[0]!, undefined, false)).toBe(true);
-    const { known, changes } = store.snapshot();
-    expect(known).toEqual({ "draft:crime-1": 2 });
-    expect(changes).toEqual([]);
-    expect(await syncWorks(target, id, { student: id, known, changes })).toEqual({ items: [] });
-    expect(allSent(id, storage)).toBe(true);
-    expect(clearStudent(id, storage)).toBe(true);
-    expect(storage.length).toBe(0);
-    expect((await save(target, id))?.items).toMatchObject([{ value: { essay: "before backup" } }]);
+/** A browser of the student; its database can be swapped, as after a restore. */
+function browser(student: string, first: Db) {
+  const storage = memory(), store = syncStore(storage, student);
+  const page = { db: first, requests: [] as SyncRequest[], synced: 0 };
+  const engine = createSyncEngine({
+    store, now: Date.now, onSynced: () => { page.synced++; },
+    send: async request => {
+      page.requests.push(request);
+      const answer = await syncWorks(page.db, student, request);
+      return { status: 200, json: async () => answer };
+    },
   });
+  const write = (essay: string, time: number) => storage.setItem(`ielts:v2:${student}:draft:crime-1`,
+    JSON.stringify({ ...emptyDraft("crime-1", new Date(time)), essay }));
+  const essay = () => (store.snapshot().entries.get("draft:crime-1")?.value as { essay: string } | undefined)?.essay;
+  /** Until the server has really answered: the first answer of another database only starts the exchange again. */
+  const sync = async () => {
+    const before = page.synced;
+    await engine.run();
+    await vi.waitFor(() => expect(page.synced).toBeGreaterThan(before));
+  };
+  return { page, storage, engine, write, essay, sync };
+}
+const essays = async (target: Db, student: string) => (await target.query<{ essay: string }>(
+  "select value->>'essay' as essay from works where student_id = $1", [student])).map(row => row.essay);
+
+it("027: a browser ahead of a restored database sends its newer text again before it can be cleared", async () => {
+  const { id } = await addStudent(db, "Restore");
+  const phone = browser(id, db);
+  phone.write("before backup", 1000);
+  await phone.sync();
+  // The first exchange of a new browser needs one request.
+  expect(phone.page.requests).toHaveLength(1);
+  await withCopy(async target => {
+    phone.write("after backup", 2000);
+    await phone.sync();
+    phone.page.db = target;
+    phone.page.requests = [];
+    await phone.engine.run();
+    // The first answer confirms nothing, so signing out cannot clear the browser.
+    expect(allSent(id, phone.storage)).toBe(false);
+    expect(clearStudent(id, phone.storage)).toBe(false);
+    await vi.waitFor(() => expect(allSent(id, phone.storage)).toBe(true));
+    expect(phone.page.requests).toHaveLength(2);
+    expect(await essays(target, id)).toEqual(["after backup"]);
+    expect(clearStudent(id, phone.storage)).toBe(true);
+    phone.engine.dispose();
+  });
+});
+
+it("027: equal version numbers of different texts are not taken for the same work after a restore", async () => {
+  const { id } = await addStudent(db, "Same number");
+  const phone = browser(id, db), laptop = browser(id, db);
+  phone.write("base", 1000);
+  await phone.sync();
+  await withCopy(async target => {
+    phone.write("phone, version 2", 3000);
+    await phone.sync();
+    phone.page.db = laptop.page.db = target;
+    laptop.write("laptop, version 2", 2000);
+    await laptop.sync();
+    expect(await target.query("select version from works where student_id = $1", [id])).toEqual([{ version: 2 }]);
+    await phone.sync();
+    await laptop.sync();
+    expect(await essays(target, id)).toEqual(["phone, version 2"]);
+    expect([phone.essay(), laptop.essay()]).toEqual(["phone, version 2", "phone, version 2"]);
+    expect(await target.query("select value->>'essay' as essay from work_history where student_id = $1 and conflict and version = 2", [id]))
+      .toEqual([{ essay: "laptop, version 2" }]);
+    phone.engine.dispose();
+    laptop.engine.dispose();
+  });
+});
+
+it("027: a tab opened before the update gets the answer it understands", async () => {
+  const { id } = await addStudent(db, "Old tab");
+  expect(Object.keys((await save(db, id, draft("crime-1", "x", 0)))!)).toEqual(["items"]);
 });
 
 it("admits only one of two different students for the last site check, then releases it on timeout", async () => {
@@ -135,35 +195,50 @@ it("admits only one of two different students for the last site check, then rele
   expect(await db.query("select count(*)::int as total from review_checks")).toEqual([{ total: siteLimit }]);
 });
 
-it("reproduces 027: writes during export can yield a combination that never existed", async () => {
+it("027: the copy is read in one snapshot, and a write during it does not get in", async () => {
   const a = await addStudent(db, "First");
   const b = await addStudent(db, "Second");
   await db.query("update students set created_at='2000-01-01 GMT' where id=$1", [a.id]);
   await db.query("update students set created_at='2000-01-02 GMT' where id=$1", [b.id]);
   for (const { id } of [a, b]) await save(db, id, draft("crime-1", "old", 0));
+  let writes: Promise<unknown> | undefined;
+  const isolation: unknown[] = [];
   const source: Db = {
     ...db,
-    async query<T>(sql: string, params?: unknown[]) {
-      const rows = await db.query<T>(sql, params);
-      if (params?.[0] === a.id && sql.includes("from works")) {
-        for (const { id } of [a, b]) await save(db, id, draft("crime-1", "new", 1));
-      }
-      return rows;
-    },
+    transaction: run => db.transaction(tx => run({
+      ...tx,
+      async query<T>(sql: string, params?: unknown[]) {
+        const rows = await tx.query<T>(sql, params);
+        if (params?.[0] === a.id && sql.includes("from works")) {
+          // PGlite has one connection and holds these back. On a server the isolation level does that.
+          writes = Promise.all([a, b].map(({ id }) => save(db, id, draft("crime-1", "new", 1))));
+          isolation.push(...await tx.query("show transaction_isolation"));
+        }
+        return rows;
+      },
+    })),
   };
   const copy = await new Response(backupStream(source)).json();
+  await writes;
+  expect(isolation).toEqual([{ transaction_isolation: "repeatable read" }]);
   expect(copy.students.slice(0, 2)).toMatchObject([
     { id: a.id, works: [{ value: { essay: "old" } }] },
-    { id: b.id, works: [{ value: { essay: "new" } }] },
+    { id: b.id, works: [{ value: { essay: "old" } }] },
   ]);
+  expect([await essays(db, a.id), await essays(db, b.id)]).toEqual([["new"], ["new"]]);
 });
 
-it("reproduces 027: timestamps below one millisecond do not survive the round trip", async () => {
+it("027: times keep their microseconds through a copy and a restore", async () => {
   const { id } = await addStudent(db, "Precision");
-  await db.query("update students set created_at='2026-01-01 00:00:00.123456+00' where id=$1", [id]);
-  const micros = "select to_char(created_at, 'US') as us from students where id=$1";
-  expect(await db.query(micros, [id])).toEqual([{ us: "123456" }]);
+  await save(db, id, draft("crime-1", "x", 0));
+  await db.query("update students set created_at='2026-01-01 00:00:00.123456+00', removed_at='2026-01-02 05:00:00.000001+05' where id=$1", [id]);
+  await db.query("update works set updated_at='2026-01-01 00:00:00.654321+00' where student_id=$1", [id]);
+  const times = `select s.created_at::text as a, s.removed_at::text as b, w.updated_at::text as c
+    from students s join works w on w.student_id = s.id where s.id=$1`;
+  const before = await db.query(times, [id]);
+  expect(JSON.stringify(before)).toContain(".123456");
   await withCopy(async target => {
-    expect(await target.query(micros, [id])).toEqual([{ us: "123000" }]);
+    await target.query("select set_config('timezone', $1, false)", [(await db.query<{ TimeZone: string }>("show timezone"))[0]!.TimeZone]);
+    expect(await target.query(times, [id])).toEqual(before);
   });
 });

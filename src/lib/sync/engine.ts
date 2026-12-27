@@ -10,8 +10,10 @@ type Options = {
   editing?: (id: string) => boolean;
   onPull?: () => void;
   onStatus?: (status: SyncStatus, overdue?: string[]) => void;
+  /** The server has answered and the answer is stored. */
+  onSynced?: () => void;
 };
-export function createSyncEngine({ store, send, now, editing, onPull, onStatus }: Options) {
+export function createSyncEngine({ store, send, now, editing, onPull, onStatus, onSynced }: Options) {
   let busy = false, stopped = false, again = false, failures = 0;
   const pending = new Map<string, number>();
   let firstEdit: number | undefined;
@@ -68,7 +70,7 @@ export function createSyncEngine({ store, send, now, editing, onPull, onStatus }
       const changes = before.changes.filter(change => !held.has(recordId(change)));
       status(before.changes);
       if (!changes.length && (blocked.length || emptyRejected)) return;
-      const request = { student: before.student, known: before.known, changes };
+      const request = { student: before.student, database: before.database, known: before.known, changes };
       if (keepalive && new TextEncoder().encode(JSON.stringify(request)).length > 60000) return;
       const res = await send(request, keepalive);
       if (stopped) return;
@@ -86,8 +88,17 @@ export function createSyncEngine({ store, send, now, editing, onPull, onStatus }
         return;
       }
       if (res.status < 200 || res.status >= 300) throw Error();
-      const { items } = syncResponseSchema.parse(await res.json());
+      const { database, items } = syncResponseSchema.parse(await res.json());
       if (stopped) return;
+      if (database !== undefined && database !== before.database) {
+        store.useDatabase(database);
+        // The server has not looked at the changes: send everything again, now without the old versions.
+        if (Object.keys(before.known).length) {
+          failures = retryAt = 0;
+          again = true;
+          return;
+        }
+      }
       const ids = new Set(items.map(recordId));
       if (ids.size !== items.length || changes.some(change => !ids.has(recordId(change)))) throw Error();
       let pulled = false;
@@ -102,6 +113,7 @@ export function createSyncEngine({ store, send, now, editing, onPull, onStatus }
       const after = store.snapshot();
       status(after.changes);
       if (after.changes.some(change => !equalValue(change, before.entries.get(recordId(change))))) again = true;
+      onSynced?.();
     } catch {
       if (stopped) return;
       const delay = [5000, 15000, 60000][Math.min(failures++, 2)]!;

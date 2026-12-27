@@ -18,10 +18,12 @@ export const syncChangeSchema = z.discriminatedUnion("kind", [
 export const syncItemSchema = z.discriminatedUnion("kind", [
   draft.extend(version), review.extend(version), phrases.extend(version),
 ]).refine(matches);
+// "database" is the id of the database the known versions come from: a restored one has another id.
+// Optional: a tab opened before this field appeared does not send it and would refuse it in the answer.
 export const syncRequestSchema = z.strictObject({
-  student: key, known: z.record(z.string(), revision), changes: z.array(syncChangeSchema),
+  student: key, database: z.string().optional(), known: z.record(z.string(), revision), changes: z.array(syncChangeSchema),
 });
-export const syncResponseSchema = z.strictObject({ items: z.array(syncItemSchema) });
+export const syncResponseSchema = z.strictObject({ database: z.string().optional(), items: z.array(syncItemSchema) });
 export type SyncChange = z.infer<typeof syncChangeSchema>;
 export type SyncItem = z.infer<typeof syncItemSchema>;
 export type SyncRequest = z.infer<typeof syncRequestSchema>;

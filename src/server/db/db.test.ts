@@ -27,7 +27,7 @@ describe("database", () => {
 
   it("adds the works tables to a database that already has students", async () => {
     const db = await getDb();
-    await db.query("drop table works, work_history, content_items, content_history, review_checks");
+    await db.query("drop table works, work_history, content_items, content_history, review_checks, database_id");
     await db.query("delete from schema_version where version > 1");
     await db.query("insert into students (name, code) values ($1, $2)", ["Kate", "BBBBBBBBBBBB"]);
     await migrate(db);
