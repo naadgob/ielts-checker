@@ -11,6 +11,8 @@ import { CopyText } from "../CopyText/CopyText";
 import { Fold } from "../Fold/Fold";
 import { Input } from "../Input/Input";
 import { When } from "../When/When";
+import type { QueueItem } from "@/server/submissions";
+import { ReviewQueue } from "./ReviewQueue";
 import css from "./Students.module.css";
 
 type Former = { id: string; name: string; days: number | null; work: { essays: number; last: string | null } };
@@ -29,7 +31,7 @@ const subscribe = () => () => {};
 const getOrigin = () => window.location.origin;
 const nameKey = (name: string) => name.trim().toLowerCase();
 
-export function Students({ students, former }: { students: Active[]; former: Former[] }) {
+export function Students({ students, former, queue }: { students: Active[]; former: Former[]; queue: QueueItem[] }) {
   const origin = useSyncExternalStore(subscribe, getOrigin, () => "");
   const [name, setName] = useState("");
   const [duplicate, setDuplicate] = useState<string>();
@@ -150,6 +152,7 @@ export function Students({ students, former }: { students: Active[]; former: For
     </Band>
     <main className={css.page}>
       <div className={css.column}>
+        <ReviewQueue queue={queue} />
         <form className={css.add} onSubmit={add} noValidate>
           <Input id="name" label="Student's name" value={name} autoComplete="off" error={nameError}
             onChange={event => {

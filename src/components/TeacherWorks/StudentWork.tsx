@@ -15,12 +15,14 @@ import { CopyText } from "../CopyText/CopyText";
 import { Fold } from "../Fold/Fold";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
 import { ChartFold } from "../Visual/ChartPage";
+import type { Submission } from "@/types/submission";
+import { SubmittedLinks } from "./SubmittedLinks";
 import { When } from "../When/When";
 import css from "./TeacherWorks.module.css";
 
 type Field = readonly [label: string, value: string];
 type Props = {
-  work: Work; topic?: string; prompt?: string; ideaPrompts: { id: string; label: string }[];
+  work: Work; submissions: Submission[]; topic?: string; prompt?: string; ideaPrompts: { id: string; label: string }[];
   /** The Task 1 drawing. */
   chart?: Task1;
 };
@@ -40,7 +42,7 @@ function Section({ id, title, note, children }: { id: string; title: string; not
     open={open} onToggle={() => setOpen(!open)}>{children}</Fold>;
 }
 
-export function StudentWork({ work, topic, prompt, ideaPrompts, chart }: Props) {
+export function StudentWork({ work, topic, prompt, ideaPrompts, chart, submissions }: Props) {
   const { student, draft, review, phrases, versions } = work;
   const { essay, plan, analysis, ideaNotes } = draft;
 
@@ -102,6 +104,7 @@ export function StudentWork({ work, topic, prompt, ideaPrompts, chart }: Props) 
         </section>
 
         <div className={css.side}>
+          <SubmittedLinks studentId={student.id} submissions={submissions} />
           {analysisFields.length > 0 && <Section id="analysis" title={task === 1 ? "Task analysis" : "Question analysis"}>
             <Fields fields={analysisFields} />
           </Section>}

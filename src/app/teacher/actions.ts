@@ -1,5 +1,7 @@
 "use server";
 
+import { submittedHref } from "@/lib/submissions";
+import { setSubmissionReviewed } from "@/server/submissions";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -42,6 +44,23 @@ export async function renewCodeAction(id: string): Promise<ActionResult> {
 export async function setRemovedAction(id: string, removed: boolean): Promise<ActionResult> {
   await requireTeacher();
   return done(await setRemoved(await getDb(), String(id), removed === true));
+}
+
+export async function setSubmissionReviewedAction(id: string, submissionId: string, _state: string, form: FormData) {
+  await requireTeacher();
+  const reviewed = form.get("reviewed");
+  if (reviewed !== "yes" && reviewed !== "no") return "Something went wrong. Try again.";
+  try {
+    const submission = await setSubmissionReviewed(await getDb(), id, submissionId, reviewed === "yes");
+    if (!submission) return "This submission is not on the list.";
+    const profile = "/teacher/students/" + id;
+    for (const path of ["/teacher", profile, profile + "/essays", profile + "/" + submission.questionId,
+      submittedHref(id, submissionId)]) revalidatePath(path);
+    return "";
+  } catch (error) {
+    console.error("Review update failed.", (error as { code?: string }).code ?? "");
+    return "Something went wrong. Try again.";
+  }
 }
 
 export async function signOutAction() {

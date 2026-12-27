@@ -1,4 +1,5 @@
 import "server-only";
+import { countWords } from "@/lib/essay/words";
 import { getTasks } from "@/lib/content";
 import { analyzeEssay } from "@/lib/essay";
 import { task1Checks } from "@/lib/essay/task1";
@@ -11,6 +12,7 @@ import { criterionIds, type Review } from "@/types/review";
 import { syncItemSchema } from "@/types/sync";
 import { loadContent } from "./content";
 import type { Db } from "./db";
+import { latestStudentSubmissions } from "./submissions";
 import { studentWorks, type WorkRow, type WorkSummary } from "./teacher-works";
 
 const questionTypes: Record<QuestionType, string> = {
@@ -146,10 +148,11 @@ export async function studentProfile(db: Db, id: string) {
   const result = await studentWorks(db, id);
   if (!result) return null;
 
-  const [rows, content] = await Promise.all([
+  const [rows, content, submissions] = await Promise.all([
     db.query<Parameters<typeof parseProfileItems>[0][number]>(
       "select kind, key, value, version, updated_at from works where student_id = $1 and kind in ('draft', 'review')", [id]),
     loadContent(true),
+    latestStudentSubmissions(db, id),
   ]);
   const questions = new Map<string, Question>([
     ...content.topics.flatMap(topic => topic.questions.map(q =>
@@ -157,7 +160,13 @@ export async function studentProfile(db: Db, id: string) {
     ...getTasks().map(task => [task.id, { title: "Task 1: " + task.name,
       label: kindNames[task.kind], prompt: task.prompt, kind: task.kind }] as const),
   ]);
-  const title = (key: string) => questions.get(key)?.title ?? "This question was removed.";
+  const submitted = new Map(submissions.map(item => [item.questionId, item]));
+  const title = (key: string) => {
+    const snapshot = submitted.get(key);
+    return questions.get(key)?.title ?? (snapshot
+      ? (taskOf(key) === 1 ? "Task 1: " : "") + snapshot.topic
+      : "This question was removed.");
+  };
   const { drafts, reviews } = parseProfileItems(rows);
   const essays = result.works.flatMap(work => {
     const essay = drafts.get(work.questionId);
@@ -165,14 +174,23 @@ export async function studentProfile(db: Db, id: string) {
       essay, question: questions.get(work.questionId) }] : [];
   });
   const reviewByQuestion = new Map(reviews.map(review => [review.questionId, review.band]));
+  const withDraft = new Set(result.works.map(work => work.questionId));
+  const fromSubmissions = submissions.filter(item => !withDraft.has(item.questionId)).map((item): WorkRow => ({
+    questionId: item.questionId, essay: true, words: countWords(item.essay), step: null, updatedAt: item.submittedAt,
+  }));
+  const works = [...result.works, ...fromSubmissions].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
   return {
     student: result.student,
     scores: countScores(reviews, drafts),
     mistakes: countMistakes(essays),
     titles: Object.fromEntries(reviews.map(review => [review.questionId, title(review.questionId)])),
-    works: result.works.map(work => ({ ...work, title: title(work.questionId), label: questions.get(work.questionId)?.label,
-      status: workStatus(work), stoppedAt: stepName(work), target: shapes[taskOf(work.questionId)].words,
-      band: reviewByQuestion.get(work.questionId) })),
+    works: works.map(work => {
+      const snapshot = submitted.get(work.questionId);
+      return { ...work, title: title(work.questionId), label: questions.get(work.questionId)?.label,
+        status: workStatus(work), stoppedAt: stepName(work), target: shapes[taskOf(work.questionId)].words,
+        submission: snapshot ? snapshot.reviewedAt ? "Reviewed" : "To review" : null,
+        band: reviewByQuestion.get(work.questionId) };
+    }),
   };
 }
 

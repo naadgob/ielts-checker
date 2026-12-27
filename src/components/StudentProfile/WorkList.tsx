@@ -20,6 +20,7 @@ export function WorkList({ id, works }: { id: string; works: ProfileWork[] }) {
           {work.erased ? "Essay erased" : work.status === "unwritten" ? "Stopped at " + work.stoppedAt :
             work.status === "short" ? work.words + " of " + work.target + " words" : work.words + " words"}
           <When iso={work.updatedAt} />
+          {work.submission && <span>{work.submission}</span>}
         </span>
       </Link>
     </li>)}
@@ -28,7 +29,7 @@ export function WorkList({ id, works }: { id: string; works: ProfileWork[] }) {
 
 export const criterionLabels = { task: "Task", coherence: "Coherence", vocabulary: "Vocabulary", grammar: "Grammar" };
 export const essayCount = (count: number) => count + (count === 1 ? " essay" : " essays");
-export const statusLabels = { finished: "Finished", short: "Too short", unwritten: "Not written" };
+export const statusLabels = { finished: "Full length", short: "Too short", unwritten: "Not written" };
 
 export function workCounts(works: ProfileWork[]) {
   const counts = { finished: 0, short: 0, unwritten: 0 };

@@ -31,16 +31,19 @@ import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
 import { useSavedPhrases } from "../useSavedPhrases";
 import { ChartFold } from "../Visual/ChartPage";
+import type { Submission } from "@/types/submission";
+import { SubmitEssay } from "./SubmitEssay";
 import css from "./CheckScreen.module.css";
 
 type Props = {
   topic: string; question: string; type?: QuestionType; ids: StepIds; collocations: string[];
   structures: StructureInfo[]; promptGroups: IdeaPromptGroup[]; ai: boolean;
+  submission: Submission | null; promptVersion: string;
   /** The Task 1 drawing. */
   chart?: Task1;
 };
 
-export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai, chart }: Props) {
+export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai, chart, submission, promptVersion }: Props) {
   const task = taskOf(ids.questionId);
   const { words } = shapes[task];
   const { draft, change, flush } = useDraft(ids.questionId);
@@ -250,9 +253,9 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
           </TabPanel>
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           <section className={css.section + " " + css.teacher}>
-            <h2>Your teacher can see your work</h2>
-            <p>Your work is sent when you are online. You can also copy it and paste it into a message.</p>
-            <CopyText label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
+            <SubmitEssay initial={submission} questionId={ids.questionId} promptVersion={promptVersion}
+              essay={essay} count={analysis.wordCount} target={words} flush={flush} />
+            <CopyText className={css.submitCopy} label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>
           <div className={css.bottom} data-error={Boolean(error)}>
