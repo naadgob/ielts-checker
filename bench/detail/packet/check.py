@@ -1,4 +1,4 @@
-"""Checks the saved answers: shape, exact quotes, limits. python check.py"""
+"""Checks the saved full analyses: shape, exact quotes, limits. python check.py"""
 import json, re
 from pathlib import Path
 from jsonschema import validators
@@ -34,13 +34,13 @@ def strings(node):
 
 
 for folder in sorted(p for p in (HERE / "answers").iterdir() if p.is_dir()):
-    files = sorted(p for p in folder.glob("*.json") if not p.name.endswith(".usage.json"))
+    files = sorted(folder.glob("*_detail.json"))
     if not files:
         continue
     print(f"\n{folder.name}: {len(files)}")
     cost = []
     for file in files:
-        essay = (HERE / "essays" / file.name.replace("_detail.json", ".md")).read_text(encoding="utf-8")
+        essay = (HERE / "essays" / file.name.replace("_detail.json", "-bands.md")).read_text(encoding="utf-8")
         paragraphs = {int(n): t for n, t in re.findall(r'<paragraph number="(\d+)">(.*?)</paragraph>', essay, re.S)}
         try:
             answer = json.loads(file.read_text(encoding="utf-8"))

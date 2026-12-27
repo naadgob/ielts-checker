@@ -7,7 +7,7 @@ q = lambda x: f" “{x['text']}” (paragraph {x['paragraph']})" if x else ""
 cell = lambda s: s.replace("|", "/").replace("\n", " ")
 for file in sorted((H / "answers").glob("*/*_detail.json")):
     d = json.loads(file.read_text(encoding="utf-8")); id = file.stem.replace("_detail", "")
-    essay = (H / f"essays/{id}.md").read_text(encoding="utf-8")
+    essay = (H / f"essays/{id}-bands.md").read_text(encoding="utf-8")
     bands = {k: int(v) for k, v in re.findall(r'(\w+)="(\d)"', essay.rsplit("<bands", 1)[1])}
     o = [f"# {id}, {file.parent.name}", "", "## The text", ""]
     o += [f"**{n}.** {t}\n" for n, t in re.findall(r'<paragraph number="(\d+)">(.*?)</paragraph>', essay, re.S)]
@@ -17,10 +17,10 @@ for file in sorted((H / "answers").glob("*/*_detail.json")):
     o += [f"| {cell(p['part'])} | {p['answered']} | {cell(p['comment'])} |" for p in d["question"]] + [""]
     for k, c in d["criteria"].items():
         o += [f"## {NAMES[k]}: {bands[k]}", "", c["why"], "", "**Good**", ""] + [f"- {s['text']}{q(s['quote'])}" for s in c["strengths"]]
-        o += ["", "**To improve**", ""] + [f"- {s['text']}{q(s['quote'])}\n  - Effect: {s['effect']}\n  - What to do: {s['fix']}" for s in c["weaknesses"]]
+        o += ["", "**To improve**", ""] + [f"- {s['text']}{q(s['quote'])}\n  - What to do: {s['fix']}" for s in c["weaknesses"]]
         o += ["", f"**For the next band:** {c['next']}", ""]
-    o += ["## Paragraph by paragraph", "", "| | Role | Works | Problem | To do |", "|---|---|---|---|---|"]
-    o += [f"| {p['number']} | " + " | ".join(cell(p[k] or "–") for k in ("role", "works", "problem", "todo")) + " |" for p in d["paragraphs"]]
+    o += ["## Paragraph by paragraph", "", "| | Comment | To do |", "|---|---|---|"]
+    o += [f"| {p['number']} | " + " | ".join(cell(p[k] or "–") for k in ("comment", "todo")) + " |" for p in d["paragraphs"]]
     o += ["", f"## Mistakes ({len(d['corrections'])})", "", "| | You wrote | Correct | Why |", "|---|---|---|---|"]
     o += [f"| {'❗' if c['serious'] else ''} | {cell(c['quote']['text'])} | {cell(c['corrected'])} | {cell(c['why'])} |" for c in d["corrections"]]
     o += ["", "## Mistakes that repeat", ""] + [f"- **{p['name']}.** {p['rule']}\n  - In your text: {'; '.join('“' + x['text'] + '”' for x in p['quotes'])}\n  - How to check: {p['check']}" for p in d["patterns"]]

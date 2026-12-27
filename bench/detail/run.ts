@@ -1,15 +1,15 @@
-// The detailed analysis on the Claude subscription: node --import ./bench/register.mjs bench/detail/run.ts <packet> <name> <model> <effort>
+// The detailed analysis on the Claude subscription: node --import ./bench/register.mjs bench/detail/run.ts <packet> <name> <model> <effort> [ending of the request name]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import { claudeFetch } from "../claude";
 
-const [packet, name, model, effort] = process.argv.slice(2) as [string, string, string, string];
+const [packet, name, model, effort, ending = ""] = process.argv.slice(2) as [string, string, string, string, string?];
 const out = join(packet, "answers", name);
 mkdirSync(out, { recursive: true });
 const read = (file: string) => readFileSync(join(packet, file), "utf8");
 const fetch = claudeFetch();
 const rows = read("requests.csv").trim().split(/\r?\n/).slice(1).map(line => line.split(",") as [string, string, string, string, string]);
-const left = rows.filter(([request]) => !existsSync(join(out, request + ".json")));
+const left = rows.filter(([request]) => request.endsWith(ending) && !existsSync(join(out, request + ".json")));
 
 async function one([request, prompt, essay, picture, schema]: (typeof rows)[number]) {
   const content: unknown[] = [];
@@ -39,7 +39,7 @@ async function one([request, prompt, essay, picture, schema]: (typeof rows)[numb
 }
 
 const queue = [...left];
-await Promise.all([1, 2, 3, 4].map(async () => {
+await Promise.all([1, 2, 3].map(async () => {
   for (let row = queue.shift(); row; row = queue.shift()) {
     await one(row).catch(error => {
       console.error(String(error.message).slice(0, 300));

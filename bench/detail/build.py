@@ -1,22 +1,22 @@
-"""Builds the packet with detailed analysis requests: python -P bench/detail/build.py <packet 1> <packet 2> <out>"""
-import csv, json, pathlib, re, shutil, sys
+"""Builds the small packet, bands on 30 texts and the analysis of 3: python -P bench/detail/build.py <packet 1> <packet 2> <out>"""
+import collections, csv, json, pathlib, re, shutil, sys
 one, two, out = map(pathlib.Path, sys.argv[1:4])
 here = pathlib.Path(__file__).resolve().parent
 graded = here.parents[1] / "graded"
-ids = ["O-2", "T2-07", "B-10922", "T2-01", "T2-06", "T1-04", "T1-07", "T1-03"]
+ids = ["T2-07", "T1-04", "T2-06"]  # weak, weak with a picture, strong
 slots = {
     1: dict(TEXT="an IELTS Academic Writing Task 1 answer", GIVEN="task, the picture the student saw, the answer",
             FIRST_READING="compare every number, name, date and trend with the picture, look for a clear overview, and check which main features are missing.",
             PARTS="""question: the main things a full answer to this task needs: the overview, and each main feature or comparison in the picture.
 - part: the thing, in a few words.
 - answered: "fully", "partly" or "no".
-- comment: how the text covers it, or what is missing. Say what the picture shows if a number or a trend is wrong. The student read a line or bar chart by eye, so a small difference is not a mistake."""),
+- comment: how the text covers it, or what is missing, one sentence. Say what the picture shows if a number or a trend is wrong. The student read a line or bar chart by eye, so a small difference is not a mistake."""),
     2: dict(TEXT="an IELTS Writing Task 2 essay", GIVEN="question, the essay",
             FIRST_READING="which parts of the question are answered, what the position is, how each main idea is explained and supported.",
             PARTS="""question: every part of the question, one entry each. The student's own position is one more part if the question asks for it.
 - part: the part of the question, in a few words.
 - answered: "fully", "partly" or "no".
-- comment: how the essay answers it, or what is missing."""),
+- comment: how the essay answers it, or what is missing, one sentence."""),
 }
 S, N = {"type": "string"}, {"type": "null"}
 obj = lambda **p: {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
@@ -24,12 +24,12 @@ arr = lambda item: {"type": "array", "items": item}
 maybe = lambda item: {"anyOf": [item, N]}
 quote = obj(paragraph={"type": "integer"}, text=S)
 criterion = obj(why=S, strengths=arr(obj(text=S, quote=maybe(quote))),
-                weaknesses=arr(obj(text=S, quote=maybe(quote), effect=S, fix=S)), next=S)
+                weaknesses=arr(obj(text=S, quote=maybe(quote), fix=S)), next=S)
 schema = obj(
     summary=S, priorities=arr(obj(title=S, what=S, how=S)),
     question=arr(obj(part=S, answered={"type": "string", "enum": ["fully", "partly", "no"]}, comment=S)),
     criteria=obj(task=criterion, coherence=criterion, vocabulary=criterion, grammar=criterion),
-    paragraphs=arr(obj(number={"type": "integer"}, role=S, works=maybe(S), problem=maybe(S), todo=maybe(S))),
+    paragraphs=arr(obj(number={"type": "integer"}, comment=S, todo=maybe(S))),
     corrections=arr(obj(quote=quote, corrected=S, why=S, type=S,
                         criterion={"type": "string", "enum": ["coherence", "vocabulary", "grammar"]}, serious={"type": "boolean"})),
     patterns=arr(obj(name=S, rule=S, quotes=arr(quote), check=S)),
@@ -54,16 +54,35 @@ for task, slot in slots.items():
     (out / f"prompts/detail-task{task}.md").write_text(text, encoding="utf-8", newline="\n")
 (out / "schemas/detail.json").write_text(json.dumps(schema), encoding="utf-8")
 rows = []
+label = lambda path: json.loads(path.read_text(encoding="utf-8"))["band"]
+# All official texts, two each of 5.5, 6.5, 7 and 8 from the new set (the first by name), and its two official ones.
+new = {p.stem: label(p) for p in sorted((graded / "new").glob("*.json"))}
+extra = ["O-1", "O-2"] + [id for band in (5.5, 6.5, 7, 8) for id in [i for i in new if new[i] == band and i[0] == "B"][:2]]
+official = [f"T{task}-{n:02}" for n in range(1, 11) for task in (1, 2)]
+order = [id for i in range(10) for id in (*official[2 * i:2 * i + 2], extra[i])]  # an unfinished run is still balanced
+given = {}
+for source in (one, two):
+    for row in csv.DictReader(open(source / "requests.csv", encoding="utf-8")):
+        if row["request"].endswith("_balanced_examples"):
+            given[row["request"].split("_")[0]] = (source, row)
+shape = obj(evidence=S, limit=S, band={"type": "integer"})
+(out / "schemas/score.json").write_text(json.dumps(obj(criteria=obj(task=shape, coherence=shape, vocabulary=shape, grammar=shape))), encoding="utf-8")
+for id in order:
+    source, row = given[id]
+    text = (source / row["prompt"]).read_text(encoding="utf-8")
+    a, b = text.index("## Feedback for the student"), text.index("## Marked examples")
+    prompt = "prompts/score-" + pathlib.Path(row["prompt"]).name.replace("balanced-", "").replace("task2", "task2-new" if source == two else "task2")
+    (out / prompt).write_text(text[:a] + text[b:], encoding="utf-8", newline="\n")
+    shutil.copyfile(source / row["essay"], out / f"essays/{id}.md")
+    if row["picture"]:
+        shutil.copyfile(source / row["picture"], out / row["picture"])
+    rows.append([f"{id}_score", prompt, f"essays/{id}.md", row["picture"], "schemas/score.json"])
 for id in ids:
-    source = one if id.startswith("T") else two
-    given = " ".join(f'{k}="{bands[id][k]}"' for k in ("task", "coherence", "vocabulary", "grammar"))
-    text = (source / f"essays/{id}.md").read_text(encoding="utf-8").rstrip() + f"\n<bands {given} />\n"
-    (out / f"essays/{id}.md").write_text(text, encoding="utf-8", newline="\n")
-    picture = next((p for p in (one / "pictures").glob(id + ".*")), None)
-    if picture:
-        shutil.copyfile(picture, out / "pictures" / picture.name)
-    assert bool(picture) == id.startswith("T1")
-    rows.append([f"{id}_detail", f"prompts/detail-task{1 if picture else 2}.md", f"essays/{id}.md", f"pictures/{picture.name}" if picture else "", "schemas/detail.json"])
+    marks = " ".join(f'{k}="{bands[id][k]}"' for k in ("task", "coherence", "vocabulary", "grammar"))
+    text = (one / f"essays/{id}.md").read_text(encoding="utf-8").rstrip() + f"\n<bands {marks} />\n"
+    (out / f"essays/{id}-bands.md").write_text(text, encoding="utf-8", newline="\n")
+    task = int(id[1])
+    rows.append([f"{id}_detail", f"prompts/detail-task{task}.md", f"essays/{id}-bands.md", given[id][1]["picture"], "schemas/detail.json"])
 with open(out / "requests.csv", "w", encoding="utf-8", newline="") as file:
     csv.writer(file).writerows([["request", "prompt", "essay", "picture", "schema"], *rows])
-print(len(rows), "requests", out)
+print(len(rows), "requests", out, collections.Counter(new.get(i) for i in extra))

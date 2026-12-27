@@ -1,7 +1,7 @@
-"""Detailed analysis of 8 texts by Terra. Same launch method as in packets 1 and 2.
+"""Terra on 33 requests with three levels of effort. Same launch method as in the first run.
 python run.py --check            checks files, sends nothing
-python run.py --limit 1          sends 1 request
-python run.py [--workers 3]      sends everything not saved yet: 8 with high, then 8 with xhigh"""
+python run.py --limit 3          sends 3 requests
+python run.py [--workers 3]      sends everything not saved yet: bands on 30 texts, then 3 full analyses"""
 import argparse
 import base64
 import csv
@@ -17,7 +17,7 @@ from ielts_probe import AppServer
 
 PACKET = Path(__file__).resolve().parent
 MODEL = "gpt-6.1-terra"
-RUNS = {"terra-high": "high", "terra-xhigh": "xhigh"}
+RUNS = {"terra-medium": "medium", "terra-high": "high", "terra-xhigh": "xhigh"}
 TOKENS = {"input": "inputTokens", "output": "outputTokens", "reasoning": "reasoningOutputTokens"}
 
 
@@ -69,7 +69,8 @@ def main():
     for row in rows:
         load(row)
     ready = lambda run, row: (PACKET / "answers" / run / f"{row['request']}.json").is_file()
-    left = [(run, row) for run in RUNS for row in rows if not ready(run, row)]
+    # Text by text, so that an unfinished run still has all three levels on the same texts.
+    left = [(run, row) for row in rows for run in RUNS if not ready(run, row)]
     print(f"Files are fine. Saved {len(RUNS) * len(rows) - len(left)}, left {len(left)}.", flush=True)
     if args.check:
         return
@@ -93,12 +94,10 @@ def main():
                 if server is not None:
                     server.close()
 
-    for run in RUNS:
-        part = [item for item in left if item[0] == run]
-        count = min(args.workers, len(part))
-        if count and not stop.is_set():
-            with ThreadPoolExecutor(max_workers=count) as pool:
-                list(pool.map(work, (part[i::count] for i in range(count))))
+    count = min(args.workers, len(left))
+    if count:
+        with ThreadPoolExecutor(max_workers=count) as pool:
+            list(pool.map(work, (left[i::count] for i in range(count))))
     print("Saved in total:", {run: sum(ready(run, row) for row in rows) for run in RUNS}, flush=True)
     if stop.is_set():
         raise SystemExit(2)
