@@ -10,7 +10,7 @@ import { BenchError, type Essay, type Input } from "./essays";
 import { models, type ModelKey } from "./models";
 import { anchorsPrompt, criterionPrompt, fullPrompt } from "./prompts";
 
-export const variants = ["site", "strict", "balanced", "split"] as const;
+export const variants = ["site", "strict", "balanced", "split", "calibrated"] as const;
 export type Variant = (typeof variants)[number];
 
 const noNumbers = "The numbers were not typed in. Read them from the attached picture.";

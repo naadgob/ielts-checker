@@ -41,7 +41,7 @@ describe("export", () => {
 
     const csv = (await readFile(join(out, "requests.csv"), "utf8")).trim().split("\n");
     expect(csv[0]).toBe("request,prompt,essay,picture,schema");
-    expect(csv).toHaveLength(1 + 2 * 7);
+    expect(csv).toHaveLength(1 + 2 * 8);
     expect(csv).toContain("one_split_grammar,prompts/split-task1-grammar.md,essays/one.md,pictures/one.png,schemas/criterion.json");
     const job = plan((await loadEssays(folder)).essays, [], {
       models: ["terra"], variants: [...variants], efforts: ["medium"], anchors: false, repeat: 1,
@@ -64,7 +64,7 @@ describe("import", () => {
     await answers(folder, files);
     const lines: string[] = [];
     await importAnswers(["--models", "luna"], folder, line => lines.push(line));
-    expect(lines.join("\n")).toContain("5 taken (1 refused), 0 already there, 9 missing");
+    expect(lines.join("\n")).toContain("5 taken (1 refused), 0 already there, 11 missing");
     expect(lines.join("\n")).toContain("unknown files, not taken: stray.json");
     const rows = readRows(file);
     expect(rows.find(row => row.criterion === "task")).toMatchObject({ usd: 0.15, reasoning: null, bands: { task: 8 } });

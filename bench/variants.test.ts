@@ -29,7 +29,7 @@ describe("plan", () => {
     // Other bands of the same essays change nothing that is sent.
     expect((await jobs(3, "other")).map(job => job.body)).toEqual(first.map(job => job.body));
     // 2 essays, 6 models: site, strict, balanced and four of split.
-    expect(first).toHaveLength(2 * 6 * 7);
+    expect(first).toHaveLength(2 * 6 * 8);
   });
 
   it("sets the effort the way each model needs it, without temperature", async () => {

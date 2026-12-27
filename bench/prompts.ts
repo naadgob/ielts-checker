@@ -6,8 +6,9 @@ import type { CriterionId } from "@/types/review";
  */
 
 export type Task = 1 | 2;
-/** "strict": the highest band that fits in full. "balanced": the band that fits best, with a check against scoring too low. */
-export type Rule = "strict" | "balanced";
+/** "strict": the highest band that fits in full. "balanced": the band that fits best, with a check against scoring too low.
+ *  "calibrated": strengths first, from the top band down, with the exam conditions in mind. */
+export type Rule = "strict" | "balanced" | "calibrated";
 
 export const criterionNames: Record<Task, Record<CriterionId, string>> = {
   1: { task: "Task achievement", coherence: "Coherence and cohesion", vocabulary: "Lexical resource", grammar: "Grammatical range and accuracy" },
@@ -69,6 +70,14 @@ const howToRead: Record<Task, string> = {
 const rules: Record<Rule, string> = {
   strict: `Award the highest band whose positive features the text fits in full. A feature marked "Limits" keeps the text at that band. If one positive feature of a band is missing, go one band down.`,
   balanced: `Award the band that describes the text best as a whole. A single weakness does not cancel a band when the rest of its features are there. Bands 7, 8 and 9 all allow some errors. Before you settle on a band, read the description of the next band up: if the text fits that one at least as well, give the higher band. Then read the band below in the same way. Automatic scoring is often too harsh on grammar and vocabulary and avoids the ends of the scale, so use the whole scale when the evidence is there.`,
+  calibrated: `The text was written in an exam: 20 to 40 minutes, no dictionary, no spelling check, no second draft. The bands describe such texts, not edited ones. An experienced examiner reads the whole text once for its overall effect, and only then looks for faults. Do the same.
+
+Work from the top down. Start at band 9 and go down until you reach the first band whose description fits the text as a whole. Stop there. Do not start from the errors and do not start from the middle.
+- Look for what the student can do before what the student cannot do. Name the strongest features first.
+- Weigh errors by their share and their effect, not by how many you can list. A long text has more errors than a short one of the same level. For grammar, estimate the share of sentences without errors: most of them means 8, many of them means 7, few of them means 5 or 6. For vocabulary, a few spelling slips among precise words fit 7 and 8.
+- A band is not a reward for being perfect. Bands 7 and 8 have visible weaknesses, and naming one is not a reason to go lower.
+- The same holds at the bottom: if the reader has to work to understand most sentences, the band is 4 or lower, not 5.
+- The four bands of one text may differ, but check any band that is two or more away from the others.`,
 };
 
 const opening = (task: Task) => `You are an experienced IELTS examiner. You mark ${task === 1 ? "Academic Writing Task 1 answers" : "Writing Task 2 essays"}. Do not assume any level before you read. A band that is too high does as much harm as one that is too low.

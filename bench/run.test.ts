@@ -89,7 +89,7 @@ describe("the commands", () => {
     await main(["--fake", "--yes", "--repeat", "3", "--models", "haiku,sonnet"], folder, undefined, line => lines.push(line));
     expect(lines.join("\n")).not.toContain("Invented text");
     const report = await writeReport(folder, true, () => {});
-    expect(report.configs).toHaveLength(8);
+    expect(report.configs).toHaveLength(10);
     expect(report.stale).toBe(0);
     const html = await readFile(join(folder, "runs", "report.html"), "utf8");
     expect(html).toContain("FAKE DATA");
