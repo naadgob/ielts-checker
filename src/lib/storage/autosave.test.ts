@@ -70,6 +70,28 @@ describe("autosave", () => {
     expect(draft.get()?.essay).toBe("second");
   });
 
+  it("only replaces the current essay when the immediate local write succeeds", () => {
+    const draft = setup();
+    draft.write("my submitted essay");
+    draft.flush();
+    const clear = (value: Draft) => ({ ...value, essay: "" });
+    draft.save.mockReturnValueOnce({ ok: false, reason: "quota" });
+    expect(draft.changeAndSave(clear)).toBeNull();
+    expect(draft.load().essay).toBe("my submitted essay");
+    expect(draft.get()?.essay).toBe("my submitted essay");
+    expect(draft.changeAndSave(clear)?.essay).toBe("");
+    expect(draft.get()?.essay).toBe("");
+  });
+
+  it("passes the newest saved text to a guarded immediate edit", () => {
+    const draft = setup();
+    const original = draft.write("submitted essay");
+    draft.flush();
+    draft.get.mockReturnValue({ ...original, essay: "newer essay in another tab" });
+    expect(draft.changeAndSave(value => value.essay === original.essay ? { ...value, essay: "" } : value)).toBeNull();
+    expect(draft.save).toHaveBeenCalledOnce();
+  });
+
   it("refreshes clean drafts and retains pending changes", () => {
     const draft = setup();
     draft.load();

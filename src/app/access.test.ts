@@ -1,6 +1,7 @@
 import ScoresPage from "./teacher/students/[id]/scores/page";
 import MistakesPage from "./teacher/students/[id]/mistakes/page";
 import EssaysPage from "./teacher/students/[id]/essays/page";
+import MyEssaysPage from "./essays/page";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { blankArticle, blankTopic } from "@/lib/content/form";
 import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
@@ -14,7 +15,9 @@ import TopicPage from "./teacher/topics/[id]/page";
 import TopicsPage from "./teacher/topics/page";
 import StudentPage from "./teacher/students/[id]/page";
 import WorkPage from "./teacher/students/[id]/[questionId]/page";
-import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction } from "./teacher/actions";
+import SubmittedPage from "./teacher/students/[id]/submitted/[submissionId]/page";
+import { POST as submit } from "./api/submissions/route";
+import { addStudentAction, renameStudentAction, renewCodeAction, setRemovedAction, setSubmissionReviewedAction, signOutAction } from "./teacher/actions";
 import { GET as backup } from "./teacher/backup/route";
 import { signInAction } from "./teacher/sign-in/actions";
 import { saveArticleAction, saveTopicAction, setHiddenAction, undoChangesAction } from "./teacher/topics/actions";
@@ -76,6 +79,35 @@ describe("POST /api/review", () => {
   });
 });
 
+it("requires a student session for My essays", async () => {
+  await expect(MyEssaysPage()).rejects.toMatchObject(redirectTo("/"));
+  request.jar.set("teacher", await createTeacherSession(db, password));
+  await expect(MyEssaysPage()).rejects.toMatchObject(redirectTo("/"));
+});
+
+describe("POST /api/submissions", () => {
+  const essay = "Public libraries can help children learn new skills while their parents work and students gain access to important local services.";
+  const send = (body: string, headers: Record<string, string> = own) => new Request("http://site.test/api/submissions", {
+    method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body,
+  });
+
+  it("authenticates and checks origin before parsing, and stores the current server prompt", async () => {
+    const body = JSON.stringify({ questionId: "crime-1", essay });
+    const request = send(body);
+    expect((await submit(request)).status).toBe(401);
+    expect(request.bodyUsed).toBe(false);
+    await signInAsAnna();
+    const offsite = send(body, { ...own, origin: "http://other.test" });
+    expect((await submit(offsite)).status).toBe(403);
+    expect(offsite.bodyUsed).toBe(false);
+    expect((await submit(send("{"))).status).toBe(400);
+    expect((await submit(send(JSON.stringify({ questionId: "unknown", essay })))).status).toBe(404);
+    expect((await submit(send(body, { ...own, "If-Match": "stale" }))).status).toBe(412);
+    const response = await submit(send(body));
+    expect(await response.json()).toMatchObject({ ok: true, submission: { questionId: "crime-1", topic: "Crime", essay } });
+  });
+});
+
 describe("POST /api/join", () => {
   it.each([{ host: "site.test", origin: "http://evil.test" }, { host: "site.test", origin: "null" }, { host: "site.test" }])(
     "answers 403 for %o", async headers => {
@@ -103,6 +135,7 @@ describe("the teacher's pages", () => {
     () => TeacherPage(),
     ...[StudentPage, ScoresPage, MistakesPage, EssaysPage].map(page => () => page({ params: Promise.resolve({ id: anna.id }) })),
     () => WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "crime-1" }) }),
+    () => SubmittedPage({ params: Promise.resolve({ id: anna.id, submissionId: "missing" }) }),
     () => TopicsPage(),
     () => TopicPage({ params: Promise.resolve({ id: "new" }) }),
     () => ArticlePage({ params: Promise.resolve({ id: "new" }) }),
@@ -139,7 +172,9 @@ describe("teacher actions", () => {
     for (const signedIn of [false, true]) {
       if (signedIn) await signInAsAnna();
       for (const action of [
-        () => addStudentAction("Eve"), () => renewCodeAction(anna.id), () => setRemovedAction(anna.id, true), () => signOutAction(),
+        () => addStudentAction("Eve"), () => renameStudentAction(anna.id, "Other name"),
+        () => renewCodeAction(anna.id), () => setRemovedAction(anna.id, true),
+        () => setSubmissionReviewedAction(anna.id, "missing", "", new FormData()), () => signOutAction(),
       ]) await expect(action()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
     }
     expect(await listStudents(db)).toEqual(before);
@@ -154,6 +189,8 @@ describe("teacher actions", () => {
     expect(request.options.get("teacher")).toMatchObject({ httpOnly: true, secure: false, maxAge: 30 * 86400 });
     expect(await addStudentAction("  Boris ")).toMatchObject({ ok: true, name: "Boris" });
     expect(await addStudentAction(" ")).toMatchObject({ ok: false });
+    expect(await renameStudentAction(anna.id, " ")).toMatchObject({ ok: false });
+    expect(await renameStudentAction(anna.id, "  Anna R.  ")).toEqual({ ok: true, id: anna.id, name: "Anna R." });
     const token = request.jar.get("teacher")!;
     await expect(signOutAction()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
     request.jar.set("teacher", token);

@@ -25,3 +25,7 @@ export function formatLeft(ms: number) {
 export function resetTimer(task: Task): TimerState {
   return { remainingMs: shapes[task].minutes * 60 * 1000, startedAt: null };
 }
+
+export function restartTimer(task: Task, now: number): TimerState {
+  return startTimer(resetTimer(task), now);
+}

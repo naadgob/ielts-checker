@@ -12,6 +12,7 @@ import { shapes } from "@/lib/plan/shape";
 import { taskOf } from "@/lib/tasks";
 import { phraseKey } from "@/lib/content/reading";
 import { requestReview, reviewErrorMessages } from "@/lib/review/client";
+import { newAttempt } from "@/lib/storage/new-attempt";
 import { getReview, saveReview } from "@/lib/storage";
 import { buildReport } from "@/lib/plan/report";
 import { practiceHref, type StepIds } from "@/lib/steps";
@@ -31,19 +32,22 @@ import { StepHeader, useTimer } from "../StepHeader/StepHeader";
 import { useDraft } from "../useDraft";
 import { useSavedPhrases } from "../useSavedPhrases";
 import { ChartFold } from "../Visual/ChartPage";
+import type { Submission } from "@/types/submission";
+import { SubmitEssay } from "./SubmitEssay";
 import css from "./CheckScreen.module.css";
 
 type Props = {
   topic: string; question: string; type?: QuestionType; ids: StepIds; collocations: string[];
   structures: StructureInfo[]; promptGroups: IdeaPromptGroup[]; ai: boolean;
+  submission: Submission | null; promptVersion: string;
   /** The Task 1 drawing. */
   chart?: Task1;
 };
 
-export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai, chart }: Props) {
+export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai, chart, submission, promptVersion }: Props) {
   const task = taskOf(ids.questionId);
   const { words } = shapes[task];
-  const { draft, change, flush } = useDraft(ids.questionId);
+  const { draft, change, changeAndSave, flush } = useDraft(ids.questionId);
   const { phrases: saved } = useSavedPhrases(ids.topicId);
   const router = useRouter();
   const request = useRef<AbortController | null>(null);
@@ -94,13 +98,20 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   const scoreStatus = pending ? "Checking your essay. It can take a minute."
     : ai ? "AI reads your essay. An estimate, not an official score" : "An example for now";
   const scoreButton = (className?: string) =>
-    <Button primary className={className} disabled={pending} onClick={submitReview}>Get my band score</Button>;
+    <Button primary className={className} disabled={pending} onClick={submitReview}>{ai ? "Get my band score" : "See an example result"}</Button>;
   const write = practiceHref("write", ids.questionId);
   const result = practiceHref("check", ids.questionId).replace(/\/check$/, "/result");
 
   function leaveCheck() {
     request.current?.abort();
     flush();
+  }
+
+  function startAttempt(saved: Submission) {
+    if (!changeAndSave(current => newAttempt(current, saved))) return false;
+    leaveCheck();
+    router.push(write);
+    return true;
   }
 
   async function submitReview() {
@@ -244,15 +255,15 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
                 <p>Repeating keywords from the question is fine. Look for other words you could change.</p>
                 {analysis.repeatedWords.length ? <ul>{analysis.repeatedWords.map(({ word, count, fromQuestion }) =>
                   <li key={word}>{word}, {count} times{fromQuestion && " (keyword, fine)"}</li>)}</ul>
-                  : <p>No word appears three times or more.</p>}
+                  : <p>No repeated words found. Common words, such as “people”, are not counted.</p>}
               </section>
             </div>
           </TabPanel>
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           <section className={css.section + " " + css.teacher}>
-            <h2>Send it to your teacher</h2>
-            <p>Your teacher can read your saved work here. You can also copy it and paste it into a message.</p>
-            <CopyText label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
+            <SubmitEssay initial={submission} questionId={ids.questionId} promptVersion={promptVersion}
+              essay={essay} count={analysis.wordCount} target={words} flush={flush} startAttempt={startAttempt} />
+            <CopyText className={css.submitCopy} label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>
           <div className={css.bottom} data-error={Boolean(error)}>

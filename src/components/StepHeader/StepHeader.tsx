@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { stepHref, stepsOf, type StepId, type StepIds } from "@/lib/steps";
 import { taskOf, type Task } from "@/lib/tasks";
-import { formatLeft, pauseTimer, remainingMs, resetTimer, startTimer } from "@/lib/storage/timer";
+import { formatLeft, pauseTimer, remainingMs, resetTimer, restartTimer, startTimer } from "@/lib/storage/timer";
 import type { TimerState } from "@/types/draft";
 import { ThemeButton, ThemeSwitch } from "../ThemeSwitch/ThemeSwitch";
 import css from "./StepHeader.module.css";
@@ -27,13 +27,15 @@ export function useTimer(task: Task, timer: TimerState | undefined, onChange: (t
     if (!timer) return;
     const time = Date.now();
     setNow(time);
-    onChange(running ? pauseTimer(timer, time) : startTimer(timer, time));
+    if (remainingMs(timer, time) === 0) onChange(restartTimer(task, time));
+    else onChange(timer.startedAt === null ? startTimer(timer, time) : pauseTimer(timer, time));
   }
 
-  const action = running ? "Pause" : "Start";
+  const expired = left === 0;
+  const action = expired ? "Restart" : running ? "Pause" : "Start";
   const time = formatLeft(left);
-  return { expired: left === 0, running, clock: <button className={css.timer} onClick={toggle}
-    disabled={!timer || !left} aria-label={action + " timer, " + time + " left"}>
+  return { expired, running, clock: <button className={css.timer} onClick={toggle}
+    disabled={!timer} aria-label={expired ? "Restart timer" : action + " timer, " + time + " left"}>
     {time}<span>{action}</span>
   </button> };
 }

@@ -14,6 +14,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
   const entry = id === "new" ? undefined : await editorEntry(await getDb(), "article", id);
   if (entry === null) notFound();
   return <ArticleEditor key={id}
-    entry={entry && { id, version: entry.version, hidden: entry.hidden, changed: entry.changed }}
+    entry={entry && { id, version: entry.version, hidden: entry.hidden, changed: entry.changed, fromFile: entry.fromFile }}
     initial={entry ? articleToForm(entry.value) : blankArticle()} />;
 }

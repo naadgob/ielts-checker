@@ -61,14 +61,21 @@ export async function workSummaries(db: Db): Promise<Map<string, WorkSummary>> {
 
 /** How many students have written something for each question. */
 export async function questionUse(db: Db): Promise<Record<string, number>> {
-  const rows = await db.query<{ key: string; value: unknown; updated_at: Date }>(
-    "select key, value, updated_at from works where kind = 'draft'");
-  const use: Record<string, number> = {};
-  for (const row of rows) {
+  const [rows, submitted] = await Promise.all([
+    db.query<{ student_id: string; key: string; value: unknown; updated_at: Date }>(
+      "select student_id, key, value, updated_at from works where kind = 'draft'"),
+    db.query<{ student_id: string; key: string }>("select distinct student_id, question_id as key from submissions"),
+  ]);
+  const work = new Map<string, Set<string>>();
+  for (const row of [...submitted, ...rows.filter(row => {
     const draft = readDraft(row.key, row.value, row.updated_at);
-    if (draft && toRow(draft)) use[row.key] = (use[row.key] ?? 0) + 1;
+    return draft && toRow(draft);
+  })]) {
+    const students = work.get(row.key) ?? new Set<string>();
+    students.add(row.student_id);
+    work.set(row.key, students);
   }
-  return use;
+  return Object.fromEntries([...work].map(([key, students]) => [key, students.size]));
 }
 
 /** Null when there is no such student. The last work comes first. */

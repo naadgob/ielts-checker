@@ -66,9 +66,24 @@ export function createAutosave({ store, questionId, now, onStatus }: Options) {
     return current;
   }
 
+  function changeAndSave(patch: (draft: Draft) => Draft): Draft | null {
+    // Check the newest saved draft when another tab may have changed the essay.
+    const previous = dirty ? load() : store.get(questionId) ?? load();
+    const changed = patch(previous);
+    if (changed === previous) return null;
+    const next = { ...changed, updatedAt: now().toISOString() };
+    if (!store.save(next).ok) return null;
+    cancelTimers();
+    current = next;
+    dirty = false;
+    setStatus("saved");
+    return current;
+  }
+
   return {
     load,
     change,
+    changeAndSave,
     flush,
     refresh: () => dirty ? null : read(),
     dispose: flush,

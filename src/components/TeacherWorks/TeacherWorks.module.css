@@ -38,3 +38,11 @@
   .side:empty { display: none; }
   .side .block h4[data-slot="intro"], .side .block h4[data-slot="conclusion"] { background: none; padding-inline: 0; }
 }
+
+.submitted { padding-block: 8px; }
+.submitted h2 { font: var(--section); }
+.submitted ul { list-style: none; padding: 0; }
+.submitted li + li { border-top: 1px solid var(--rule); }
+.submitted li { padding-block: 10px; }
+.reviewAction { display: grid; gap: 8px; justify-items: start; padding-block: 8px; }
+.reviewAction [role="alert"] { color: var(--error); }

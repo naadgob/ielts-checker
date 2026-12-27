@@ -4,6 +4,7 @@ import { formatBand } from "@/lib/review/criteria";
 import type { Profile } from "@/server/student-profile";
 import { Band } from "../Band/Band";
 import { When } from "../When/When";
+import { EditName } from "./EditName";
 import { EssayTabs, MistakeRules, ScoreCriteria } from "./Details";
 import { criterionLabels, essayCount, essayHref, WorkList, workCounts } from "./WorkList";
 import css from "./StudentProfile.module.css";
@@ -60,7 +61,7 @@ function Overview({ profile, base }: { profile: Profile; base: string }) {
       <Heading title="Essays">
         {works.length > 0 && <Link className={css.link} href={base + "/essays"}>All {works.length} {works.length === 1 ? "work" : "works"}</Link>}
       </Heading>
-      {works.length > 0 && <p className={css.note}>{count.finished} finished · {count.short} too short · {count.unwritten} not written yet</p>}
+      {works.length > 0 && <p className={css.note}>{count.finished} full length · {count.short} too short · {count.unwritten} not written yet</p>}
       <WorkList id={student.id} works={works.slice(0, 3)} />
     </section>
   </>;
@@ -134,6 +135,7 @@ export function StudentProfile({ profile, tab }: { profile: Profile; tab: Profil
         </div>
       </div>}
       <div className={css.page}>
+        {overview && <EditName id={student.id} name={student.name} />}
         {overview ? <Overview profile={profile} base={base} /> : tab === "scores" ? <Scores profile={profile} />
           : tab === "mistakes" ? <Mistakes profile={profile} /> : <div><EssayTabs id={student.id} works={works} /></div>}
       </div>

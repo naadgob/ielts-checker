@@ -26,7 +26,7 @@ export function ArticleEditor({ entry, initial }: { entry?: Entry; initial: Arti
           change={url => set({ source: { ...form.source, url } })} />
       </> },
       { id: "parts", title: "Text", note: count(form.sections.length), fields: ["sections"], content: <>
-        <Rows items={form.sections} change={sections => set({ sections })} blank={blankSection} name="Part" add="Add part">
+        <Rows items={form.sections} change={sections => set({ sections })} blank={blankSection} name="Part" add="Add part" keepOne>
           {(row, change, index) => <Fields path={`sections.${index}`} value={row} change={change} columns={[
             { key: "heading", label: "Heading" },
             { key: "text", label: "Text", area: true, rows: 6,

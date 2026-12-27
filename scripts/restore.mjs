@@ -31,6 +31,12 @@ export async function restore(query, backup) {
           [student.id, work.kind, work.key, work.version, JSON.stringify(work.value), work.updatedAt]);
         works++;
       }
+      for (const submission of student.submissions ?? []) {
+        await query(`insert into submissions (id, student_id, question_id, topic, question, essay, submitted_at, reviewed_at)
+          values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+          [submission.id, student.id, submission.questionId, submission.topic, submission.question,
+            submission.essay, submission.submittedAt, submission.reviewedAt]);
+      }
     }
     if (content.length) {
       await query("lock table content_items in exclusive mode");

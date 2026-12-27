@@ -58,28 +58,34 @@ export function TopicEditor({ entry, initial, categories, articles, use }: {
         {typed && <Line id="category" label="Name of the new category" value={form.category} change={category => set({ category })} />}
       </> },
       { id: "questions", title: "Questions", note: count(form.questions.length), fields: ["questions"], content:
-        <Rows items={form.questions} change={questions => set({ questions })} blank={blankQuestion} name="Question" add="Add question"
+        <Rows items={form.questions} change={questions => set({ questions })} blank={blankQuestion} name="Question" add="Add question" keepOne
           ask={question => {
             const students = use[question.id];
             return students ? `${students === 1 ? "1 student has" : students + " students have"} work on this question. You will still see it, they will not.` : undefined;
           }}>
-          {(question, change, index) => <>
-            <Area id={`questions.${index}.prompt`} label="Question" value={question.prompt}
-              change={prompt => change({ ...question, prompt })} />
-            <Select id={`questions.${index}.type`} label="Type" empty="Choose the type" value={question.type}
-              options={Object.entries(typeNames)} change={type => change({ ...question, type })} />
-            <details className={css.more} open={Object.values(question.example).some(Boolean) || undefined}>
-              <summary>Example of analysis (not needed)</summary>
-              <div className={css.fields}>
-                <Fields path={`questions.${index}.example`} value={question.example}
-                  change={example => change({ ...question, example })} columns={[
-                    { key: "subject", label: "General topic" },
-                    { key: "keyIssue", label: "Key issue", area: true, rows: 1 },
-                    { key: "position", label: "One possible position", area: true, rows: 1 },
-                  ]} />
-              </div>
-            </details>
-          </>}
+          {(question, change, index) => {
+            const students = use[question.id] ?? 0;
+            return <>
+              <Area id={`questions.${index}.prompt`} label="Question" value={question.prompt}
+                hint={students > 0
+                  ? `${students === 1 ? "1 student has" : students + " students have"} work on this question. Fix typos only. For a different question, press Add question.`
+                  : undefined}
+                change={prompt => change({ ...question, prompt })} />
+              <Select id={`questions.${index}.type`} label="Type" empty="Choose the type" value={question.type}
+                options={Object.entries(typeNames)} change={type => change({ ...question, type })} />
+              <details className={css.more} open={Object.values(question.example).some(Boolean) || undefined}>
+                <summary>Example of analysis (not needed)</summary>
+                <div className={css.fields}>
+                  <Fields path={`questions.${index}.example`} value={question.example}
+                    change={example => change({ ...question, example })} columns={[
+                      { key: "subject", label: "General topic" },
+                      { key: "keyIssue", label: "Key issue", area: true, rows: 1 },
+                      { key: "position", label: "One possible position", area: true, rows: 1 },
+                    ]} />
+                </div>
+              </details>
+            </>;
+          }}
         </Rows> },
       { id: "reading", title: "Reading text", fields: ["title", "source", "text", "articleIds"], content: <>
         <Line id="title" label="Title of the text" value={form.title} change={title => set({ title })} />

@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { codeAlphabet, createCode, formatCode, normalizeCode } from "./auth/codes";
 import { findStudentByToken, signInWithCode } from "./auth/sessions";
 import { getDb, type Db } from "./db";
-import { addStudent, listStudents, parseName, renewCode, setRemoved } from "./students";
+import { addStudent, listStudents, parseName, renameStudent, renewCode, setRemoved } from "./students";
 
 let db: Db;
 beforeAll(async () => {
@@ -33,6 +33,20 @@ describe("code", () => {
 });
 
 describe("students", () => {
+  it("renames a student without changing the personal link or existing session", async () => {
+    const student = await addStudent(db, "Name before");
+    const signedIn = (await signInWithCode(db, student.code))!;
+    const renamed = { ...student, name: "Name after" };
+    expect(await renameStudent(db, student.id, "  Name after  ")).toEqual(renamed);
+    expect(await findStudentByToken(db, signedIn.token)).toMatchObject(renamed);
+    expect((await signInWithCode(db, student.code))?.student).toEqual(renamed);
+    for (const bad of ["", "  ", "a".repeat(61)]) {
+      expect(await renameStudent(db, student.id, bad)).toBeNull();
+    }
+    expect(await renameStudent(db, "00000000-0000-0000-0000-000000000000", "Someone")).toBeNull();
+    expect(await findStudentByToken(db, signedIn.token)).toMatchObject(renamed);
+  });
+
   it("takes names of 1 to 60 characters without outer spaces", async () => {
     expect(parseName("  Anna  ")).toBe("Anna");
     expect(parseName("")).toBeNull();

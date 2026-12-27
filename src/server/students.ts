@@ -35,6 +35,13 @@ export async function addStudent(db: Db, input: string): Promise<Student> {
   return toStudent(row!);
 }
 
+export async function renameStudent(db: Db, id: string, input: string): Promise<Student | null> {
+  const name = parseName(input);
+  if (!name || !uuid.test(id)) return null;
+  const [row] = await db.query<StudentRow>("update students set name = $2 where id = $1 returning *", [id, name]);
+  return row ? toStudent(row) : null;
+}
+
 export async function findStudentByCode(db: Db, input: string): Promise<Student | null> {
   const code = normalizeCode(input);
   if (!code) return null;

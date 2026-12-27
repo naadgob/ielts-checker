@@ -6,15 +6,18 @@ import { startTransition, useEffect, useRef, useState, useSyncExternalStore, typ
 import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction, type ActionResult } from "@/app/teacher/actions";
 import { Band } from "../Band/Band";
 import { Button } from "../Button/Button";
+import { Question } from "../ContentEditor/Fields";
 import { CopyText } from "../CopyText/CopyText";
 import { Fold } from "../Fold/Fold";
 import { Input } from "../Input/Input";
 import { When } from "../When/When";
+import type { QueueItem } from "@/server/submissions";
+import { ReviewQueue } from "./ReviewQueue";
 import css from "./Students.module.css";
 
 type Former = { id: string; name: string; days: number | null; work: { essays: number; last: string | null } };
 type Active = Former & { code: string };
-type Question = { id: string; kind: "renew" | "remove" };
+type RowQuestion = { id: string; kind: "renew" | "remove" };
 
 function Student({ id, student }: { id: string; student: Former }) {
   const { essays, last } = student.work;
@@ -26,20 +29,29 @@ function Student({ id, student }: { id: string; student: Former }) {
 
 const subscribe = () => () => {};
 const getOrigin = () => window.location.origin;
+const nameKey = (name: string) => name.trim().toLowerCase();
 
-export function Students({ students, former }: { students: Active[]; former: Former[] }) {
+export function Students({ students, former, queue }: { students: Active[]; former: Former[]; queue: QueueItem[] }) {
   const origin = useSyncExternalStore(subscribe, getOrigin, () => "");
   const [name, setName] = useState("");
+  const [duplicate, setDuplicate] = useState<string>();
+  const [search, setSearch] = useState("");
+  const [formerOverride, setFormerOverride] = useState<boolean>();
   const [nameError, setNameError] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   // The student whose link the teacher should send now.
   const [fresh, setFresh] = useState<string | null>(null);
-  const [question, setQuestion] = useState<Question | null>(null);
+  const [question, setQuestion] = useState<RowQuestion | null>(null);
   const [showFormer, setShowFormer] = useState(false);
   // A selector: the element may appear only with the new list.
   const [focus, setFocus] = useState<string | null>(null);
   const busy = useRef(false);
+  const query = nameKey(search);
+  const matching = (student: Former) => nameKey(student.name).includes(query);
+  const visibleStudents = students.filter(matching);
+  const visibleFormer = former.filter(matching);
+  const formerOpen = query ? formerOverride ?? (visibleFormer.length > 0) : showFormer;
 
   useEffect(() => {
     if (!focus) return;
@@ -72,9 +84,26 @@ export function Students({ students, former }: { students: Active[]; former: For
 
   function add(event: FormEvent) {
     event.preventDefault();
+    if (busy.current || duplicate) return;
     setNameError("");
+    const key = nameKey(name);
+    const activeMatch = students.find(student => nameKey(student.name) === key);
+    const formerMatch = former.find(student => nameKey(student.name) === key);
+    if (activeMatch) {
+      setDuplicate(`${activeMatch.name} is already on the list. Add another ${activeMatch.name}?`);
+    } else if (formerMatch) {
+      setDuplicate(`${formerMatch.name} is in Former students. Restore ${formerMatch.name} there, or add a new one?`);
+    } else {
+      addNow();
+    }
+  }
+
+  function addNow() {
+    setDuplicate(undefined);
     run(() => addStudentAction(name), student => {
       setName("");
+      setSearch("");
+      setFormerOverride(undefined);
       setFresh(student.id);
       setNotice(`${student.name} is on the list. Copy the link and send it.`);
     }, setNameError);
@@ -90,8 +119,8 @@ export function Students({ students, former }: { students: Active[]; former: For
   }
 
   function remove(id: string) {
-    const index = students.findIndex(student => student.id === id);
-    const next = students[index + 1] ?? students[index - 1];
+    const index = visibleStudents.findIndex(student => student.id === id);
+    const next = visibleStudents[index + 1] ?? visibleStudents[index - 1];
     run(() => setRemovedAction(id, true), student => {
       setQuestion(null);
       setNotice(`${student.name} is now in Former students.`);
@@ -107,12 +136,12 @@ export function Students({ students, former }: { students: Active[]; former: For
     });
   }
 
-  function cancel({ id, kind }: Question) {
+  function cancel({ id, kind }: RowQuestion) {
     setQuestion(null);
     setFocus(`[data-student="${id}"] [data-ask="${kind}"]`);
   }
 
-  function ask(next: Question) {
+  function ask(next: RowQuestion) {
     setQuestion(next);
     setFocus("[data-cancel]");
   }
@@ -123,17 +152,36 @@ export function Students({ students, former }: { students: Active[]; former: For
     </Band>
     <main className={css.page}>
       <div className={css.column}>
+        <ReviewQueue queue={queue} />
         <form className={css.add} onSubmit={add} noValidate>
           <Input id="name" label="Student's name" value={name} autoComplete="off" error={nameError}
-            onChange={event => setName(event.target.value)} />
-          <Button type="submit" primary={!students.some(student => student.id === fresh)}>Add student</Button>
+            onChange={event => {
+              setName(event.target.value);
+              setDuplicate(undefined);
+              setNameError("");
+            }} />
+          {duplicate ? <div className={css.duplicate}>
+            <Question text={duplicate} action="Add anyway" confirm={addNow} cancel={() => {
+              setDuplicate(undefined);
+              setFocus("#name");
+            }} />
+          </div> : <Button type="submit" primary={!students.some(student => student.id === fresh)}>Add student</Button>}
         </form>
         <p role="status" className={css.notice}>{notice}</p>
         {error && <p role="alert" className={css.error}>{error}</p>}
 
         {!students.length && !former.length && <p>No students yet. Add the first one, then send them their link.</p>}
-        {students.length > 0 && <ul className={css.list}>
-          {students.map(student => <li key={student.id} data-student={student.id}>
+        {students.length + former.length >= 8 && <div className={css.search}>
+          <Input id="find-student" type="search" label="Find a student" value={search} autoComplete="off"
+            onChange={event => {
+              setSearch(event.target.value);
+              setFormerOverride(undefined);
+              setQuestion(null);
+            }} />
+        </div>}
+        {query && visibleStudents.length + visibleFormer.length === 0 && <p role="status">No student with this name.</p>}
+        {visibleStudents.length > 0 && <ul className={css.list}>
+          {visibleStudents.map(student => <li key={student.id} data-student={student.id}>
             <div className={css.row} role="group" aria-labelledby={"student-" + student.id}>
               <Student id={"student-" + student.id} student={student} />
               {question?.id === student.id ? <div className={css.question} onKeyDown={event => {
@@ -158,10 +206,10 @@ export function Students({ students, former }: { students: Active[]; former: For
           </li>)}
         </ul>}
 
-        {former.length > 0 && <Fold id="former" title="Former students" note={<span className={css.count}>{former.length}</span>}
-          open={showFormer} onToggle={() => setShowFormer(!showFormer)}>
+        {visibleFormer.length > 0 && <Fold id="former" title="Former students" note={<span className={css.count}>{visibleFormer.length}</span>}
+          open={formerOpen} onToggle={() => query ? setFormerOverride(!formerOpen) : setShowFormer(!formerOpen)}>
           <ul className={css.list + " " + css.former}>
-            {former.map(student => <li key={student.id}>
+            {visibleFormer.map(student => <li key={student.id}>
               <div className={css.row} role="group" aria-labelledby={"former-" + student.id}>
                 <Student id={"former-" + student.id} student={student} />
                 <Button onClick={() => restore(student.id)}>Restore</Button>
