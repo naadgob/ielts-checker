@@ -35,7 +35,7 @@ function Overview({ profile, base }: { profile: Profile; base: string }) {
   const count = workCounts(works);
   const focus = [
     ...mistakes.rules.map(rule => ({ key: rule.id, title: rule.title,
-      description: [...new Set(rule.examples.map(item => item.mark))].slice(0, 2).join(", "),
+      description: rule.marks.join(", "),
       detail: <>{rule.examples.length} {rule.examples.length === 1 ? "time" : "times"}<br />in {essayCount(rule.essays)}</> })),
     ...mistakes.repeats.map(repeat => ({ key: "repeat-" + repeat.word, title: "Repeats “" + repeat.word + "”",
       description: "up to " + repeat.maximum + " times in one essay", detail: "in " + essayCount(repeat.uses.length) })),

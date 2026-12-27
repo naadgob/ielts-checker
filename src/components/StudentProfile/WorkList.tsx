@@ -17,7 +17,7 @@ export function WorkList({ id, works }: { id: string; works: ProfileWork[] }) {
         </span>
         <span className={css.meta}>
           {work.band !== undefined && <>Band {formatBand(work.band)} · </>}
-          {work.erased ? "Essay erased" : work.status === "unwritten" ? "Stopped at " + work.step :
+          {work.erased ? "Essay erased" : work.status === "unwritten" ? "Stopped at " + work.stoppedAt :
             work.status === "short" ? work.words + " of " + work.target + " words" : work.words + " words"}
           <When iso={work.updatedAt} />
         </span>

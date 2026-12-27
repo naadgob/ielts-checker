@@ -3,6 +3,7 @@ import { getTasks } from "@/lib/content";
 import { analyzeEssay } from "@/lib/essay";
 import { task1Checks } from "@/lib/essay/task1";
 import { shapes } from "@/lib/plan/shape";
+import { stepsOf } from "@/lib/steps";
 import { kindNames } from "@/lib/taskText";
 import { taskOf } from "@/lib/tasks";
 import type { QuestionType, Task1Kind } from "@/types/content";
@@ -23,6 +24,17 @@ export type WorkStatus = "finished" | "short" | "unwritten";
 
 export function workStatus(work: WorkRow): WorkStatus {
   return !work.essay ? "unwritten" : work.words >= shapes[taskOf(work.questionId)].words ? "finished" : "short";
+}
+
+/** The step under the name the student sees: Task 1 calls Ideas "Details". */
+export function stepName({ questionId, step }: WorkRow) {
+  return stepsOf(taskOf(questionId)).find(([id]) => id === step?.toLowerCase())?.[1];
+}
+
+/** Different marked words, "He go" and "he go" once. */
+export function distinctMarks(marks: string[]) {
+  const lower = marks.map(mark => mark.toLowerCase());
+  return marks.filter((_, i) => lower.indexOf(lower[i]!) === i);
 }
 
 export function daysWithoutWork(last: string | null, now: number) {
@@ -89,7 +101,7 @@ export function countMistakes(essays: { work: EssayRef; essay: string; question?
     }
   }
   const rankedRules = Array.from(rules.values(), rule => ({
-    ...rule, essays: new Set(rule.examples.map(({ work }) => work.questionId)).size,
+    ...rule, marks: distinctMarks(rule.examples.map(({ mark }) => mark)).slice(0, 2), essays: new Set(rule.examples.map(({ work }) => work.questionId)).size,
   })).sort((a, b) => b.essays - a.essays || b.examples.length - a.examples.length);
   const rankedRepeats = [...repeats.values()].filter(row => row.uses.length >= 2)
     .map(row => ({ ...row, maximum: Math.max(...row.uses.map(use => use.count)),
@@ -159,7 +171,7 @@ export async function studentProfile(db: Db, id: string) {
     mistakes: countMistakes(essays),
     titles: Object.fromEntries(reviews.map(review => [review.questionId, title(review.questionId)])),
     works: result.works.map(work => ({ ...work, title: title(work.questionId), label: questions.get(work.questionId)?.label,
-      status: workStatus(work), target: shapes[taskOf(work.questionId)].words,
+      status: workStatus(work), stoppedAt: stepName(work), target: shapes[taskOf(work.questionId)].words,
       band: reviewByQuestion.get(work.questionId) })),
   };
 }

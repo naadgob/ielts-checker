@@ -37,7 +37,7 @@ export function ScoreCriteria({ id, scores, titles }: {
       return <Fold key={key} id={"criterion-" + key} title={criterionLabels[key]}
         note={<span className={css.count}>{formatBand(band)}</span>} open={open === key}
         onToggle={() => setOpen(open === key ? null : key)}>
-        <p className={css.note}>What AI advised to improve</p>
+        <p className={css.note}>{advice.length ? "What AI advised to improve" : "No advice from AI here."}</p>
         {advice.map(({ review }) => <div className={css.example} key={review.questionId}>
           <p>{review.criteria[key].improve?.text}</p>
           <Link className={css.smallLink} href={essayHref(id, review.questionId)} prefetch={false}>

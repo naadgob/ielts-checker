@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getTasks, getTopics } from "@/lib/content";
 import { emptyDraft } from "@/lib/storage";
 import type { Review } from "@/types/review";
-import { countMistakes, countScores, daysWithoutWork, orderStudents, parseProfileItems, workStatus } from "./student-profile";
+import { countMistakes, countScores, daysWithoutWork, distinctMarks, orderStudents, parseProfileItems, stepName, workStatus } from "./student-profile";
 import type { WorkRow } from "./teacher-works";
 
 const date = "2026-12-27T12:00:00Z";
@@ -76,6 +76,13 @@ it("assigns each work to one status with the appropriate Task 1 or Task 2 minimu
   expect([make("task1-museums", 150), make("task1-museums", 149), make("crime-1", 249), make("crime-1", 250),
     make("crime-2", 0), make("crime-3", 0, true)].map(workStatus))
     .toEqual(["finished", "short", "short", "finished", "unwritten", "unwritten"]);
+});
+
+it("names the step as the student sees it and shows a repeated mark once", () => {
+  const at = (questionId: string, step: WorkRow["step"]) =>
+    stepName({ questionId, words: 0, essay: false, step, updatedAt: date });
+  expect([at("task1-museums", "Ideas"), at("crime-1", "Ideas"), at("crime-1", "Question")]).toEqual(["Details", "Ideas", "Question"]);
+  expect(distinctMarks(["He go", "People is", "he go"])).toEqual(["He go", "People is"]);
 });
 
 it("skips corrupt rows, keeps valid essays and rejects examples", () => {
