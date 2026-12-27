@@ -13,7 +13,7 @@ import { StepBar } from "../StepBar/StepBar";
 import { Errors, Question } from "./Fields";
 import css from "./ContentEditor.module.css";
 
-export type Entry = { id: string; version: number; hidden: boolean; changed: boolean };
+export type Entry = { id: string; version: number; hidden: boolean; changed: boolean; fromFile: boolean };
 export type Section = {
   id: string; title: string; note?: string;
   /** Beginnings of the field names inside it. */
@@ -32,7 +32,7 @@ export function Editor<F>({ kind, title, entry, form, setForm, save, sections, o
   const [version, setVersion] = useState(entry?.version ?? 0);
   const [saved, setSaved] = useState(() => JSON.stringify(form));
   const [hidden, setHidden] = useState(!!entry?.hidden);
-  const [changed, setChanged] = useState(!!entry?.changed);
+  const [changed, setChanged] = useState(!!entry?.fromFile && entry.changed);
   const [open, setOpen] = useState(() => new Set(openAtStart));
   const [errors, setErrors] = useState<FieldError[]>([]);
   const [error, setError] = useState("");
@@ -94,7 +94,7 @@ export function Editor<F>({ kind, title, entry, form, setForm, save, sections, o
     setForm(result.form);
     setSaved(JSON.stringify(result.form));
     setVersion(result.version);
-    if (entry) setChanged(true);
+    if (entry?.fromFile) setChanged(true);
     // The same page under its own address, without loading it again.
     if (id === null) window.history.replaceState(null, "", location.pathname.replace(/new$/, result.id));
     setId(result.id);

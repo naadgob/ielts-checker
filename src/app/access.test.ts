@@ -14,7 +14,7 @@ import TopicPage from "./teacher/topics/[id]/page";
 import TopicsPage from "./teacher/topics/page";
 import StudentPage from "./teacher/students/[id]/page";
 import WorkPage from "./teacher/students/[id]/[questionId]/page";
-import { addStudentAction, renewCodeAction, setRemovedAction, signOutAction } from "./teacher/actions";
+import { addStudentAction, renameStudentAction, renewCodeAction, setRemovedAction, signOutAction } from "./teacher/actions";
 import { GET as backup } from "./teacher/backup/route";
 import { signInAction } from "./teacher/sign-in/actions";
 import { saveArticleAction, saveTopicAction, setHiddenAction, undoChangesAction } from "./teacher/topics/actions";
@@ -139,7 +139,8 @@ describe("teacher actions", () => {
     for (const signedIn of [false, true]) {
       if (signedIn) await signInAsAnna();
       for (const action of [
-        () => addStudentAction("Eve"), () => renewCodeAction(anna.id), () => setRemovedAction(anna.id, true), () => signOutAction(),
+        () => addStudentAction("Eve"), () => renameStudentAction(anna.id, "Other name"),
+        () => renewCodeAction(anna.id), () => setRemovedAction(anna.id, true), () => signOutAction(),
       ]) await expect(action()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
     }
     expect(await listStudents(db)).toEqual(before);
@@ -154,6 +155,8 @@ describe("teacher actions", () => {
     expect(request.options.get("teacher")).toMatchObject({ httpOnly: true, secure: false, maxAge: 30 * 86400 });
     expect(await addStudentAction("  Boris ")).toMatchObject({ ok: true, name: "Boris" });
     expect(await addStudentAction(" ")).toMatchObject({ ok: false });
+    expect(await renameStudentAction(anna.id, " ")).toMatchObject({ ok: false });
+    expect(await renameStudentAction(anna.id, "  Anna R.  ")).toEqual({ ok: true, id: anna.id, name: "Anna R." });
     const token = request.jar.get("teacher")!;
     await expect(signOutAction()).rejects.toMatchObject(redirectTo("/teacher/sign-in"));
     request.jar.set("teacher", token);

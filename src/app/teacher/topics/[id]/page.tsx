@@ -19,7 +19,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
   const [all, visible, use] = await Promise.all([getContent(db, true), getContent(db), questionUse(db)]);
   const shown = new Set(visible.articles.map(article => article.id));
   return <TopicEditor key={id}
-    entry={entry && { id, version: entry.version, hidden: entry.hidden, changed: entry.changed }}
+    entry={entry && { id, version: entry.version, hidden: entry.hidden, changed: entry.changed, fromFile: entry.fromFile }}
     initial={entry ? topicToForm(entry.value) : blankTopic()}
     categories={[...new Set(all.topics.map(topic => topic.category))]}
     articles={all.articles.map(article => ({ id: article.id, title: article.title, hidden: !shown.has(article.id) }))}

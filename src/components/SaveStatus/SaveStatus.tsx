@@ -22,8 +22,10 @@ export function SaveStatus({ status, item, text, select }: Props) {
     unauthorized: "Saved on this device. Open your personal link again to sync.",
     switched: "Saved on this device. Reload this page.",
   };
-  if (status === "idle" || status === "saving") return null;
-  if (status === "saved") return <p className={css.saved}>{messages[sync]}</p>;
+  if (status !== "error") return <p className={css.saved}>
+    <span aria-hidden={status !== "saved"} className={status === "saved" ? undefined : css.reserve}>{messages[sync]}</span>
+    {status === "saving" && <span>Saving…</span>}
+  </p>;
 
   return <div className={css.error}>
     <p role="alert">Not saved. Copy your {item} before you close this page.</p>

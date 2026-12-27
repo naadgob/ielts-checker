@@ -7,7 +7,7 @@ import { requireTeacher, teacherCookie } from "@/server/auth/request";
 import { teacherPassword } from "@/server/auth/password";
 import { deleteSession, teacherHash } from "@/server/auth/sessions";
 import { getDb } from "@/server/db";
-import { addStudent, parseName, renewCode, setRemoved, type Student } from "@/server/students";
+import { addStudent, parseName, renameStudent, renewCode, setRemoved, type Student } from "@/server/students";
 
 export type ActionResult = { ok: true; id: string; name: string } | { ok: false; error: string };
 
@@ -23,6 +23,15 @@ export async function addStudentAction(input: string): Promise<ActionResult> {
   const name = parseName(input);
   if (!name) return { ok: false, error: "Write a name of 1 to 60 characters." };
   return done(await addStudent(await getDb(), name));
+}
+
+export async function renameStudentAction(id: string, input: string): Promise<ActionResult> {
+  await requireTeacher();
+  const name = parseName(input);
+  if (!name) return { ok: false, error: "Write a name of 1 to 60 characters." };
+  const student = await renameStudent(await getDb(), String(id), name);
+  if (student) revalidatePath("/teacher/students/" + student.id);
+  return done(student);
 }
 
 export async function renewCodeAction(id: string): Promise<ActionResult> {

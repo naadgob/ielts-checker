@@ -35,7 +35,7 @@ export function task1Checks(essay: string, kind: Task1Kind): Task1Check[] {
   const view = find(essay, opinion);
   const checks: Task1Check[] = [
     { id: "overview", name: "Overview", ok: !!first, range: first,
-      hint: "Add an overview after the introduction. Start with: Overall, …" },
+      hint: "We did not find an overview. If you have one, start it with: Overall, …" },
     { id: "numbers", name: "Numbers", ok: !!number, range: number,
       hint: "Use exact numbers from the chart in your details." },
     { id: "opinion", name: "Opinion", ok: !view, range: view,

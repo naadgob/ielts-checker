@@ -73,6 +73,13 @@ export function articleToForm({ id: _, phraseGroups, ...article }: Article): Art
   return { ...article, phraseGroups: phraseGroups.map(groupForm) };
 }
 
+/** Whether a form row contains text the teacher would lose by removing it. */
+export function hasRowText(value: unknown): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (value === null || typeof value !== "object") return false;
+  return Object.entries(value).some(([key, child]) => key !== "id" && key !== "type" && hasRowText(child));
+}
+
 const clean = (value: string) => value.replace(/\r\n?/g, "\n").trim();
 const filled = (...values: string[]) => values.some(value => value.trim());
 const cleanAll = <T extends Record<string, string>>(row: T) =>

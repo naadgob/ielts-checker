@@ -41,6 +41,8 @@
   .row nav { position: relative; flex: none; }
   .row nav button { display: flex; align-items: center; gap: 4px; height: 44px; }
   .row ol,.timer span,.theme { display: none; }
+  .timer[aria-label="Restart timer"] { gap: 4px; }
+  .timer[aria-label="Restart timer"] span { display: inline; width: auto; padding: 4px; }
   .row ol[data-open=true] .menuTheme { display: block; width: max-content; margin-top: 8px; border-top: 1px solid var(--rule); text-align: left; }
   .row .menuTheme > * { display: flex; padding: 8px 0; text-align: left; }
   .row ol[data-open=true] { display: block; position: absolute; top: 100%; right: 0; z-index: 1; padding: 8px 24px; background: var(--panel); color: var(--ink); }

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ClipboardEvent, type ReactNode } from "react";
+import { hasRowText } from "@/lib/content/form";
 import { Button } from "../Button/Button";
 import { Input } from "../Input/Input";
 import { TextField } from "../TextField/TextField";
@@ -63,29 +64,35 @@ export function Fields<T extends object>({ path, value, change, columns, onPaste
 }
 
 /** A list of rows that can grow and shrink. Every input is controlled, so the position is a good enough key. */
-export function Rows<T>({ items, change, blank, name, add, children, ask }: {
+export function Rows<T>({ items, change, blank, name, add, children, ask, keepOne }: {
   items: T[]; change: (items: T[]) => void; blank: () => T; name: string; add: string;
   children: (item: T, set: (item: T) => void, index: number) => ReactNode;
   /** A question to answer before this row is removed. */
   ask?: (item: T) => string | undefined;
+  keepOne?: boolean;
 }) {
-  const [asked, setAsked] = useState<number>();
+  const [asked, setAsked] = useState<{ index: number; text: string }>();
   const remove = (index: number) => {
     setAsked(undefined);
-    change(items.filter((_, other) => other !== index));
+    change(keepOne && items.length === 1 ? [blank()] : items.filter((_, other) => other !== index));
   };
   return <>
     <ol className={css.rows}>
       {items.map((item, index) => {
         const title = `${name} ${index + 1}`;
-        const question = asked === index ? ask?.(item) : undefined;
+        const question = asked?.index === index ? asked.text : undefined;
+        const requestRemoval = () => {
+          const text = ask?.(item) ?? (hasRowText(item) ? `This ${name.toLowerCase()} and its text will go away.` : undefined);
+          if (text) setAsked({ index, text });
+          else remove(index);
+        };
         return <li key={index} aria-label={title}>
           <p className={css.rowName}>{title}</p>
           {children(item, next => change(items.map((other, at) => at === index ? next : other)), index)}
           {question ? <Question text={question} action={"Remove " + name.toLowerCase()}
             confirm={() => remove(index)} cancel={() => setAsked(undefined)} />
             : <button type="button" className={css.quiet} aria-label={"Remove " + title.toLowerCase()}
-              onClick={() => ask?.(item) ? setAsked(index) : remove(index)}>Remove</button>}
+              onClick={requestRemoval}>Remove</button>}
         </li>;
       })}
     </ol>

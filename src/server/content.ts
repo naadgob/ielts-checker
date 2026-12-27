@@ -73,7 +73,7 @@ export async function editorEntry<K extends Kind>(db: Db, kind: K, id: string) {
   const fromFile = filesOf(kind).some(item => item.id === id);
   return {
     value: value as K extends "topic" ? Topic : Article,
-    version: row?.version ?? 0, hidden: !!row?.hidden, changed: fromFile && !!row?.changed,
+    version: row?.version ?? 0, hidden: !!row?.hidden, changed: fromFile && !!row?.changed, fromFile,
   };
 }
 

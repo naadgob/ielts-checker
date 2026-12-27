@@ -1,4 +1,6 @@
-.saved { color: var(--soft); font: var(--caption); }
+.saved { display: grid; color: var(--soft); font: var(--caption); }
+.saved > span { grid-area: 1 / 1; }
+.reserve { visibility: hidden; }
 .error {
   display: flex;
   flex-wrap: wrap;

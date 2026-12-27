@@ -16,9 +16,7 @@ export function useDraft(questionId: string) {
       store,
       questionId,
       now: () => new Date(),
-      onStatus: next => {
-        if (next !== "saving") setStatus(next);
-      },
+      onStatus: setStatus,
     });
     autosave.current = save;
     setDraft(save.load());

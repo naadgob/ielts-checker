@@ -4,6 +4,8 @@
 .add > div { flex: 1 1 16rem; }
 /* Level with the field, under its label. */
 .add > button { margin-top: calc(1.5rem + 8px); }
+.add > .duplicate { flex-basis: 100%; }
+.search { margin-bottom: 12px; }
 .notice { margin-block: 12px; }
 .notice:empty { margin-block: 0 24px; }
 .error { margin-bottom: 12px; color: var(--error); }

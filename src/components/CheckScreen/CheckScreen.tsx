@@ -94,7 +94,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   const scoreStatus = pending ? "Checking your essay. It can take a minute."
     : ai ? "AI reads your essay. An estimate, not an official score" : "An example for now";
   const scoreButton = (className?: string) =>
-    <Button primary className={className} disabled={pending} onClick={submitReview}>Get my band score</Button>;
+    <Button primary className={className} disabled={pending} onClick={submitReview}>{ai ? "Get my band score" : "See an example result"}</Button>;
   const write = practiceHref("write", ids.questionId);
   const result = practiceHref("check", ids.questionId).replace(/\/check$/, "/result");
 
@@ -244,14 +244,14 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
                 <p>Repeating keywords from the question is fine. Look for other words you could change.</p>
                 {analysis.repeatedWords.length ? <ul>{analysis.repeatedWords.map(({ word, count, fromQuestion }) =>
                   <li key={word}>{word}, {count} times{fromQuestion && " (keyword, fine)"}</li>)}</ul>
-                  : <p>No word appears three times or more.</p>}
+                  : <p>No repeated words found. Common words, such as “people”, are not counted.</p>}
               </section>
             </div>
           </TabPanel>
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           <section className={css.section + " " + css.teacher}>
-            <h2>Send it to your teacher</h2>
-            <p>Your teacher can read your saved work here. You can also copy it and paste it into a message.</p>
+            <h2>Your teacher can see your work</h2>
+            <p>Your work is sent when you are online. You can also copy it and paste it into a message.</p>
             <CopyText label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>

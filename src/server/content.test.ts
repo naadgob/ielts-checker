@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getArticles, getTopics } from "@/lib/content";
 import {
-  articleToForm, blankTopic, checkArticle, checkTopic, cleanArticle, cleanTopic, parsePairs, topicToForm, type TopicForm,
+  articleToForm, blankTopic, checkArticle, checkTopic, cleanArticle, cleanTopic, hasRowText, parsePairs, topicToForm, type TopicForm,
 } from "@/lib/content/form";
 import { emptyDraft } from "@/lib/storage";
 import { buildReport } from "@/lib/plan/report";
@@ -41,6 +41,13 @@ function ok<F>(result: SaveResult<F>) {
 const find = async (id: string, withHidden = false) => (await getContent(db, withHidden)).topics.find(topic => topic.id === id);
 
 describe("the forms", () => {
+  it("finds text in nested rows, ignoring spaces, ids and types", () => {
+    expect(hasRowText({ phrases: [{ phrase: "  an example " }] })).toBe(true);
+    expect(hasRowText({ phrases: [{ phrase: " \n\t " }], id: "saved" })).toBe(false);
+    expect(hasRowText({ type: "opinion" })).toBe(false);
+    expect(hasRowText("An idea")).toBe(true);
+  });
+
   it("lose nothing from the 21 topics and 8 articles", () => {
     const topics = getTopics(), articles = getArticles();
     expect([topics.length, articles.length]).toEqual([21, 8]);
@@ -91,6 +98,7 @@ describe("the teacher's edits over the files", () => {
     const first = ok(await saveTopic(db, null, 0, filled()));
     expect(first.id).toMatch(/^space-travel-[a-z0-9]{4}$/);
     expect(first.version).toBe(1);
+    expect(await editorEntry(db, "topic", first.id)).toMatchObject({ fromFile: false, changed: false });
     const question = first.form.questions[0]!;
     expect(question.id).toMatch(new RegExp(`^${first.id}-[a-z0-9]{4}$`));
     const { topics } = await getContent(db);
@@ -141,7 +149,7 @@ describe("the teacher's edits over the files", () => {
     await setHidden(db, "topic", first!.id, true);
     expect(await find(first!.id)).toBeUndefined();
     expect(await find(first!.id, true)).toStrictEqual(first);
-    expect(await editorEntry(db, "topic", first!.id)).toMatchObject({ hidden: true, changed: false, version: 0 });
+    expect(await editorEntry(db, "topic", first!.id)).toMatchObject({ hidden: true, changed: false, version: 0, fromFile: true });
     // An open form is still saved, and the topic stays hidden.
     ok(await saveTopic(db, first!.id, 0, { ...topicToForm(first!), name: "Kept" }));
     expect(await find(first!.id)).toBeUndefined();

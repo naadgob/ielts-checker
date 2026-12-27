@@ -4,6 +4,7 @@ import { formatBand } from "@/lib/review/criteria";
 import type { Profile } from "@/server/student-profile";
 import { Band } from "../Band/Band";
 import { When } from "../When/When";
+import { EditName } from "./EditName";
 import { EssayTabs, MistakeRules, ScoreCriteria } from "./Details";
 import { criterionLabels, essayCount, essayHref, WorkList, workCounts } from "./WorkList";
 import css from "./StudentProfile.module.css";
@@ -134,6 +135,7 @@ export function StudentProfile({ profile, tab }: { profile: Profile; tab: Profil
         </div>
       </div>}
       <div className={css.page}>
+        {overview && <EditName id={student.id} name={student.name} />}
         {overview ? <Overview profile={profile} base={base} /> : tab === "scores" ? <Scores profile={profile} />
           : tab === "mistakes" ? <Mistakes profile={profile} /> : <div><EssayTabs id={student.id} works={works} /></div>}
       </div>
