@@ -1,6 +1,6 @@
 # 032. Кабинет ученика `My work`
 
-Исполнитель: GPT (Codex). Проверяет Claude. Один PR в `main`, ветка `astra/student-cabinet` от `claude/student-cabinet-task`.
+Исполнитель: Sonnet. Проверяет Claude. Один PR в `main`, ветка `claude/student-cabinet`, папка `../ielts-cabinet`.
 Вариант и макет выбрал пользователь 2026-12-27.
 
 ## Зачем
