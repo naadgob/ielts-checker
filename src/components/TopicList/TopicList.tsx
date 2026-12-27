@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { createBrowserDraftStore } from "@/lib/storage";
+import { useState } from "react";
+import { useDraftList } from "../useDraftList";
 import { getOpenCategory, getResume, getResumeHref, type ResumeTopic } from "@/lib/storage/resume";
 import { stepHref, stepsOf } from "@/lib/steps";
 import { taskOf } from "@/lib/tasks";
@@ -58,28 +58,14 @@ type Props = {
   topics: CoverTopic[];
   tasks: { id: string; name: string; kind: Task1Kind }[];
   student: { id: string; name: string };
+  submitted: boolean;
 };
 
-export function TopicList({ topics, tasks, student }: Props) {
-  const [drafts, setDrafts] = useState<Draft[] | null>(null);
+export function TopicList({ topics, tasks, student, submitted }: Props) {
+  const drafts = useDraftList();
   // Undefined until the student presses a category.
   const [picked, setPicked] = useState<string | null>();
   const [pickedTab, setTab] = useState<TabId>();
-
-  useEffect(() => {
-    function refresh() {
-      setDrafts(createBrowserDraftStore().list());
-    }
-    refresh();
-    window.addEventListener("pageshow", refresh);
-    window.addEventListener("storage", refresh);
-    window.addEventListener("ielts:sync", refresh);
-    return () => {
-      window.removeEventListener("pageshow", refresh);
-      window.removeEventListener("storage", refresh);
-      window.removeEventListener("ielts:sync", refresh);
-    };
-  }, []);
 
   const categories = new Map<string, CoverTopic[]>();
   for (const topic of topics) {
@@ -101,6 +87,7 @@ export function TopicList({ topics, tasks, student }: Props) {
         <div className={css.head}>
           <h1>Idea to essay</h1>
           <p>IELTS Writing, one step at a time</p>
+          {(resume || submitted) && <Link className={css.essays} href="/essays">My essays</Link>}
           {drafts && !resume && <div className={css.path}>
             <ol className={css.steps}>
               {stepsOf(task).map(([step, label], index) => <li key={step}><span>{index + 1}</span> <strong>{label}</strong></li>)}

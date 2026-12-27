@@ -1,0 +1,18 @@
+.page { width: calc(100% - var(--gutter) * 2); max-width: 48rem; margin-inline: auto; padding-block: 16px 48px; overflow-wrap: anywhere; }
+.link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.list, .copies { list-style: none; padding: 0; }
+.entry { padding-block: 8px; border-bottom: 1px solid var(--rule); }
+.row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,max-content); gap: 12px; min-height: 44px; padding-block: 6px; text-decoration: none; }
+.row strong { font: var(--task); }
+.preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 45ch; color: var(--soft); }
+.status,.note { color: var(--soft); font: var(--caption); font-variant-numeric: tabular-nums; }
+.status { text-align: right; }
+.status > span { display: block; }
+.history > div { border: 0; }
+.history button { min-height: 44px; }
+.copies { margin: 0; }
+.copy { padding-block: 8px; }
+.copy + .copy { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.prompt { margin-block: 8px; max-width: 64ch; font: var(--prompt); }
+.essay { display: grid; gap: 12px; max-width: 64ch; font: var(--reading); white-space: pre-wrap; }
+@media (hover: hover) { a.row:hover strong { text-decoration: underline; } }

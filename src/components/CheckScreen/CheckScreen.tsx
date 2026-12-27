@@ -12,6 +12,7 @@ import { shapes } from "@/lib/plan/shape";
 import { taskOf } from "@/lib/tasks";
 import { phraseKey } from "@/lib/content/reading";
 import { requestReview, reviewErrorMessages } from "@/lib/review/client";
+import { newAttempt } from "@/lib/storage/new-attempt";
 import { getReview, saveReview } from "@/lib/storage";
 import { buildReport } from "@/lib/plan/report";
 import { practiceHref, type StepIds } from "@/lib/steps";
@@ -46,7 +47,7 @@ type Props = {
 export function CheckScreen({ topic, question, type, ids, collocations, structures, promptGroups, ai, chart, submission, promptVersion }: Props) {
   const task = taskOf(ids.questionId);
   const { words } = shapes[task];
-  const { draft, change, flush } = useDraft(ids.questionId);
+  const { draft, change, changeAndSave, flush } = useDraft(ids.questionId);
   const { phrases: saved } = useSavedPhrases(ids.topicId);
   const router = useRouter();
   const request = useRef<AbortController | null>(null);
@@ -104,6 +105,13 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   function leaveCheck() {
     request.current?.abort();
     flush();
+  }
+
+  function startAttempt(saved: Submission) {
+    if (!changeAndSave(current => newAttempt(current, saved))) return false;
+    leaveCheck();
+    router.push(write);
+    return true;
   }
 
   async function submitReview() {
@@ -254,7 +262,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           <section className={css.section + " " + css.teacher}>
             <SubmitEssay initial={submission} questionId={ids.questionId} promptVersion={promptVersion}
-              essay={essay} count={analysis.wordCount} target={words} flush={flush} />
+              essay={essay} count={analysis.wordCount} target={words} flush={flush} startAttempt={startAttempt} />
             <CopyText className={css.submitCopy} label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>

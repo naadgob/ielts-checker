@@ -1,6 +1,7 @@
 import ScoresPage from "./teacher/students/[id]/scores/page";
 import MistakesPage from "./teacher/students/[id]/mistakes/page";
 import EssaysPage from "./teacher/students/[id]/essays/page";
+import MyEssaysPage from "./essays/page";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { blankArticle, blankTopic } from "@/lib/content/form";
 import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
@@ -76,6 +77,12 @@ describe("POST /api/review", () => {
     expect((await review(reviewRequest())).status).toBe(404);
     expect((await review(reviewRequest({ host: "site.test", origin: "http://evil.test" }))).status).toBe(403);
   });
+});
+
+it("requires a student session for My essays", async () => {
+  await expect(MyEssaysPage()).rejects.toMatchObject(redirectTo("/"));
+  request.jar.set("teacher", await createTeacherSession(db, password));
+  await expect(MyEssaysPage()).rejects.toMatchObject(redirectTo("/"));
 });
 
 describe("POST /api/submissions", () => {

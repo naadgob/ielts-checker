@@ -82,6 +82,17 @@ export async function latestSubmission(db: Db, studentId: string, questionId: st
   return row ? toSubmission(row) : null;
 }
 
+export async function studentSubmissions(db: Db, studentId: string): Promise<Submission[]> {
+  const rows = await db.query<Row>(`select * from submissions where student_id = $1 order by ${newest}`, [studentId]);
+  return rows.map(toSubmission);
+}
+
+export async function hasSubmissions(db: Db, studentId: string) {
+  const [row] = await db.query<{ present: boolean }>(
+    "select exists(select 1 from submissions where student_id = $1) as present", [studentId]);
+  return row?.present ?? false;
+}
+
 export async function latestStudentSubmissions(db: Db, studentId: string): Promise<Submission[]> {
   const rows = await db.query<Row>(
     `select distinct on (question_id) * from submissions where student_id = $1 order by question_id, ${newest}`, [studentId]);
