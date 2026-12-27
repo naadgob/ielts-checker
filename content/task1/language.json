@@ -9,6 +9,7 @@
       "process",
       "map"
     ],
+    "part": "start",
     "meaning": "Starting the introduction",
     "phrases": [
       {
@@ -35,6 +36,7 @@
       "process",
       "map"
     ],
+    "part": "start",
     "meaning": "Starting the overview",
     "phrases": [
       {
@@ -59,6 +61,7 @@
       "table",
       "mixed"
     ],
+    "part": "details",
     "meaning": "Going up",
     "phrases": [
       {
@@ -87,6 +90,7 @@
       "table",
       "mixed"
     ],
+    "part": "details",
     "meaning": "Going down",
     "phrases": [
       {
@@ -111,6 +115,7 @@
       "table",
       "mixed"
     ],
+    "part": "details",
     "meaning": "Staying the same",
     "phrases": [
       {
@@ -131,6 +136,7 @@
       "table",
       "mixed"
     ],
+    "part": "details",
     "meaning": "How big or how fast",
     "phrases": [
       {
@@ -155,6 +161,7 @@
       "table",
       "mixed"
     ],
+    "part": "details",
     "meaning": "Comparing",
     "phrases": [
       {
@@ -183,6 +190,7 @@
       "table",
       "mixed"
     ],
+    "part": "details",
     "meaning": "Giving numbers",
     "phrases": [
       {
@@ -207,6 +215,7 @@
     "kinds": [
       "process"
     ],
+    "part": "details",
     "meaning": "Order of the stages",
     "phrases": [
       {
@@ -231,6 +240,7 @@
     "kinds": [
       "process"
     ],
+    "part": "details",
     "meaning": "What happens to things",
     "phrases": [
       {
@@ -251,6 +261,7 @@
     "kinds": [
       "map"
     ],
+    "part": "details",
     "meaning": "What changed",
     "phrases": [
       {
@@ -275,6 +286,7 @@
     "kinds": [
       "map"
     ],
+    "part": "details",
     "meaning": "Where things are",
     "phrases": [
       {

@@ -3,9 +3,16 @@ import type { QuestionType, Task1, Task1Kind } from "@/types/content";
 
 /** The words of the screens where Task 1 and Task 2 differ. No kind means Task 2. */
 
+const rubric = " Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.";
+
 /** The whole task as it is printed in the exam. */
 export function taskPrompt({ prompt }: Pick<Task1, "prompt">) {
-  return prompt + " Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.";
+  return prompt + rubric;
+}
+
+/** A task split into what it asks about and the standing instructions of Task 1. A Task 2 question has none. */
+export function promptParts(prompt: string) {
+  return prompt.endsWith(rubric) ? [prompt.slice(0, -rubric.length), rubric.trim()] as const : [prompt, ""] as const;
 }
 
 export const kindNames: Record<Task1Kind, string> = {

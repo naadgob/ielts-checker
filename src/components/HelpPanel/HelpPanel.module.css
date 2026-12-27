@@ -19,8 +19,16 @@
 @keyframes swipe { from { transform: scaleX(0); } }
 .focus { margin-bottom: 24px; }
 .insert { margin-top: 24px; }
-.text dl { display: grid; gap: 24px; }
-.text dt { font-weight: 600; margin-bottom: 4px; }
+.text dl { display: grid; gap: 16px; }
+.plan dt { color: var(--soft); font: var(--caption); margin-bottom: 4px; }
+.text .list { gap: 0; }
+.list > div { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.list > div:first-child { padding-top: 0; }
+.list dt { font: var(--task); margin-bottom: 8px; }
+.drawing { background: var(--page); }
+.panel section.drawing { margin-inline: -24px; padding-inline: 24px; }
+/* The narrow drawing needs 288px for its text to stay at 12px. */
+@media (width < 360px) { .panel section.drawing { padding-inline: 16px; } }
 .text dd span { color: var(--soft); }
 .text ul { padding-left: 1.25rem; }
 .text li + li { margin-top: 8px; }

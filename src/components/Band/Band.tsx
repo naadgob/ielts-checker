@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ThemeButton } from "../ThemeSwitch/ThemeSwitch";
 import css from "./Band.module.css";
 
 /** The yellow spine of the teacher's screens. */
@@ -14,7 +15,10 @@ export function Band({ title, wide, current, children }: {
       {current && <nav className={css.places}>
         {places.map(([id, label, href]) => <a key={id} href={href} aria-current={id === current ? "page" : undefined}>{label}</a>)}
       </nav>}
-      {children}
+      <div className={css.end}>
+        <ThemeButton />
+        {children}
+      </div>
     </div>
   </header>;
 }

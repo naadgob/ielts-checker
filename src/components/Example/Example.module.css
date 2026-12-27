@@ -1,0 +1,2 @@
+.example { display: block; color: var(--soft); font: var(--reading); }
+.example b { color: var(--ink); font-weight: 600; }

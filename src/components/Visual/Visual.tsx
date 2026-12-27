@@ -2,9 +2,8 @@
 
 import { drawingNotes } from "@/lib/taskText";
 import type { Task1, Visual as Drawing } from "@/types/content";
-import { Maps, Process, Table } from "./Diagrams";
-import { Pies } from "./Pies";
-import { XYChart } from "./XYChart";
+import { Process, Table } from "./Diagrams";
+import { Art } from "./Art";
 import css from "./Visual.module.css";
 
 /** The numbers behind a chart, also for those who cannot see it. */
@@ -23,20 +22,25 @@ function Numbers({ visual }: { visual: Extract<Drawing, { type: "line" | "bar" |
   </details>;
 }
 
-function Figure({ visual }: { visual: Drawing }) {
+function Figure({ id, visual }: { id: string; visual: Drawing }) {
   return <figure className={css.figure}>
     <figcaption>{visual.title}</figcaption>
-    {visual.type === "line" || visual.type === "bar" ? <><XYChart visual={visual} /><Numbers visual={visual} /></>
-      : visual.type === "pies" ? <><Pies visual={visual} /><Numbers visual={visual} /></>
+    {visual.type === "line" || visual.type === "bar" || visual.type === "pies"
+      ? <><Art id={id} title={visual.title} /><Numbers visual={visual} /></>
       : visual.type === "table" ? <Table {...visual} hideTitle />
       : visual.type === "process" ? <Process visual={visual} />
-      : <Maps visual={visual} />}
+      : <>
+        <Art id={id} title={visual.title} />
+        {visual.maps.map(map => <p key={map.title} className="sr-only">
+          {map.title}: {map.items.map(item => item.label).join(", ")}. North is at the top.
+        </p>)}
+      </>}
   </figure>;
 }
 
 export function Visual({ task }: { task: Task1 }) {
   return <div className={css.drawing}>
-    {task.visuals.map((visual, index) => <Figure key={index} visual={visual} />)}
+    {task.visuals.map((visual, index) => <Figure key={index} id={`${task.id}-${index + 1}`} visual={visual} />)}
     <p className={css.note}>{drawingNotes[task.kind]}</p>
   </div>;
 }

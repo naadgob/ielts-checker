@@ -13,6 +13,8 @@
 .row li a { text-decoration: none; }
 .row li a:hover { text-decoration: underline; }
 .row li[data-current] { color: var(--on-cover); font-weight: 600; border-color: currentColor; }
+.end { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.menuTheme { display: none; }
 .timer { display: flex; align-items: center; gap: .75rem; font-variant-numeric: tabular-nums; font-weight: 600; min-height: 44px; min-width: 44px; justify-content: center; }
 .timer span { border: 1px solid var(--edge); border-radius: 6px; padding: 7px; width: 5rem; }
 .timer:hover span { border-color: var(--ink); }
@@ -21,7 +23,15 @@
 @media (width >= 700px) {
   /* Equal side columns keep the steps in place with or without the clock. */
   .row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
-  .timer { justify-self: end; }
+  .end { justify-self: end; }
+}
+/* A narrower laptop or a tablet: the steps move closer and the clock loses its wide box. */
+@media (700px <= width < 1100px) {
+  .row { grid-template-columns: minmax(0,1fr) auto auto; }
+  .row ol { gap: .625rem; }
+  .end { gap: 4px; }
+  .timer { gap: 6px; }
+  .timer span { width: auto; padding-inline: 6px; }
 }
 @media (width < 700px) {
   .header { border: none; margin: 0; }
@@ -30,7 +40,9 @@
   .row :focus-visible { outline-offset: -3px; }
   .row nav { position: relative; flex: none; }
   .row nav button { display: flex; align-items: center; gap: 4px; height: 44px; }
-  .row ol,.timer span { display: none; }
+  .row ol,.timer span,.theme { display: none; }
+  .row ol[data-open=true] .menuTheme { display: block; width: max-content; margin-top: 8px; border-top: 1px solid var(--rule); text-align: left; }
+  .row .menuTheme > * { display: flex; padding: 8px 0; text-align: left; }
   .row ol[data-open=true] { display: block; position: absolute; top: 100%; right: 0; z-index: 1; padding: 8px 24px; background: var(--panel); color: var(--ink); }
   .row ol[data-open=true] li[data-current] { color: var(--ink); }
   :global([data-typing=true]) .band { display: none; }

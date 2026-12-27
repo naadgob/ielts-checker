@@ -2,7 +2,8 @@
   max-width: min(64ch, 100% - 2 * var(--gutter));
   margin-inline: auto; padding-block: 32px 72px; overflow-wrap: anywhere;
 }
-.question { margin-top: 16px; }
+.question { margin-top: var(--block); }
+.tasks { margin-top: var(--block); }
 .another { display: block; min-height: 44px; margin-bottom: -12px; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
 .others { list-style: none; margin: 12px 0 -12px; padding: 0; }
 .others li { border-top: 1px solid var(--rule); }

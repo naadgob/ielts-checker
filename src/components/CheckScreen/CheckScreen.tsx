@@ -174,7 +174,10 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
                   <h2>Task 1 hints</h2>
                   <p>Quick checks without AI. They are not a score.</p>
                   <ul>{task1Checks(essay, chart.kind).map(({ id, name, ok, range, hint }) => <li key={id} data-ok={ok}>
-                    <span>{name}</span><strong>{range ? "Found" : ok ? "None" : "Missing"}</strong>
+                    <span>{name}</span><strong>
+                      {range ? "Found" : ok ? "None" : "Missing"}
+                      {ok && <svg aria-hidden width="14" height="14" viewBox="0 0 16 16"><path d="M2 8l4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2.5" /></svg>}
+                    </strong>
                     {!ok && <p>{hint}</p>}
                     {!ok && range && <p><Link href={write + "?at=" + range.start + "&to=" + range.end} onNavigate={leaveCheck}>
                       Fix “{essay.slice(range.start, range.end)}” in Write</Link></p>}

@@ -33,29 +33,47 @@
 .extra { margin-top: 16px; }
 .extra + .extra { margin-top: 32px; }
 .extra > p,.extra > ul,.extra > dl { margin-top: 12px; }
+.extra > .words:first-of-type { margin-top: 0; }
 .extra li + li { margin-top: 12px; }
 .extra p,.extra dd,.extra li { max-width: 34em; }
-.group summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-block: 8px; list-style: none; }
+.test { min-height: 44px; margin-top: 12px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 6px; font-weight: 600; }
+.extra > .test:first-child { margin-top: 0; }
+.extra .part { margin-top: var(--block); font: var(--section); }
+.group { border-top: 1px solid var(--rule); }
+.test + .group, .part + .group { margin-top: 8px; }
+.group summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; list-style: none; }
 .group summary::-webkit-details-marker { display: none; }
-.meaning { flex: 1; min-width: 0; }
+.group[open] summary { background: var(--panel); }
+.meaning { flex: 1; min-width: 0; font: var(--task); }
 .arrow { flex: none; }
 details[open] > summary > .arrow { transform: rotate(180deg); }
-.group { border-top: 1px solid var(--rule); }
-.group:first-of-type { margin-top: 8px; }
-.group[open] .meaning { font-weight: 600; }
-.group[open] { padding-bottom: 12px; }
 .amount { flex: none; color: var(--soft); font: var(--caption); }
+.kept { flex: none; padding: 0 8px; border-radius: 2px; background: var(--phrase); font: var(--caption); font-weight: 600; }
+/* The button sits beside the phrase, the example runs under both. */
+.savable { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.savable > :only-child { justify-self: start; }
+.full { grid-column: 1 / -1; }
+.phrases { list-style: none; margin: 0; padding: 0 16px; }
+.phrases li { padding-block: 16px; }
+.extra .phrases li + li { margin-top: 0; border-top: 1px solid var(--rule); }
+.phrase { font: var(--task); }
+.phrase span { border-radius: 2px; }
+.phrase span[data-saved=true] { padding-inline: 3px; margin-inline: -3px; background: var(--phrase); box-decoration-break: clone; }
+.phrase small, .speech { color: var(--soft); font: var(--caption); }
+.words { margin-top: 0; }
+.words > div { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.words .full > span { margin-top: 8px; }
+.term { margin-right: 8px; font: var(--task); }
+.ideas > div { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.ideas dt { font: var(--task); }
+.ideas dd { margin-top: 8px; }
+.inEssay { padding: 12px; background: var(--panel); }
 .entries { display: grid; gap: 16px; margin-top: 12px; }
 .entries dd p { margin-top: 4px; }
-.entries dt span,.groups span { color: var(--soft); }
-/* The button sits beside the phrase, so the list is a third shorter. */
-.savable { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
-.savable > :last-child:not(:only-child) { grid-area: 1 / 2 / span 2; margin-block: -10px; }
-.savable > :only-child { justify-self: start; }
-.groups { list-style: none; padding: 0; }
+.save { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; width: 6.5rem; min-height: 44px; border: 1px solid var(--edge); border-radius: 6px; font: var(--text); font-weight: 600; }
+.save[aria-pressed=true] { border-color: var(--phrase); background: var(--phrase); }
 .action { min-width: 44px; min-height: 44px; padding: 4px 0; text-decoration: underline; text-underline-offset: .2em; }
-.action[aria-pressed=true],.panel mark { color: var(--ink); background: var(--phrase); border-radius: 2px; }
-.action[aria-pressed=true] { padding-inline: 8px; font-weight: 600; }
+.panel mark { color: var(--ink); background: var(--phrase); border-radius: 2px; }
 .panel { align-self: start; position: sticky; top: 80px; background: var(--panel); padding: 16px; max-height: calc(100dvh - 96px); overflow-y: auto; overflow-wrap: anywhere; }
 .panel > p { margin-block: 8px; }
 .panelTitle { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

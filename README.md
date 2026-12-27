@@ -8,6 +8,11 @@ npm run dev      # http://localhost:3000
 npm run check    # типы, тесты, сборка (база и настройки не нужны)
 ```
 
+## Графики Task 1
+
+Рисует `scripts/charts/draw.py` (нужны Python 3 и matplotlib) из `content/task1/tasks/*.json` в `public/task1/`.
+Поменяли задание: `python scripts/charts/draw.py` и закоммитьте SVG вместе с `content/task1/drawings.json`, иначе тесты не пройдут.
+
 ## Локальная база и вход
 
 Аккаунты не нужны: база Postgres работает внутри Node (PGlite) и лежит в папке `.data/`.

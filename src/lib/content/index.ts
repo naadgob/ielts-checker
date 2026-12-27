@@ -59,7 +59,7 @@ function read1<T>(file: string, schema: z.ZodType<T>): T[] {
 
 export function getTaskPhrases(kind: Task1Kind): PhraseGroup[] {
   return read1("language.json", task1PhraseSchema).filter((group) => group.kinds.includes(kind))
-    .map(({ meaning, phrases }) => ({ meaning, phrases }));
+    .map(({ part, meaning, phrases }) => ({ part, meaning, phrases }));
 }
 
 export function getDetailPrompts(kind: Task1Kind) {

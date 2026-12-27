@@ -13,6 +13,7 @@ import { Fold } from "../Fold/Fold";
 import plaque from "../Plaque.module.css";
 import { SignOut } from "../SignOut/SignOut";
 import { TabPanel, Tabs } from "../Tabs/Tabs";
+import { ThemeSwitch } from "../ThemeSwitch/ThemeSwitch";
 import css from "./TopicList.module.css";
 
 type CoverTopic = ResumeTopic & { id: string; category: string };
@@ -131,7 +132,10 @@ export function TopicList({ topics, tasks, student }: Props) {
           <ul className={css.tasks}>{entries.map(entry =>
             <TopicRow key={entry.id} topic={entry} total={kindNames[entry.kind]} drafts={drafts ?? []} />)}</ul>
         </TabPanel>
-        <SignOut id={student.id} name={student.name} />
+        <div className={css.foot}>
+          <SignOut id={student.id} name={student.name} />
+          <ThemeSwitch />
+        </div>
       </div>
     </div>
   </main>;

@@ -18,10 +18,10 @@ export function PhrasesScreen({ task, groups }: { task: Task1; groups: PhraseGro
     <StepHeader topic={task.name} current="read" ids={{ topicId: task.id, questionId: task.id }} />
     <ChartPage chart={task} className={css.page}>
       <StepIntro title="Learn useful phrases">
-        Look at the drawing, then save the phrases you want to use. They appear in the Write step.
+        Save the phrases you want to use. They appear in Write.
       </StepIntro>
       <ChartFold chart={task} defaultOpen />
-      <div className={css.groups}><PhraseGroups groups={groups} saved={saved} toggle={toggle} /></div>
+      <div className={css.groups}><PhraseGroups groups={groups} intro={false} saved={saved} toggle={toggle} /></div>
       {error && <p className={css.error} role="alert">Not saved. Your browser storage is full or blocked.</p>}
       <StepBar status={phrases.length ? phrases.length + (phrases.length === 1 ? " phrase saved" : " phrases saved") : "No phrases saved yet"}>
         <Link href={practiceHref("question", task.id)} className={button.button + " " + button.primary}>Next: Question</Link>
