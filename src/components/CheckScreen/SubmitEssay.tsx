@@ -53,6 +53,12 @@ export function SubmitEssay({ initial, questionId, promptVersion, essay, count, 
         headers: { "Content-Type": "application/json", "If-Match": promptVersion },
         body: JSON.stringify({ questionId, essay }),
       });
+      if (response.status === 412) {
+        // The new question comes with the refreshed page, the essay stays.
+        setError("Your teacher changed this question. Read it again, then submit.");
+        router.refresh();
+        return;
+      }
       if (!response.ok) {
         setError(unavailable);
         return;
