@@ -12,7 +12,7 @@ import { Input } from "../Input/Input";
 import { When } from "../When/When";
 import css from "./Students.module.css";
 
-type Former = { id: string; name: string; work: { essays: number; last: string | null } };
+type Former = { id: string; name: string; days: number | null; work: { essays: number; last: string | null } };
 type Active = Former & { code: string };
 type Question = { id: string; kind: "renew" | "remove" };
 
@@ -20,7 +20,7 @@ function Student({ id, student }: { id: string; student: Former }) {
   const { essays, last } = student.work;
   return <div className={css.name}>
     <Link id={id} href={"/teacher/students/" + student.id} prefetch={false}>{student.name}</Link>
-    <p>{last ? <>{essays} {essays === 1 ? "essay" : "essays"} · last work <When iso={last} day /></> : "No work yet"}</p>
+    <p>{last ? <>{essays} {essays === 1 ? "essay" : "essays"} · {student.days !== null && student.days >= 7 ? student.days + " days without work" : <>last work <When iso={last} day /></>}</> : "No work yet"}</p>
   </div>;
 }
 

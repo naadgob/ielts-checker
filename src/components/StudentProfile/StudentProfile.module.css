@@ -1,0 +1,37 @@
+.page { width: calc(100% - var(--gutter) * 2); max-width: 48rem; margin-inline: auto; padding-block: 20px 48px; display: grid; gap: 32px; overflow-wrap: anywhere; }
+.page > * { min-width: 0; }
+.page h2, .hero h2 { font: var(--section); }
+.hero { background: var(--cover); color: var(--on-cover); padding: 4px var(--gutter) 20px; }
+.heroInner { max-width: 48rem; margin-inline: auto; display: flex; align-items: center; gap: 24px; }
+.hero h2 { font: var(--task); }
+.hero p { font: var(--caption); }
+.hero .big { flex: none; font: 700 5rem/5rem var(--font-ui), sans-serif; font-variant-numeric: tabular-nums; }
+.hero .link { margin-block: -2px; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.link, .smallLink { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.heading .link { flex: none; }
+.smallLink { display: inline-block; padding-block: 12px; font: var(--caption); color: var(--soft); }
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { border-bottom: 1px solid var(--rule); }
+.row { min-height: 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content); gap: 12px; padding-block: 12px; text-decoration: none; }
+.row strong { display: block; font: var(--task); }
+.row .bandNumber { font: var(--section); color: var(--ink); }
+.meta, .note { font: var(--caption); color: var(--soft); }
+.meta { text-align: right; font-variant-numeric: tabular-nums; }
+.meta time, .note { display: block; }
+.sub { display: block; color: var(--soft); }
+.count { background: var(--panel); border-radius: 2px; padding-inline: 8px; font: var(--caption); font-variant-numeric: tabular-nums; }
+.criteria { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 32px; }
+.criteria > div { border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 12px; }
+.criteria strong { font: var(--section); }
+.example { margin-top: 8px; }
+.quote { font: var(--reading); }
+.quote mark { background: var(--fix); color: var(--ink); text-decoration: underline var(--fix-line); }
+@media (hover: hover) { a.row:hover strong { text-decoration: underline; } }
+@media (width < 700px) {
+  .page { gap: 24px; }
+  .criteria { grid-template-columns: 1fr; gap: 0; }
+  .criteria > div { padding-block: 12px; }
+  .hero .big { font-size: 4.5rem; line-height: 4.5rem; }
+  .row { gap: 8px; }
+}

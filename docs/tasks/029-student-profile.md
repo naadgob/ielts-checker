@@ -43,7 +43,7 @@
 - Повторы: `repeatedWords` без `fromQuestion`, на экран попадают слова, которые повторяются в двух эссе и больше. Вопрос удалён из контента – повторы этого эссе не считаем: неизвестно, что было в вопросе.
 - Task 1: `No overview`, `No exact numbers`, `Gives an opinion`, если такие есть.
 - В профиле – три первые строки: сначала ошибки, потом повторы, потом Task 1. На странице – всё: каждое правило `Fold`, внутри `message`, предложения ученика с оранжевой отметкой, под каждым ссылка на эссе. Сначала два примера, остальные по `Show N more`. Открыто первое.
-- Подпись `Found automatically. It does not find everything.` обязательна. Ничего не найдено – `Nothing found yet.` Эссе нет – `No essays yet.`
+- Подпись `Found automatically in 6 essays. It does not find everything.` показывает число проанализированных непустых эссе Task 1 и Task 2, включая эссе без ошибок. Для одного эссе: `Found automatically in 1 essay. It does not find everything.` Если ничего не найдено, показываем `Nothing found yet.` и подпись. Если эссе нет, показываем только `No essays yet.`
 
 **Работы**
 - `Finished` – слов не меньше `shapes[task].words` (250 и 150); `Too short` – эссе начато, слов меньше, подпись `190 of 250 words`; `Not written` – только шаги, подпись `Stopped at Plan`. Стёртое эссе (`Essay erased`) – в `Not written`. Каждая работа ровно в одной вкладке.
