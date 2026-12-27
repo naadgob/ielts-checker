@@ -17,7 +17,7 @@ export function SignIn() {
         <Input id="password" name="password" type="password" label="Password" autoComplete="current-password" required
           error={state.error} errorKey={state.attempt} />
         <Button type="submit" primary aria-disabled={pending}
-          onClick={event => { if (pending) event.preventDefault(); }}>Sign in</Button>
+          onClick={event => { if (pending) event.preventDefault(); }}>{pending ? "Signing in…" : "Sign in"}</Button>
       </form>
     </main>
   </>;

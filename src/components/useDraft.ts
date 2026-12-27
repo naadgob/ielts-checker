@@ -55,11 +55,16 @@ export function useDraft(questionId: string) {
       } else refresh();
     }
 
+    function warn(event: BeforeUnloadEvent) {
+      if (!save.flush()) event.preventDefault();
+    }
+    window.addEventListener("beforeunload", warn);
     window.addEventListener("pagehide", save.flush);
     window.addEventListener("focus", refresh);
     window.addEventListener("ielts:sync", refresh);
     document.addEventListener("visibilitychange", visibility);
     return () => {
+      window.removeEventListener("beforeunload", warn);
       window.removeEventListener("pagehide", save.flush);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("ielts:sync", refresh);
@@ -83,7 +88,12 @@ export function useDraft(questionId: string) {
     if (updated) setDraft(updated);
     return Boolean(updated);
   }, []);
-  const flush = useCallback(() => autosave.current?.flush(), []);
+  const flush = useCallback((event?: { preventDefault(): void }) => {
+    if (autosave.current?.flush() === false && event &&
+        !window.confirm("Your changes could not be saved. Leave and lose them? Cancel to stay and copy your work.")) {
+      event.preventDefault();
+    }
+  }, []);
 
   return { draft, status, change, changeAndSave, flush };
 }

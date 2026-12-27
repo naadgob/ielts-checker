@@ -6,7 +6,7 @@
 .hint { max-width: 34em; margin-top: 16px; color: var(--soft); }
 .section { margin-top: 24px; }
 .section p,.section li { max-width: 34em; }
-.teacher { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); }
+.teacher { scroll-margin-top: 10rem; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); }
 .section h2 { margin-bottom: 8px; font: var(--section); }
 .section h3 { font: var(--text); font-weight: 600; margin-top: 8px; }
 .structures { list-style: none; margin: 16px 0 0; padding: 0; }

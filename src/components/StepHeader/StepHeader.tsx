@@ -37,6 +37,9 @@ export function useTimer(task: Task, timer: TimerState | undefined, onChange: (t
   return { expired, running, clock: <button className={css.timer} onClick={toggle}
     disabled={!timer} aria-label={expired ? "Restart timer" : action + " timer, " + time + " left"}>
     {time}<span>{action}</span>
+    {!expired && <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+      <path d={running ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2 1v10l9-5z"} />
+    </svg>}
   </button> };
 }
 
@@ -46,7 +49,7 @@ type Props = {
   ids: StepIds;
   clock?: ReactNode;
   children?: ReactNode;
-  onNavigate?: () => void;
+  onNavigate?: (event: { preventDefault(): void }) => void;
 };
 
 export function StepHeader({ topic, current, ids, clock, children, onNavigate }: Props) {
@@ -78,8 +81,8 @@ export function StepHeader({ topic, current, ids, clock, children, onNavigate }:
               const href = stepHref(step, ids);
               const active = step === current ? "step" : undefined;
               return <li key={step} data-current={active}>
-                <Link href={href} aria-current={active} onNavigate={() => {
-                  onNavigate?.();
+                <Link href={href} aria-current={active} onNavigate={event => {
+                  onNavigate?.(event);
                   setOpen(false);
                 }}>{label}</Link>
               </li>;

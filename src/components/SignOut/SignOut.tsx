@@ -68,7 +68,7 @@ export function SignOut({ id, name }: { id: string; name: string }) {
   </p>;
 
   return <div className={css.question}>
-    <p role="alert">{problem === "unsent" ? "Some work may be only on this device. Connect to the internet and try again."
+    <p role="alert">{problem === "unsent" ? "Some work may be saved only here. Try again before signing out. If you sign out anyway, local copies stay on this device."
       : "You are still signed in. Connect to the internet and try again."}</p>
     <div className={css.buttons}>
       <Button ref={retry} aria-disabled={busy} onClick={() => signOut(false)}>{busy ? "Signing out…" : "Try again"}</Button>

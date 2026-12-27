@@ -25,6 +25,17 @@ describe("autosave", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
+  it("reports a failed navigation flush and retries the same text", () => {
+    const draft = setup();
+    expect(draft.flush()).toBe(true);
+    draft.write("still here");
+    draft.save.mockReturnValueOnce({ ok: false, reason: "quota" });
+    expect(draft.flush()).toBe(false);
+    expect(draft.refresh()).toBeNull();
+    expect(draft.flush()).toBe(true);
+    expect(draft.get()?.essay).toBe("still here");
+  });
+
   it("leaves an untouched draft out of storage", () => {
     const draft = setup();
     expect(draft.load().essay).toBe("");

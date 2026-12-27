@@ -157,7 +157,7 @@ it.each([429, 503, 0])("backs off 5, 15, 60, 60 seconds after %s", async code =>
     await vi.advanceTimersByTimeAsync(1); count++;
   }
   expect(remote.send).toHaveBeenCalledTimes(count);
-  expect(a.onStatus).toHaveBeenCalledWith("offline", ["draft:crime-1"]);
+  expect(a.onStatus).toHaveBeenCalledWith("offline", ["draft:crime-1"], ["draft:crime-1"]);
 });
 
 it.each([401, 409])("stops after %s", async code => {
@@ -166,6 +166,16 @@ it.each([401, 409])("stops after %s", async code => {
   await a.run(); a.changed(); await a.run(); await vi.advanceTimersByTimeAsync(61000);
   expect(remote.send).toHaveBeenCalledTimes(1);
   expect(a.onStatus).toHaveBeenLastCalledWith(code === 401 ? "unauthorized" : "switched");
+});
+
+it("lists a local edit as pending until the server acknowledges it", async () => {
+  const a = device(server().send);
+  a.save(draft("local"));
+  a.changed("draft:crime-1");
+  expect(a.onStatus).toHaveBeenLastCalledWith("saved", [], ["draft:crime-1"]);
+  await a.run();
+  expect(a.onStatus).toHaveBeenLastCalledWith("saved", [], []);
+  a.dispose();
 });
 
 it("blocks a rejected batch until a member changes, allowing unrelated new edits", async () => {

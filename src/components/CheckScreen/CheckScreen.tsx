@@ -157,6 +157,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
     <main className={written ? shared.layout + " " + css.page : shared.layout} data-open={Boolean(issue)} aria-busy={!draft}>
       <div className={shared.main}>
         <StepIntro title="Check your grammar and vocabulary" />
+        {written && <a className={css.myWork} href="#teacher">Submit to your teacher &darr;</a>}
         <div className={css.question}><QuestionPanel prompt={question} fold /></div>
         <ChartFold chart={chart} always />
         {draft && (!essay.trim() ? <>
@@ -260,7 +261,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
             </div>
           </TabPanel>
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
-          <section className={css.section + " " + css.teacher}>
+          <section id="teacher" className={css.section + " " + css.teacher}>
             <SubmitEssay initial={submission} questionId={ids.questionId} promptVersion={promptVersion}
               essay={essay} count={analysis.wordCount} target={words} flush={flush} startAttempt={startAttempt} leave={leaveCheck} />
             <CopyText className={css.submitCopy} label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."

@@ -42,7 +42,7 @@ export function createAutosave({ store, questionId, now, onStatus }: Options) {
 
   function flush() {
     cancelTimers();
-    if (!dirty || !current) return;
+    if (!dirty || !current) return true;
 
     if (store.save(current).ok) {
       dirty = false;
@@ -50,6 +50,7 @@ export function createAutosave({ store, questionId, now, onStatus }: Options) {
     } else {
       setStatus("error");
     }
+    return !dirty;
   }
 
   function change(patch: (draft: Draft) => Draft) {

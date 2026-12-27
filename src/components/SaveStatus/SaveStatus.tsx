@@ -18,7 +18,8 @@ export function SaveStatus({ status, item, text, select }: Props) {
   const sync = useSyncStatus("draft:" + questionId);
   const messages = {
     saved: "Saved",
-    offline: "Saved on this device. It will sync when you are online.",
+    pending: "Saved here. Syncing…",
+    offline: "Saved only on this device. Keep a copy until it syncs.",
     unauthorized: "Saved on this device. Open your personal link again to sync.",
     switched: "Saved on this device. Reload this page.",
   };

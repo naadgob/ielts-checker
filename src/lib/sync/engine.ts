@@ -9,7 +9,7 @@ type Options = {
   now: () => number;
   editing?: (id: string) => boolean;
   onPull?: () => void;
-  onStatus?: (status: SyncStatus, overdue?: string[]) => void;
+  onStatus?: (status: SyncStatus, overdue?: string[], pending?: string[]) => void;
   /** The server has answered and the answer is stored. */
   onSynced?: () => void;
 };
@@ -31,7 +31,7 @@ export function createSyncEngine({ store, send, now, editing, onPull, onStatus, 
       if (wait <= 0) overdue.push(id);
       else next = Math.min(next, wait);
     }
-    onStatus?.(overdue.length ? "offline" : "saved", overdue);
+    onStatus?.(overdue.length ? "offline" : "saved", overdue, [...pending.keys()]);
     if (Number.isFinite(next)) notice = setTimeout(notify, next);
   }
   function status(changes: SyncChange[]) {

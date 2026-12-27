@@ -13,7 +13,7 @@ import css from "./CheckScreen.module.css";
 
 /** Asked here and on "My work" before the page is emptied. */
 export const newAttemptQuestion = "Your essay stays in My work. The page and the timer start again. Your ideas and plan stay.";
-const unavailable = "Not submitted. Check your connection and try again.";
+const unavailable = "Could not confirm submission. Check My work before trying again.";
 const messages = {
   "too-short": "Write at least 20 words first.",
   "too-long": "Your essay is too long to submit. Make it shorter and try again.",
@@ -54,9 +54,18 @@ export function SubmitEssay({ initial, questionId, promptVersion, essay, count, 
       flush();
       const response = await fetch("/api/submissions", {
         method: "POST",
+        signal: AbortSignal.timeout(30_000),
         headers: { "Content-Type": "application/json", "If-Match": promptVersion },
         body: JSON.stringify({ questionId, essay }),
       });
+      if (response.status === 401) {
+        setError("Not submitted. Copy your work below, then open your personal link again.");
+        return;
+      }
+      if (response.status === 404) {
+        setError("This question is no longer available. Copy your work below and contact your teacher.");
+        return;
+      }
       if (response.status === 412) {
         // The new question comes with the refreshed page, the essay stays.
         setError("Your teacher changed this question. Read it again, then submit.");
@@ -90,9 +99,10 @@ export function SubmitEssay({ initial, questionId, promptVersion, essay, count, 
       <Link className={css.myWork} href="/my-work" onNavigate={leave}>See it in My work</Link>
     </>
       : <>
-        <p>{latest ? "You changed your essay after you submitted it." : "Your teacher will see that this essay is ready."}</p>
+        <p>{latest ? "You changed your essay after you submitted it." : "Send a copy to your teacher. Later edits stay in your draft until you submit again."}</p>
         {count >= submissionMinWords && count < target && <p className={css.submitHint}>{count} of {target} words. You can still submit it.</p>}
-        <Button onClick={submit} disabled={pending}>{pending ? "Submitting…" : latest ? "Submit again" : "Submit my essay"}</Button>
+        {count < submissionMinWords && <p className={css.submitHint}>Write at least {submissionMinWords} words to submit. You have {count}.</p>}
+        <Button onClick={submit} disabled={pending || count < submissionMinWords}>{pending ? "Submitting…" : latest ? "Submit again" : "Submit my essay"}</Button>
       </>}
     {latest && same && (askAttempt === latest.id
       ? <Question action="Start again" text={newAttemptQuestion}
@@ -107,6 +117,6 @@ export function SubmitEssay({ initial, questionId, promptVersion, essay, count, 
         setAskAttempt(latest.id);
       }}>Start a new attempt</button>)}
     {attemptError && <p role="alert" className={css.submitError}>Could not start a new attempt. Your essay is still here.</p>}
-    {error && <p role="alert" className={css.submitError}>{error}</p>}
+    {error && !same && <p role="alert" className={css.submitError}>{error}</p>}
   </>;
 }

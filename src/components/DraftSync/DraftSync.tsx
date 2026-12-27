@@ -6,12 +6,18 @@ import { studentPrefix, syncStore } from "@/lib/sync/store";
 
 let status: SyncStatus = "saved";
 let overdue = new Set<string>();
+let pending = new Set<string>();
+function recordStatus(id: string) {
+  if (status === "unauthorized" || status === "switched") return status;
+  if (overdue.has(id)) return "offline";
+  return pending.has(id) ? "pending" : "saved";
+}
 const subscribe = (notify: () => void) => {
   window.addEventListener("ielts:sync-status", notify);
   return () => window.removeEventListener("ielts:sync-status", notify);
 };
 export function useSyncStatus(id: string) {
-  return useSyncExternalStore(subscribe, () => status === "offline" && !overdue.has(id) ? "saved" : status, () => "saved" as const);
+  return useSyncExternalStore(subscribe, () => recordStatus(id), () => "saved" as const);
 }
 
 export function startDraftSync(student: string | undefined) {
@@ -29,8 +35,10 @@ export function startDraftSync(student: string | undefined) {
     editing: id => !window.dispatchEvent(new CustomEvent("ielts:editing", { detail: id, cancelable: true })),
     onPull: () => window.dispatchEvent(new Event("ielts:sync")),
     onSynced: () => window.dispatchEvent(new Event("ielts:synced")),
-    onStatus: (next, ids = []) => {
-      if (status !== next || ids.length !== overdue.size || ids.some(id => !overdue.has(id))) {
+    onStatus: (next, ids = [], waiting = []) => {
+      if (status !== next || ids.length !== overdue.size || ids.some(id => !overdue.has(id)) ||
+          waiting.length !== pending.size || waiting.some(id => !pending.has(id))) {
+        pending = new Set(waiting);
         overdue = new Set(ids);
         status = next;
         window.dispatchEvent(new Event("ielts:sync-status"));
