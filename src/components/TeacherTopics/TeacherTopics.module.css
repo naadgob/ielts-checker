@@ -9,6 +9,7 @@
 .notice { margin-block: 12px; }
 .notice:empty { margin-block: 0 24px; }
 .error { color: var(--error); }
+.column .list { margin-top: 24px; }
 .category { margin-bottom: 32px; }
 .category h2 { padding-bottom: 4px; border-bottom: 2px solid var(--ink); font: var(--section); }
 .count { flex: none; color: var(--soft); font: var(--caption); }

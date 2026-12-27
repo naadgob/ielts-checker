@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { questionTypes, type Article, type PhraseGroup, type Topic } from "@/types/content";
+import { rubric } from "@/lib/taskText";
+import { questionTypes, task1Kinds, type Article, type PhraseGroup, type Task1, type Topic, type Visual } from "@/types/content";
 
 /**
  * The teacher's forms: the content's shape with every field as typed, empty ones included.
@@ -33,6 +34,13 @@ export const articleFormSchema = z.strictObject({
   phraseGroups: z.array(group),
 });
 
+const picture = z.strictObject({ picture: string, width: z.number(), height: z.number(), title: string, numbers: string });
+export const taskFormSchema = z.strictObject({
+  name: string, kind: string, prompt: string, pictures: z.array(picture), example,
+});
+
+export type TaskForm = z.infer<typeof taskFormSchema>;
+export type PictureForm = TaskForm["pictures"][number];
 export type TopicForm = z.infer<typeof topicFormSchema>;
 export type ArticleForm = z.infer<typeof articleFormSchema>;
 export type GroupForm = z.infer<typeof group>;
@@ -71,6 +79,21 @@ export function topicToForm({ id: _, questions, phraseGroups, modelParagraph, ..
 
 export function articleToForm({ id: _, phraseGroups, ...article }: Article): ArticleForm {
   return { ...article, phraseGroups: phraseGroups.map(groupForm) };
+}
+
+export const maxPictures = 3;
+export const blankTask = (): TaskForm => ({
+  name: "", kind: "", prompt: "", pictures: [], example: { subject: "", keyIssue: "", position: "" },
+});
+
+/** The site's own drawings are not in the form: the server keeps them by itself. */
+export function taskToForm({ name, kind, prompt, visuals, example }: Task1): TaskForm {
+  return {
+    name, kind, prompt,
+    pictures: visuals.flatMap(visual => visual.type === "picture"
+      ? [{ picture: visual.picture, width: visual.width, height: visual.height, title: visual.title, numbers: visual.numbers ?? "" }] : []),
+    example: example ?? blankTask().example,
+  };
 }
 
 /** Whether a form row contains text the teacher would lose by removing it. */
@@ -136,6 +159,27 @@ export function cleanArticle(form: ArticleForm, id: string): Article {
   };
 }
 
+// The exam's standing words. The site adds them itself, so a whole task pasted in must not have them twice.
+const loose = (words: string) => words.replace(/\. /g, "\\.?\\s*").replace(/\.$/, "\\.?").replace(/ /g, "\\s+")
+  .replace("Summarise", "Summari[sz]e");
+const opening = new RegExp("^\\s*" + loose("You should spend about 20 minutes on this task."), "i");
+const ending = new RegExp("(?:\\s*" + loose(rubric.trim()) + ")+\\s*$", "i");
+
+/** Pictures replace the drawings. Without any, the given drawings stay. */
+export function cleanTask(form: TaskForm, id: string, drawings: Visual[]): Task1 {
+  return {
+    id,
+    kind: form.kind as Task1["kind"],
+    name: clean(form.name),
+    prompt: clean(clean(form.prompt).replace(opening, "").replace(ending, "")),
+    visuals: form.pictures.length ? form.pictures.map(({ picture, width, height, title, numbers }) => ({
+      type: "picture" as const, title: clean(title), picture: picture.toLowerCase(), width, height,
+      ...(filled(numbers) ? { numbers: clean(numbers) } : {}),
+    })) : drawings,
+    ...(filled(...Object.values(form.example)) ? { example: cleanAll(form.example) } : {}),
+  };
+}
+
 const questionFilled = (question: QuestionForm) => filled(question.type, question.prompt, ...Object.values(question.example));
 
 type Add = (field: string, message: string) => void;
@@ -195,6 +239,19 @@ export function checkTopic(form: TopicForm) {
     needAll(add, "modelParagraph", form.modelParagraph,
       { topicSentence: "the topic sentence", explanation: "the explanation", example: "the example", link: "the link back" },
       "clear all four fields");
+  });
+}
+
+/** With drawings of the site, a task needs no picture. */
+export function checkTask(form: TaskForm, hasDrawings: boolean) {
+  return collect(add => {
+    if (!filled(form.name)) add("name", "Write a name for the list.");
+    if (!(task1Kinds as readonly string[]).includes(form.kind)) add("kind", "Choose the type of the task.");
+    if (!filled(cleanTask(form, "", []).prompt)) add("prompt", "Write the task text.");
+    if (!form.pictures.length && !hasDrawings) add("pictures", "Add a picture.");
+    if (form.pictures.length > maxPictures) add("pictures", `Use ${maxPictures} pictures or fewer.`);
+    needAll(add, "example", form.example,
+      { subject: "what it shows", keyIssue: "the units and time", position: "the main features" }, "clear all three fields");
   });
 }
 

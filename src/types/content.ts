@@ -99,7 +99,7 @@ export type StructureInfo = z.infer<typeof structureSchema>;
 /** Task 1 (Academic): content/task1/. */
 export const task1Kinds = ["line", "bar", "pie", "table", "mixed", "process", "map"] as const;
 const kind = z.enum(task1Kinds);
-const task1Id = z.string().regex(/^task1(-[a-z0-9]+)+$/);
+const task1Id = z.string().max(80).regex(/^task1(-[a-z0-9]+)+$/);
 
 const series = z.strictObject({ name: text, values: z.array(z.number().nonnegative()).min(1) });
 const xy = { title: text, yTitle: text, x: z.array(text).min(2), series: z.array(series).min(1).max(3) };
@@ -128,6 +128,11 @@ export const visualSchema = z.discriminatedUnion("type", [
     type: z.literal("maps"), title: text, width: place.positive(), height: place.positive(),
     maps: z.array(z.strictObject({ title: text, items: z.array(mapItem).min(1) })).min(2),
   }),
+  // The teacher's own picture. Its size is kept so that the page does not jump while it loads.
+  z.strictObject({
+    type: z.literal("picture"), title: z.string().trim(), picture: z.uuid(),
+    width: z.int().min(1).max(4000), height: z.int().min(1).max(4000), numbers: text.optional(),
+  }),
 ]);
 
 export const task1Schema = z.strictObject({
@@ -136,7 +141,7 @@ export const task1Schema = z.strictObject({
   name: text,
   prompt: text,
   visuals: z.array(visualSchema).min(1),
-  example: z.strictObject({ subject: text, keyIssue: text, position: text }),
+  example: z.strictObject({ subject: text, keyIssue: text, position: text }).optional(),
 });
 
 export const task1PhraseSchema = z.strictObject({

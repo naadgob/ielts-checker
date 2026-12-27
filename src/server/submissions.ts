@@ -1,7 +1,6 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
-import { getTask } from "@/lib/content";
 import { countWords } from "@/lib/essay/words";
 import { submissionMaxLength, submissionMinWords, submissionText } from "@/lib/submissions";
 import { taskPrompt } from "@/lib/taskText";
@@ -25,9 +24,10 @@ function toSubmission(row: Row): Submission {
 }
 
 export async function submissionQuestion(db: Db, questionId: string, withHidden = false): Promise<Question | null> {
-  const task = getTask(questionId);
+  const { tasks, topics } = await getContent(db, withHidden);
+  const task = tasks.find(item => item.id === questionId);
   if (task) return { questionId, topic: task.name, question: taskPrompt(task) };
-  for (const topic of (await getContent(db, withHidden)).topics) {
+  for (const topic of topics) {
     const question = topic.questions.find(item => item.id === questionId);
     if (question) return { questionId, topic: topic.name, question: question.prompt };
   }

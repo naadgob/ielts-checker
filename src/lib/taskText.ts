@@ -3,7 +3,7 @@ import type { QuestionType, Task1, Task1Kind } from "@/types/content";
 
 /** The words of the screens where Task 1 and Task 2 differ. No kind means Task 2. */
 
-const rubric = " Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.";
+export const rubric = " Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.";
 
 /** The whole task as it is printed in the exam. */
 export function taskPrompt({ prompt }: Pick<Task1, "prompt">) {

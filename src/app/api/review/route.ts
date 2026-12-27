@@ -1,10 +1,10 @@
 import { z } from "zod";
-import { getTask } from "@/lib/content";
 import { taskPrompt } from "@/lib/taskText";
 import { isSameOrigin } from "@/server/auth/origin";
-import { loadContent } from "@/server/content";
+import { loadContent, loadTask } from "@/server/content";
 import { getStudent } from "@/server/auth/request";
 import { getDb } from "@/server/db";
+import { findPicture, type PictureType } from "@/server/pictures";
 import { reviewEssay } from "@/server/review";
 import { aiSource, createClient, studentKey } from "@/server/review/ai";
 import { limitedSource } from "@/server/review/limit";
@@ -32,14 +32,23 @@ export async function POST(request: Request) {
   if (!input.success) return new Response(null, { status: 400 });
 
   const { questionId, essay } = input.data;
-  const task = getTask(questionId);
+  const task = await loadTask(questionId);
   const question = task ? taskPrompt(task)
     : (await loadContent()).topics.flatMap(topic => topic.questions).find(item => item.id === questionId)?.prompt;
   if (!question) return new Response(null, { status: 404 });
 
   const key = studentKey();
+  // The example review needs no pictures.
+  const pictures: { type: PictureType; data: string }[] = [];
+  for (const visual of key ? task?.visuals ?? [] : []) {
+    if (visual.type !== "picture") continue;
+    const found = await findPicture(await getDb(), visual.picture);
+    // A check without the picture would judge numbers it cannot see.
+    if (!found) return Response.json({ ok: false, reason: "unavailable" });
+    pictures.push({ type: found.type, data: found.bytes.toString("base64") });
+  }
   const source = key
     ? limitedSource(await getDb(), student.id, spent => aiSource(createClient(key), spent))
     : sampleSource;
-  return Response.json(await reviewEssay({ questionId, question, essay, data: task && visualText(task) }, source, new Date()));
+  return Response.json(await reviewEssay({ questionId, question, essay, data: task && visualText(task), pictures }, source, new Date()));
 }

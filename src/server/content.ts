@@ -2,18 +2,20 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { cache } from "react";
 import type { z } from "zod";
-import { getArticles, getTopics } from "@/lib/content";
+import { getArticles, getTasks, getTopics } from "@/lib/content";
 import {
-  checkArticle, checkTopic, cleanArticle, cleanTopic,
-  type ArticleForm, type FieldError, type TopicForm, articleToForm, topicToForm,
+  checkArticle, checkTask, checkTopic, cleanArticle, cleanTask, cleanTopic,
+  type ArticleForm, type FieldError, type TaskForm, type TopicForm, articleToForm, taskToForm, topicToForm,
 } from "@/lib/content/form";
 import { taskOf } from "@/lib/tasks";
-import { articleSchema, topicSchema, type Article, type Topic } from "@/types/content";
+import { articleSchema, task1Schema, topicSchema, type Article, type Task1, type Topic } from "@/types/content";
 import { getDb, type Db } from "./db";
+import { missingPictures } from "./pictures";
 
 // The files in content/ are the base. The teacher's edits lie on top of them in the database.
 
-export type Kind = "topic" | "article";
+export type Kind = "topic" | "article" | "task";
+type Values = { topic: Topic; article: Article; task: Task1 };
 export interface ContentRow { id: string; value: unknown; hidden: boolean; version: number }
 
 export const maxSize = 200_000;
@@ -51,28 +53,34 @@ const rowsOf = (db: Db, kind: Kind) =>
   db.query<ContentRow>("select id, value, hidden, version from content_items where kind = $1", [kind]);
 
 export async function getContent(db: Db, withHidden = false) {
-  const [topics, articles] = await Promise.all([rowsOf(db, "topic"), rowsOf(db, "article")]);
+  const [topics, articles, tasks] = await Promise.all([rowsOf(db, "topic"), rowsOf(db, "article"), rowsOf(db, "task")]);
   return {
     topics: overlay<Topic>("topic", getTopics(), topics, topicSchema, withHidden),
     articles: overlay<Article>("article", getArticles(), articles, articleSchema, withHidden),
+    tasks: overlay<Task1>("task", getTasks(), tasks, task1Schema, withHidden),
   };
 }
 
 /** Read once per request. Hidden entries are only for the teacher. */
 export const loadContent = cache(async (withHidden = false) => getContent(await getDb(), withHidden));
 
-const filesOf = (kind: Kind): { id: string }[] => kind === "topic" ? getTopics() : getArticles();
+/** A Task 1 task. Hidden ones are only for the teacher. */
+export const loadTask = async (id: string, withHidden = false) =>
+  (await loadContent(withHidden)).tasks.find(task => task.id === id);
+
+const filesOf = (kind: Kind): { id: string }[] => ({ topic: getTopics, article: getArticles, task: getTasks })[kind]();
+const listOf = (content: Awaited<ReturnType<typeof getContent>>, kind: Kind): { id: string }[] =>
+  ({ topic: content.topics, article: content.articles, task: content.tasks })[kind];
 
 /** What the editor needs to know about one entry, null when there is none. */
 export async function editorEntry<K extends Kind>(db: Db, kind: K, id: string) {
-  const content = await getContent(db, true);
-  const value = (kind === "topic" ? content.topics : content.articles).find(item => item.id === id);
+  const value = listOf(await getContent(db, true), kind).find(item => item.id === id);
   if (!value) return null;
   const [row] = await db.query<{ version: number; hidden: boolean; changed: boolean }>(
     "select version, hidden, value is not null as changed from content_items where kind = $1 and id = $2", [kind, id]);
   const fromFile = filesOf(kind).some(item => item.id === id);
   return {
-    value: value as K extends "topic" ? Topic : Article,
+    value: value as Values[K],
     version: row?.version ?? 0, hidden: !!row?.hidden, changed: fromFile && !!row?.changed, fromFile,
   };
 }
@@ -174,10 +182,32 @@ export async function saveArticle(db: Db, id: string | null, version: number, fo
   return done.ok ? { ok: true, id: articleId, version: done.version, form: articleToForm(done.value) } : done;
 }
 
+/** A null id adds a new task. */
+export async function saveTask(db: Db, id: string | null, version: number, form: TaskForm): Promise<SaveResult<TaskForm>> {
+  const { tasks } = await getContent(db, true);
+  const current = id === null ? undefined : tasks.find(task => task.id === id);
+  if (id !== null && !current) return missing("task");
+  // What stays without pictures is decided here, from the stored task or the file, never by the browser.
+  const drawn = (task?: Task1) => task && !task.visuals.some(visual => visual.type === "picture") ? task.visuals : undefined;
+  const drawings = drawn(current) ?? drawn(getTasks().find(task => task.id === id)) ?? [];
+  const errors = checkTask(form, drawings.length > 0);
+  const gone = new Set(await missingPictures(db, form.pictures.map(item => item.picture)));
+  form.pictures.forEach((item, index) => {
+    if (gone.has(item.picture)) errors.push({ field: `pictures.${index}.picture`, message: "This picture is no longer saved. Choose it again." });
+  });
+  if (errors.length) return invalid(errors);
+
+  const rows = await db.query<{ id: string }>("select id from content_items where kind = 'task'");
+  // 69 characters of the name at most: the whole id stays within 80.
+  const taskId = current?.id
+    ?? newId("task1-" + slug(form.name, "task").slice(0, 69).replace(/-+$/, ""), new Set([...tasks, ...rows].map(item => item.id)));
+  const done = await store<Task1>(db, "task", cleanTask(form, taskId, drawings), version, task1Schema);
+  return done.ok ? { ok: true, id: taskId, version: done.version, form: taskToForm(done.value) } : done;
+}
+
 /** Hiding keeps the edits and the version, so an open form can still be saved. */
 export async function setHidden(db: Db, kind: Kind, id: string, hidden: boolean) {
-  const content = await getContent(db, true);
-  if (!(kind === "topic" ? content.topics : content.articles).some(item => item.id === id)) return missing(kind);
+  if (!listOf(await getContent(db, true), kind).some(item => item.id === id)) return missing(kind);
   await db.query(
     `insert into content_items (kind, id, hidden, version, updated_at) values ($1, $2, $3, 0, $4)
      on conflict (kind, id) do update set hidden = excluded.hidden, updated_at = excluded.updated_at`,

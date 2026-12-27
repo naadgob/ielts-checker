@@ -14,6 +14,11 @@
 :global(:root[data-theme="dark"]) .art[data-art="dark"] { display: block; }
 @media (width < 700px) { .art img { max-width: 26rem; } }
 
+.picture { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.picture img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 8px; background: #fff; }
+.picture span { display: inline-flex; align-items: center; min-height: 44px; }
+.typed { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 .numbers summary { width: fit-content; min-height: 44px; padding-block: 11px; list-style: none; text-decoration: underline; text-underline-offset: .2em; }
 .numbers summary::-webkit-details-marker { display: none; }
 .table { width: 100%; border-collapse: collapse; font: var(--text); font-variant-numeric: tabular-nums; }
