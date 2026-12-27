@@ -1,6 +1,6 @@
 // Takes the answers of export/answers/<model>/ into the results of the subscription run.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -27,28 +27,31 @@ function options(args: string[]) {
   return { models, effort };
 }
 
-export async function importAnswers(args: string[], folder: string, log: (line: string) => void = console.log) {
+export async function importAnswers(args: string[], folder: string, log: (line: string) => void = console.log,
+  packet = join(folder, "export"), fold = false) {
   const { models, effort } = options(args);
-  const { essays } = await loadEssays(folder);
+  const { essays, anchors: examples } = await loadEssays(folder);
   const file = resultsFile(folder, false, true);
   const old = new Map(readRows(file).map(row => [row.key, row]));
   const fresh: Row[] = [];
 
   for (const model of models) {
-    const answers = join(folder, "export", "answers", model);
+    const answers = join(packet, "answers", model);
     let files: string[];
     try {
       files = readdirSync(answers);
     } catch {
       files = [];
     }
-    const jobs = plan(essays, [], { models: [model], variants: [...variants], efforts: [effort], anchors: false, repeat: 1 });
+    const jobs = plan(essays, fold ? examples : [], {
+      models: [model], variants: fold ? ["balanced", "calibrated"] : [...variants], efforts: [effort], anchors: fold, repeat: 1,
+    });
     const known = new Set<string>();
     let found = 0;
     let added = 0;
     let refused = 0;
     for (const job of jobs) {
-      const name = requestName(job);
+      const name = requestName(job) + (fold ? "_examples" : "");
       known.add(name + ".json").add(name + ".usage.json");
       if (!files.includes(name + ".json")) continue;
       found++;
@@ -68,7 +71,7 @@ export async function importAnswers(args: string[], folder: string, log: (line: 
       const judged = judge(job, { choices: [{ finish_reason: "stop", message: { content } }] });
       fresh.push({
         key: job.key, essay: job.essay.id, model, variant: job.variant, criterion: job.criterion, effort,
-        anchors: false, repeat: 1, time: new Date().toISOString(), answeredBy: null, source,
+        anchors: fold, repeat: 1, time: new Date().toISOString(), answeredBy: null, source,
         input, output, reasoning: count(usage.reasoning),
         usd: input === null || output === null ? null : cost(model, input, output), ms: null, attempts: 1, ...judged,
       });
@@ -76,8 +79,8 @@ export async function importAnswers(args: string[], folder: string, log: (line: 
       if (judged.error) refused++;
     }
     log(`${model}: ${added} taken (${refused} refused), ${found - added} already there, ${jobs.length - found} missing.`);
-    const unknown = files.filter(name => !known.has(name));
-    if (unknown.length) log(`${model}: unknown files, not taken: ${unknown.join(", ")}`);
+    const unknown = files.filter(name => !known.has(name) && /_examples\./.test(name) === fold);
+    if (unknown.length && !fold) log(`${model}: unknown files, not taken: ${unknown.join(", ")}`);
   }
 
   const replaced = new Set(fresh.filter(row => old.has(row.key)).map(row => row.key));
@@ -93,7 +96,17 @@ export async function importAnswers(args: string[], folder: string, log: (line: 
 
 if (import.meta.main) {
   const folder = fileURLToPath(new URL("../graded/", import.meta.url));
-  await importAnswers(process.argv.slice(2), folder).catch(error => {
+  const args = process.argv.slice(2);
+  const at = args.indexOf("--from");
+  const packet = at < 0 ? join(folder, "export") : args.splice(at, 2)[1]!;
+  const all = async () => {
+    await importAnswers(args, folder, console.log, packet);
+    for (const fold of ["1", "2"]) {
+      const from = join(folder, "folds", fold);
+      if (existsSync(from)) await importAnswers(args, from, console.log, packet, true);
+    }
+  };
+  await all().catch(error => {
     console.error(error instanceof BenchError ? error.message : `Failed: ${(error as Error).name}`);
     process.exitCode = 1;
   });

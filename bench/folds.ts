@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -28,7 +29,7 @@ for (const [i, examples] of folds.entries()) {
       const text = await readFile(join(graded, name + ".json"), "utf8");
       await writeFile(join(to, name + ".json"), text);
       const { picture } = JSON.parse(text);
-      if (picture) await copyFile(join(graded, picture), join(to, picture));
+      if (picture && !existsSync(join(to, picture))) await copyFile(join(graded, picture), join(to, picture));
     }
   }
   await main([...args.slice(cut + 1), "--anchors"], folder, undefined);
