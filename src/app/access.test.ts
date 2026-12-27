@@ -1,7 +1,14 @@
 import ScoresPage from "./teacher/students/[id]/scores/page";
 import MistakesPage from "./teacher/students/[id]/mistakes/page";
 import EssaysPage from "./teacher/students/[id]/essays/page";
-import MyEssaysPage from "./essays/page";
+import OldEssaysPage from "./essays/page";
+import MyWorkPage from "./my-work/page";
+import type { ComponentProps } from "react";
+import type { MyWork } from "@/components/MyWork/MyWork";
+import { emptyDraft } from "@/lib/storage";
+import { myWork, studentProfile } from "@/server/student-profile";
+import { submitEssay } from "@/server/submissions";
+import type { Review } from "@/types/review";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { blankArticle, blankTask, blankTopic } from "@/lib/content/form";
 import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
@@ -80,10 +87,56 @@ describe("POST /api/review", () => {
   });
 });
 
-it("requires a student session for My essays", async () => {
-  await expect(MyEssaysPage()).rejects.toMatchObject(redirectTo("/"));
-  request.jar.set("teacher", await createTeacherSession(db, password));
-  await expect(MyEssaysPage()).rejects.toMatchObject(redirectTo("/"));
+describe("My work", () => {
+  it("requires a student session", async () => {
+    await expect(MyWorkPage()).rejects.toMatchObject(redirectTo("/"));
+    request.jar.set("teacher", await createTeacherSession(db, password));
+    await expect(MyWorkPage()).rejects.toMatchObject(redirectTo("/"));
+  });
+
+  it("is where the old address leads", () => {
+    expect(() => OldEssaysPage()).toThrow(expect.objectContaining(redirectTo("/my-work")));
+  });
+
+  it("gives a student only their own work, without the code, and counts it as for the teacher", async () => {
+    const sign = await addStudent(db, "Dana");
+    const other = await addStudent(db, "Carl");
+    const at = new Date("2026-12-27T12:00:00Z");
+    const add = async (student: Student, text: string, band: number, source: Review["source"]) => {
+      const questionId = source === "ai" ? "crime-1" : "crime-2";
+      const criterion = { band: 6, good: null, improve: null };
+      const review: Review = {
+        questionId, question: "?", essay: text, createdAt: at.toISOString(), source, band, next: "", corrections: [],
+        criteria: { task: criterion, coherence: criterion, vocabulary: criterion, grammar: criterion },
+      };
+      const draft = { ...emptyDraft(questionId, at), essay: text };
+      for (const [kind, value] of [["draft", draft], ["review", review]] as const) {
+        await db.query("insert into works (student_id, kind, key, value, version, updated_at) values ($1, $2, $3, $4::jsonb, 1, $5)",
+          [student.id, kind, questionId, JSON.stringify(value), at]);
+      }
+      await submitEssay(db, student.id, { questionId, topic: "Crime", question: "?" }, text);
+    };
+    const mine = "He go to school every day and I dont know why people think that crime is a problem for our society today.";
+    await add(sign, mine, 6.5, "ai");
+    await add(sign, mine + " A sample one.", 9, "sample");
+    await add(other, "Secret words of another student: we should to stop and think about the crime in our big cities now.", 4, "ai");
+
+    request.jar.set("student", (await signInWithCode(db, sign.code))!.token);
+    const props: ComponentProps<typeof MyWork> = (await MyWorkPage()).props;
+    const sent = JSON.stringify(props);
+    expect(sent).not.toContain(sign.code);
+    expect(sent).not.toContain("Secret");
+    expect(props.student).toEqual({ id: sign.id, name: "Dana" });
+    expect(props.submissions.map(item => item.questionId).sort()).toEqual(["crime-1", "crime-2"]);
+    expect(props.work.scores?.checks.map(({ review }) => [review.questionId, review.band])).toEqual([["crime-1", 6.5]]);
+
+    const teacher = (await studentProfile(db, sign.id))!;
+    const student = (await myWork(db, sign.id))!;
+    expect(student.mistakes).toEqual(teacher.mistakes);
+    expect(student.mistakes.rules.length).toBeGreaterThan(0);
+    expect(student.scores).toMatchObject({ band: teacher.scores!.band, byTask: teacher.scores!.byTask, criteria: teacher.scores!.criteria });
+    expect(student.titles).toEqual(teacher.titles);
+  });
 });
 
 describe("POST /api/submissions", () => {

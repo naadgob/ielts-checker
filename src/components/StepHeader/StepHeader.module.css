@@ -3,7 +3,9 @@
 .band { background: var(--cover); color: var(--on-cover); }
 .inner { max-width: var(--measure); margin: auto; }
 .row { max-width: var(--measure); margin-inline: auto; display: flex; gap: 1rem; align-items: center; justify-content: space-between; height: 56px; }
-.topic { line-height: 56px; font-weight: 600; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.back { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
+.topic { flex: none; line-height: 56px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.name { min-width: 0; line-height: 56px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .topic:hover { text-decoration: underline; }
 .topic span { font-size: 1.3125rem; }
 .row nav button { display: none; }
@@ -14,7 +16,6 @@
 .row li a:hover { text-decoration: underline; }
 .row li[data-current] { color: var(--on-cover); font-weight: 600; border-color: currentColor; }
 .end { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
-.menuTheme { display: none; }
 .timer { display: flex; align-items: center; gap: .75rem; font-variant-numeric: tabular-nums; font-weight: 600; min-height: 44px; min-width: 44px; justify-content: center; }
 .timer span { border: 1px solid var(--edge); border-radius: 6px; padding: 7px; width: 5rem; }
 .timer:hover span { border-color: var(--ink); }
@@ -36,15 +37,15 @@
 @media (width < 700px) {
   .header { border: none; margin: 0; }
   .row { height: 44px; gap: .5rem; }
+  .end { gap: 0; }
   .topic { line-height: 44px; }
+  .name { display: none; }
   .row :focus-visible { outline-offset: -3px; }
   .row nav { position: relative; flex: none; }
   .row nav button { display: flex; align-items: center; gap: 4px; height: 44px; }
-  .row ol,.timer span,.theme { display: none; }
+  .row ol,.timer span { display: none; }
   .timer[aria-label="Restart timer"] { gap: 4px; }
   .timer[aria-label="Restart timer"] span { display: inline; width: auto; padding: 4px; }
-  .row ol[data-open=true] .menuTheme { display: block; width: max-content; margin-top: 8px; border-top: 1px solid var(--rule); text-align: left; }
-  .row .menuTheme > * { display: flex; padding: 8px 0; text-align: left; }
   .row ol[data-open=true] { display: block; position: absolute; top: 100%; right: 0; z-index: 1; padding: 8px 24px; background: var(--panel); color: var(--ink); }
   .row ol[data-open=true] li[data-current] { color: var(--ink); }
   :global([data-typing=true]) .band { display: none; }

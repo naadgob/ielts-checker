@@ -15,6 +15,7 @@ import { getDb, type Db } from "./db";
 import { migrate } from "./db/migrations";
 import { addPicture, findPicture, maxPictureBytes, missingPictures, pictureType } from "./pictures";
 import { visualText } from "./review/visual-text";
+import { myWork } from "./student-profile";
 import { addStudent } from "./students";
 import { submissionQuestion } from "./submissions";
 
@@ -151,6 +152,21 @@ describe("the teacher's tasks", () => {
     expect(task1Schema.safeParse(tasks.at(-1)).success).toBe(true);
     expect(tasks.at(-1)!.example).toBeUndefined();
     expect(await submissionQuestion(db, added.id)).toMatchObject({ question: "The chart shows sales." + rubric });
+  });
+
+  it("counts work on a teacher's task in the student's My work", async () => {
+    const picture = (await addPicture(db, png))!;
+    const { id: questionId } = ok(await saveTask(db, null, 0, form(picture)));
+    const student = await addStudent(db, "Anna");
+    const part = { about: "", role: null, ideas: "", topicSentence: "", explanation: "", example: "", link: "" };
+    const draft = { questionId, analysis: { subject: "", keyIssue: "", position: "" }, ideaNotes: {},
+      plan: { introduction: { paraphrase: "", position: "" }, body: [part, part], conclusion: { summary: "", answer: "" } },
+      essay: "Sales rose in May.", timer: { remainingMs: 1000, startedAt: null }, updatedAt: "2026-12-27T10:00:00.000Z" };
+    await db.query("insert into works (student_id, kind, key, version, value, updated_at) values ($1, 'draft', $2, 1, $3::json, now())",
+      [student.id, questionId, JSON.stringify(draft)]);
+    const work = await myWork(db, student.id);
+    expect(work).toMatchObject({ started: [questionId], mistakes: { analyzed: 1, task1Count: 1 } });
+    expect(work!.mistakes.taskIssues.find(issue => issue.id === "overview")!.works[0]!.title).toBe("Task 1: Sales");
   });
 
   it("needs a picture that is stored", async () => {

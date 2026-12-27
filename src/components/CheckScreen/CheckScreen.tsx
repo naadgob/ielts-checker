@@ -15,7 +15,7 @@ import { requestReview, reviewErrorMessages } from "@/lib/review/client";
 import { newAttempt } from "@/lib/storage/new-attempt";
 import { getReview, saveReview } from "@/lib/storage";
 import { buildReport } from "@/lib/plan/report";
-import { practiceHref, type StepIds } from "@/lib/steps";
+import { practiceHref, resultHref, type StepIds } from "@/lib/steps";
 import type { IdeaPromptGroup, StructureInfo, QuestionType, Task1 } from "@/types/content";
 import { Button } from "../Button/Button";
 import button from "../Button/Button.module.css";
@@ -100,7 +100,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
   const scoreButton = (className?: string) =>
     <Button primary className={className} disabled={pending} onClick={submitReview}>{ai ? "Get my band score" : "See an example result"}</Button>;
   const write = practiceHref("write", ids.questionId);
-  const result = practiceHref("check", ids.questionId).replace(/\/check$/, "/result");
+  const result = resultHref(ids.questionId);
 
   function leaveCheck() {
     request.current?.abort();
@@ -262,7 +262,7 @@ export function CheckScreen({ topic, question, type, ids, collocations, structur
           {hasResult && <p><Link className={css.lastResult} href={result} onNavigate={leaveCheck}>See my last result</Link></p>}
           <section className={css.section + " " + css.teacher}>
             <SubmitEssay initial={submission} questionId={ids.questionId} promptVersion={promptVersion}
-              essay={essay} count={analysis.wordCount} target={words} flush={flush} startAttempt={startAttempt} />
+              essay={essay} count={analysis.wordCount} target={words} flush={flush} startAttempt={startAttempt} leave={leaveCheck} />
             <CopyText className={css.submitCopy} label="Copy my plan and essay" fieldLabel="Plan and essay" copied="Copied. Paste it into a message."
               text={buildReport({ topicName: topic, question, type, draft, promptGroups })} />
           </section>

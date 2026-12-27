@@ -143,7 +143,8 @@ export function parseProfileItems(rows: { kind: string; key: string; value: unkn
   return { drafts, reviews };
 }
 
-export async function studentProfile(db: Db, id: string) {
+/** What the teacher's profile and the student's "My work" are both counted from. */
+async function studentData(db: Db, id: string) {
   const result = await studentWorks(db, id);
   if (!result) return null;
 
@@ -172,6 +173,18 @@ export async function studentProfile(db: Db, id: string) {
     return essay?.trim() ? [{ work: { questionId: work.questionId, title: title(work.questionId), date: work.updatedAt },
       essay, question: questions.get(work.questionId) }] : [];
   });
+  return {
+    result, submissions, questions, submitted, title, reviews,
+    scores: countScores(reviews, drafts),
+    mistakes: countMistakes(essays),
+    titles: Object.fromEntries(reviews.map(review => [review.questionId, title(review.questionId)])),
+  };
+}
+
+export async function studentProfile(db: Db, id: string) {
+  const data = await studentData(db, id);
+  if (!data) return null;
+  const { result, submissions, questions, submitted, title, reviews, scores, mistakes, titles } = data;
   const reviewByQuestion = new Map(reviews.map(review => [review.questionId, review.band]));
   const withDraft = new Set(result.works.map(work => work.questionId));
   const fromSubmissions = submissions.filter(item => !withDraft.has(item.questionId)).map((item): WorkRow => ({
@@ -180,9 +193,9 @@ export async function studentProfile(db: Db, id: string) {
   const works = [...result.works, ...fromSubmissions].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
   return {
     student: result.student,
-    scores: countScores(reviews, drafts),
-    mistakes: countMistakes(essays),
-    titles: Object.fromEntries(reviews.map(review => [review.questionId, title(review.questionId)])),
+    scores,
+    mistakes,
+    titles,
     works: works.map(work => {
       const snapshot = submitted.get(work.questionId);
       return { ...work, title: title(work.questionId), label: questions.get(work.questionId)?.label,
@@ -193,5 +206,24 @@ export async function studentProfile(db: Db, id: string) {
   };
 }
 
+/** The student's own page: the same numbers, and no record of the student (it holds the sign-in code). */
+export async function myWork(db: Db, id: string) {
+  const data = await studentData(db, id);
+  if (!data) return null;
+  const { result, scores, mistakes, titles } = data;
+  return {
+    name: result.student.name,
+    /** Questions with work on the server, which the browser may not have received yet. */
+    started: result.works.map(work => work.questionId),
+    scores: scores && { ...scores, checks: scores.checks.map(({ changed, review }) => {
+      const { questionId, band, createdAt, essay, criteria } = review;
+      return { changed, review: { questionId, band, createdAt, essay, criteria } };
+    }) },
+    mistakes,
+    titles,
+  };
+}
+
+export type MyWorkData = NonNullable<Awaited<ReturnType<typeof myWork>>>;
 export type Profile = NonNullable<Awaited<ReturnType<typeof studentProfile>>>;
 export type ProfileWork = Profile["works"][number];

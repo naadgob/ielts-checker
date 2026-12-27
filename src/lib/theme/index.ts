@@ -31,6 +31,12 @@ export const themeScript = `(function () {
   addEventListener("${themeEvent}", function (event) { apply(event.detail); });
 })();`;
 
+/** The other theme. When the device itself has it, the site follows the device again. */
+export function nextTheme(dark: boolean, deviceDark: boolean): Theme {
+  if (dark !== deviceDark) return "auto";
+  return dark ? "light" : "dark";
+}
+
 export function chooseTheme(theme: Theme) {
   try {
     if (theme === "auto") localStorage.removeItem(themeKey);

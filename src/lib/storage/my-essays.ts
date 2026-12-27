@@ -1,10 +1,17 @@
 import { countWords } from "@/lib/essay/words";
+import { shapes } from "@/lib/plan/shape";
+import { stepsOf } from "@/lib/steps";
+import { taskOf } from "@/lib/tasks";
 import type { Draft } from "@/types/draft";
 import type { Submission } from "@/types/submission";
+import { canStartAttempt } from "./new-attempt";
 import { getDraftResume, getResumeHref } from "./resume";
 
 export type EssayQuestion = { questionId: string; topic: string; prompt: string };
+/** "removed": the teacher removed or hid the question, only the submitted essays are left. */
+export type EssayKind = "empty" | "short" | "ready" | "changed" | "new-attempt" | "submitted" | "removed";
 
+/** One row of "My work" for each question: the drafts of this browser and the submissions of the server. */
 export function myEssays(drafts: readonly Draft[], submissions: readonly Submission[], questions: readonly EssayQuestion[]) {
   const current = new Map(questions.map(question => [question.questionId, question]));
   const local = new Map(drafts.map(draft => [draft.questionId, draft]));
@@ -22,17 +29,33 @@ export function myEssays(drafts: readonly Draft[], submissions: readonly Submiss
     const latest = items[0];
     const draft = question ? local.get(questionId) : undefined;
     if (!latest && !draft) return [];
-    const resume = draft ? getDraftResume(draft) : { words: countWords(latest!.essay), step: "write" as const };
+
+    const task = taskOf(questionId);
+    const essay = draft ? draft.essay : latest!.essay;
+    const words = countWords(essay);
+    const kind: EssayKind = !question ? "removed"
+      : !draft ? "submitted"
+      : !latest ? !words ? "empty" : words < shapes[task].words ? "short" : "ready"
+      : !essay.trim() ? "new-attempt"
+      : canStartAttempt(essay, latest) ? "submitted" : "changed";
+    const step = draft ? getDraftResume(draft).step : "write";
     return [{
       questionId,
-      topic: question?.topic ?? latest!.topic,
+      title: (task === 1 ? "Task 1: " : "") + (question?.topic ?? latest!.topic),
       prompt: question?.prompt ?? latest!.question,
-      words: resume.words,
-      step: resume.step,
-      href: question ? getResumeHref({ questionId, step: resume.step }) : undefined,
-      updatedAt: Math.max(Date.parse(draft?.updatedAt ?? "") || 0, Date.parse(latest?.submittedAt ?? "") || 0),
-      status: latest ? latest.reviewedAt ? "Reviewed" : "Submitted" : null,
+      kind,
+      group: kind === "submitted" || kind === "removed" ? "submitted" as const : "unfinished" as const,
+      essay,
+      words,
+      target: shapes[task].words,
+      stepName: stepsOf(task).find(([id]) => id === step)![1],
+      resumeHref: getResumeHref({ questionId, step }),
+      draft,
+      latest,
       submissions: items,
+      updatedAt: Math.max(Date.parse(draft?.updatedAt ?? "") || 0, Date.parse(latest?.submittedAt ?? "") || 0),
     }];
   }).sort((a, b) => b.updatedAt - a.updatedAt);
 }
+
+export type EssayEntry = ReturnType<typeof myEssays>[number];

@@ -87,10 +87,9 @@ export async function studentSubmissions(db: Db, studentId: string): Promise<Sub
   return rows.map(toSubmission);
 }
 
-export async function hasSubmissions(db: Db, studentId: string) {
-  const [row] = await db.query<{ present: boolean }>(
-    "select exists(select 1 from submissions where student_id = $1) as present", [studentId]);
-  return row?.present ?? false;
+export async function submittedQuestions(db: Db, studentId: string): Promise<string[]> {
+  const rows = await db.query<{ question_id: string }>("select distinct question_id from submissions where student_id = $1", [studentId]);
+  return rows.map(row => row.question_id);
 }
 
 export async function latestStudentSubmissions(db: Db, studentId: string): Promise<Submission[]> {

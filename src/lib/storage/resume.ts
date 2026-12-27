@@ -12,7 +12,8 @@ export function getDraftResume(draft: Draft) {
   return { words, step } as const;
 }
 
-export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic[]) {
+/** `submitted`: questions with a submitted essay. An empty essay there is a new attempt: its plan is ready, so it goes to Write. */
+export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic[], submitted?: ReadonlySet<string>) {
   const names = new Map(topics.flatMap(topic =>
     topic.questions.map(({ id }) => [id, topic.name] as const),
   ));
@@ -26,9 +27,11 @@ export function getResume(drafts: readonly Draft[], topics: readonly ResumeTopic
   }
 
   if (!latest) return null;
+  const { words, step } = getDraftResume(latest);
   return {
     topicName: names.get(latest.questionId)!,
-    ...getDraftResume(latest),
+    words,
+    step: submitted?.has(latest.questionId) ? "write" : step,
     questionId: latest.questionId,
   } as const;
 }

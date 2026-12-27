@@ -6,7 +6,7 @@ import { stepHref, stepsOf, type StepId, type StepIds } from "@/lib/steps";
 import { taskOf, type Task } from "@/lib/tasks";
 import { formatLeft, pauseTimer, remainingMs, resetTimer, restartTimer, startTimer } from "@/lib/storage/timer";
 import type { TimerState } from "@/types/draft";
-import { ThemeButton, ThemeSwitch } from "../ThemeSwitch/ThemeSwitch";
+import { ThemeButton } from "../ThemeButton/ThemeButton";
 import css from "./StepHeader.module.css";
 
 export function useTimer(task: Task, timer: TimerState | undefined, onChange: (timer: TimerState) => void) {
@@ -58,7 +58,10 @@ export function StepHeader({ topic, current, ids, clock, children, onNavigate }:
   return <header className={css.header}>
     <div className={css.band}>
       <div className={css.row}>
-        <Link className={css.topic} href="/" title={topic} onNavigate={onNavigate}><span aria-hidden>‹</span> {topic}</Link>
+        <div className={css.back}>
+          <Link className={css.topic} href="/" onNavigate={onNavigate}><span aria-hidden>‹</span> Topics</Link>
+          <span className={css.name} title={topic}>{topic}</span>
+        </div>
         <nav aria-label="Steps" onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }} onKeyDown={event => {
@@ -81,13 +84,11 @@ export function StepHeader({ topic, current, ids, clock, children, onNavigate }:
                 }}>{label}</Link>
               </li>;
             })}
-            {/* Pressing a part must not take the focus from the menu before the press is over. */}
-            <li className={css.menuTheme} onMouseDown={event => event.preventDefault()}><ThemeSwitch /></li>
           </ol>
         </nav>
         <div className={css.end}>
           {clock}
-          <ThemeButton className={css.theme} />
+          <ThemeButton />
         </div>
       </div>
     </div>
