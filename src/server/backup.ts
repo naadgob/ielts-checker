@@ -1,44 +1,58 @@
 import "server-only";
 import type { Db } from "./db";
 
-type StudentRecord = { id: string; name: string; created_at: Date; removed_at: Date | null };
-type ContentRecord = { kind: string; id: string; value: string | null; hidden: boolean; version: number; updated_at: Date };
-type WorkRecord = { kind: string; key: string; version: number; value: string; updated_at: Date };
+type StudentRecord = { id: string; name: string; created_at: string; removed_at: string | null };
+type ContentRecord = { kind: string; id: string; value: string | null; hidden: boolean; version: number; updated_at: string };
+type WorkRecord = { kind: string; key: string; version: number; value: string; updated_at: string };
+
+/** As text: a JS Date would cut the microseconds off. */
+const time = (column: string) =>
+  `to_char(${column} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as ${column.split(".")[1]}`;
 
 /** The copy of all work in pieces, one student each, then the teacher's edits. Codes and sessions stay out. */
-async function* pieces(db: Db, now: Date) {
-  const students = await db.query<StudentRecord>("select id, name, created_at, removed_at from students order by created_at, id");
-  yield `{"format":1,"createdAt":${JSON.stringify(now)},"students":[`;
+async function readPieces(db: Db, now: Date) {
+  const students = await db.query<StudentRecord>(
+    `select s.id, s.name, ${time("s.created_at")}, ${time("s.removed_at")} from students s order by s.created_at, s.id`);
+  const pieces = [`{"format":1,"createdAt":${JSON.stringify(now)},"students":[`];
   for (const [index, student] of students.entries()) {
     // As text: the stored characters go into the file without being read and written again.
     const works = await db.query<WorkRecord>(
-      "select kind, key, version, value::text as value, updated_at from works where student_id = $1 order by kind, key", [student.id]);
+      `select w.kind, w.key, w.version, w.value::text as value, ${time("w.updated_at")} from works w
+       where w.student_id = $1 order by w.kind, w.key`, [student.id]);
     const head = JSON.stringify({ id: student.id, name: student.name, createdAt: student.created_at, removedAt: student.removed_at });
     const list = works.map(work => {
       const meta = JSON.stringify({ kind: work.kind, key: work.key, version: work.version, updatedAt: work.updated_at });
       return `${meta.slice(0, -1)},"value":${work.value}}`;
     });
-    yield `${index ? "," : ""}${head.slice(0, -1)},"works":[${list.join(",")}]}`;
+    pieces.push(`${index ? "," : ""}${head.slice(0, -1)},"works":[${list.join(",")}]}`);
   }
   const content = await db.query<ContentRecord>(
-    "select kind, id, value::text as value, hidden, version, updated_at from content_items order by kind, id");
+    `select c.kind, c.id, c.value::text as value, c.hidden, c.version, ${time("c.updated_at")} from content_items c order by c.kind, c.id`);
   const items = content.map(item => {
     const meta = JSON.stringify({ kind: item.kind, id: item.id, hidden: item.hidden, version: item.version, updatedAt: item.updated_at });
     return `${meta.slice(0, -1)},"value":${item.value}}`;
   });
-  yield `],"content":[${items.join(",")}]}`;
+  pieces.push(`],"content":[${items.join(",")}]}`);
+  return pieces;
 }
 
-/** A failure in the middle errors the stream: the download breaks off instead of ending well. */
+/**
+ * Everything is read first, as it was at one moment, and the transaction is over before the download starts:
+ * a slow or cancelled download holds nothing. A failure errors the stream instead of ending it well.
+ */
 export function backupStream(db: Db, now = new Date()) {
-  const source = pieces(db, now);
   const encoder = new TextEncoder();
+  let pieces: string[] | undefined;
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
       try {
-        const next = await source.next();
-        if (next.done) controller.close();
-        else controller.enqueue(encoder.encode(next.value));
+        pieces ??= await db.transaction(async tx => {
+          await tx.query("set transaction isolation level repeatable read, read only");
+          return readPieces(tx, now);
+        });
+        const next = pieces.shift();
+        if (next === undefined) controller.close();
+        else controller.enqueue(encoder.encode(next));
       } catch (error) {
         // Only the code: a database error can quote the work itself.
         console.error("Backup failed.", (error as { code?: string }).code ?? "");

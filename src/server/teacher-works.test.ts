@@ -173,7 +173,9 @@ describe("the copy of all work", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     await save(anna, draft("crime-1", { essay: "x" }));
     let calls = 0;
-    const failing: Db = { ...db, query: (sql, params) => ++calls === 3 ? Promise.reject(new Error("gone")) : db.query(sql, params) };
+    const failing: Db = { ...db, transaction: run => db.transaction(tx => run({
+      ...tx, query: (sql, params) => ++calls === 4 ? Promise.reject(new Error("gone")) : tx.query(sql, params),
+    })) };
     await expect(new Response(backupStream(failing, day(27))).text()).rejects.toThrow("Backup failed");
     log.mockRestore();
   });

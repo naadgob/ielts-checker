@@ -75,6 +75,11 @@ export const steps: readonly (readonly string[])[] = [
     )`,
     `create index review_checks_at on review_checks (at)`,
   ],
+  [
+    // One row. Browsers compare it: after a restore the versions they know mean nothing.
+    `create table database_id (id uuid primary key default gen_random_uuid())`,
+    `insert into database_id default values`,
+  ],
 ];
 
 export async function migrate(db: Db) {

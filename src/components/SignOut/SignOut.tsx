@@ -8,13 +8,19 @@ import css from "./SignOut.module.css";
 const wait = 5000;
 
 async function send(id: string) {
-  window.dispatchEvent(new Event("ielts:send-now"));
-  const until = Date.now() + wait;
-  while (!allSent(id)) {
-    if (Date.now() >= until) return false;
-    await new Promise(done => setTimeout(done, 100));
-  }
-  return true;
+  // This browser's own notes are not enough: the database may have been restored from an older copy.
+  let answered = false;
+  const synced = () => { answered = true; };
+  window.addEventListener("ielts:synced", synced);
+  try {
+    window.dispatchEvent(new Event("ielts:send-now"));
+    const until = Date.now() + wait;
+    while (!answered || !allSent(id)) {
+      if (Date.now() >= until) return false;
+      await new Promise(done => setTimeout(done, 100));
+    }
+    return true;
+  } finally { window.removeEventListener("ielts:synced", synced); }
 }
 
 async function endSession() {
@@ -62,7 +68,7 @@ export function SignOut({ id, name }: { id: string; name: string }) {
   </p>;
 
   return <div className={css.question}>
-    <p role="alert">{problem === "unsent" ? "Some work is only on this device. Connect to the internet and try again."
+    <p role="alert">{problem === "unsent" ? "Some work may be only on this device. Connect to the internet and try again."
       : "You are still signed in. Connect to the internet and try again."}</p>
     <div className={css.buttons}>
       <Button ref={retry} aria-disabled={busy} onClick={() => signOut(false)}>{busy ? "Signing out…" : "Try again"}</Button>

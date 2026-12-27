@@ -20,6 +20,8 @@ export async function restore(query, backup) {
     if ((await query("select 1 from students limit 1")).rows.length) {
       throw new Error("The database already has students. Restore only into an empty one.");
     }
+    // Browsers that knew the old database will send their work again.
+    await query("update database_id set id = gen_random_uuid()");
     let works = 0;
     for (const student of backup.students) {
       await query("insert into students (id, name, code, created_at, removed_at) values ($1, $2, $3, $4, $5)",

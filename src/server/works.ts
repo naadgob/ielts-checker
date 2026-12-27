@@ -48,12 +48,18 @@ async function keep(db: Db, studentId: string, row: SyncItem | SyncChange, versi
 
 /**
  * The changes must be of different works. Null when the student would have too many works.
+ * Versions known from another database: nothing is read or saved, the browser starts again without them.
  * studentId comes from the session, never from the request.
  */
 export async function syncWorks(db: Db, studentId: string, request: SyncRequest, now = new Date()): Promise<SyncResponse | null> {
   return db.transaction(async tx => {
     // The phone and the laptop can come at the same moment.
     await tx.query("select pg_advisory_xact_lock($1, hashtext($2))", [lockSpace, studentId]);
+    let database: string | undefined;
+    if (request.database !== undefined) {
+      database = (await tx.query<{ id: string }>("select id from database_id"))[0]!.id;
+      if (request.database !== database && Object.keys(request.known).length) return { database, items: [] };
+    }
     const meta = await tx.query<Meta>("select kind, key, version from works where student_id = $1", [studentId]);
     const stored = new Set(meta.map(recordId));
     if (stored.size + request.changes.filter(change => !stored.has(recordId(change))).length > maxWorks) return null;
@@ -75,6 +81,6 @@ export async function syncWorks(db: Db, studentId: string, request: SyncRequest,
       }
       items.set(id, item);
     }
-    return { items: [...items.values()] };
+    return { ...(database && { database }), items: [...items.values()] };
   });
 }
