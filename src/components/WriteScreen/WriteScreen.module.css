@@ -4,7 +4,7 @@
 .page[data-chart=true] { --aside: clamp(320px, 38vw, 30rem); }
 .main { margin-inline: auto; width: min(var(--measure),100% - 2 * var(--gutter)); display: grid; grid-template-columns: minmax(0,1fr) var(--aside); gap: 48px; }
 .work { padding-top: 32px; }
-.question { margin-block: 16px; }
+.question { margin-block: var(--block) 16px; }
 .paper { display: grid; }
 .paper textarea,.mirror {
   grid-area: 1/1;
@@ -41,7 +41,7 @@
 }
 .side { position: sticky; top: 100px; height: calc(100dvh - 100px); display: flex; flex-direction: column; }
 .side > :last-child { flex: 1; min-height: 0; }
-.drawing { flex: 0 1 auto; max-height: 64%; overflow-y: auto; padding: 16px 4px; border-bottom: 1px solid var(--rule); }
+.drawing { flex: 0 1 auto; max-height: 66%; overflow-y: auto; padding: 32px 4px 8px; border-bottom: 1px solid var(--rule); }
 .bottom { display: none; }
 .main dialog { position: fixed; margin: 0 0 0 auto; border: none; padding: 0; width: 320px; max-width: 100%; height: 100dvh; max-height: 100dvh; color: var(--ink); background: var(--panel); box-shadow: 0 0 24px color-mix(in srgb,var(--ink) 16%,transparent); }
 .main dialog::backdrop { background: transparent; }

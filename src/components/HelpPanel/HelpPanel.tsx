@@ -13,6 +13,8 @@ import { Button } from "../Button/Button";
 import type { ParagraphSlot } from "@/lib/essay/outline";
 import { useRef } from "react";
 import { Visual } from "../Visual/Visual";
+import { Example } from "../Example/Example";
+import { Prompt } from "../QuestionPanel/QuestionPanel";
 import css from "./HelpPanel.module.css";
 
 /** Chart is the Task 1 drawing, whatever its kind. */
@@ -79,19 +81,22 @@ export function HelpPanel({task, question, type, plan, planHref, insertPlan, pos
         tabIndex={shown === item ? 0 : -1} id={item} aria-controls={item+"-content"}
         onFocus={() => change(item)} onClick={() => change(item)}>{name(item)}</button>)}
     </div>
-    <section key={label} className={css.text} role="tabpanel" aria-labelledby="Plan" id="Plan-content" hidden={shown !== "Plan"} tabIndex={0}>
+    <section key={label} className={css.text + " " + css.plan} role="tabpanel" aria-labelledby="Plan" id="Plan-content" hidden={shown !== "Plan"} tabIndex={0}>
       <h3><mark data-slot={slot}>{label}</mark></h3>
       <Plan task={task} type={type} slot={slot} plan={plan} position={position} planHref={planHref} flush={flush} />
       {plan && planText(plan, task).text && <div className={css.insert}><Button onClick={insertPlan}>Put my plan in the essay</Button></div>}
-      <details><summary>{task === 1 ? "Task" : "Question"}</summary><p>{question}</p></details>
+      <details><summary>{task === 1 ? "Task" : "Question"}</summary><p><Prompt text={question} /></p></details>
     </section>
     <section className={css.text} role="tabpanel" aria-labelledby="Phrases" id="Phrases-content" hidden={shown !== "Phrases"} tabIndex={0}>
-      {phrases.length ? <dl>{phrases.map(phrase => <div key={phrase}>
-        <dt><mark>{phrase}</mark></dt>
-        {book.has(phraseKey(phrase)) && <dd>{book.get(phraseKey(phrase))}</dd>}
-      </div>)}</dl> : <p>No phrases yet. Save them in <Link href={readHref} onNavigate={flush}>{stepsOf(task)[0]![1]}</Link>.</p>}
+      {phrases.length ? <dl className={css.list}>{phrases.map(phrase => {
+        const note = book.get(phraseKey(phrase));
+        return <div key={phrase}>
+          <dt><mark>{phrase}</mark></dt>
+          {note && <dd>{task === 1 ? <Example text={note} phrase={phrase} /> : note}</dd>}
+        </div>;
+      })}</dl> : <p>No phrases yet. Save them in <Link href={readHref} onNavigate={flush}>{stepsOf(task)[0]![1]}</Link>.</p>}
     </section>
-    {chart && <section role="tabpanel" aria-labelledby="Chart" id="Chart-content" hidden={shown !== "Chart"} tabIndex={0}>
+    {chart && <section className={css.drawing} role="tabpanel" aria-labelledby="Chart" id="Chart-content" hidden={shown !== "Chart"} tabIndex={0}>
       <Visual task={chart} />
     </section>}
   </div>;

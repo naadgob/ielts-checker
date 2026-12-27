@@ -103,11 +103,13 @@ export function QuestionScreen({ topic, ids, question, number, total, alternativ
         </QuestionPanel>
       </div>
       <ChartFold chart={chart} defaultOpen />
-      {fields.map((field, index) => <AnalysisField key={field.id} number={index + 1} field={field}
-        analysis={analysis} example={question.example?.[field.id]} open={open === index}
-        choose={row => choose(index, row)} change={value => {
-          change(previous => ({ ...previous, analysis: { ...previous.analysis, [field.id]: value } }));
-        }} />)}
+      <div className={css.tasks}>
+        {fields.map((field, index) => <AnalysisField key={field.id} number={index + 1} field={field}
+          analysis={analysis} example={question.example?.[field.id]} open={open === index}
+          choose={row => choose(index, row)} change={value => {
+            change(previous => ({ ...previous, analysis: { ...previous.analysis, [field.id]: value } }));
+          }} />)}
+      </div>
       <SaveStatus status={status} item="answers" text={answers} />
       <StepBar status={`${done} of ${fields.length} done`}>
         <Link className={button.button + " " + button.primary} href={practiceHref("ideas", ids.questionId)}

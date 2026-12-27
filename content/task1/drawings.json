@@ -1,0 +1,177 @@
+{
+  "task1-electricity": {
+    "sha256": "cd4a2db91204600b4e91c9408e17dca17e55a345302fec50a196f9e118a701e8",
+    "files": {
+      "task1-electricity-1-light-wide.svg": {
+        "width": 480,
+        "height": 292
+      },
+      "task1-electricity-1-light-narrow.svg": {
+        "width": 340,
+        "height": 280
+      },
+      "task1-electricity-1-dark-wide.svg": {
+        "width": 480,
+        "height": 292
+      },
+      "task1-electricity-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 280
+      },
+      "task1-electricity-2-light-wide.svg": {
+        "width": 480,
+        "height": 486
+      },
+      "task1-electricity-2-light-narrow.svg": {
+        "width": 340,
+        "height": 397
+      },
+      "task1-electricity-2-dark-wide.svg": {
+        "width": 480,
+        "height": 486
+      },
+      "task1-electricity-2-dark-narrow.svg": {
+        "width": 340,
+        "height": 397
+      }
+    }
+  },
+  "task1-evening-courses": {
+    "sha256": "11fac5c98b48221d8c5ad9d500da2899746c5101e7a50785ca9a74f91adad1bc",
+    "files": {}
+  },
+  "task1-family-spending": {
+    "sha256": "74b5c41ffeb3b74b326950883510c1e4f1e1b3d2d60ca718b135776cae766024",
+    "files": {
+      "task1-family-spending-1-light-wide.svg": {
+        "width": 480,
+        "height": 486
+      },
+      "task1-family-spending-1-light-narrow.svg": {
+        "width": 340,
+        "height": 397
+      },
+      "task1-family-spending-1-dark-wide.svg": {
+        "width": 480,
+        "height": 486
+      },
+      "task1-family-spending-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 397
+      }
+    }
+  },
+  "task1-free-time": {
+    "sha256": "a637859371ea8e2d0651ec319d6fd0bf1b6a7d27503857a9cb0fddb1792ab56a",
+    "files": {
+      "task1-free-time-1-light-wide.svg": {
+        "width": 480,
+        "height": 317
+      },
+      "task1-free-time-1-light-narrow.svg": {
+        "width": 340,
+        "height": 322
+      },
+      "task1-free-time-1-dark-wide.svg": {
+        "width": 480,
+        "height": 317
+      },
+      "task1-free-time-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 322
+      }
+    }
+  },
+  "task1-getting-to-work": {
+    "sha256": "fc43e251c7cbe7f7e50d9b578fd82ac42ea862b2e1667cd52f387ef8073b9d89",
+    "files": {
+      "task1-getting-to-work-1-light-wide.svg": {
+        "width": 480,
+        "height": 290
+      },
+      "task1-getting-to-work-1-light-narrow.svg": {
+        "width": 340,
+        "height": 277
+      },
+      "task1-getting-to-work-1-dark-wide.svg": {
+        "width": 480,
+        "height": 290
+      },
+      "task1-getting-to-work-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 277
+      }
+    }
+  },
+  "task1-glass-bottles": {
+    "sha256": "119e7380ce501b02820477eaba27965aaff6f9eedf76dbeca4a9310ea42091a5",
+    "files": {}
+  },
+  "task1-library-visits": {
+    "sha256": "3f965f72e059b70dedc5aafdbb2177a38ee29eed75d5e6b02d7d02e665a2d089",
+    "files": {
+      "task1-library-visits-1-light-wide.svg": {
+        "width": 480,
+        "height": 290
+      },
+      "task1-library-visits-1-light-narrow.svg": {
+        "width": 340,
+        "height": 277
+      },
+      "task1-library-visits-1-dark-wide.svg": {
+        "width": 480,
+        "height": 290
+      },
+      "task1-library-visits-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 277
+      }
+    }
+  },
+  "task1-museums": {
+    "sha256": "8f173ec8bec4a83669179c7b07034b0ac24082413011c9c7e52b0059e69f62e1",
+    "files": {}
+  },
+  "task1-village": {
+    "sha256": "623e118377015cf9b55a2fce0c8a9c0f4e89b64718acf846dfa9cc88b0477074",
+    "files": {
+      "task1-village-1-light-wide.svg": {
+        "width": 480,
+        "height": 618
+      },
+      "task1-village-1-light-narrow.svg": {
+        "width": 340,
+        "height": 570
+      },
+      "task1-village-1-dark-wide.svg": {
+        "width": 480,
+        "height": 618
+      },
+      "task1-village-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 570
+      }
+    }
+  },
+  "task1-water-at-home": {
+    "sha256": "ba14c15d76822989fed8bc7a6c2297d5b16c87a43466033a824d91d2e3d3569e",
+    "files": {
+      "task1-water-at-home-1-light-wide.svg": {
+        "width": 480,
+        "height": 335
+      },
+      "task1-water-at-home-1-light-narrow.svg": {
+        "width": 340,
+        "height": 339
+      },
+      "task1-water-at-home-1-dark-wide.svg": {
+        "width": 480,
+        "height": 335
+      },
+      "task1-water-at-home-1-dark-narrow.svg": {
+        "width": 340,
+        "height": 339
+      }
+    }
+  }
+}

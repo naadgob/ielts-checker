@@ -1,4 +1,4 @@
-.question { margin-top: 16px; }
+.question { margin-top: var(--block); }
 .words,.empty { margin-top: 8px; }
 .next { display: inline-flex; align-items: center; margin-top: 12px; }
 .tabs { margin-top: 16px; }
@@ -18,12 +18,13 @@
 .section ul { padding-inline-start: 1.5rem; }
 .section button { margin-top: 8px; }
 .section textarea { width: 100%; }
-.checks { max-width: 34em; margin-top: 16px; }
+.checks { max-width: 34em; margin-top: 16px; margin-bottom: 32px; }
 .checks h2 { font: var(--task); }
 .checks > p { color: var(--soft); font: var(--caption); }
 .checks ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .checks li { display: flex; flex-wrap: wrap; justify-content: space-between; padding-block: 8px; border-top: 1px solid var(--rule); }
 .checks li p { flex-basis: 100%; }
+.checks strong { display: inline-flex; align-items: center; gap: 6px; }
 .checks li[data-ok=false] strong { padding-inline: 8px; border-radius: 2px; background: var(--fix); }
 .checks a { display: inline-flex; align-items: center; min-height: 44px; }
 .lastResult { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }

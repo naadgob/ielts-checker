@@ -12,8 +12,8 @@ export default async function WritePage({ params }: { params: Promise<{ question
   const { questionId } = await params;
   const task = getTask(questionId);
   if (task) {
-    const book = getTaskPhrases(task.kind).flatMap(({ meaning, phrases }) =>
-      phrases.map(({ phrase }) => [phraseKey(phrase), meaning] as [string, string]));
+    const book = getTaskPhrases(task.kind).flatMap(({ phrases }) =>
+      phrases.map(({ phrase, example }) => [phraseKey(phrase), example] as [string, string]));
     return <WriteScreen key={questionId} topic={task.name} ids={{ topicId: questionId, questionId }}
       phraseBook={book} question={taskPrompt(task)} chart={task} />;
   }

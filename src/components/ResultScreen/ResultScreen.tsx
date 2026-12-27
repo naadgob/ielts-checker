@@ -98,7 +98,7 @@ function ReviewDetails({ review, essay, chart }: { review: Review; essay?: strin
   function renderNote(label: string, note: ReviewNote | null) {
     if (!note) return null;
     const { at } = note;
-    return <div className={css.note}>
+    return <div className={css.advise} data-kind={label}>
       <dt>{label}</dt>
       <dd>
         <p>{note.text}</p>

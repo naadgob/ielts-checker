@@ -15,6 +15,10 @@
   --fix: light-dark(#FFCF9E, #6B3C0C);
   --fix-line: light-dark(#B84A00, #FFA95C);
   --error: light-dark(#B3221B, #FF9A90);
+  /* The first colour of the Task 1 drawings. */
+  --series1: light-dark(#2456A6, #5B8FE8);
+  /* Between the blocks of a step. */
+  --block: 2rem;
   --gutter: clamp(1rem,4vw,3rem);
   --measure: 70rem;
   --caption: .875rem/1.25rem var(--font-ui), sans-serif;
@@ -32,6 +36,8 @@
   --safe: env(safe-area-inset-bottom, 0px);
   scroll-padding-block: 7rem 6rem;
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: var(--text); }
 button, textarea, a { color: inherit; font: inherit; }
@@ -43,6 +49,7 @@ h1,h2,h3,p,ul,dl,dd { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (width < 700px) {
   :root {
+    --block: 1.5rem;
     --title: 700 1.75rem/2.125rem var(--font-ui), sans-serif;
     --step: 700 1.5rem/1.875rem var(--font-ui), sans-serif;
     --section: 700 1.25rem/1.75rem var(--font-ui), sans-serif;

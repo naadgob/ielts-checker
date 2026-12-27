@@ -28,6 +28,8 @@ export const questionSchema = z.strictObject({
 export const collocationSchema = z.strictObject({ phrase: text, meaning: text });
 
 export const phraseGroupSchema = z.strictObject({
+  /** Task 1 only: the section under whose title the group stands. */
+  part: z.enum(["start", "details"]).optional(),
   meaning: text,
   phrases: z
     .array(
@@ -138,7 +140,7 @@ export const task1Schema = z.strictObject({
 });
 
 export const task1PhraseSchema = z.strictObject({
-  kinds: z.array(kind).min(1), meaning: text,
+  kinds: z.array(kind).min(1), part: z.enum(["start", "details"]).optional(), meaning: text,
   phrases: z.array(z.strictObject({ phrase: text, example: text })).min(1),
 });
 
