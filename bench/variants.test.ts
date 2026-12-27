@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { rawReviewSchema } from "@/types/review";
 import { loadEssays } from "./essays";
 import { folderWith, png, task2 } from "./helpers";
-import { modelKeys } from "./models";
+import { paidDefault } from "./models";
 import { plan, requestSchema, variants } from "./variants";
 
-const all = { models: modelKeys, variants: [...variants], efforts: ["medium"], anchors: true, repeat: 1 };
+const all = { models: paidDefault, variants: [...variants], efforts: ["medium"], anchors: true, repeat: 1 };
 
 async function jobs(band: number, source: string) {
   const folder = await folderWith({

@@ -147,7 +147,7 @@ th:first-child{text-align:left}thead th{background:var(--soft)}
 .fake{border:4px solid var(--bad);color:var(--bad);font-size:2.5rem;font-weight:800;text-align:center;padding:8px}
 .note{background:var(--soft);padding:8px 12px}`;
 
-export function reportHtml(result: Evaluation, fake: boolean) {
+export function reportHtml(result: Evaluation, fake: boolean, subscription = false) {
   const { essays, configs, perModel, cheapest, stale } = result;
   const verdict = (config: Evaluation["configs"][number]) =>
     config.verdict + (config.name === cheapest ? ", самая дешёвая из неотличимых" : "");
@@ -192,6 +192,8 @@ export function reportHtml(result: Evaluation, fake: boolean) {
 <title>${fake ? "FAKE DATA. " : ""}Сравнение моделей</title><style>${style}</style></head><body>
 ${fake ? "<p class=\"fake\">FAKE DATA</p><p>Ответы выдуманы: это проверка стенда, а не моделей.</p>" : ""}
 <h1>Сравнение моделей</h1>
+${subscription ? "<p class=\"note\">Модели запущены по подписке Claude через <code>claude -p</code>. Цена посчитана по прайсу из числа токенов; "
+    + "claude -p добавляет свои служебные токены, поэтому это оценка.</p>" : ""}
 <p class="note"><strong>На ${essays.length} эссе можно только отсеять слабых. Победителя такой набор не доказывает.</strong></p>
 <p>Устаревших строк (эссе или промпт изменились), не учтены: ${stale}.</p>
 <h2>Модели</h2>${models}
@@ -205,14 +207,15 @@ ${reasons.length ? "<h2>Причины отказов</h2>" + table(["Конфи
 `;
 }
 
-export async function writeReport(folder: string, fake: boolean, log: (line: string) => void = console.log) {
+export async function writeReport(folder: string, fake: boolean, log: (line: string) => void = console.log, subscription = false) {
   const { essays, anchors } = await loadEssays(folder);
-  const rows = readRows(resultsFile(folder, fake));
-  if (!rows.length) throw new BenchError(`No results yet. Run: npm run bench -- --yes${fake ? " --fake" : ""}`);
+  const rows = readRows(resultsFile(folder, fake, subscription));
+  const flag = fake ? " --fake" : subscription ? " --subscription" : "";
+  if (!rows.length) throw new BenchError(`No results yet. Run: npm run bench -- --yes${flag}`);
   const result = evaluate(essays, anchors, rows);
-  const file = join(folder, "runs", "report.html");
+  const file = join(folder, "runs", subscription ? "report.subscription.html" : "report.html");
   mkdirSync(join(folder, "runs"), { recursive: true });
-  writeFileSync(file, reportHtml(result, fake));
+  writeFileSync(file, reportHtml(result, fake, subscription));
   if (fake) log("FAKE DATA");
   log(`На ${essays.length} эссе можно только отсеять слабых. Победителя такой набор не доказывает.`);
   for (const c of result.configs) {
@@ -226,7 +229,7 @@ export async function writeReport(folder: string, fake: boolean, log: (line: str
 
 if (import.meta.main) {
   const folder = fileURLToPath(new URL("../graded/", import.meta.url));
-  await writeReport(folder, process.argv.includes("--fake")).catch(error => {
+  await writeReport(folder, process.argv.includes("--fake"), console.log, process.argv.includes("--subscription")).catch(error => {
     console.error(error instanceof BenchError ? error.message : `Failed: ${(error as Error).name}`);
     process.exitCode = 1;
   });

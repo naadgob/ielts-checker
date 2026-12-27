@@ -11,9 +11,9 @@ export type Row = Judged & {
   input: number; output: number; reasoning: number; usd: number; ms: number; attempts: number;
 };
 
-// Invented answers never go into the same file as real ones.
-export const resultsFile = (folder: string, fake: boolean) =>
-  join(folder, "runs", fake ? "results.fake.jsonl" : "results.jsonl");
+// Invented answers and subscription ones never go into the same file as the paid ones.
+export const resultsFile = (folder: string, fake: boolean, subscription = false) =>
+  join(folder, "runs", `results${fake ? ".fake" : subscription ? ".subscription" : ""}.jsonl`);
 
 function text(file: string) {
   try {

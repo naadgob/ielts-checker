@@ -32,6 +32,7 @@ export async function send(body: string, { fetch, key, sleep }: Transport): Prom
       });
       text = await response.text();
     } catch (error) {
+      if (error instanceof StopRun) throw error;
       // A timeout may be paid for already: do not send it again.
       if ((error as Error).name === "TimeoutError") return done({ error: "timeout" });
       if (attempts > 2) return done({ error: "network error" });
