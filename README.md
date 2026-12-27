@@ -66,4 +66,8 @@ npm run check    # типы, тесты, сборка (база и настро�
 
 Без ключа и сети: `npm run bench -- --fake --yes`, затем `npm run bench:report -- --fake`.
 
+**По подписке Claude** ([задача](docs/tasks/035-bench-subscription.md)): `npm run bench -- --subscription` (проверка), с `--yes` – прогон через `claude -p`, отчёт `npm run bench:report -- --subscription`. Модели: `haiku,haiku45,sonnet,sonnet55,sonnet5` (`opus` – по имени). У лимита подписки прогон встаёт сам, тот же запуск продолжает. Другой путь к claude: `CLAUDE_BIN`.
+
+**Модели GPT:** `npm run bench:export` пишет пакет без оценок людей в `graded/export/`; ответы кладут в `graded/export/answers/<модель>/<request>.json` (рядом по желанию `<request>.usage.json`: `{"input":0,"output":0,"reasoning":0}`), затем `npm run bench:import -- --models luna,terra` и тот же отчёт.
+
 Правила для агентов: [AGENTS.md](AGENTS.md). Общий план: [docs/plan.md](docs/plan.md).

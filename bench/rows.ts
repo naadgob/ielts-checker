@@ -8,7 +8,11 @@ import type { CriterionId } from "@/types/review";
 export type Row = Judged & {
   key: string; essay: string; model: ModelKey; variant: Variant; criterion?: CriterionId; effort: string;
   anchors: boolean; repeat: number; time: string; answeredBy: string | null;
-  input: number; output: number; reasoning: number; usd: number; ms: number; attempts: number;
+  // null: an imported answer with no usage, or no time.
+  input: number | null; output: number | null; reasoning: number | null; usd: number | null; ms: number | null;
+  attempts: number;
+  /** Hash of the imported files. */
+  source?: string;
 };
 
 // Invented answers and subscription ones never go into the same file as the paid ones.

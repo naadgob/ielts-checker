@@ -9,6 +9,8 @@
     "typecheck": "tsc --noEmit",
     "bench": "node --env-file-if-exists=.env.local --import ./bench/register.mjs bench/run.ts",
     "bench:report": "node --import ./bench/register.mjs bench/report.ts",
+    "bench:export": "node --import ./bench/register.mjs bench/export.ts",
+    "bench:import": "node --import ./bench/register.mjs bench/import.ts",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build"
   },

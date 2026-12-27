@@ -88,6 +88,9 @@ export type Job = {
   key: string; essay: Input; variant: Variant; criterion?: CriterionId; model: ModelKey; effort: string;
   anchors: boolean; repeat: number; body: string;
 };
+export const requestName = ({ essay, variant, criterion }: Job) =>
+  [essay.id, variant, ...(criterion ? [criterion] : [])].join("_");
+
 export type Plan = {
   models: ModelKey[]; variants: Variant[]; efforts: string[]; anchors: boolean; repeat: number;
 };

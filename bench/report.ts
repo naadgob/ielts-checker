@@ -77,7 +77,7 @@ export function evaluate(essays: readonly Essay[], anchors: readonly Essay[], ro
     const checks = checksOf(group);
     const measured = measure(marked, checks);
     const issued = [...checks.values()].reduce((sum, runs) => sum + runs.length, 0);
-    const times = group.rows.filter(row => !row.error).map(row => row.ms);
+    const times = group.rows.flatMap(row => row.error || row.ms === null ? [] : [row.ms]);
     const quotes = group.rows.reduce((sum, row) => sum + row.quotes, 0);
     const reasons = new Map<string, number>();
     for (const row of group.rows) if (row.error) reasons.set(row.error, (reasons.get(row.error) ?? 0) + 1);
@@ -89,19 +89,22 @@ export function evaluate(essays: readonly Essay[], anchors: readonly Essay[], ro
       quotes, lost: group.rows.reduce((sum, row) => sum + row.lost, 0),
       median: median(times), slowest: times.length ? Math.max(...times) : null,
       // Refused answers are paid for too.
-      price: issued ? group.rows.reduce((sum, row) => sum + row.usd, 0) / issued * 1000 : null,
+      // Without the tokens of one answer the price is not known.
+      price: issued && group.rows.every(row => row.usd !== null)
+        ? group.rows.reduce((sum, row) => sum + row.usd!, 0) / issued * 1000 : null,
     };
   });
 
   const complete = configs.filter(config => config.complete);
-  const best = [...complete].sort((a, b) => a.error! - b.error! || a.price! - b.price!)[0];
+  const best = [...complete].sort((a, b) => a.error! - b.error! || (a.price ?? 1e12) - (b.price ?? 1e12))[0];
   const ranked = configs.map(config => ({
     ...config,
     verdict: !config.complete ? "неполный набор" : config === best ? "лучшая"
       : compare(best!.errors, config.errors).worse ? "хуже лучшей" : "не отличить от лучшей",
     versus: config.complete && config !== best ? compare(best!.errors, config.errors) : null,
   }));
-  const cheapest = ranked.filter(config => config.verdict === "лучшая" || config.verdict === "не отличить от лучшей")
+  const cheapest = ranked.filter(config => config.price !== null
+    && (config.verdict === "лучшая" || config.verdict === "не отличить от лучшей"))
     .sort((a, b) => a.price! - b.price!)[0]?.name;
 
   const perModel = modelKeys.flatMap(model => {
@@ -121,6 +124,7 @@ export const esc = (value: unknown) => String(value)
   .replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 
 const num = (value: number | null, digits = 2) => value === null ? "–" : value.toFixed(digits);
+const money = (value: number | null) => value === null ? "нет данных" : value.toFixed(2);
 const signed = (value: number | null) => value === null ? "–" : (value > 0 ? "+" : "") + value.toFixed(2);
 const percent = (value: number | null) => value === null ? "–" : Math.round(value * 100) + "%";
 const span = (range: [number, number] | null, show = num) => range ? `${show(range[0])} … ${show(range[1])}` : "–";
@@ -157,7 +161,7 @@ export function reportHtml(result: Evaluation, fake: boolean, subscription = fal
     ["Конфигурация", "Вывод", "Ошибка", "95% интервал", "Разница с лучшей, 95%", "Task 1", "Task 2", "Эссе", "Проверки",
       "Цена 1000 проверок, $"],
     sorted.map(c => [c.name, verdict(c), num(c.error), span(c.interval), span(c.versus?.interval ?? null, signed),
-      num(c.task1), num(c.task2), `${c.scored} из ${essays.length}`, `${c.issued} из ${c.expected}`, num(c.price)]));
+      num(c.task1), num(c.task2), `${c.scored} из ${essays.length}`, `${c.issued} из ${c.expected}`, money(c.price)]));
   const shape = table(
     ["Конфигурация", "Смещение", ...buckets.map(bucket => "Смещение " + bucket.name), "В пределах 0.5", "Точных",
       "Ошибки от 1.0", "После поправки", "Среднее прогонов", "Разброс"],
@@ -168,7 +172,7 @@ export function reportHtml(result: Evaluation, fake: boolean, subscription = fal
     sorted.map(c => [c.name, String(c.refused), `${c.lost} из ${c.quotes}`, seconds(c.median), seconds(c.slowest)]));
   const models = table(
     ["Модель", "Лучший вариант", "Ошибка", "Честная ошибка после подбора", "Цена 1000 проверок, $"],
-    perModel.map(m => [m.model, m.best.name, num(m.best.error), num(m.honest), num(m.best.price)]));
+    perModel.map(m => [m.model, m.best.name, num(m.best.error), num(m.honest), money(m.best.price)]));
 
   const byCriterion = sorted.filter(c => c.criteria.length);
   const criteria = byCriterion.length ? "<h2>По критериям</h2><p>Ошибка / смещение.</p>" + table(
@@ -192,8 +196,8 @@ export function reportHtml(result: Evaluation, fake: boolean, subscription = fal
 <title>${fake ? "FAKE DATA. " : ""}Сравнение моделей</title><style>${style}</style></head><body>
 ${fake ? "<p class=\"fake\">FAKE DATA</p><p>Ответы выдуманы: это проверка стенда, а не моделей.</p>" : ""}
 <h1>Сравнение моделей</h1>
-${subscription ? "<p class=\"note\">Модели запущены по подписке Claude через <code>claude -p</code>. Цена посчитана по прайсу из числа токенов; "
-    + "claude -p добавляет свои служебные токены, поэтому это оценка.</p>" : ""}
+${subscription ? "<p class=\"note\">Модели Claude запущены по подписке через <code>claude -p</code>. Цена посчитана по прайсу из числа токенов; "
+    + "claude -p добавляет свои служебные токены, поэтому это оценка. Импортированные ответы (GPT) без usage-файлов – без цены.</p>" : ""}
 <p class="note"><strong>На ${essays.length} эссе можно только отсеять слабых. Победителя такой набор не доказывает.</strong></p>
 <p>Устаревших строк (эссе или промпт изменились), не учтены: ${stale}.</p>
 <h2>Модели</h2>${models}
@@ -220,7 +224,7 @@ export async function writeReport(folder: string, fake: boolean, log: (line: str
   log(`На ${essays.length} эссе можно только отсеять слабых. Победителя такой набор не доказывает.`);
   for (const c of result.configs) {
     log(`${c.name.padEnd(40)} ошибка ${num(c.error)}  смещение ${signed(c.bias)}  в 0.5: ${percent(c.half)}  `
-      + `эссе ${c.scored}/${essays.length}  $${num(c.price)}/1000  ${c.verdict}${c.name === result.cheapest ? ", дешёвая" : ""}`);
+      + `эссе ${c.scored}/${essays.length}  $${money(c.price)}/1000  ${c.verdict}${c.name === result.cheapest ? ", дешёвая" : ""}`);
   }
   if (result.stale) log(`Устаревших строк: ${result.stale}.`);
   log("Report: " + file);
