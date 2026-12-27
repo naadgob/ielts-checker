@@ -7,11 +7,12 @@ export function Join({ student, signedInAs }: { student: { name: string; code: s
   return <Cover>
     <h2>Hi, {student.name}</h2>
     {signedInAs && <p>You are signed in as {signedInAs} on this device.</p>}
+    <p>Open this link in Chrome or Safari, not inside a messenger. The site will remember you there.</p>
     {/* A plain form: it works before the scripts load. */}
     <form method="post" action="/api/join">
       <input type="hidden" name="code" value={student.code} />
       <Button type="submit" primary>{signedInAs ? `Continue as ${student.name}` : "Start"}</Button>
     </form>
-    <p>Keep this link. You can open it on any phone or computer.</p>
+    <p>Keep this link for your other devices.</p>
   </Cover>;
 }
