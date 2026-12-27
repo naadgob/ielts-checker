@@ -54,4 +54,16 @@ npm run check    # типы, тесты, сборка (база и настро�
 
 Лимит: 5 проверок на ученика и 60 на весь сайт за 24 часа, числа в `src/server/review/limit.ts`. Расход токенов – в таблице `review_checks`. В копию работ она не входит.
 
+## Сравнение моделей
+
+Стенд в `bench/` отправляет одни и те же эссе разным моделям и показывает, кто ближе к оценкам людей и сколько это стоит ([задача](docs/tasks/034-model-bench.md)). Сайт он не меняет.
+
+1. Эссе: `graded/<id>.json`, примеры для `--anchors`: `graded/anchors/<id>.json`.
+   `{ "task": 2, "question": "…", "essay": "…", "band": 6.5 }`; у Task 1 ещё `picture` (файл рядом) или `data`.
+2. `npm run bench` покажет число запросов и примерную цену, ничего не отправляя.
+3. `AI_GATEWAY_API_KEY` в `.env.local`, затем `npm run bench -- --yes`: **это платно**, предел `--max-usd 5`.
+4. `npm run bench:report` пишет `graded/runs/report.html`.
+
+Без ключа и сети: `npm run bench -- --fake --yes`, затем `npm run bench:report -- --fake`.
+
 Правила для агентов: [AGENTS.md](AGENTS.md). Общий план: [docs/plan.md](docs/plan.md).

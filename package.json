@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "bench": "node --env-file-if-exists=.env.local --import ./bench/register.mjs bench/run.ts",
+    "bench:report": "node --import ./bench/register.mjs bench/report.ts",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build"
   },
