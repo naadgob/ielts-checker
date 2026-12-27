@@ -41,3 +41,8 @@
 @media (width >= 700px) {
   .pair { grid-template-columns: 1fr 1fr; }
 }
+
+.chooser { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.chooser p { flex-basis: 100%; }
+/* White behind the picture also in the dark theme: it was made for paper. */
+.preview { display: block; width: auto; max-width: 100%; height: auto; max-height: 24rem; background: #fff; }

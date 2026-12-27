@@ -23,10 +23,12 @@ export type Section = {
 
 const inside = (field: string, section: Section) => section.fields.some(name => field === name || field.startsWith(name + "."));
 
-export function Editor<F>({ kind, title, entry, form, setForm, save, sections, openAtStart }: {
+export function Editor<F>({ kind, title, entry, form, setForm, save, sections, openAtStart, waiting }: {
   kind: Kind; title: string; entry?: Entry; form: F; setForm: (form: F) => void;
   save: (id: string | null, version: number, form: F) => Promise<SaveResult<F>>;
   sections: Section[]; openAtStart: string[];
+  /** Why Save must wait, such as a running upload. */
+  waiting?: string;
 }) {
   const [id, setId] = useState(entry?.id ?? null);
   const [version, setVersion] = useState(entry?.version ?? 0);
@@ -80,7 +82,7 @@ export function Editor<F>({ kind, title, entry, form, setForm, save, sections, o
     field?.scrollIntoView({ block: "center" });
   }
 
-  const submit = () => run(async () => {
+  const submit = () => waiting ? Promise.resolve() : run(async () => {
     const result = await save(id, version, form);
     if (!result.ok) {
       if (result.fields) show(result.fields);
@@ -117,9 +119,11 @@ export function Editor<F>({ kind, title, entry, form, setForm, save, sections, o
 
   const messages = Object.fromEntries(errors.map(item => [item.field, item.message]));
 
+  const [list, listName] = kind === "task" ? ["/teacher/topics?task=1", "All tasks"] : ["/teacher/topics", "All topics"];
+
   return <Errors value={messages}>
     <Band title={title}>
-      <a className={css.back} href="/teacher/topics">All topics</a>
+      <a className={css.back} href={list}>{listName}</a>
     </Band>
     <main className={css.page}>
       <form className={css.form} noValidate onSubmit={event => {
@@ -146,8 +150,8 @@ export function Editor<F>({ kind, title, entry, form, setForm, save, sections, o
         {(error || errors.length > 0) && <p role="alert" className={css.problem}>
           {error || "Not saved. Check the marked fields."}
         </p>}
-        <StepBar live status={pending ? "Saving…" : dirty || id === null ? "Not saved yet" : "Saved"}>
-          <Button type="submit" primary aria-disabled={pending}>Save</Button>
+        <StepBar live status={waiting ?? (pending ? "Saving…" : dirty || id === null ? "Not saved yet" : "Saved")}>
+          <Button type="submit" primary aria-disabled={pending || !!waiting}>Save</Button>
         </StepBar>
       </form>
 

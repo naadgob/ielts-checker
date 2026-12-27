@@ -1,16 +1,16 @@
 "use server";
 
 import { z } from "zod";
-import { articleFormSchema, topicFormSchema } from "@/lib/content/form";
+import { articleFormSchema, taskFormSchema, topicFormSchema } from "@/lib/content/form";
 import { isTeacher } from "@/server/auth/request";
-import { saveArticle, saveTopic, setHidden, undoChanges } from "@/server/content";
+import { saveArticle, saveTask, saveTopic, setHidden, undoChanges } from "@/server/content";
 import { getDb } from "@/server/db";
 
 // Anyone can call an action with any arguments, so each one checks the teacher and its input.
 
 const id = z.string().min(1).max(80);
 const version = z.int().nonnegative();
-const kind = z.enum(["topic", "article"]);
+const kind = z.enum(["topic", "article", "task"]);
 const refused = { ok: false as const, error: "This could not be saved. Reload the page and try again." };
 
 // Not a redirect: that would take away what is typed in the open form.
@@ -28,6 +28,12 @@ export async function saveArticleAction(articleId: string | null, current: numbe
   if (!await isTeacher()) return signedOut;
   const input = z.tuple([id.nullable(), version, articleFormSchema]).safeParse([articleId, current, form]);
   return input.success ? saveArticle(await getDb(), ...input.data) : refused;
+}
+
+export async function saveTaskAction(taskId: string | null, current: number, form: unknown) {
+  if (!await isTeacher()) return signedOut;
+  const input = z.tuple([id.nullable(), version, taskFormSchema]).safeParse([taskId, current, form]);
+  return input.success ? saveTask(await getDb(), ...input.data) : refused;
 }
 
 export async function setHiddenAction(entry: string, entryId: string, hidden: boolean) {

@@ -1,3 +1,4 @@
+import { kindNames } from "@/lib/taskText";
 import type { Task1, Visual } from "@/types/content";
 
 // The drawing in plain words, so the AI can check the student's numbers.
@@ -14,7 +15,7 @@ function position({ x, y, w, h }: MapVisual["maps"][number]["items"][number], wi
   return w > width * 0.8 ? place + ", from west to east" : place;
 }
 
-function body(visual: Visual): string {
+function body(visual: Exclude<Visual, { type: "picture" }>): string {
   switch (visual.type) {
     case "line":
     case "bar":
@@ -35,10 +36,13 @@ function body(visual: Visual): string {
   }
 }
 
-const types: Record<Visual["type"], string> = {
+const types: Record<Exclude<Visual["type"], "picture">, string> = {
   line: "Line graph", bar: "Bar chart", pies: "Pie charts", table: "Table", process: "Process diagram", maps: "Maps",
 };
 
 export function visualText(task: Task1): string {
-  return task.visuals.map(visual => `${types[visual.type]}: ${visual.title}\n${body(visual)}`).join("\n\n");
+  return task.visuals.map(visual => visual.type === "picture"
+    ? `${kindNames[task.kind]} (attached picture)${visual.title && ": " + visual.title}\n`
+      + (visual.numbers ?? "The numbers were not typed in. Read them from the attached picture.")
+    : `${types[visual.type]}: ${visual.title}\n${body(visual)}`).join("\n\n");
 }

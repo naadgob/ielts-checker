@@ -10,7 +10,7 @@ import { myWork, studentProfile } from "@/server/student-profile";
 import { submitEssay } from "@/server/submissions";
 import type { Review } from "@/types/review";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { blankArticle, blankTopic } from "@/lib/content/form";
+import { blankArticle, blankTask, blankTopic } from "@/lib/content/form";
 import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
 import { getDb, type Db } from "@/server/db";
 import { addStudent, listStudents, type Student } from "@/server/students";
@@ -20,6 +20,7 @@ import TeacherPage from "./teacher/page";
 import ArticlePage from "./teacher/articles/[id]/page";
 import TopicPage from "./teacher/topics/[id]/page";
 import TopicsPage from "./teacher/topics/page";
+import TaskPage from "./teacher/tasks/[id]/page";
 import StudentPage from "./teacher/students/[id]/page";
 import WorkPage from "./teacher/students/[id]/[questionId]/page";
 import SubmittedPage from "./teacher/students/[id]/submitted/[submissionId]/page";
@@ -27,7 +28,7 @@ import { POST as submit } from "./api/submissions/route";
 import { addStudentAction, renameStudentAction, renewCodeAction, setRemovedAction, setSubmissionReviewedAction, signOutAction } from "./teacher/actions";
 import { GET as backup } from "./teacher/backup/route";
 import { signInAction } from "./teacher/sign-in/actions";
-import { saveArticleAction, saveTopicAction, setHiddenAction, undoChangesAction } from "./teacher/topics/actions";
+import { saveArticleAction, saveTaskAction, saveTopicAction, setHiddenAction, undoChangesAction } from "./teacher/topics/actions";
 
 const request = vi.hoisted(() => ({ jar: new Map<string, string>(), headers: new Map<string, string>(), options: new Map<string, unknown>() }));
 
@@ -189,7 +190,8 @@ describe("the teacher's pages", () => {
     ...[StudentPage, ScoresPage, MistakesPage, EssaysPage].map(page => () => page({ params: Promise.resolve({ id: anna.id }) })),
     () => WorkPage({ params: Promise.resolve({ id: anna.id, questionId: "crime-1" }) }),
     () => SubmittedPage({ params: Promise.resolve({ id: anna.id, submissionId: "missing" }) }),
-    () => TopicsPage(),
+    () => TopicsPage({ searchParams: Promise.resolve({}) }),
+    () => TaskPage({ params: Promise.resolve({ id: "new" }) }),
     () => TopicPage({ params: Promise.resolve({ id: "new" }) }),
     () => ArticlePage({ params: Promise.resolve({ id: "new" }) }),
   ];
@@ -266,6 +268,7 @@ describe("the teacher's actions on the content", () => {
   const actions = [
     () => saveTopicAction(null, 0, blankTopic()), () => saveTopicAction("crime", 0, blankTopic()),
     () => saveArticleAction(null, 0, blankArticle()), () => setHiddenAction("topic", "crime", true),
+    () => saveTaskAction(null, 0, blankTask()),
     () => undoChangesAction("topic", "crime", 0),
   ];
   const stored = () => db.query("select * from content_items");

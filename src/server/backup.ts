@@ -13,7 +13,7 @@ type WorkRecord = { kind: string; key: string; version: number; value: string; u
 const time = (column: string) =>
   `to_char(${column} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as ${column.split(".")[1]}`;
 
-/** The copy of all work in pieces, one student each, then the teacher's edits. Codes and sessions stay out. */
+/** The copy of all work in pieces, one student each, then the teacher's edits and pictures. Codes and sessions stay out. */
 async function readPieces(db: Db, now: Date) {
   const students = await db.query<StudentRecord>(
     `select s.id, s.name, ${time("s.created_at")}, ${time("s.removed_at")} from students s order by s.created_at, s.id`);
@@ -41,7 +41,16 @@ async function readPieces(db: Db, now: Date) {
     const meta = JSON.stringify({ kind: item.kind, id: item.id, hidden: item.hidden, version: item.version, updatedAt: item.updated_at });
     return `${meta.slice(0, -1)},"value":${item.value}}`;
   });
-  pieces.push(`],"content":[${items.join(",")}]}`);
+  pieces.push(`],"content":[${items.join(",")}],"pictures":[`);
+  const pictures = await db.query<{ id: string }>("select id from pictures order by created_at, id");
+  // One picture each piece, read one by one.
+  for (const [index, { id }] of pictures.entries()) {
+    const [row] = await db.query<{ type: string; bytes: Uint8Array; created_at: string }>(
+      `select p.type, p.bytes, ${time("p.created_at")} from pictures p where p.id = $1`, [id]);
+    pieces.push((index ? "," : "") + JSON.stringify(
+      { id, type: row!.type, createdAt: row!.created_at, data: Buffer.from(row!.bytes).toString("base64") }));
+  }
+  pieces.push("]}");
   return pieces;
 }
 

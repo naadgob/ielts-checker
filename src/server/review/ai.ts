@@ -42,9 +42,17 @@ function readAnswer(message: Anthropic.Message & { _request_id?: string | null }
 export function aiSource(client: Anthropic, spent: (usage: Usage) => void = () => {}): ReviewSource {
   return {
     id: "ai",
-    async run({ question, essay, data }) {
+    async run({ question, essay, data, pictures }) {
       const paragraphs = getParagraphs(essay).map(({ start, end }) => essay.slice(start, end));
       const words = countWords(essay);
+      const text = data === undefined
+        ? reviewTask2Input(question, paragraphs, words) : reviewTask1Input(question, data, paragraphs, words);
+      // The pictures stand before the words that are about them.
+      const content = pictures?.length ? [
+        ...pictures.map(picture => ({ type: "image" as const,
+          source: { type: "base64" as const, media_type: picture.type, data: picture.data } })),
+        { type: "text" as const, text },
+      ] : text;
       let message;
       try {
         // Not parse(): it throws on a cut-off answer, and the tokens of that answer are lost.
@@ -52,8 +60,7 @@ export function aiSource(client: Anthropic, spent: (usage: Usage) => void = () =
           model: "claude-sonnet-5-6",
           max_tokens: 16000,
           system: data === undefined ? reviewTask2Prompt : reviewTask1Prompt,
-          messages: [{ role: "user", content: data === undefined
-            ? reviewTask2Input(question, paragraphs, words) : reviewTask1Input(question, data, paragraphs, words) }],
+          messages: [{ role: "user", content }],
           output_config: { effort: "medium", format: zodOutputFormat(rawReviewSchema) },
         // Both tries and the pause between them end before the route's 240 seconds.
         }, { signal: AbortSignal.timeout(220_000) });

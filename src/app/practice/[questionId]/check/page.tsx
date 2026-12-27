@@ -1,8 +1,8 @@
 import { ideasText, taskPrompt } from "@/lib/taskText";
 import { notFound } from "next/navigation";
 import { CheckScreen } from "@/components/CheckScreen/CheckScreen";
-import { getDetailPrompts, getIdeaPrompts, getStructures, getTask, getTaskPhrases } from "@/lib/content";
-import { loadContent } from "@/server/content";
+import { getDetailPrompts, getIdeaPrompts, getStructures, getTaskPhrases } from "@/lib/content";
+import { loadContent, loadTask } from "@/server/content";
 import { requireStudent } from "@/server/auth/request";
 import { studentKey } from "@/server/review/ai";
 import { getDb } from "@/server/db";
@@ -15,7 +15,7 @@ export default async function CheckPage({ params }: { params: Promise<{ question
   const student = await requireStudent();
   const { questionId } = await params;
   const getSubmission = async () => latestSubmission(await getDb(), student.id, questionId);
-  const task = getTask(questionId);
+  const task = await loadTask(questionId);
   if (task) {
     const { title, intro } = ideasText(task.kind);
     return <CheckScreen key={questionId} topic={task.name} ids={{ topicId: questionId, questionId }} chart={task}

@@ -9,9 +9,10 @@ const createCode = () => Array.from({ length: 12 }, () => alphabet[randomInt(alp
 
 /** All or nothing. query(sql, params) must keep to one connection and resolve to { rows }. */
 export async function restore(query, backup) {
-  // Older copies have no content.
+  // Older copies have no content and no pictures.
   const content = backup?.content ?? [];
-  if (backup?.format !== 1 || !Array.isArray(backup.students) || !Array.isArray(content)) {
+  const pictures = backup?.pictures ?? [];
+  if (backup?.format !== 1 || !Array.isArray(backup.students) || !Array.isArray(content) || !Array.isArray(pictures)) {
     throw new Error("This is not a copy of the work.");
   }
   await query("begin");
@@ -47,6 +48,11 @@ export async function restore(query, backup) {
         await query("insert into content_items (kind, id, value, hidden, version, updated_at) values ($1, $2, $3::json, $4, $5, $6)",
           [item.kind, item.id, item.value === null ? null : JSON.stringify(item.value), item.hidden, item.version, item.updatedAt]);
       }
+    }
+    // A picture already there has this id and so these bytes.
+    for (const picture of pictures) {
+      await query("insert into pictures (id, type, bytes, created_at) values ($1, $2, $3, $4) on conflict (id) do nothing",
+        [picture.id, picture.type, Buffer.from(picture.data, "base64"), picture.createdAt]);
     }
     await query("commit");
     return { students: backup.students.length, works };

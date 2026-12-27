@@ -1,6 +1,6 @@
 "use client";
 
-import { drawingNotes } from "@/lib/taskText";
+import { drawingNotes, kindNames } from "@/lib/taskText";
 import type { Task1, Visual as Drawing } from "@/types/content";
 import { Process, Table } from "./Diagrams";
 import { Art } from "./Art";
@@ -22,7 +22,25 @@ function Numbers({ visual }: { visual: Extract<Drawing, { type: "line" | "bar" |
   </details>;
 }
 
-function Figure({ id, visual }: { id: string; visual: Drawing }) {
+/** The teacher's picture. A press opens it whole, to zoom in on a phone. */
+function Picture({ task, visual }: { task: Task1; visual: Extract<Drawing, { type: "picture" }> }) {
+  const src = "/pictures/" + visual.picture;
+  return <figure className={css.figure}>
+    {visual.title && <figcaption>{visual.title}</figcaption>}
+    <a className={css.picture} href={src} target="_blank" rel="noopener">
+      {/* Only signed-in people may load it, so the image optimiser cannot. */}
+      <img src={src} alt={visual.title || `${kindNames[task.kind]}: ${task.name}`} width={visual.width} height={visual.height}
+        style={{ maxWidth: `min(40rem, ${visual.width}px)` }} />
+      <span>Open the picture</span>
+    </a>
+    {visual.numbers && <details className={css.numbers}>
+      <summary>Show the numbers</summary>
+      <p className={css.typed}>{visual.numbers}</p>
+    </details>}
+  </figure>;
+}
+
+function Figure({ id, visual }: { id: string; visual: Exclude<Drawing, { type: "picture" }> }) {
   return <figure className={css.figure}>
     <figcaption>{visual.title}</figcaption>
     {visual.type === "line" || visual.type === "bar" || visual.type === "pies"
@@ -40,7 +58,10 @@ function Figure({ id, visual }: { id: string; visual: Drawing }) {
 
 export function Visual({ task }: { task: Task1 }) {
   return <div className={css.drawing}>
-    {task.visuals.map((visual, index) => <Figure key={index} id={`${task.id}-${index + 1}`} visual={visual} />)}
-    <p className={css.note}>{drawingNotes[task.kind]}</p>
+    {task.visuals.map((visual, index) => visual.type === "picture"
+      ? <Picture key={index} task={task} visual={visual} />
+      : <Figure key={index} id={`${task.id}-${index + 1}`} visual={visual} />)}
+    {/* "Made up" would not be true of the teacher's own material. */}
+    {task.visuals.some(visual => visual.type !== "picture") && <p className={css.note}>{drawingNotes[task.kind]}</p>}
   </div>;
 }
