@@ -102,6 +102,7 @@
 - [x] Графики и шаги до плана – Sonnet, проверяет Claude – [024](tasks/024-task1-start.md)
 - [x] Write, Check, результат, кабинет, ИИ – Sonnet, проверяет Claude – [025](tasks/025-task1-write.md)
 - [x] Понятный вид, цветные графики, переключатель темы – Sonnet, проверяет Claude – [026](tasks/026-clear-look.md)
+- [x] Учитель сам добавляет и правит задания Task 1 с картинками – Sonnet, проверил Claude – [033](tasks/033-task1-editor.md)
 - [x] Идеи по итогам этапа – оба, в [ideas.md](ideas.md)
 
 **Готово, когда:** Task 1 проходит тот же путь, что и Task 2.

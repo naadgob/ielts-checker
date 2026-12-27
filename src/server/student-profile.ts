@@ -1,6 +1,5 @@
 import "server-only";
 import { countWords } from "@/lib/essay/words";
-import { getTasks } from "@/lib/content";
 import { analyzeEssay } from "@/lib/essay";
 import { task1Checks } from "@/lib/essay/task1";
 import { shapes } from "@/lib/plan/shape";
@@ -157,7 +156,7 @@ export async function studentProfile(db: Db, id: string) {
   const questions = new Map<string, Question>([
     ...content.topics.flatMap(topic => topic.questions.map(q =>
       [q.id, { title: topic.name, label: questionTypes[q.type], prompt: q.prompt }] as const)),
-    ...getTasks().map(task => [task.id, { title: "Task 1: " + task.name,
+    ...content.tasks.map(task => [task.id, { title: "Task 1: " + task.name,
       label: kindNames[task.kind], prompt: task.prompt, kind: task.kind }] as const),
   ]);
   const submitted = new Map(submissions.map(item => [item.questionId, item]));

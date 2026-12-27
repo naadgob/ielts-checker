@@ -8,10 +8,10 @@ import { ReviewSubmission } from "@/components/TeacherWorks/ReviewSubmission";
 import { ChartFold } from "@/components/Visual/ChartPage";
 import { When } from "@/components/When/When";
 import css from "@/components/TeacherWorks/TeacherWorks.module.css";
-import { getTask } from "@/lib/content";
 import { countWords } from "@/lib/essay/words";
 import { taskOf } from "@/lib/tasks";
 import { requireTeacher } from "@/server/auth/request";
+import { loadTask } from "@/server/content";
 import { getDb } from "@/server/db";
 import { findStudent } from "@/server/students";
 import { findSubmission, submissionQuestion } from "@/server/submissions";
@@ -26,7 +26,7 @@ export default async function SubmittedPage({ params }: { params: Promise<{ id: 
   const [student, submission] = await Promise.all([findStudent(db, id), findSubmission(db, id, submissionId)]);
   if (!student || !submission) notFound();
   const current = await submissionQuestion(db, submission.questionId, true);
-  const task = getTask(submission.questionId);
+  const task = await loadTask(submission.questionId, true);
   return <>
     <Band title={student.name} wide><Link className={css.link} href="/teacher">Students</Link></Band>
     <main className={css.page}>

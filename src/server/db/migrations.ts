@@ -93,6 +93,15 @@ export const steps: readonly (readonly string[])[] = [
     )`,
     `create index submissions_student on submissions (student_id, question_id, submitted_at)`,
   ],
+  [
+    // The teacher's pictures for Task 1. The tasks in content_items name them by id.
+    `create table pictures (
+      id uuid primary key default gen_random_uuid(),
+      type text not null,
+      bytes bytea not null,
+      created_at timestamptz not null
+    )`,
+  ],
 ];
 
 export async function migrate(db: Db) {

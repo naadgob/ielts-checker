@@ -1,8 +1,8 @@
-import { getTask, getTaskPhrases } from "@/lib/content";
+import { getTaskPhrases } from "@/lib/content";
 import { phraseKey } from "@/lib/content/reading";
 import { taskPrompt } from "@/lib/taskText";
 import { notFound } from "next/navigation";
-import { loadContent } from "@/server/content";
+import { loadContent, loadTask } from "@/server/content";
 import { getPhraseBook } from "@/lib/content/reading";
 import { WriteScreen } from "@/components/WriteScreen/WriteScreen";
 import { requireStudent } from "@/server/auth/request";
@@ -10,7 +10,7 @@ import { requireStudent } from "@/server/auth/request";
 export default async function WritePage({ params }: { params: Promise<{ questionId: string }> }) {
   await requireStudent();
   const { questionId } = await params;
-  const task = getTask(questionId);
+  const task = await loadTask(questionId);
   if (task) {
     const book = getTaskPhrases(task.kind).flatMap(({ phrases }) =>
       phrases.map(({ phrase, example }) => [phraseKey(phrase), example] as [string, string]));

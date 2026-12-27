@@ -6,10 +6,10 @@ import css from "@/components/TeacherWorks/TeacherWorks.module.css";
 import { findStudent } from "@/server/students";
 import { questionSubmissions } from "@/server/submissions";
 import { StudentWork } from "@/components/TeacherWorks/StudentWork";
-import { getDetailPrompts, getIdeaPrompts, getTask } from "@/lib/content";
+import { getDetailPrompts, getIdeaPrompts } from "@/lib/content";
 import { taskPrompt } from "@/lib/taskText";
 import { requireTeacher } from "@/server/auth/request";
-import { loadContent } from "@/server/content";
+import { loadContent, loadTask } from "@/server/content";
 import { getDb } from "@/server/db";
 import { studentWork } from "@/server/teacher-works";
 import { privateMetadata } from "../../../../private-metadata";
@@ -20,7 +20,7 @@ export default async function WorkPage({ params }: { params: Promise<{ id: strin
   await requireTeacher();
   const { id, questionId } = await params;
   // The phrases of Task 1 are saved under its own id, those of Task 2 under the topic.
-  const task = getTask(questionId);
+  const task = await loadTask(questionId, true);
   const topic = task ? undefined
     : (await loadContent(true)).topics.find(item => item.questions.some(question => question.id === questionId));
   const db = await getDb();
