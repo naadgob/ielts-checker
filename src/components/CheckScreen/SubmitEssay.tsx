@@ -3,8 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../Button/Button";
+import { Question } from "../ContentEditor/Fields";
 import { When } from "../When/When";
-import { submissionMinWords, submissionText } from "@/lib/submissions";
+import { canStartAttempt } from "@/lib/storage/new-attempt";
+import { submissionMinWords } from "@/lib/submissions";
 import type { Submission, SubmitResult } from "@/types/submission";
 import css from "./CheckScreen.module.css";
 
@@ -18,17 +20,19 @@ const messages = {
 
 type Props = {
   initial: Submission | null; questionId: string; promptVersion: string;
-  essay: string; count: number; target: number; flush: () => void;
+  essay: string; count: number; target: number; flush: () => void; startAttempt: (saved: Submission) => boolean;
 };
 
-export function SubmitEssay({ initial, questionId, promptVersion, essay, count, target, flush }: Props) {
+export function SubmitEssay({ initial, questionId, promptVersion, essay, count, target, flush, startAttempt }: Props) {
   const [sent, setSent] = useState<{ submission: Submission; previous: string | undefined } | null>(null);
   // Refreshing the page data can bring a review or a newer attempt from another device.
   const latest = sent && initial?.id === sent.previous && initial?.id !== sent.submission.id ? sent.submission : initial;
-  const same = latest?.essay === submissionText(essay);
+  const same = canStartAttempt(essay, latest);
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [askAttempt, setAskAttempt] = useState<string>();
+  const [attemptError, setAttemptError] = useState(false);
   const router = useRouter();
   useEffect(() => {
     const refresh = () => { if (navigator.onLine) router.refresh(); };
@@ -77,6 +81,19 @@ export function SubmitEssay({ initial, questionId, promptVersion, essay, count, 
         {count >= submissionMinWords && count < target && <p className={css.submitHint}>{count} of {target} words. You can still submit it.</p>}
         <Button onClick={submit} disabled={pending}>{pending ? "Submitting…" : latest ? "Submit again" : "Submit my essay"}</Button>
       </>}
+    {latest && same && (askAttempt === latest.id
+      ? <Question action="Start again" text="Your essay stays in My essays. The page and the timer start again. Your ideas and plan stay."
+        confirm={() => {
+          if (!startAttempt(latest)) {
+            setAskAttempt(undefined);
+            setAttemptError(true);
+          }
+        }} cancel={() => setAskAttempt(undefined)} />
+      : <button className={css.attempt} type="button" onClick={() => {
+        setAttemptError(false);
+        setAskAttempt(latest.id);
+      }}>Start a new attempt</button>)}
+    {attemptError && <p role="alert" className={css.submitError}>Could not start a new attempt. Your essay is still here.</p>}
     {error && <p role="alert" className={css.submitError}>{error}</p>}
   </>;
 }

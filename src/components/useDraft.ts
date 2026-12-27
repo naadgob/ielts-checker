@@ -78,7 +78,12 @@ export function useDraft(questionId: string) {
     const updated = autosave.current?.change(patch);
     if (updated) setDraft(updated);
   }, []);
+  const changeAndSave = useCallback((patch: (draft: Draft) => Draft) => {
+    const updated = autosave.current?.changeAndSave(patch);
+    if (updated) setDraft(updated);
+    return Boolean(updated);
+  }, []);
   const flush = useCallback(() => autosave.current?.flush(), []);
 
-  return { draft, status, change, flush };
+  return { draft, status, change, changeAndSave, flush };
 }
