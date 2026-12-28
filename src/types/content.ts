@@ -54,6 +54,17 @@ export const articleSchema = z.strictObject({
   phraseGroups: z.array(phraseGroupSchema),
 });
 
+/** A whole sample essay from the teacher. It names its topic itself, so edits of the topic cannot lose it. */
+export const sampleEssaySchema = z.strictObject({
+  id,
+  topicId: id,
+  title: text,
+  /** The teacher's own words for the kind of question. */
+  type: text,
+  text,
+  collocations: z.array(collocationSchema),
+});
+
 /** The label may be empty while the side has no points. */
 const ideaSideSchema = z.strictObject({ label: z.string().trim(), points: z.array(text) });
 
@@ -77,6 +88,7 @@ export type Question = z.infer<typeof questionSchema>;
 export type Collocation = z.infer<typeof collocationSchema>;
 export type PhraseGroup = z.infer<typeof phraseGroupSchema>;
 export type Article = z.infer<typeof articleSchema>;
+export type SampleEssay = z.infer<typeof sampleEssaySchema>;
 export type Topic = z.infer<typeof topicSchema>;
 
 export const ideaPromptGroupSchema = z.strictObject({

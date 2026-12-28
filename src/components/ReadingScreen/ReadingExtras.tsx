@@ -1,6 +1,6 @@
 import { Fragment, useId, useState, type MouseEvent } from "react";
 import { TabPanel } from "../Tabs/Tabs";
-import { phraseKey, type Entry } from "@/lib/content/reading";
+import { phraseKey, type Entry, type Reading } from "@/lib/content/reading";
 import type { Article, PhraseGroup, Topic } from "@/types/content";
 import { Example } from "../Example/Example";
 import css from "./ReadingScreen.module.css";
@@ -99,14 +99,16 @@ export type ReadingTab = "text" | "words" | "ideas" | "phrases";
 
 const ideaSides = (topic: Topic) => [topic.ideas.first, topic.ideas.second].filter(side => side.points.length);
 
-export function readingTabs(article: Article | undefined, topic: Topic, entries: Entry[]) {
+export function readingTabs(reading: Reading, topic: Topic, entries: Entry[]) {
+  const article = reading.kind === "article" ? reading.article : undefined;
   const tabs: { id: ReadingTab; label: string; count?: number }[] = [
-    { id: "text", label: article ? "Article" : "Text" },
+    { id: "text", label: article ? "Article" : reading.kind === "essay" ? "Essay" : "Text" },
     { id: "words", label: "Words", count: entries.length },
     { id: "ideas", label: "Ideas", count: article ? article.ideas.length : ideaSides(topic).reduce((sum, side) => sum + side.points.length, 0) },
     { id: "phrases", label: "Phrases", count: (article?.phraseGroups ?? topic.phraseGroups).length },
   ];
-  return tabs.filter(tab => tab.count !== 0);
+  // The topic's ideas and phrases stay with the topic's own text.
+  return tabs.filter(tab => tab.count !== 0 && (reading.kind !== "essay" || tab.id === "text" || tab.id === "words"));
 }
 
 export function ReadingExtras({ article, topic, entries, tab, ...actions }: PhraseActions & {

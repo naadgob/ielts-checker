@@ -1,20 +1,23 @@
 import { findPhrase } from "@/lib/essay/phrases";
-import type { Article, Collocation, Topic } from "@/types/content";
+import type { Article, Collocation, SampleEssay, Topic } from "@/types/content";
 
 export type Reading =
   | { kind: "article"; id: string; title: string; article: Article }
-  | { kind: "topic"; id: "text"; title: string };
+  | { kind: "topic"; id: "text"; title: string }
+  | { kind: "essay"; id: string; title: string; essay: SampleEssay };
 
 export type Entry = { phrase: string; meaning: string; partOfSpeech?: string; example?: string };
 export type TextPiece = { text: string; entry?: Entry };
 
-export function getReadings(topic: Topic, articles: readonly Article[]): Reading[] {
+/** Sample essays come last: a topic still opens on a text to read, not on a ready answer. */
+export function getReadings(topic: Topic, articles: readonly Article[], essays: readonly SampleEssay[] = []): Reading[] {
   const byId = new Map(articles.map(article => [article.id, article]));
   const readings: Reading[] = topic.articleIds.flatMap(id => {
     const article = byId.get(id);
     return article ? [{ kind: "article", id, title: article.title, article }] : [];
   });
-  return [...readings, { kind: "topic", id: "text", title: topic.title }];
+  return [...readings, { kind: "topic", id: "text", title: topic.title },
+    ...essays.map(essay => ({ kind: "essay" as const, id: essay.id, title: `Sample essay: ${essay.title}`, essay }))];
 }
 
 export function glossaryEntries(article: Article): Entry[] {
@@ -57,7 +60,7 @@ export function splitText(text: string, entries: readonly Entry[], marked = fals
   return pieces;
 }
 
-export function getPhraseBook(topic: Topic, articles: readonly Article[]) {
+export function getPhraseBook(topic: Topic, articles: readonly Article[], essays: readonly SampleEssay[] = []) {
   const related = getReadings(topic, articles).flatMap(reading => reading.kind === "article" ? [reading.article] : []);
   const book = new Map<string, string>();
   function add({ phrase, meaning }: Collocation) {
@@ -66,6 +69,7 @@ export function getPhraseBook(topic: Topic, articles: readonly Article[]) {
   }
   topic.collocations.forEach(add);
   related.flatMap(glossaryEntries).forEach(add);
+  essays.flatMap(essay => essay.collocations).forEach(add);
   for (const group of [...topic.phraseGroups, ...related.flatMap(article => article.phraseGroups)]) {
     for (const { phrase } of group.phrases) add({ phrase, meaning: group.meaning });
   }

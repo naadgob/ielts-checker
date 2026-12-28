@@ -1,0 +1,41 @@
+{
+  "id": "sample-1",
+  "topicId": "environment",
+  "title": "Human impact on the natural world",
+  "type": "causes and solutions",
+  "text": "Human activity has had a detrimental effect on the natural world. This is due to our desire to exploit natural resources for our own benefit, without considering the consequences. In my opinion, reversing the effects of our actions can be achieved by both individual effort and international cooperation.\n\nOne of the main reasons why certain species of wildlife have become threatened is the loss of habitat. As the population of the world has grown, humans have claimed increasingly large areas of land for the construction of homes and cities. An inevitable result has been the removal of plants and trees and the destruction of animal territories. Increasing urban development has, in turn, led to global warming, which is another contributing factor. The rise in global temperatures has brought about a shift in weather patterns, resulting in drought, flooding and heatwaves, all of which have taken their toll on the natural world.\n\nI believe that the problem has to be tackled on a number of levels. As individuals, we should ensure that we treat the countryside with respect, avoid activities that harm animal life and participate in projects or donate to charities that work to protect the world around us. However, it seems that the real work has to be done on a national and international level. What governments need to do is to sign up to treaties such as the Paris Climate Agreement, which ask nations to expand renewable energy, cut emissions and protect the world’s diverse species. Such a commitment would encourage sustainable building practices, limit urban growth and reduce the rapid loss of wildlife habitats.\n\nTo conclude, many of the threats to plant and animal life are a direct result of human activity, so it is now time to redress the situation. If we do not do this, we may be the next species to become endangered.",
+  "collocations": [
+    {
+      "phrase": "a detrimental effect",
+      "meaning": "a harmful effect"
+    },
+    {
+      "phrase": "exploit natural resources",
+      "meaning": "use things from nature, often too much"
+    },
+    {
+      "phrase": "the loss of habitat",
+      "meaning": "when animals and plants lose the places where they live"
+    },
+    {
+      "phrase": "a contributing factor",
+      "meaning": "one of the things that cause a problem"
+    },
+    {
+      "phrase": "taken their toll on",
+      "meaning": "had a bad effect on something over time"
+    },
+    {
+      "phrase": "sign up to treaties",
+      "meaning": "officially agree to follow agreements between countries"
+    },
+    {
+      "phrase": "cut emissions",
+      "meaning": "produce less harmful gas"
+    },
+    {
+      "phrase": "redress the situation",
+      "meaning": "make a bad or unfair situation right"
+    }
+  ]
+}
