@@ -12,7 +12,8 @@ import css from "./Students.module.css";
 export function ReviewQueue({ queue }: { queue: QueueItem[] }) {
   const router = useRouter();
   useEffect(() => {
-    const refresh = () => router.refresh();
+    // Without a connection a refresh reloads the whole page and shows a browser error.
+    const refresh = () => { if (navigator.onLine) router.refresh(); };
     window.addEventListener("focus", refresh);
     window.addEventListener("online", refresh);
     return () => {
