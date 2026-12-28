@@ -16,7 +16,10 @@
   /* The delay keeps the bar from covering a button between press and release, right after a field loses focus. */
   .bar {
     position: fixed; z-index: 3; inset: auto 0 0; padding: 10px var(--gutter) calc(10px + var(--safe));
-    background: var(--page); border-top: 1px solid var(--rule); transition: visibility 0s .3s;
+    background: var(--page); border-top: 1px solid var(--rule);
+    transition: opacity 0s .3s, pointer-events 0s .3s allow-discrete;
   }
-  :global(body):has(:global(textarea:focus)) .bar { visibility: hidden; transition-delay: 0s; }
+  /* Keep Next in the tab order while the bar is hidden for typing. */
+  :global(body):has(:global(textarea:focus)) .bar { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  .bar:focus-within { transition-delay: 0s; }
 }
