@@ -165,6 +165,11 @@ describe("the copy of all work", () => {
     copy.students[1].works = [{ kind: "draft", key: "k", version: "no", value: 1, updatedAt: day(1) }];
     const { client, target } = await restoreInto(`{"format":1,"students":[]}`);
     await expect(restore((sql, params) => client.query(sql, params), copy)).rejects.toThrow();
+    // Force a failure during insertion, after the structure check and first write.
+    const identity = await target.query("select id from database_id");
+    const duplicate = { ...copy, students: [copy.students[0], copy.students[0]] };
+    await expect(restore((sql, params) => client.query(sql, params), duplicate)).rejects.toThrow();
+    expect(await target.query("select id from database_id")).toEqual(identity);
     expect(await target.query("select * from students")).toEqual([]);
     await expect(restore((sql, params) => client.query(sql, params), { students: [] })).rejects.toThrow("not a copy");
   });

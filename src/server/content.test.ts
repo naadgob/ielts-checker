@@ -249,7 +249,16 @@ describe("the teacher's edits over the files", () => {
 
     const taken = await fresh();
     await setHidden(taken.target, "topic", getTopics()[0]!.id, true);
+    const hidden = await new Response(backupStream(taken.target)).json();
+    expect(hidden.content[0].version).toBe(0);
+    const hiddenTarget = await fresh();
+    await restore(hiddenTarget.query, hidden);
+    expect(await hiddenTarget.target.query("select version, hidden from content_items"))
+      .toEqual([{ version: 0, hidden: true }]);
     await expect(restore(taken.query, copy)).rejects.toThrow("already has topic changes");
+    const identity = await taken.target.query("select id from database_id");
+    await expect(restore(taken.query, { format: 1, students: [] })).rejects.toThrow("already has topic changes");
+    expect(await taken.target.query("select id from database_id")).toEqual(identity);
     expect(await taken.target.query("select * from students")).toEqual([]);
   });
 });

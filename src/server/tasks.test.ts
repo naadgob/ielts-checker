@@ -221,6 +221,10 @@ describe("the teacher's tasks", () => {
       return { query: (sql: string, params?: unknown[]) => client.query(sql, params), target };
     }
     const { query, target } = await fresh();
+    const damaged = structuredClone(copy);
+    damaged.pictures[0].data = Buffer.from("changed").toString("base64");
+    await expect(restore(query, damaged)).rejects.toThrow("checksum");
+    expect(await target.query("select id from students")).toEqual([]);
     await restore(query, copy);
     const all = "select id, type, bytes, created_at from pictures order by id";
     expect(await target.query(all)).toEqual(await db.query(all));
@@ -228,8 +232,11 @@ describe("the teacher's tasks", () => {
 
     const old = await fresh();
     const { pictures: _, ...older } = copy;
-    await restore(old.query, older);
-    expect(await old.target.query("select id from pictures")).toEqual([]);
+    await expect(restore(old.query, older)).rejects.toThrow("picture is missing");
+    await restore(old.query, { format: 1, students: [], pictures: copy.pictures.map(({ id, type, data, createdAt }: Record<string, string>) =>
+      ({ id, type, data, createdAt })) });
+    expect((await findPicture(old.target, picture))!.bytes).toEqual(png);
+    await expect(restore(old.query, { format: 1, students: [] })).rejects.toThrow("already has pictures");
   });
 });
 
