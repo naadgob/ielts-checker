@@ -1,3 +1,4 @@
+import type { Review } from "@/types/review";
 import type { Db } from "../db";
 import type { Usage } from "./ai";
 import { LimitReached, type ReviewSource } from "./index";
@@ -33,14 +34,23 @@ export function limitedSource(db: Db, studentId: string, create: (spent: (usage:
     async run(input) {
       const id = await takeCheck(db, studentId);
       let usage: Usage | undefined;
+      let checkId: string | undefined;
       try {
-        return await create(value => { usage = value; }).run(input);
+        const answer = await create(value => { usage = value; }).run(input);
+        checkId = answer.checkId;
+        return answer;
       } finally {
         if (usage) {
-          await db.query("update review_checks set input_tokens = $2, output_tokens = $3 where id = $1",
-            [id, usage.input_tokens, usage.output_tokens]);
+          await db.query("update review_checks set input_tokens = $2, output_tokens = $3, check_id = $4 where id = $1",
+            [id, usage.input_tokens, usage.output_tokens, checkId ?? null]);
         } else await db.query("delete from review_checks where id = $1", [id]);
       }
     },
   };
+}
+
+/** What the second request needs, so that nothing but the id comes from the browser. */
+export async function saveCheck(db: Db, { checkId, questionId, question, essay, bands }: Review) {
+  await db.query("update review_checks set question_id = $2, question = $3, essay = $4::json, bands = $5::json where check_id = $1",
+    [checkId, questionId, question, JSON.stringify(essay), JSON.stringify(bands)]);
 }

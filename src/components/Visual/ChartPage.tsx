@@ -17,12 +17,17 @@ export function ChartPage({ chart, className, children }: { chart?: Task1; class
 }
 
 /** The drawing inside the step, below 1100px. With "always" it has no other place and stays. */
-export function ChartFold({ chart, defaultOpen = false, always }: { chart?: Task1; defaultOpen?: boolean; always?: boolean }) {
+export function ChartFold({ chart, defaultOpen = false, always, ...controlled }: {
+  chart?: Task1; defaultOpen?: boolean; always?: boolean;
+  /** Both of them when the screen opens the drawing itself. */
+  open?: boolean; onToggle?: () => void;
+}) {
   const id = useId();
-  const [open, setOpen] = useState(defaultOpen);
+  const [own, setOwn] = useState(defaultOpen);
+  const open = controlled.open ?? own;
   if (!chart) return null;
   return <div className={always ? css.alone : css.fold}>
-    <Fold id={id} title={drawingNames[chart.kind]} open={open} onToggle={() => setOpen(!open)}>
+    <Fold id={id} title={drawingNames[chart.kind]} open={open} onToggle={controlled.onToggle ?? (() => setOwn(!open))}>
       <Visual task={chart} />
     </Fold>
   </div>;

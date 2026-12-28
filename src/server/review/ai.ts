@@ -3,13 +3,17 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { getParagraphs } from "@/lib/essay/outline";
 import { countWords } from "@/lib/essay/words";
-import { rawReviewSchema } from "@/types/review";
-import { reviewTask1Input, reviewTask1Prompt } from "../prompts/review-task1";
-import { reviewTask2Input, reviewTask2Prompt } from "../prompts/review-task2";
-import type { ReviewSource } from "./index";
+import { rawBandsSchema } from "@/types/review";
+import { bandsTask1Prompt, reviewTask1Input } from "../prompts/bands-task1";
+import { bandsTask2Prompt, reviewTask2Input } from "../prompts/bands-task2";
+import type { ReviewInput, ReviewSource } from "./index";
+import { logFailure as log } from "./log";
 
-/** The key, only when students may get an AI check. Without it they see the example. */
-export const studentKey = () => process.env.AI_REVIEW === "on" && process.env.ANTHROPIC_API_KEY || null;
+/** Both keys, only when students may get an AI check: bands without an analysis to follow are not offered. */
+export function aiKeys() {
+  const { AI_REVIEW, ANTHROPIC_API_KEY: anthropic, OPENAI_API_KEY: openai } = process.env;
+  return AI_REVIEW === "on" && anthropic && openai ? { anthropic, openai } : null;
+}
 
 export function createClient(apiKey: string) {
   // The SDK log stays off: at debug level it writes the essay.
@@ -18,9 +22,12 @@ export function createClient(apiKey: string) {
 
 export type Usage = Pick<Anthropic.Usage, "input_tokens" | "output_tokens">;
 
-// Never the essay, the key or a name: only what failed.
-function log(what: string, status?: number, requestId?: string | null) {
-  console.error("AI review failed.", what, status ?? "", requestId ?? "");
+/** The question and the essay as both models read them. */
+export function essayInput({ question, essay, data }: Pick<ReviewInput, "question" | "essay" | "data">) {
+  const paragraphs = getParagraphs(essay).map(({ start, end }) => essay.slice(start, end));
+  const words = countWords(essay);
+  return data === undefined
+    ? reviewTask2Input(question, paragraphs, words) : reviewTask1Input(question, data, paragraphs, words);
 }
 
 function readAnswer(message: Anthropic.Message & { _request_id?: string | null }): unknown {
@@ -38,15 +45,13 @@ function readAnswer(message: Anthropic.Message & { _request_id?: string | null }
   }
 }
 
-/** "spent" is called for every answer the API gave, usable or not: it is paid for. */
+/** The bands. "spent" is called for every answer the API gave, usable or not: it is paid for. */
 export function aiSource(client: Anthropic, spent: (usage: Usage) => void = () => {}): ReviewSource {
   return {
     id: "ai",
-    async run({ question, essay, data, pictures }) {
-      const paragraphs = getParagraphs(essay).map(({ start, end }) => essay.slice(start, end));
-      const words = countWords(essay);
-      const text = data === undefined
-        ? reviewTask2Input(question, paragraphs, words) : reviewTask1Input(question, data, paragraphs, words);
+    async run(input) {
+      const { question, essay, data, pictures } = input;
+      const text = essayInput(input);
       // The pictures stand before the words that are about them.
       const content = pictures?.length ? [
         ...pictures.map(picture => ({ type: "image" as const,
@@ -59,9 +64,9 @@ export function aiSource(client: Anthropic, spent: (usage: Usage) => void = () =
         message = await client.messages.create({
           model: "claude-sonnet-5-6",
           max_tokens: 16000,
-          system: data === undefined ? reviewTask2Prompt : reviewTask1Prompt,
+          system: data === undefined ? bandsTask2Prompt : bandsTask1Prompt,
           messages: [{ role: "user", content }],
-          output_config: { effort: "medium", format: zodOutputFormat(rawReviewSchema) },
+          output_config: { effort: "medium", format: zodOutputFormat(rawBandsSchema) },
         // Both tries and the pause between them end before the route's 240 seconds.
         }, { signal: AbortSignal.timeout(220_000) });
       } catch (error) {
@@ -73,7 +78,7 @@ export function aiSource(client: Anthropic, spent: (usage: Usage) => void = () =
         throw error;
       }
       spent(message.usage);
-      return { question, essay, answer: readAnswer(message) };
+      return { question, essay, answer: readAnswer(message), checkId: crypto.randomUUID() };
     },
   };
 }

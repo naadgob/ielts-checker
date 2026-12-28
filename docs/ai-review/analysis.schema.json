@@ -17,12 +17,22 @@
           },
           "how": {
             "type": "string"
+          },
+          "criterion": {
+            "type": "string",
+            "enum": [
+              "task",
+              "coherence",
+              "vocabulary",
+              "grammar"
+            ]
           }
         },
         "required": [
           "title",
           "what",
-          "how"
+          "how",
+          "criterion"
         ],
         "additionalProperties": false
       }

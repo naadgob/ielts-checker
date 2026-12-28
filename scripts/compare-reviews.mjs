@@ -59,7 +59,7 @@ for (const { name, question, essay, criteria } of essays) {
   }
   const teacher = { ...criteria, overall: overallBand(Object.fromEntries(criterionIds.map(id => [id, { band: criteria[id] }]))) };
   for (const column of columns) {
-    const ai = column === "overall" ? result.review.band : result.review.criteria[column].band;
+    const ai = column === "overall" ? result.review.band : result.review.bands[column];
     const difference = ai - teacher[column];
     differences[column].push(difference);
     rows.push({ essay: name, criterion: column, teacher: teacher[column], ai, difference });

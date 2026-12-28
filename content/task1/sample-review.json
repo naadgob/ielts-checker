@@ -1,72 +1,169 @@
 {
   "questionId": "task1-getting-to-work",
   "essay": "The line graph gives information about how workers in one town travelled to work by car, bus and bicycle from 1990 to 2020.\nOverall, the car was the most popular way to travel during the whole period. The bus became less popular, while more people started to cycle.\nIn 1990, 45% of workers went to work by car. This number rised to 60% in 2010, but then it fell to 52% in 2020. The bus was used by 38% of workers in the beginning. After that it fell in every year and it was only 18% in the end.\nThe bicycle was the less popular choice in 1990, with 9%. It stayed almost same in 2000, but after this year it increased sharply. By the year 2020, 22% of the workers used a bicycle, so it was more popular than bus. I think this is because cycling is good for health.",
-  "answer": {
-    "next": "Take your opinion out of the last paragraph. In Task 1 you only describe what the graph shows.",
+  "bands": {
+    "task": 6,
+    "coherence": 7,
+    "vocabulary": 6,
+    "grammar": 6
+  },
+  "analysis": {
+    "summary": "You give a clear overview and support it with correct figures. Your main problem is the last sentence: it gives a reason that the graph does not show.",
+    "priorities": [
+      {
+        "title": "Describe only the graph",
+        "what": "Your last sentence gives your opinion about health. The graph has no information about reasons.",
+        "how": "Take this sentence out. Check that every other sentence can be proved with the graph.",
+        "criterion": "task"
+      },
+      {
+        "title": "Make each comparison clear",
+        "what": "You describe the car, the bus and the bicycle one after another, but you rarely compare them.",
+        "how": "Choose one year and compare all three figures in it.",
+        "criterion": "task"
+      },
+      {
+        "title": "Check comparisons and articles",
+        "what": "Phrases such as “the less popular” and “almost same” are not correct.",
+        "how": "Before you finish, find each comparison and check its form.",
+        "criterion": "grammar"
+      }
+    ],
+    "question": [
+      {
+        "part": "Overview of the main changes",
+        "answered": "fully",
+        "comment": "You name the most popular way to travel and two main changes."
+      },
+      {
+        "part": "Details for the car and the bus",
+        "answered": "fully",
+        "comment": "You give correct figures for the start and the end."
+      },
+      {
+        "part": "Details for the bicycle",
+        "answered": "partly",
+        "comment": "The figures are correct, but the reason at the end is not in the graph."
+      },
+      {
+        "part": "Comparisons",
+        "answered": "partly",
+        "comment": "You compare the bicycle and the bus in 2020, but there are few other comparisons."
+      }
+    ],
     "criteria": {
       "task": {
-        "band": 6,
-        "good": {
-          "text": "Your overview gives the main changes and has no small details.",
-          "quote": {
-            "paragraph": 2,
-            "text": "the car was the most popular way to travel during the whole period"
+        "why": "You report the main features with correct figures and a clear overview. An opinion and few comparisons hold this part back.",
+        "strengths": [
+          {
+            "text": "Your overview gives a main feature without small details.",
+            "quote": {
+              "paragraph": 2,
+              "text": "the car was the most popular way to travel during the whole period"
+            }
           }
-        },
-        "improve": {
-          "text": "Do not explain the reasons. The graph does not show them.",
-          "quote": {
-            "paragraph": 4,
-            "text": "I think this is because cycling is good for health"
+        ],
+        "weaknesses": [
+          {
+            "text": "You explain a reason, but the graph shows only percentages.",
+            "quote": {
+              "paragraph": 4,
+              "text": "I think this is because cycling is good for health"
+            },
+            "fix": "Take out the opinion and finish with what the graph shows."
           }
-        }
+        ],
+        "next": "The next band needs more comparisons between the three ways to travel, and no information from outside the graph."
       },
       "coherence": {
-        "band": 7,
-        "good": {
-          "text": "Each paragraph has one clear job: introduction, overview, then the details.",
-          "quote": null
-        },
-        "improve": {
-          "text": "Say exactly what you mean by “it”. The reader has to look back.",
-          "quote": {
-            "paragraph": 3,
-            "text": "it was only 18% in the end"
+        "why": "Your answer has a logical order, and each paragraph has one job. In a few places the reader must look back to understand “it”.",
+        "strengths": [
+          {
+            "text": "Each paragraph has a clear job: introduction, overview, then the details.",
+            "quote": null
           }
-        }
+        ],
+        "weaknesses": [
+          {
+            "text": "The reader has to look back to see what “it” means.",
+            "quote": {
+              "paragraph": 3,
+              "text": "it was only 18% in the end"
+            },
+            "fix": "Name the way to travel again when the sentence is far from it."
+          }
+        ],
+        "next": "The next band needs references that are always clear and links that are not repeated."
       },
       "vocabulary": {
-        "band": 6,
-        "good": {
-          "text": "You use different words for change.",
-          "quote": {
-            "paragraph": 4,
-            "text": "increased sharply"
+        "why": "You have enough words to describe changes, and the meaning is clear. Some words for figures are not precise.",
+        "strengths": [
+          {
+            "text": "You describe the speed of a change well.",
+            "quote": {
+              "paragraph": 4,
+              "text": "increased sharply"
+            }
           }
-        },
-        "improve": {
-          "text": "Use “percentage” or “figure” for a number with %.",
-          "quote": {
-            "paragraph": 3,
-            "text": "This number"
+        ],
+        "weaknesses": [
+          {
+            "text": "“Number” is not exact here, because the graph shows percentages.",
+            "quote": {
+              "paragraph": 3,
+              "text": "This number"
+            },
+            "fix": "Use a word for a share of a group when you write about %."
           }
-        }
+        ],
+        "next": "The next band needs more precise words for figures and changes."
       },
       "grammar": {
-        "band": 6,
-        "good": {
-          "text": "You use the past simple for finished years almost everywhere.",
-          "quote": null
-        },
-        "improve": {
-          "text": "Check irregular verbs and comparisons before you finish.",
-          "quote": {
-            "paragraph": 4,
-            "text": "the less popular choice"
+        "why": "You use the past simple well and join ideas in longer sentences. Comparisons, articles and one irregular verb have mistakes.",
+        "strengths": [
+          {
+            "text": "You join a rise and a fall in one clear sentence.",
+            "quote": {
+              "paragraph": 3,
+              "text": "but then it fell to 52% in 2020"
+            }
           }
-        }
+        ],
+        "weaknesses": [
+          {
+            "text": "The form of the comparison is wrong, so the reader may not see that you compare three things.",
+            "quote": {
+              "paragraph": 4,
+              "text": "the less popular choice"
+            },
+            "fix": "Count how many things you compare before you choose the form."
+          }
+        ],
+        "next": "The next band needs more sentences without mistakes, above all in comparisons."
       }
     },
+    "paragraphs": [
+      {
+        "number": 1,
+        "comment": "You say in your own words what the graph shows.",
+        "todo": null
+      },
+      {
+        "number": 2,
+        "comment": "This is a real overview: main changes and no figures.",
+        "todo": null
+      },
+      {
+        "number": 3,
+        "comment": "The figures are correct and in a clear order.",
+        "todo": "How far apart were the car and the bus in 2020?"
+      },
+      {
+        "number": 4,
+        "comment": "The change is clear, but the last sentence is an opinion.",
+        "todo": "Can the graph prove your last sentence?"
+      }
+    ],
     "corrections": [
       {
         "quote": {
@@ -75,7 +172,9 @@
         },
         "corrected": "rose",
         "why": "“Rise” is irregular: rise, rose, risen.",
-        "criterion": "grammar"
+        "criterion": "grammar",
+        "type": "verb form",
+        "serious": false
       },
       {
         "quote": {
@@ -84,7 +183,9 @@
         },
         "corrected": "at the beginning",
         "why": "We say “at the beginning” for a point in time.",
-        "criterion": "vocabulary"
+        "criterion": "vocabulary",
+        "type": "preposition",
+        "serious": false
       },
       {
         "quote": {
@@ -93,7 +194,9 @@
         },
         "corrected": "the least popular",
         "why": "Use “the least” when you compare three or more things.",
-        "criterion": "grammar"
+        "criterion": "grammar",
+        "type": "comparison",
+        "serious": true
       },
       {
         "quote": {
@@ -102,7 +205,9 @@
         },
         "corrected": "almost the same",
         "why": "“Same” needs “the” before it.",
-        "criterion": "grammar"
+        "criterion": "grammar",
+        "type": "article",
+        "serious": false
       },
       {
         "quote": {
@@ -111,7 +216,68 @@
         },
         "corrected": "than the bus",
         "why": "Use “the” with a type of transport here.",
-        "criterion": "grammar"
+        "criterion": "grammar",
+        "type": "article",
+        "serious": false
+      }
+    ],
+    "patterns": [
+      {
+        "name": "Missing “the”",
+        "rule": "“Same” needs “the” before it. We also use “the” for a type of transport in general. For example: “We took the same road. The train was faster.”",
+        "quotes": [
+          {
+            "paragraph": 4,
+            "text": "almost same"
+          },
+          {
+            "paragraph": 4,
+            "text": "than bus"
+          }
+        ],
+        "check": "Look at each noun and at the word “same”, and ask if “the” is missing."
+      }
+    ],
+    "vocabulary": [
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "went to work by car"
+        },
+        "better": [
+          "commuted by car"
+        ],
+        "why": "“Commute” means to travel to work, so it is more precise."
+      },
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "it was only 18%"
+        },
+        "better": [
+          "it stood at only 18%"
+        ],
+        "why": "“Stand at” is common for a figure at one point in time."
+      },
+      {
+        "quote": {
+          "paragraph": 4,
+          "text": "used a bicycle"
+        },
+        "better": [
+          "cycled to work"
+        ],
+        "why": "This is shorter and more natural."
+      }
+    ],
+    "practice": [
+      {
+        "task": "Choose the year 2010. Write three short comparisons between the car, the bus and the bicycle.",
+        "goal": "Comparing figures"
+      },
+      {
+        "task": "Write down the past form of six verbs for changes: rise, fall, grow, drop, go up, become. Check them in a dictionary.",
+        "goal": "Verbs for changes"
       }
     ]
   }

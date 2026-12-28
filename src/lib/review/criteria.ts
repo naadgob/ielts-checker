@@ -14,8 +14,8 @@ export const taskCriteria: Record<Task, typeof criteriaInfo> = {
 };
 
 /** The lowest band; the first of equals. */
-export function weakestCriterion(criteria: Review["criteria"]): CriterionId {
-  return criterionIds.reduce<CriterionId>((weakest, id) => criteria[id].band < criteria[weakest].band ? id : weakest, criterionIds[0]);
+export function weakestCriterion(bands: Review["bands"]): CriterionId {
+  return criterionIds.reduce<CriterionId>((weakest, id) => bands[id] < bands[weakest] ? id : weakest, criterionIds[0]);
 }
 
 export function formatBand(band: number): string {

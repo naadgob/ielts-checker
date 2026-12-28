@@ -18,6 +18,12 @@ export function resolve(current: SyncItem | null, change: SyncChange): {
   if (!current) return accept;
   const keep = { item: current, replaced: null, lost: null };
   if (equalValue(current.value, change.value)) return keep;
+  // The same check: the analysis came later than the bands and must not be lost, whatever the versions say.
+  if (current.kind === "review" && change.kind === "review") {
+    const [old, next] = [current.value, change.value];
+    if ("format" in old && "format" in next && old.checkId && old.checkId === next.checkId
+      && !old.analysis !== !next.analysis) return next.analysis ? accept : { ...keep, lost: change };
+  }
   if (base === current.version) return accept;
   if (current.kind === "phrases" && change.kind === "phrases") {
     const value = [...new Set([...current.value, ...change.value])];

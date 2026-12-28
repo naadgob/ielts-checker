@@ -1,28 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { splitEssay } from "@/lib/essay/pieces";
-import { taskCriteria, formatBand, shortenQuote, weakestCriterion } from "@/lib/review/criteria";
-import { getReview } from "@/lib/storage";
+import type { FeedbackState } from "@/lib/review/analysis-wait";
+import { taskCriteria, formatBand } from "@/lib/review/criteria";
 import { practiceHref, type StepIds } from "@/lib/steps";
 import { taskOf } from "@/lib/tasks";
 import type { Task1 } from "@/types/content";
 import type { TextRange } from "@/types/essay";
-import { criterionIds, type CriterionId, type Review, type ReviewNote } from "@/types/review";
+import type { Correction, Review } from "@/types/review";
 import button from "../Button/Button.module.css";
+import { Button } from "../Button/Button";
 import { Fold } from "../Fold/Fold";
 import { EssayIssueActions, EssayIssues, useEssayIssues } from "../EssayIssues/EssayIssues";
 import shared from "../EssayIssues/EssayIssues.module.css";
-import plaque from "../Plaque.module.css";
 import { QuestionPanel } from "../QuestionPanel/QuestionPanel";
 import { StepHeader } from "../StepHeader/StepHeader";
 import { StepIntro } from "../StepIntro/StepIntro";
 import { TabPanel, Tabs } from "../Tabs/Tabs";
 import { useDraft } from "../useDraft";
+import { useInlinePanel } from "../useInlinePanel";
 import { ChartFold } from "../Visual/ChartPage";
+import { ImproveLink, type Places } from "./parts";
+import { PracticeTab } from "./PracticeTab";
 import css from "./ResultScreen.module.css";
+import { ScoreTab } from "./ScoreTab";
+import { useReview } from "./useReview";
 
 export function ResultScreen({ topic, ids, chart, sampleChart }: {
   topic: string; ids: StepIds;
@@ -30,18 +35,13 @@ export function ResultScreen({ topic, ids, chart, sampleChart }: {
   chart?: Task1; sampleChart?: Task1;
 }) {
   const { draft } = useDraft(ids.questionId);
-  const [review, setReview] = useState<Review | null | undefined>();
-  useEffect(() => {
-    const refresh = () => setReview(getReview(ids.questionId));
-    refresh();
-    window.addEventListener("ielts:sync", refresh);
-    return () => window.removeEventListener("ielts:sync", refresh);
-  }, [ids.questionId]);
+  const { review, feedback, retry } = useReview(ids.questionId);
 
   const check = practiceHref("check", ids.questionId);
   return <>
     <StepHeader topic={topic} current="check" ids={ids} />
-    {review ? <ReviewDetails review={review} essay={draft?.essay} chart={review.source === "sample" ? sampleChart : chart} /> :
+    {review && feedback ? <ReviewDetails key={review.checkId ?? review.createdAt} review={review} feedback={feedback} retry={retry}
+      essay={draft?.essay} chart={review.source === "sample" ? sampleChart : chart} /> :
       <main className={shared.layout} aria-busy={review === undefined}>
         <div className={shared.main}>
           <StepIntro title="Your result" />
@@ -54,174 +54,202 @@ export function ResultScreen({ topic, ids, chart, sampleChart }: {
   </>;
 }
 
-function ReviewDetails({ review, essay, chart }: { review: Review; essay?: string; chart?: Task1 }) {
+const noCorrections: Correction[] = [];
+const announcements: Record<FeedbackState, string> = {
+  ready: "Your review is ready.",
+  waiting: "Preparing your review…",
+  failed: "We couldn’t load the feedback.",
+  none: "We could not prepare the feedback for this essay.",
+};
+
+function ReviewDetails({ review, feedback, retry, essay, chart }: {
+  review: Review; feedback: FeedbackState; retry: () => void; essay?: string; chart?: Task1;
+}) {
   const task = taskOf(review.questionId);
-  const criteriaInfo = taskCriteria[task];
-  const [highlight, setHighlight] = useState<TextRange | null>(null);
-  const { corrections } = review;
+  const info = taskCriteria[task];
+  const { analysis } = review;
+  const corrections = analysis?.corrections ?? noCorrections;
   const count = corrections.length;
+  const [tab, setTab] = useState<"score" | "essay" | "practice">("score");
+  const [highlight, setHighlight] = useState<TextRange | null>(null);
+  const [chartOpen, setChartOpen] = useState(false);
   // The essay is far below the band, so nothing opens until the student asks.
   const controls = useEssayIssues(count, false);
-  const { selected, openIssue, panel, heading, close, closeStrip } = controls;
+  const { selected, panel, heading, close, closeStrip } = controls;
   const correction = selected === undefined ? undefined : corrections[selected - 1];
+  // The notes about paragraphs take the same place as a correction: one of the two is open.
+  const notes = useInlinePanel<number | "all">();
+  const [note, setNote] = useState<number | null>(null);
+  const issues = {
+    ...controls,
+    openIssue(number: number, trigger: HTMLElement, scroll?: boolean) {
+      notes.setActive(null);
+      controls.openIssue(number, trigger, scroll);
+    },
+  };
   const paragraphs = useMemo(() => splitEssay(review.essay, corrections.map(item => ({
     start: item.start, end: item.end, rule: item.criterion, message: item.why,
   })), highlight ? [highlight] : [], task), [review.essay, corrections, highlight, task]);
+  // Said only after there was something to wait for.
+  const first = useRef(feedback);
+  const [announce, setAnnounce] = useState("");
+  useEffect(() => {
+    if (feedback !== "ready" || first.current !== "ready") setAnnounce(announcements[feedback]);
+  }, [feedback]);
+
   const sample = review.source === "sample";
   const unchanged = essay === review.essay;
   const write = practiceHref("write", review.questionId);
   const check = practiceHref("check", review.questionId);
   const band = formatBand(review.band);
   const changed = !sample && essay !== undefined && !unchanged;
-  const [tab, setTab] = useState<"score" | "mistakes" | "essay">("score");
-  const [openCriterion, setOpenCriterion] = useState<CriterionId | null>(() => weakestCriterion(review.criteria));
-
-  useLayoutEffect(() => {
-    if (!highlight) return;
-    const fragment = document.querySelector("." + shared.highlight);
-    fragment?.scrollIntoView({ block: "center" });
-    fragment?.closest("section")?.focus({ preventScroll: true });
-  }, [highlight]);
+  const noteOf = (number: number) => analysis?.paragraphs.find(item => item.number === number);
+  const labelOf = (number: number) => paragraphs[number - 1]?.label ?? "Paragraph " + number;
+  const paragraphOf = (at: TextRange) => paragraphs.findIndex(item => at.start < item.end) + 1;
 
   function showQuote(at: TextRange) {
-    if (selected !== undefined) close();
-    setTab("essay");
-    setHighlight({ ...at });
+    controls.setActive(null);
+    flushSync(() => {
+      notes.setActive(null);
+      setTab("essay");
+      setHighlight({ ...at });
+    });
+    const fragment = document.querySelector<HTMLElement>("#essay-panel ." + shared.highlight);
+    if (!fragment) return;
+    fragment.scrollIntoView({ block: "center" });
+    const number = paragraphOf(at);
+    if (!noteOf(number)) return fragment.focus({ preventScroll: true });
+    setNote(number);
+    notes.setActive({ value: number, trigger: fragment });
   }
 
-  function showCorrection(number: number) {
-    flushSync(() => setTab("essay"));
-    const trigger = controls.triggers.current.get(number);
-    if (trigger) openIssue(number, trigger, true);
+  const places: Places = { text: at => review.essay.slice(at.start, at.end), paragraph: at => labelOf(paragraphOf(at)), show: showQuote };
+
+  function showChart() {
+    flushSync(() => {
+      setTab("essay");
+      setChartOpen(true);
+    });
+    const row = document.querySelector<HTMLElement>("#essay-panel [data-chart] button");
+    row?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: "start" });
   }
 
-  function renderNote(label: string, note: ReviewNote | null) {
-    if (!note) return null;
-    const { at } = note;
-    return <div className={css.advise} data-kind={label}>
-      <dt>{label}</dt>
-      <dd>
-        <p>{note.text}</p>
-        {at && <button type="button" className={css.quoteLink} onClick={() => showQuote(at)}>
-          “{shortenQuote(review.essay.slice(at.start, at.end))}”
-        </button>}
-      </dd>
-    </div>;
+  function openNotes(trigger: HTMLElement) {
+    controls.setActive(null);
+    setNote(analysis!.paragraphs[0]!.number);
+    notes.setActive({ value: "all", trigger });
   }
 
-  const advice = (className?: string) => <section className={plaque.plaque + " " + className}>
-    <h2 className={plaque.caption}>Improve this first</h2>
-    <p>{review.next}</p>
-    <Link href={write}>Improve my essay
-      <svg aria-hidden width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-    </Link>
-  </section>;
+  function toggleNote(number: number) {
+    const next = note === number ? null : number;
+    setNote(next);
+    if (next !== null) document.getElementById("essay-paragraph-" + (next - 1))?.scrollIntoView({ block: "start" });
+  }
 
-  return <main className={shared.layout + " " + css.page} data-open={Boolean(correction)}>
-    <div className={shared.main}>
+  const noted = typeof notes.selected === "number" ? noteOf(notes.selected) : undefined;
+  const open = Boolean(correction) || notes.selected !== undefined;
+
+  return <main className={shared.layout + " " + css.page} data-open={open}>
+    <div className={shared.main + " " + css.main}>
       <div className={css.hero} data-short={tab !== "score"}>
-        <div className={css.title}>
-          <h1>{sample ? "Example result" : "Your result"}</h1>
-          {sample && <p className={css.about}>It is not about your essay.</p>}
-          {tab === "score" && <div className={css.estimate}>
-            <p aria-hidden="true">Estimated band</p>
-            <p>This is an estimate for Task {task}, not an official IELTS score.</p>
-          </div>}
-          {changed && <p>You changed your essay after this check.</p>}
+        <div className={css.score}>
+          <p className={css.big} aria-hidden="true" data-band>{band}</p>
+          <div className={css.about}>
+            <h1>{sample ? "Example result" : "Estimated band"}</h1>
+            <span className="sr-only">{"Estimated band " + band}</span>
+            {sample && <p>It is not about your essay.</p>}
+            <p>Task {task}{!sample && " · AI estimate"}</p>
+            <p>Not an official IELTS score</p>
+            {changed && <p className={css.changed}>You changed your essay after this check.</p>}
+          </div>
         </div>
-        <p className={css.big} aria-hidden="true">{band}</p>
-        <span className="sr-only">{"Estimated band " + band}</span>
-        {tab === "score" && advice(css.heroAdvice)}
+        <p className={css.summary}>{analysis ? analysis.summary : "Your estimated band is based on four IELTS criteria."}</p>
       </div>
+      <p role="status" className="sr-only">{announce}</p>
 
       <Tabs label="Result sections" sticky selected={tab} onChange={next => {
         closeStrip();
+        if (matchMedia("(width < 1100px)").matches) notes.setActive(null);
         setTab(next);
       }} tabs={[
         { id: "score", label: "Score" },
-        { id: "mistakes", label: "Mistakes", count: count || undefined, tone: "fix" },
-        { id: "essay", label: "Essay" },
+        { id: "essay", label: "Essay", count: count || undefined, tone: "fix" },
+        ...(analysis ? [{ id: "practice" as const, label: "Practice" }] : []),
       ]} />
 
       <TabPanel id="score" selected={tab}>
-        {advice(css.advice)}
-
-        <section className={css.section}>
-          <h2>Four IELTS criteria</h2>
-          <div className={css.criteria}>{criterionIds.map(id => {
-            const { name, description } = criteriaInfo[id];
-            const { band, good, improve } = review.criteria[id];
-            return <Fold key={id} id={"criterion-" + id} title={name} wideOpen open={openCriterion === id}
-              onToggle={() => setOpenCriterion(openCriterion === id ? null : id)}
-              note={<span className={css.mark}><span aria-hidden="true">{band}</span><span className="sr-only">Band {band}</span></span>}>
-              <p className={css.caption}>{description}</p>
-              <dl>{renderNote("Improve", improve)}{renderNote("Good", good)}</dl>
-            </Fold>;
-          })}</div>
-        </section>
-      </TabPanel>
-
-      <TabPanel id="mistakes" selected={tab}>
-        <h2 className="sr-only">Mistakes</h2>
-        {count ? <ol className={css.mistakes}>{corrections.map((item, index) => <li key={item.start}>
-          <span className={css.number} aria-hidden>{index + 1}</span>
-          <div>
-            <p className={css.change}>
-              <button type="button" className={css.was} onClick={() => showCorrection(index + 1)}>
-                <span className="sr-only">{sample ? "In the essay" : "You wrote"}: </span>
-                <span className={css.wrong}>{review.essay.slice(item.start, item.end)}</span>
-              </button>
-              <span aria-hidden> → </span>
-              <span className="sr-only">Better: </span>
-              <strong>{item.corrected}</strong>
-            </p>
-            <p className={css.why}>{item.why}</p>
-          </div>
-        </li>)}</ol> : <p className={css.none}>No mistakes to correct.</p>}
+        <ScoreTab review={review} feedback={feedback} retry={retry} info={info} places={places}
+          showChart={chart ? showChart : undefined} />
       </TabPanel>
 
       <TabPanel id="essay" selected={tab}>
-        <div className={css.question}><QuestionPanel prompt={review.question} fold /></div>
-        <ChartFold chart={chart} always />
         <section className={shared.split + " " + css.essay}>
           <div>
-          <h2 className="sr-only">{sample ? "Example essay" : "Your essay"}</h2>
-          <div className={shared.summary}>
-            <p>{count > 1 ? `${count} corrections. Press a number in the text.`
-              : count === 1 ? "1 correction." : "No mistakes to correct."}</p>
-            {count > 0 && <button type="button" className={shared.first + " " + css.showFirst}
-              onClick={event => openIssue(1, event.currentTarget, true)}>Show the first</button>}
+            {analysis && <div className={css.tools}>
+              {count ? <button type="button" onClick={event => issues.openIssue(1, event.currentTarget, true)}>
+                {count === 1 ? "1 correction" : count + " corrections"}
+              </button> : <p>No mistakes to correct.</p>}
+              {analysis.paragraphs.length > 0 && <button type="button" onClick={event => openNotes(event.currentTarget)}>
+                Paragraph notes
+              </button>}
+            </div>}
+            <h2>{sample ? "Example essay" : "Your essay"}</h2>
+            <QuestionPanel prompt={review.question} fold />
+            <div data-chart>
+              <ChartFold chart={chart} always open={chartOpen} onToggle={() => setChartOpen(!chartOpen)} />
+            </div>
+            <EssayIssues essay={review.essay} paragraphs={paragraphs} controls={issues}
+              highlight={highlight} issueLabel="Correction" />
           </div>
-          <EssayIssues essay={review.essay} paragraphs={paragraphs} controls={controls}
-            highlight={highlight} issueLabel="Correction" />
-          </div>
-          {correction && selected !== undefined && <aside className={shared.panel} ref={panel} aria-label="Correction details">
+          {correction && selected !== undefined ? <aside className={shared.panel} ref={panel} aria-label="Correction details">
             <div className={shared.panelTop}>
-              <h2 ref={heading} tabIndex={-1}>{selected} of {count}</h2>
+              <h2 ref={heading} tabIndex={-1}>Correction {selected} of {count}</h2>
               <button type="button" onClick={close}>Close</button>
             </div>
-            <p>{criteriaInfo[correction.criterion].name}</p>
-            <dl className={css.correction}>
-              <div className={css.note}>
-                <dt>{sample ? "In the essay" : "You wrote"}</dt>
-                <dd className={shared.quote}>{review.essay.slice(correction.start, correction.end)}</dd>
-              </div>
-              <div className={css.note}>
-                <dt>Better</dt>
-                <dd className={shared.quote}>{correction.corrected}</dd>
-              </div>
-            </dl>
+            <p className={css.change}>
+              <span className="sr-only">{sample ? "In the essay" : "You wrote"}: </span>
+              <del>{places.text(correction)}</del>
+              <span aria-hidden> → </span>
+              <span className="sr-only">Better: </span>
+              <strong>{correction.corrected}</strong>
+            </p>
             <p>{correction.why}</p>
+            {correction.serious && <p><span className={css.tag} data-tone="fix">Makes the meaning unclear</span></p>}
+            <p className={css.type}>{correction.type}</p>
             {!sample && unchanged && <Link href={write + "?at=" + correction.start + "&to=" + correction.end}>Fix it in Write</Link>}
-            <EssayIssueActions controls={controls} count={count} />
+            <EssayIssueActions controls={issues} count={count} />
+          </aside> : notes.selected !== undefined ? <aside className={shared.panel} ref={notes.panel} aria-label="Paragraph notes">
+            <div className={shared.panelTop}>
+              <h2 ref={notes.heading} tabIndex={-1}>{noted ? labelOf(noted.number) : "Paragraph notes"}</h2>
+              <button type="button" onClick={notes.close}>Close</button>
+            </div>
+            {noted ? <div className={css.more}>
+              <p>{noted.comment}</p>
+              {noted.todo && <p><strong>{noted.todo}</strong></p>}
+            </div> : analysis?.paragraphs.map(item => <Fold key={item.number} id={"note-" + item.number}
+              title={labelOf(item.number)} open={note === item.number} onToggle={() => toggleNote(item.number)}>
+              <div className={css.more}>
+                <p>{item.comment}</p>
+                {item.todo && <p><strong>{item.todo}</strong></p>}
+              </div>
+            </Fold>)}
+          </aside> : count > 0 && <aside className={shared.panel + " " + css.hint}>
+            <h2>Corrections</h2>
+            <p>Select an orange phrase to see the rule.</p>
+            <Button primary className={css.action} onClick={event => issues.openIssue(1, event.currentTarget, true)}>First correction</Button>
           </aside>}
         </section>
       </TabPanel>
 
+      {analysis && <TabPanel id="practice" selected={tab}>
+        <PracticeTab analysis={analysis} places={places} write={write} />
+      </TabPanel>}
+
       <div className={css.links}>
+        <ImproveLink href={write} />
         <Link href={check}>Back to Check</Link>
       </div>
     </div>
-
   </main>;
 }

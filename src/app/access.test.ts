@@ -8,6 +8,7 @@ import type { MyWork } from "@/components/MyWork/MyWork";
 import { emptyDraft } from "@/lib/storage";
 import { myWork, studentProfile } from "@/server/student-profile";
 import { submitEssay } from "@/server/submissions";
+import { testReview } from "@/lib/review/test-review";
 import type { Review } from "@/types/review";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { blankArticle, blankTask, blankTopic } from "@/lib/content/form";
@@ -15,6 +16,7 @@ import { createTeacherSession, signInWithCode } from "@/server/auth/sessions";
 import { getDb, type Db } from "@/server/db";
 import { addStudent, listStudents, type Student } from "@/server/students";
 import { POST as join } from "./api/join/route";
+import { POST as analysis } from "./api/review/analysis/route";
 import { POST as review } from "./api/review/route";
 import TeacherPage from "./teacher/page";
 import ArticlePage from "./teacher/articles/[id]/page";
@@ -70,6 +72,12 @@ const joinRequest = (code: string, headers: Record<string, string> = own) => new
 const signInAsAnna = async () => request.jar.set("student", (await signInWithCode(db, anna.code))!.token);
 const redirectTo = (path: string) => ({ digest: expect.stringContaining(`;${path};`) });
 
+it("answers 401 to an analysis request without a student sign-in and does not read the body", async () => {
+  const sent = new Request("http://site.test/api/review/analysis", { method: "POST", headers: own, body: "{}" });
+  expect((await analysis(sent)).status).toBe(401);
+  expect(sent.bodyUsed).toBe(false);
+});
+
 describe("POST /api/review", () => {
   it("answers 401 without a student sign-in and does not read the body", async () => {
     const sent = reviewRequest();
@@ -104,11 +112,10 @@ describe("My work", () => {
     const at = new Date("2026-12-27T12:00:00Z");
     const add = async (student: Student, text: string, band: number, source: Review["source"]) => {
       const questionId = source === "ai" ? "crime-1" : "crime-2";
-      const criterion = { band: 6, good: null, improve: null };
-      const review: Review = {
-        questionId, question: "?", essay: text, createdAt: at.toISOString(), source, band, next: "", corrections: [],
-        criteria: { task: criterion, coherence: criterion, vocabulary: criterion, grammar: criterion },
-      };
+      const review = testReview({
+        questionId, question: "?", essay: text, createdAt: at.toISOString(), source, band,
+        checkId: source === "ai" ? crypto.randomUUID() : null,
+      });
       const draft = { ...emptyDraft(questionId, at), essay: text };
       for (const [kind, value] of [["draft", draft], ["review", review]] as const) {
         await db.query("insert into works (student_id, kind, key, value, version, updated_at) values ($1, $2, $3, $4::jsonb, 1, $5)",

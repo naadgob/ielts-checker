@@ -69,7 +69,7 @@ export function EssayIssues({ essay, paragraphs, controls, highlight, issueLabel
         const content = group.map(piece => {
           const text = essay.slice(piece.start, piece.end);
           if (highlight && piece.start >= highlight.start && piece.end <= highlight.end) {
-            return <span className={css.highlight} key={piece.start}>{text}</span>;
+            return <span className={css.highlight} key={piece.start} tabIndex={-1}>{text}</span>;
           }
           return piece.phrase && highlight === undefined
             ? <mark className={css.phrase} key={piece.start}>{text}</mark>

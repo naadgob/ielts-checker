@@ -102,6 +102,21 @@ export const steps: readonly (readonly string[])[] = [
       created_at timestamptz not null
     )`,
   ],
+  [
+    // The check is kept for the second request: the browser only names it. Rows from before have none of this.
+    // "essay" is "json" for the same reason as works.value.
+    `alter table review_checks
+      add column check_id uuid unique,
+      add column question_id text,
+      add column question text,
+      add column essay json,
+      add column bands json,
+      add column analysis json,
+      add column analysis_tries integer not null default 0,
+      add column analysis_started_at timestamptz,
+      add column analysis_input_tokens integer,
+      add column analysis_output_tokens integer`,
+  ],
 ];
 
 export async function migrate(db: Db) {

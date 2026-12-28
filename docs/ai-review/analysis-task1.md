@@ -61,6 +61,7 @@ priorities: the two or three changes that would raise the result most, the most 
 - title: at most 6 words.
 - what: what is wrong now and where. One or two sentences.
 - how: what exactly to do. One to three short sentences.
+- criterion: the one criterion this change helps most: task, coherence, vocabulary or grammar.
 
 question: the main things a full answer to this task needs: the overview, and each main feature or comparison in the picture.
 - part: the thing, in a few words.

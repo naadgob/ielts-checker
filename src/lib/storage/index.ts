@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { BodyParagraphPlan, Draft } from "@/types/draft";
-import { reviewSchema, type Review } from "@/types/review";
+import { oldReviewSchema, reviewSchema, type Analysis, type Review } from "@/types/review";
 import { draftSchema } from "./schema";
 import { studentPrefix } from "../sync/store";
 import { resetTimer } from "./timer";
@@ -83,6 +83,8 @@ function update<T>(storage: Storage, key: string, validator: z.ZodType<T>, next:
 interface ReviewStore {
   getReview(questionId: string): Review | null;
   saveReview(review: Review): SaveResult;
+  /** Null when the stored review is not of this check: nothing is saved. */
+  saveAnalysis(questionId: string, checkId: string, analysis: Analysis): SaveResult | null;
 }
 
 export function createLocalDraftStore(storage: Storage | null, student?: string): DraftStore & ReviewStore {
@@ -100,6 +102,18 @@ export function createLocalDraftStore(storage: Storage | null, student?: string)
   function get(id: string) {
     const draft = read(draftPrefix + id, draftSchema);
     return draft?.questionId === id ? draft : null;
+  }
+
+  function getReview(id: string) {
+    const review = read(reviewPrefix + id, reviewSchema);
+    return review?.questionId === id ? review : null;
+  }
+
+  function saveReview(review: Review): SaveResult {
+    if (!storage || !reviewSchema.safeParse(review).success) return unavailable;
+    // A record of the old form is replaced, not backed up as damaged.
+    const forQuestion = z.union([reviewSchema, oldReviewSchema]).refine(old => old.questionId === review.questionId);
+    return update(storage, reviewPrefix + review.questionId, forQuestion, () => review);
   }
 
   return {
@@ -131,14 +145,11 @@ export function createLocalDraftStore(storage: Storage | null, student?: string)
         // The contract has no error channel for removal.
       }
     },
-    getReview(id) {
-      const review = read(reviewPrefix + id, reviewSchema);
-      return review?.questionId === id ? review : null;
-    },
-    saveReview(review) {
-      if (!storage || !reviewSchema.safeParse(review).success) return unavailable;
-      const forQuestion = reviewSchema.refine(old => old.questionId === review.questionId);
-      return update(storage, reviewPrefix + review.questionId, forQuestion, () => review);
+    getReview,
+    saveReview,
+    saveAnalysis(questionId, checkId, analysis) {
+      const review = getReview(questionId);
+      return review?.checkId === checkId ? saveReview({ ...review, analysis }) : null;
     },
     getSavedPhrases(id) {
       return read(phrasePrefix + id, phrases) ?? [];
@@ -171,4 +182,8 @@ export function getReview(questionId: string): Review | null {
 
 export function saveReview(review: Review): SaveResult {
   return createBrowserDraftStore().saveReview(review);
+}
+
+export function saveAnalysis(questionId: string, checkId: string, analysis: Analysis): SaveResult | null {
+  return createBrowserDraftStore().saveAnalysis(questionId, checkId, analysis);
 }

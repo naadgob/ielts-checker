@@ -113,7 +113,7 @@ export async function studentWork(db: Db, id: string, questionId: string, topicO
   let review: Review | null = null, phrases: string[] = [];
   for (const row of rows) {
     const item = syncItemSchema.safeParse({ kind: row.kind, key: row.key, version: row.version, value: row.value }).data;
-    if (item?.kind === "review") review = item.value;
+    if (item?.kind === "review" && "format" in item.value) review = item.value;
     if (item?.kind === "phrases") phrases = item.value;
   }
 

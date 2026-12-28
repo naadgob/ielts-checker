@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { startDraftSync } from "@/components/DraftSync/DraftSync";
+import { oldReview, testAnalysis, testReview } from "@/lib/review/test-review";
 import { clearStudent, createLocalDraftStore, emptyDraft } from "@/lib/storage";
 import { syncRequestSchema, syncResponseSchema, type SyncChange, type SyncItem, type SyncRequest } from "@/types/sync";
 import { createSyncEngine } from "./engine";
@@ -83,20 +84,15 @@ it.each([true, false])("converges after offline editing in either delivery order
 
 it("syncs reviews by createdAt and unions stale phrase edits in server order", async () => {
   const remote = server(), a = device(remote.send), b = device(remote.send);
-  const criterion = { band: 6, good: null, improve: null };
-  const review = {
-    questionId: "crime-1", question: "Test", essay: "Test essay", source: "sample" as const,
-    createdAt: new Date(1000).toISOString(), band: 6, next: "Test feedback", corrections: [],
-    criteria: { task: criterion, coherence: criterion, vocabulary: criterion, grammar: criterion },
-  };
+  const review = testReview();
   a.saveReview(review); a.toggleSavedPhrase("crime", "original"); await a.run(); await b.run();
   a.toggleSavedPhrase("crime", "original"); a.toggleSavedPhrase("crime", "new on A");
   b.toggleSavedPhrase("crime", "new on B");
-  a.saveReview({ ...review, createdAt: new Date(3000).toISOString(), next: "later" });
-  b.saveReview({ ...review, createdAt: new Date(2000).toISOString(), next: "earlier" });
+  a.saveReview({ ...review, createdAt: new Date(3000).toISOString(), question: "later" });
+  b.saveReview({ ...review, createdAt: new Date(2000).toISOString(), question: "earlier" });
   await a.run(); await b.run(); await a.run();
-  expect(b.getReview("crime-1")?.next).toBe("later");
-  expect(remote.backup.some(row => row.kind === "review" && row.value.next === "earlier")).toBe(true);
+  expect(b.getReview("crime-1")?.question).toBe("later");
+  expect(remote.backup.some(row => row.kind === "review" && row.value.question === "earlier")).toBe(true);
   expect(a.getSavedPhrases("crime")).toEqual(["new on A", "original", "new on B"]);
   expect(b.getSavedPhrases("crime")).toEqual(a.getSavedPhrases("crime"));
 });
@@ -283,4 +279,46 @@ it("debounces saves and enforces the ten-second deadline", async () => {
   a.changed(); await vi.advanceTimersByTimeAsync(1999);
   expect(remote.send).toHaveBeenCalledTimes(1);
   await vi.advanceTimersByTimeAsync(1); expect(remote.send).toHaveBeenCalledTimes(2);
+});
+
+const checked = () => testReview({ source: "ai", checkId: crypto.randomUUID() });
+
+it.each([true, false])("keeps the analysis when two devices disagree, bands first: %s", async bandsFirst => {
+  const remote = server(), a = device(remote.send), b = device(remote.send);
+  const bands = checked(), full = { ...bands, analysis: testAnalysis() };
+  a.saveReview(bands); b.saveReview(full);
+  await (bandsFirst ? a : b).run(); await (bandsFirst ? b : a).run();
+  await a.run(); await b.run();
+  expect(a.getReview("crime-1")).toEqual(full);
+  expect(b.getReview("crime-1")).toEqual(full);
+});
+
+it("sends an analysis that came after the bands had synced", async () => {
+  const remote = server(), a = device(remote.send), b = device(remote.send);
+  const bands = checked();
+  a.saveReview(bands); await a.run(); await b.run();
+  expect(b.saveAnalysis("crime-1", bands.checkId!, testAnalysis())).toEqual({ ok: true });
+  await b.run(); await a.run();
+  expect(a.getReview("crime-1")?.analysis).toEqual(testAnalysis());
+});
+
+it("leaves the time rule alone for another check and for two analyses", () => {
+  const bands = checked(), full = { ...bands, analysis: testAnalysis() };
+  const row = (value: ReturnType<typeof testReview>) => ({ kind: "review" as const, key: "crime-1", value, base: 0 });
+  const stored = resolve(null, row(full)).item;
+  const later = { ...checked(), createdAt: new Date(2000).toISOString() };
+  expect(resolve(stored, row(later)).item.value).toEqual(later);
+  const other = { ...bands, analysis: testAnalysis("Another.") };
+  expect(resolve(stored, row(other)).lost).toEqual(row(other));
+});
+
+it("does not stop on a record of the old form", async () => {
+  const remote = server(), a = device(remote.send);
+  remote.rows.set("review:crime-2", { kind: "review", key: "crime-2", version: 1, value: oldReview("crime-2") });
+  a.save(draft("text"));
+  await a.run();
+  expect(a.onStatus).not.toHaveBeenCalledWith("offline", expect.anything(), expect.anything());
+  expect(a.getReview("crime-2")).toBeNull();
+  expect(a.storage.getItem("ielts:v2:a:review:crime-2")).not.toBeNull();
+  expect(a.store.snapshot().changes).toEqual([]);
 });
