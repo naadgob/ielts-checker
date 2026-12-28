@@ -1,0 +1,667 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "how": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "what",
+          "how"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "question": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "answered": {
+            "type": "string",
+            "enum": [
+              "fully",
+              "partly",
+              "no"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "part",
+          "answered",
+          "comment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "object",
+          "properties": {
+            "why": {
+              "type": "string"
+            },
+            "strengths": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "weaknesses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote",
+                  "fix"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "next": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "why",
+            "strengths",
+            "weaknesses",
+            "next"
+          ],
+          "additionalProperties": false
+        },
+        "coherence": {
+          "type": "object",
+          "properties": {
+            "why": {
+              "type": "string"
+            },
+            "strengths": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "weaknesses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote",
+                  "fix"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "next": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "why",
+            "strengths",
+            "weaknesses",
+            "next"
+          ],
+          "additionalProperties": false
+        },
+        "vocabulary": {
+          "type": "object",
+          "properties": {
+            "why": {
+              "type": "string"
+            },
+            "strengths": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "weaknesses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote",
+                  "fix"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "next": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "why",
+            "strengths",
+            "weaknesses",
+            "next"
+          ],
+          "additionalProperties": false
+        },
+        "grammar": {
+          "type": "object",
+          "properties": {
+            "why": {
+              "type": "string"
+            },
+            "strengths": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "weaknesses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "paragraph": {
+                            "type": "integer"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "paragraph",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "quote",
+                  "fix"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "next": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "why",
+            "strengths",
+            "weaknesses",
+            "next"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "coherence",
+        "vocabulary",
+        "grammar"
+      ],
+      "additionalProperties": false
+    },
+    "paragraphs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "todo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "number",
+          "comment",
+          "todo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "object",
+            "properties": {
+              "paragraph": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paragraph",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "corrected": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "criterion": {
+            "type": "string",
+            "enum": [
+              "coherence",
+              "vocabulary",
+              "grammar"
+            ]
+          },
+          "serious": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "quote",
+          "corrected",
+          "why",
+          "type",
+          "criterion",
+          "serious"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paragraph": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "paragraph",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "check": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "rule",
+          "quotes",
+          "check"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "vocabulary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "object",
+            "properties": {
+              "paragraph": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paragraph",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "better": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "better",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "practice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task",
+          "goal"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "summary",
+    "priorities",
+    "question",
+    "criteria",
+    "paragraphs",
+    "corrections",
+    "patterns",
+    "vocabulary",
+    "practice"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "properties": {
+    "criteria": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "object",
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "band": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "limit",
+            "band"
+          ],
+          "additionalProperties": false
+        },
+        "coherence": {
+          "type": "object",
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "band": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "limit",
+            "band"
+          ],
+          "additionalProperties": false
+        },
+        "vocabulary": {
+          "type": "object",
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "band": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "limit",
+            "band"
+          ],
+          "additionalProperties": false
+        },
+        "grammar": {
+          "type": "object",
+          "properties": {
+            "evidence": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "string"
+            },
+            "band": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "limit",
+            "band"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "coherence",
+        "vocabulary",
+        "grammar"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "criteria"
+  ],
+  "additionalProperties": false
+}
