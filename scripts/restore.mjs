@@ -1,7 +1,60 @@
 // Puts a copy from /teacher/backup into an empty database: node scripts/restore.mjs <file>
-import { randomInt } from "node:crypto";
+import { createHash, randomInt } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { z } from "zod";
+
+// Only fixed messages reach the terminal. Parser and driver errors can contain student data.
+class CopyError extends Error {}
+
+const timestamp = z.iso.datetime({ offset: true });
+const version = z.int().positive();
+const work = z.object({
+  key: z.string().min(1), kind: z.string().min(1), version, updatedAt: timestamp,
+  value: z.unknown().refine(value => value != null),
+});
+const submission = z.object({
+  id: z.uuid(), questionId: z.string(), topic: z.string(), question: z.string(),
+  essay: z.string(), submittedAt: timestamp, reviewedAt: timestamp.nullable(),
+});
+const copySchema = z.object({
+  format: z.literal(1),
+  students: z.array(z.object({
+    id: z.uuid(), name: z.string(), createdAt: timestamp, removedAt: timestamp.nullable(),
+    works: z.array(work), submissions: z.array(submission).optional(),
+  })),
+  content: z.array(z.object({
+    // A hidden built-in topic can have version zero before its first edit.
+    kind: z.string(), id: z.string(), version: z.int().nonnegative(), hidden: z.boolean(), updatedAt: timestamp,
+    value: z.unknown().refine(value => value !== undefined),
+  })).optional(),
+  pictures: z.array(z.object({
+    id: z.uuid(), type: z.enum(["image/png", "image/jpeg", "image/webp"]),
+    data: z.base64().min(1), createdAt: timestamp, sha256: z.string().optional(),
+  })).optional(),
+});
+
+function checkCopy(backup) {
+  if (!copySchema.safeParse(backup).success) throw new CopyError("This is not a copy of the work or it is incomplete.");
+  const pictures = new Set();
+  for (const row of backup.pictures ?? []) {
+    if (pictures.has(row.id)) throw new CopyError("Duplicate picture in the copy.");
+    pictures.add(row.id);
+    // Older downloads lack checksums. A checksum detects accidental corruption only.
+    if (row.sha256 !== undefined && createHash("sha256").update(row.data, "base64").digest("hex") !== row.sha256) {
+      throw new CopyError("A picture checksum does not match.");
+    }
+  }
+  for (const item of backup.content ?? []) {
+    const visuals = item.value?.visuals ?? [];
+    if (!Array.isArray(visuals)) throw new CopyError("Invalid task visuals.");
+    for (const visual of visuals) {
+      if (visual?.type === "picture" && !pictures.has(visual.picture)) {
+        throw new CopyError("A task picture is missing from the copy.");
+      }
+    }
+  }
+}
 
 // The same codes as src/server/auth/codes.ts makes.
 const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -9,17 +62,20 @@ const createCode = () => Array.from({ length: 12 }, () => alphabet[randomInt(alp
 
 /** All or nothing. query(sql, params) must keep to one connection and resolve to { rows }. */
 export async function restore(query, backup) {
-  // Older copies have no content and no pictures.
+  checkCopy(backup);
   const content = backup?.content ?? [];
   const pictures = backup?.pictures ?? [];
-  if (backup?.format !== 1 || !Array.isArray(backup.students) || !Array.isArray(content) || !Array.isArray(pictures)) {
-    throw new Error("This is not a copy of the work.");
-  }
   await query("begin");
   try {
-    await query("lock table students in exclusive mode");
+    await query("lock table students, content_items, pictures in exclusive mode");
     if ((await query("select 1 from students limit 1")).rows.length) {
-      throw new Error("The database already has students. Restore only into an empty one.");
+      throw new CopyError("The database already has students. Restore only into an empty one.");
+    }
+    if ((await query("select 1 from content_items limit 1")).rows.length) {
+      throw new CopyError("The database already has topic changes. Restore only into an empty one.");
+    }
+    if ((await query("select 1 from pictures limit 1")).rows.length) {
+      throw new CopyError("The database already has pictures. Restore only into an empty one.");
     }
     // Browsers that knew the old database will send their work again.
     await query("update database_id set id = gen_random_uuid()");
@@ -39,19 +95,12 @@ export async function restore(query, backup) {
             submission.essay, submission.submittedAt, submission.reviewedAt]);
       }
     }
-    if (content.length) {
-      await query("lock table content_items in exclusive mode");
-      if ((await query("select 1 from content_items limit 1")).rows.length) {
-        throw new Error("The database already has topic changes. Restore only into an empty one.");
-      }
-      for (const item of content) {
-        await query("insert into content_items (kind, id, value, hidden, version, updated_at) values ($1, $2, $3::json, $4, $5, $6)",
-          [item.kind, item.id, item.value === null ? null : JSON.stringify(item.value), item.hidden, item.version, item.updatedAt]);
-      }
+    for (const item of content) {
+      await query("insert into content_items (kind, id, value, hidden, version, updated_at) values ($1, $2, $3::json, $4, $5, $6)",
+        [item.kind, item.id, item.value === null ? null : JSON.stringify(item.value), item.hidden, item.version, item.updatedAt]);
     }
-    // A picture already there has this id and so these bytes.
     for (const picture of pictures) {
-      await query("insert into pictures (id, type, bytes, created_at) values ($1, $2, $3, $4) on conflict (id) do nothing",
+      await query("insert into pictures (id, type, bytes, created_at) values ($1, $2, $3, $4)",
         [picture.id, picture.type, Buffer.from(picture.data, "base64"), picture.createdAt]);
     }
     await query("commit");
@@ -62,10 +111,25 @@ export async function restore(query, backup) {
   }
 }
 
-async function main(file) {
+async function main(args) {
+  const check = args[0] === "--check";
+  const file = args[check ? 1 : 0];
   const url = process.env.DATABASE_URL ?? "";
-  if (!file || !/^postgres(ql)?:\/\//.test(url)) throw new Error("Use: DATABASE_URL=postgres://… node scripts/restore.mjs <file>");
-  const backup = JSON.parse(await readFile(file, "utf8"));
+  if (!file || args.length !== (check ? 2 : 1) || (!check && !/^postgres(ql)?:\/\//.test(url))) {
+    throw new CopyError("Use: node scripts/restore.mjs [--check] <file>. Restore requires DATABASE_URL.");
+  }
+  let backup;
+  try {
+    backup = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readFile(file)));
+  } catch {
+    throw new CopyError("Cannot read the backup. Check the file and its JSON encoding.");
+  }
+  if (check) {
+    checkCopy(backup);
+    const total = key => backup.students.reduce((sum, row) => sum + (row[key]?.length ?? 0), 0);
+    console.log(`Structure OK. Students: ${backup.students.length}, works: ${total("works")}, submissions: ${total("submissions")}, content: ${backup.content?.length ?? 0}, pictures: ${backup.pictures?.length ?? 0}.`);
+    return;
+  }
   const { default: pg } = await import("pg");
   const client = new pg.Client({ connectionString: url });
   await client.connect();
@@ -78,9 +142,8 @@ async function main(file) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  // Only the message: the details of a database error can quote the work itself.
-  main(process.argv[2]).catch(error => {
-    console.error(error.message);
+  main(process.argv.slice(2)).catch(error => {
+    console.error(error instanceof CopyError ? error.message : "Restore failed. Check the connection and target database before retrying.");
     process.exitCode = 1;
   });
 }

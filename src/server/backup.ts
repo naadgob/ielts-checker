@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import type { Db } from "./db";
 
 type StudentRecord = { id: string; name: string; created_at: string; removed_at: string | null };
@@ -48,7 +49,8 @@ async function readPieces(db: Db, now: Date) {
     const [row] = await db.query<{ type: string; bytes: Uint8Array; created_at: string }>(
       `select p.type, p.bytes, ${time("p.created_at")} from pictures p where p.id = $1`, [id]);
     pieces.push((index ? "," : "") + JSON.stringify(
-      { id, type: row!.type, createdAt: row!.created_at, data: Buffer.from(row!.bytes).toString("base64") }));
+      { id, type: row!.type, createdAt: row!.created_at, data: Buffer.from(row!.bytes).toString("base64"),
+        sha256: createHash("sha256").update(row!.bytes).digest("hex") }));
   }
   pieces.push("]}");
   return pieces;
