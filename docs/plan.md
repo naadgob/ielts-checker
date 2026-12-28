@@ -75,7 +75,7 @@
 
 ## Этап 3. Учитель ← сейчас
 
-- [?] Проверка защиты данных и восстановления копий – Astra, проверяет Claude – [отчёт](tasks/recovery-safety.report.md)
+- [x] Проверка защиты данных и восстановления копий – Astra, проверил Claude – [отчёт](tasks/recovery-safety.report.md)
 
 - [x] Аудит сайта и исправления по запросу пользователя – Astra, проверил Claude – [отчёт](tasks/site-audit.report.md)
 
