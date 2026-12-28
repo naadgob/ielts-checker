@@ -17,9 +17,9 @@
   .bar {
     position: fixed; z-index: 3; inset: auto 0 0; padding: 10px var(--gutter) calc(10px + var(--safe));
     background: var(--page); border-top: 1px solid var(--rule);
-    transition: opacity 0s .3s, pointer-events 0s .3s allow-discrete;
+    transition: opacity 0s .3s, transform 0s .3s;
   }
-  /* Keep Next in the tab order while the bar is hidden for typing. */
-  :global(body):has(:global(textarea:focus)) .bar { opacity: 0; pointer-events: none; transition-delay: 0s; }
-  .bar:focus-within { transition-delay: 0s; }
+  /* Moved off screen, not visibility: hidden, so Next stays in the tab order while typing. */
+  :global(body):has(:global(textarea:focus)) .bar { opacity: 0; transform: translateY(100%); transition-delay: 0s; }
+  .bar:focus-within { transition: none; }
 }
