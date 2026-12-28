@@ -1,0 +1,41 @@
+{
+  "id": "sample-5",
+  "topicId": "education",
+  "title": "School uniforms (balanced)",
+  "type": "both sides, with an opinion in favour",
+  "text": "Many schools require their students to wear a school uniform, but recently this policy has been criticised as being old-fashioned and even oppressive. Although I can sympathise with both sides of the argument, I fundamentally believe that uniforms are an essential component of school life and should be maintained for both practical and pedagogical reasons.\n\nThere are several arguments in favour of every child wearing the same clothes to school. First of all, this ensures that every child is treated equally. Children from less well-off backgrounds may suffer from abuse and bullying if their clothes are perceived as ‘uncool’. Uniforms also give children a sense of identity and make young people feel that they are part of a close school community within which they can help each other. This sense of belonging is increasingly important in a world where people are becoming more and more isolated by technology.\n\nHaving said that, there are considerable costs involved when parents have to purchase a whole new wardrobe that has to conform to strict uniform codes, for example sports gear and even standardised satchels in some cases. Children grow out of their clothes very quickly, and everyday wear and tear means these items have to be replaced frequently and at great expense. I also think that some students might feel stifled and repressed by being forced to wear clothes that they do not enjoy wearing.\n\nTo conclude, the main reason why I am in favour of school uniforms is their practicality. If children want to express their individual style and taste through the way they dress, they have plenty of opportunities to do this in their free time.",
+  "collocations": [
+    {
+      "phrase": "sympathise with both sides of the argument",
+      "meaning": "understand why people hold each of the two opinions"
+    },
+    {
+      "phrase": "less well-off backgrounds",
+      "meaning": "families with less money"
+    },
+    {
+      "phrase": "sense of belonging",
+      "meaning": "the feeling that you are part of a group"
+    },
+    {
+      "phrase": "considerable costs",
+      "meaning": "a lot of money to pay"
+    },
+    {
+      "phrase": "conform to strict uniform codes",
+      "meaning": "follow strict rules about school clothes"
+    },
+    {
+      "phrase": "grow out of their clothes",
+      "meaning": "become too big for their clothes"
+    },
+    {
+      "phrase": "wear and tear",
+      "meaning": "damage from normal daily use"
+    },
+    {
+      "phrase": "stifled and repressed",
+      "meaning": "not free to be yourself or show your feelings"
+    }
+  ]
+}

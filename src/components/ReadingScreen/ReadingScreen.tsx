@@ -35,8 +35,9 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
   const textPlace = useRef(0);
   const phraseBook = useMemo(() => new Map(book), [book]);
   const article = reading.kind === "article" ? reading.article : undefined;
-  const entries = useMemo(() => article ? glossaryEntries(article) : topic.collocations, [article, topic]);
-  const sections = useMemo(() => article?.sections ?? [{ heading: "", text: topic.text }], [article, topic]);
+  const essay = reading.kind === "essay" ? reading.essay : undefined;
+  const entries = useMemo(() => article ? glossaryEntries(article) : (essay ?? topic).collocations, [article, essay, topic]);
+  const sections = useMemo(() => article?.sections ?? [{ heading: "", text: (essay ?? topic).text }], [article, essay, topic]);
   const pieces = useMemo(() => sections.map(section => splitText(section.text, entries, !!article)), [sections, entries, article]);
 
   useEffect(() => {
@@ -74,11 +75,11 @@ export function ReadingScreen({ topic, reading, readings, book }: Props) {
               aria-current={id === reading.id ? "page" : undefined}>{title}</Link></li>)}</ul>
         </div>}
         <h1>{reading.title}</h1>
-        {(article || topic.source) && <p className={css.source}>{article ? <>
+        {(article || essay || topic.source) && <p className={css.source}>{article ? <>
           A short retelling of the article in <a href={article.source.url}>{article.source.name}</a>.
-        </> : topic.source}</p>}
+        </> : essay ? `Question type: ${essay.type}.` : topic.source}</p>}
         <div className={css.tabs}>
-          <Tabs label="Reading sections" sticky selected={tab} tabs={readingTabs(article, topic, entries)}
+          <Tabs label="Reading sections" sticky selected={tab} tabs={readingTabs(reading, topic, entries)}
             onChange={next => {
               if (tab === "text") textPlace.current = window.scrollY;
               if (active) close();

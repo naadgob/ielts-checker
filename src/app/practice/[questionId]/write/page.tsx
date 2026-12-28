@@ -1,4 +1,4 @@
-import { getTaskPhrases } from "@/lib/content";
+import { getSampleEssays, getTaskPhrases } from "@/lib/content";
 import { phraseKey } from "@/lib/content/reading";
 import { taskPrompt } from "@/lib/taskText";
 import { notFound } from "next/navigation";
@@ -22,7 +22,7 @@ export default async function WritePage({ params }: { params: Promise<{ question
     const question = topic.questions.find(q => q.id === questionId);
     if (!question) continue;
     return <WriteScreen key={questionId} topic={topic.name} ids={{ topicId: topic.id, questionId }}
-      phraseBook={[...getPhraseBook(topic, articles)]} question={question.prompt} type={question.type} />;
+      phraseBook={[...getPhraseBook(topic, articles, getSampleEssays(topic.id))]} question={question.prompt} type={question.type} />;
   }
   notFound();
 }

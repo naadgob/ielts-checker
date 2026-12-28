@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getArticles, getTopics } from "./index";
+import { getArticles, getSampleEssays, getTopics } from "./index";
 import { findPhrase } from "@/lib/essay/phrases";
 import { getPhraseBook, getReadings, glossaryEntries, splitText } from "./reading";
 
@@ -40,6 +40,32 @@ describe("real readings", () => {
     for (const { phrase, meaning } of topic.collocations) {
       expect(book.get(phrase.toLowerCase())).toBe(meaning);
     }
+  });
+});
+
+describe("sample essays", () => {
+  const essays = topics.flatMap(topic => getSampleEssays(topic.id));
+
+  it("stand under known topics", () => {
+    expect(Object.fromEntries(topics.map(topic => [topic.id, getSampleEssays(topic.id).map(essay => essay.id)])
+      .filter(([, ids]) => ids!.length))).toEqual({
+      environment: ["sample-1"], education: ["sample-2", "sample-4", "sample-5"],
+      society: ["sample-3", "sample-6"], health: ["sample-7", "sample-8"],
+    });
+  });
+
+  it("come after the topic's own text, and their words have meanings in Write", () => {
+    const topic = topics.find(item => item.id === "health")!;
+    const own = getSampleEssays("health");
+    expect(getReadings(topic, articles, own).map(reading => reading.id)).toEqual(["text", "sample-7", "sample-8"]);
+    expect(getPhraseBook(topic, articles, own).get("a staple diet")).toBe("the food that people eat most often");
+  });
+
+  it.each(essays.map(essay => [essay.id, essay] as const))("keep the text and mark every word in %s", (_, essay) => {
+    const pieces = splitText(essay.text, essay.collocations);
+    expect(pieces.map(piece => piece.text).join("")).toBe(essay.text);
+    expect(pieces.filter(piece => piece.entry)).toHaveLength(essay.collocations.length);
+    expect(essay.text).not.toMatch(/[{}[\]]/);
   });
 });
 
