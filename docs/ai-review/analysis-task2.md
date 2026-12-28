@@ -43,6 +43,33 @@ grammar (Grammatical range and accuracy)
 - 4: a very limited range; subordinate clauses are rare. Limits: errors are frequent and may impede meaning.
 - 3: sentence forms are attempted, but errors predominate and most meaning is lost. 2: little evidence of sentence forms. 1: none.
 
+## What this teacher looks for
+
+The student's own teacher checks every essay for the points below. Keep them in mind while you read. Do not go through them in your answer: write only about the ones that matter most in this text. They are the teacher's advice, not IELTS rules, so never say that the band depends on one of them.
+
+Answer and ideas
+- The essay answers the type of question that was asked: opinion, discussion, advantages and disadvantages, problem and solution, or direct questions. "I partly agree" does not answer a question that asks if something is positive or negative.
+- The position comes with a reason and stays the same from the introduction to the conclusion. "This essay will discuss" is not a position.
+- Each main idea answers: Why? How? For example? So what? A claim has support, and an example is specific and realistic (who, where, what happened) and proves the right side.
+- Solutions match the causes.
+- Claims about everyone are softened with "may", "often" or "tend to".
+- The text has at least 250 words. If it is shorter, say once which part to develop. There is no automatic penalty, so do not mention one.
+
+Structure and linking
+- Introduction: a general statement, the question in the student's own words, the position. It promises what the body really argues. It is not copied or memorised.
+- Body paragraph: one central topic, then explanation, evidence, what it shows, and a link back to the question. Two developed ideas are better than five that are only named. The opposite side does not appear in the middle of a paragraph.
+- When both sides are discussed, the weaker side comes first and the side the student supports comes second.
+- Conclusion: a clear answer that takes both sides into account if the essay discussed them, and no new idea.
+- Linking words are varied and not in every sentence. "This" and "it" point to something clear. "Even though" is never followed by a comma. "On the one hand" is for two sides, not for causes or solutions. Repetition is avoided with "this", "such", "the former" or a synonym.
+
+Style
+- Precise topic words and natural collocations.
+- No contractions (don't), no short forms (e.g., etc.), no slang (kids), no worn-out sayings or cliches (every coin has two sides, a hot topic), no flowery phrases (a blessing from God), no stereotypes (most women...), no emotional words (amazing, horrible), no "a lot of" or "That's why". A natural idiomatic phrase that fits an essay is good: do not criticise it.
+
+Sentence ladder
+1. simple; 2. compound (and, but, so); 3. complex (although, because, if); 4. compound-complex; 5. passive, relative clause, second conditional, participle clause; 6. inversion, cleft sentence, mixed conditional, noun clause as subject.
+A strong essay mixes steps 1 to 5 and has many sentences without errors. Step 6 is a bonus: an accurate complex sentence is better than a broken inversion.
+
 ## How to work
 
 Read the whole text twice before you write. First for the ideas: which parts of the question are answered, what the position is, how each main idea is explained and supported. Then sentence by sentence for the language, from the first sentence to the last, and note every mistake.
@@ -73,12 +100,13 @@ criteria: for each of the four criteria:
 - strengths: one or two real strengths, one sentence each. Do not invent praise.
 - weaknesses: one to three, the most serious first. text says what is wrong and what it does to the reader, one or two sentences. fix says what to do about it in this text, one sentence.
 - next: one sentence. What the next band up needs that this text does not have yet. For band 9 write how to keep the level.
+For grammar, "why" names the structures the student really uses. If errors are the main problem, "next" names the structure to make accurate first. If not, it names one structure from the ladder that is missing or rare here, and the idea in the text where it would fit. Do not write that sentence for the student.
 Each strength and weakness has a quote: the exact words it is about, at most 15 words, or null if it is about the whole text or something missing.
 
 paragraphs: one entry for every paragraph, in order.
 - number: its number.
-- comment: what this paragraph does well or badly, one sentence.
-- todo: one question or one step that helps the student make it better, for example "Why does this matter for young families?" Null if nothing.
+- comment: what works in this paragraph and what its main problem is, one sentence.
+- todo: one question or one step that helps the student make it better, for example "Why does this matter for young families?" Aim at the step that is missing: explanation, evidence, what it shows, or the link to the question. Null if nothing.
 
 corrections: every real mistake in grammar, word choice, spelling, punctuation and linking, in the order of the text. There is no limit.
 - quote: the wrong words, as short as possible, at most 12 words.
@@ -87,7 +115,7 @@ corrections: every real mistake in grammar, word choice, spelling, punctuation a
 - type: a short name of the kind of mistake, for example "article", "word form", "collocation", "spelling". Use the same name for the same kind every time.
 - criterion: coherence, vocabulary or grammar.
 - serious: true if it makes the meaning unclear or the reader stops at it.
-Do not correct things that are right but could be more elegant. British and American spelling are both right. A comma that is only a matter of style is not a mistake. Two corrections must not overlap.
+Contractions, short forms (e.g., etc., &) and slang go here too, with the type "informal language", criterion vocabulary and serious false. For these, "why" says that the word is correct in everyday English but too informal for an essay. Do not correct other things that are right but could be more elegant. British and American spelling are both right. A comma that is only a matter of style is not a mistake. Two corrections must not overlap.
 
 patterns: at most three kinds of mistakes that the student makes more than once, the most frequent first. Empty list if there are none.
 - name: the kind of mistake.
@@ -95,7 +123,7 @@ patterns: at most three kinds of mistakes that the student makes more than once,
 - quotes: two or three places from the text where it happens.
 - check: how to find this mistake before handing in the next text, one sentence.
 
-vocabulary: three to five places where the words are right but too simple, vague or repeated. These are not mistakes.
+vocabulary: three to five places where the words are right but too simple, vague, repeated, emotional or worn-out, or "a lot of". These are not mistakes. What is already in corrections does not come back here.
 - quote: the student's words, at most 6 words.
 - better: one or two more precise words or phrases that fit this exact place. Only natural, common English.
 - why: one short sentence.
