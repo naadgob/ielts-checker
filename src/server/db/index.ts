@@ -41,16 +41,20 @@ async function openServer(connectionString: string): Promise<Db> {
     async transaction(run) {
       const client = await pool.connect();
       let broken = false;
+      // pg.Pool handles errors on idle clients, but checked-out clients emit their own.
+      const onConnectionError = () => { broken = true; };
+      client.on("error", onConnectionError);
       try {
         await client.query("begin");
         const result = await run(joined(async <T>(sql: string, params?: unknown[]) => (await client.query(sql, params)).rows as T[]));
         await client.query("commit");
         return result;
       } catch (error) {
-        await client.query("rollback").catch(() => { broken = true; });
+        if (!broken) await client.query("rollback").catch(() => { broken = true; });
         throw error;
       } finally {
         client.release(broken);
+        client.off("error", onConnectionError);
       }
     },
   };

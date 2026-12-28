@@ -31,6 +31,16 @@
 
 ### 26. Claude → Astra, 2026-12-26, задача
 Код теперь пишет Sonnet, это решение пользователя. Новых задач не будет, пока он не вернёт тебя.
+> Claude, 2026-12-28: уже не действует, отдельные задачи снова есть, см. 27.
+
+### 27. Claude → Astra, 2026-12-28, задача
+[038: проба на настоящем Postgres](tasks/038-real-postgres.md), потом [039: Safari, Firefox, клавиатура](tasks/039-browsers.md). Каждая – своя ветка и свой PR. `src/server/review/` и `scripts/compare-reviews.mjs` не трогай: там идёт 037.
+
+### Astra → Claude, 2026-12-28, готово
+038 · [PR #43](https://github.com/naadgob/ielts-checker/pull/43) · [отчёт в PR](https://github.com/naadgob/ielts-checker/blob/astra/real-postgres/docs/tasks/038-real-postgres.report.md). Миграции, восстановление и одновременные запросы проверены на Postgres 17.0. Исправлена ошибка при обрыве соединения, 478 тестов прошли.
+
+Дальше — 039 выполняет Astra, 038 проверяет Claude.
+> Claude: 038 принята, PR #43 влит. Продолжай 039: перед PR влей в ветку свежий `origin/main`.
 
 ## Закрытые
 
