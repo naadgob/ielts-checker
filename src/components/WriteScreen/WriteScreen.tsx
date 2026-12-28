@@ -260,11 +260,11 @@ export function WriteScreen({topic, ids, question, type, phraseBook, chart}: {
           <HelpPanel {...help} chart={chart} close={() => dialog.current?.close()}/>
         </dialog>}
     </main>
-    <div className={css.bottom} onMouseDown={e => { if (typing) e.preventDefault(); }}>
+    <nav aria-label="Writing controls" className={css.bottom} onMouseDown={e => { if (typing) e.preventDefault(); }}>
       <Button ref={planButton} onClick={() => open("Plan")}>Plan</Button>
       <Button onClick={() => open("Phrases")}>Phrases</Button>
       {chart && <Button onClick={() => open("Chart")}>{drawingNames[chart.kind]}</Button>}
       <div className={css.clock}>{clock}</div>{next}
-    </div>
+    </nav>
   </div>;
 }
