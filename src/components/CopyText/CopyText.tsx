@@ -7,7 +7,8 @@ export function CopyText({ text, label, fieldLabel, primary, className, select, 
   text: string; label: string; fieldLabel: string; primary?: boolean; className?: string;
   select?: () => void; copied?: string;
 }) {
-  const [result, setResult] = useState<"copied" | "fallback">();
+  const [attempt, setAttempt] = useState<{ text: string; result: "copied" | "fallback" }>();
+  const result = attempt?.text === text ? attempt.result : undefined;
   const field = useRef<HTMLTextAreaElement>(null);
 
   useLayoutEffect(() => {
@@ -23,14 +24,14 @@ export function CopyText({ text, label, fieldLabel, primary, className, select, 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      setResult("copied");
+      setAttempt({ text, result: "copied" });
     } catch {
       if (result === "fallback") {
         select?.();
         field.current?.focus({ preventScroll: true });
         field.current?.select();
       }
-      setResult("fallback");
+      setAttempt({ text, result: "fallback" });
     }
   }
 

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { taskOf } from "@/lib/tasks";
 import { submittedHref } from "@/lib/submissions";
 import type { QueueItem } from "@/server/submissions";
@@ -9,6 +10,17 @@ import { When } from "../When/When";
 import css from "./Students.module.css";
 
 export function ReviewQueue({ queue }: { queue: QueueItem[] }) {
+  const router = useRouter();
+  useEffect(() => {
+    // Without a connection a refresh reloads the whole page and shows a browser error.
+    const refresh = () => { if (navigator.onLine) router.refresh(); };
+    window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
+    };
+  }, [router]);
   const [showAll, setShowAll] = useState(false);
   return <section className={css.queue} aria-labelledby="queue-heading">
     <h2 id="queue-heading">To review <span className={css.count}>{queue.length}</span></h2>

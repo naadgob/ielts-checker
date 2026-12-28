@@ -17,6 +17,7 @@
 .row li[data-current] { color: var(--on-cover); font-weight: 600; border-color: currentColor; }
 .end { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
 .timer { display: flex; align-items: center; gap: .75rem; font-variant-numeric: tabular-nums; font-weight: 600; min-height: 44px; min-width: 44px; justify-content: center; }
+.timer svg { display: none; }
 .timer span { border: 1px solid var(--edge); border-radius: 6px; padding: 7px; width: 5rem; }
 .timer:hover span { border-color: var(--ink); }
 .band .timer span { border-color: var(--on-cover); }
@@ -44,7 +45,8 @@
   .row nav { position: relative; flex: none; }
   .row nav button { display: flex; align-items: center; gap: 4px; height: 44px; }
   .row ol,.timer span { display: none; }
-  .timer[aria-label="Restart timer"] { gap: 4px; }
+  .timer { gap: 4px; }
+  .timer svg { display: block; }
   .timer[aria-label="Restart timer"] span { display: inline; width: auto; padding: 4px; }
   .row ol[data-open=true] { display: block; position: absolute; top: 100%; right: 0; z-index: 1; padding: 8px 24px; background: var(--panel); color: var(--ink); }
   .row ol[data-open=true] li[data-current] { color: var(--ink); }
