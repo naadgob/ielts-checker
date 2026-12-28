@@ -92,7 +92,7 @@ describe("Task 1 materials", () => {
     expect(tasks.map(task => task.id)).toContain(sample.questionId);
     const paragraphs = sample.essay.split("\n");
     const quotes: { paragraph: number; text: string }[] = [];
-    JSON.stringify(sample.answer, (key, value) => {
+    JSON.stringify(sample.analysis, (key, value) => {
       if (key === "quote" && value) quotes.push(value);
       return value;
     });

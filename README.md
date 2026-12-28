@@ -41,12 +41,15 @@ npm run check    # типы, тесты, сборка (база и настро�
 
 | Переменная | Что это |
 |---|---|
-| `ANTHROPIC_API_KEY` | ключ API. Только в `.env.local` и в настройках Vercel (Environment Variables), не в коде и не в git |
+| `ANTHROPIC_API_KEY` | ключ API Anthropic: баллы. Только в `.env.local` и в настройках Vercel (Environment Variables), не в коде и не в git |
+| `OPENAI_API_KEY` | ключ API OpenAI: разбор эссе. Хранить так же |
 | `AI_REVIEW=on` | показывать ученикам проверку ИИ. Любое другое значение – пример |
+
+Проверка включена, только когда есть оба ключа и `AI_REVIEW=on`, иначе ученик видит пример.
 
 Выключатель отдельный, потому что балл настоящим эссе не ставим, пока не сравнили ИИ с учителем ([формат результата](docs/review-format.md)). Порядок такой:
 
-1. Положите ключ в `.env.local`, `AI_REVIEW` не ставьте.
+1. Положите оба ключа в `.env.local`, `AI_REVIEW` не ставьте.
 2. Сложите эссе с баллами учителя в папку `graded/` (в git не попадает), по файлу `*.json` на эссе:
    `{ "question": "…", "essay": "…", "criteria": { "task": 6, "coherence": 6, "vocabulary": 7, "grammar": 6 } }`
 3. `node --env-file=.env.local scripts/compare-reviews.mjs graded` покажет число эссе. С `--yes` отправит их: **это платно**.

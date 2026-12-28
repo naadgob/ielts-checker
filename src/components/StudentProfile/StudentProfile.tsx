@@ -81,7 +81,7 @@ function Scores({ profile }: { profile: Profile }) {
           <Link className={css.row} href={essayHref(student.id, review.questionId)} prefetch={false}>
             <span>
               <strong>{titles[review.questionId]}</strong>
-              <span className={css.note}>{scores.criteria.map(({ id }) => criterionLabels[id] + " " + review.criteria[id].band).join(" · ")}</span>
+              <span className={css.note}>{scores.criteria.map(({ id }) => criterionLabels[id] + " " + review.bands[id]).join(" · ")}</span>
               {changed && <span className={css.note}>The essay changed after this check.</span>}
             </span>
             <span className={css.meta}><strong className={css.bandNumber}>{formatBand(review.band)}</strong><When iso={review.createdAt} day /></span>

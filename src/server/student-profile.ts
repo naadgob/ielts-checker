@@ -121,7 +121,7 @@ export function countScores(reviews: Review[], drafts: ReadonlyMap<string, strin
     return { review, changed: draft !== undefined && draft !== review.essay };
   });
   if (!checks.length) return null;
-  const criteria = criterionIds.map(id => ({ id, band: mean(checks.map(({ review }) => review.criteria[id].band)) }));
+  const criteria = criterionIds.map(id => ({ id, band: mean(checks.map(({ review }) => review.bands[id])) }));
   const byTask = ([2, 1] as const).flatMap(task => {
     const bands = checks.filter(({ review }) => taskOf(review.questionId) === task).map(({ review }) => review.band);
     return bands.length ? [{ task, band: mean(bands), count: bands.length }] : [];
@@ -138,7 +138,8 @@ export function parseProfileItems(rows: { kind: string; key: string; value: unkn
       item = syncItemSchema.safeParse({ kind, key, value: { ...value, updatedAt: updated_at.toISOString() }, version }).data;
     }
     if (item?.kind === "draft") drafts.set(key, item.value.essay);
-    if (item?.kind === "review" && item.value.source === "ai") reviews.push(item.value);
+    // Records of the old form count as absent, as on the result page.
+    if (item?.kind === "review" && "format" in item.value && item.value.source === "ai") reviews.push(item.value);
   }
   return { drafts, reviews };
 }
@@ -216,8 +217,9 @@ export async function myWork(db: Db, id: string) {
     /** Questions with work on the server, which the browser may not have received yet. */
     started: result.works.map(work => work.questionId),
     scores: scores && { ...scores, checks: scores.checks.map(({ changed, review }) => {
-      const { questionId, band, createdAt, essay, criteria } = review;
-      return { changed, review: { questionId, band, createdAt, essay, criteria } };
+      const { questionId, band, createdAt, essay, bands } = review;
+      const analysis = review.analysis && { criteria: review.analysis.criteria };
+      return { changed, review: { questionId, band, createdAt, essay, bands, analysis } };
     }) },
     mistakes,
     titles,

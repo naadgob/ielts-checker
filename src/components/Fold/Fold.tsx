@@ -6,7 +6,7 @@ import css from "./Fold.module.css";
 
 /** A row that folds its section. With wideOpen it is always open, with no button, from 1100px. */
 export function Fold({ id, title, sub, note, open, onToggle, wideOpen, children }: {
-  id: string; title: string; /** A second line under the title. */ sub?: ReactNode; note?: ReactNode; open: boolean; onToggle: () => void; wideOpen?: boolean; children: ReactNode;
+  id: string; title: ReactNode; /** A second line under the title. */ sub?: ReactNode; note?: ReactNode; open: boolean; onToggle: () => void; wideOpen?: boolean; children: ReactNode;
 }) {
   function press(event: MouseEvent<HTMLButtonElement>) {
     const row = event.currentTarget;

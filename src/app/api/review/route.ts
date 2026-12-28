@@ -4,11 +4,11 @@ import { isSameOrigin } from "@/server/auth/origin";
 import { loadContent, loadTask } from "@/server/content";
 import { getStudent } from "@/server/auth/request";
 import { getDb } from "@/server/db";
-import { findPicture, type PictureType } from "@/server/pictures";
 import { reviewEssay } from "@/server/review";
-import { aiSource, createClient, studentKey } from "@/server/review/ai";
-import { limitedSource } from "@/server/review/limit";
+import { aiKeys, aiSource, createClient } from "@/server/review/ai";
+import { limitedSource, saveCheck } from "@/server/review/limit";
 import { sampleSource } from "@/server/review/sample";
+import { taskPictures } from "@/server/review/task";
 import { visualText } from "@/server/review/visual-text";
 
 const requestSchema = z.strictObject({ questionId: z.string(), essay: z.string() });
@@ -37,18 +37,15 @@ export async function POST(request: Request) {
     : (await loadContent()).topics.flatMap(topic => topic.questions).find(item => item.id === questionId)?.prompt;
   if (!question) return new Response(null, { status: 404 });
 
-  const key = studentKey();
+  const keys = aiKeys();
   // The example review needs no pictures.
-  const pictures: { type: PictureType; data: string }[] = [];
-  for (const visual of key ? task?.visuals ?? [] : []) {
-    if (visual.type !== "picture") continue;
-    const found = await findPicture(await getDb(), visual.picture);
-    // A check without the picture would judge numbers it cannot see.
-    if (!found) return Response.json({ ok: false, reason: "unavailable" });
-    pictures.push({ type: found.type, data: found.bytes.toString("base64") });
-  }
-  const source = key
-    ? limitedSource(await getDb(), student.id, spent => aiSource(createClient(key), spent))
+  const pictures = keys ? await taskPictures(await getDb(), task) : [];
+  if (!pictures) return Response.json({ ok: false, reason: "unavailable" });
+  const source = keys
+    ? limitedSource(await getDb(), student.id, spent => aiSource(createClient(keys.anthropic), spent))
     : sampleSource;
-  return Response.json(await reviewEssay({ questionId, question, essay, data: task && visualText(task), pictures }, source, new Date()));
+  const result = await reviewEssay({ questionId, question, essay, data: task && visualText(task), pictures }, source, new Date());
+  // Before the answer: the browser asks for the analysis right after it.
+  if (keys && result.ok) await saveCheck(await getDb(), result.review);
+  return Response.json(result);
 }

@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { draftSchema } from "@/lib/storage/schema";
-import { reviewSchema } from "./review";
+import { oldReviewSchema, reviewSchema } from "./review";
 
 const key = z.string().min(1);
 const revision = z.int().nonnegative();
 const draft = z.strictObject({ kind: z.literal("draft"), key, value: draftSchema });
-const review = z.strictObject({ kind: z.literal("review"), key, value: reviewSchema });
+// The old form too: the browser parses the whole answer, and one old record must not stop all the others.
+const review = z.strictObject({ kind: z.literal("review"), key, value: z.union([reviewSchema, oldReviewSchema]) });
 const phrases = z.strictObject({ kind: z.literal("phrases"), key, value: z.array(z.string()) });
 const matches = (entry: z.infer<typeof draft | typeof review | typeof phrases>) =>
   entry.kind === "phrases" || entry.key === entry.value.questionId;

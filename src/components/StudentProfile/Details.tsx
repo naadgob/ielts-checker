@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { formatBand } from "@/lib/review/criteria";
-import type { CriterionId, Review } from "@/types/review";
+import type { Analysis, CriterionId, Review } from "@/types/review";
 import type { Profile, ProfileWork, WorkStatus } from "@/server/student-profile";
 import { Fold } from "../Fold/Fold";
 import { Tabs, TabPanel } from "../Tabs/Tabs";
@@ -35,16 +35,20 @@ function Source({ href, children }: { href: string | undefined; children: ReactN
 }
 
 export function CriterionAdvice({ criterion, checks, titles, href }: {
-  criterion: CriterionId; checks: { review: Pick<Review, "questionId" | "createdAt" | "criteria"> }[];
+  criterion: CriterionId;
+  checks: { review: Pick<Review, "questionId" | "createdAt" | "bands"> & { analysis: Pick<Analysis, "criteria"> | null } }[];
   titles: Profile["titles"]; href: Href;
 }) {
-  const advice = checks.filter(({ review }) => review.criteria[criterion].improve);
+  const advice = checks.flatMap(({ review }) => {
+    const weakness = review.analysis?.criteria[criterion].weaknesses[0];
+    return weakness ? { review, text: weakness.text } : [];
+  });
   return <>
     <p className={css.note}>{advice.length ? "What AI advised to improve" : "No advice from AI here."}</p>
-    {advice.map(({ review }) => <div className={css.example} key={review.questionId}>
-      <p>{review.criteria[criterion].improve?.text}</p>
+    {advice.map(({ review, text }) => <div className={css.example} key={review.questionId}>
+      <p>{text}</p>
       <Source href={href(review.questionId)}>
-        {titles[review.questionId]}, <When iso={review.createdAt} day /> · band {review.criteria[criterion].band}
+        {titles[review.questionId]}, <When iso={review.createdAt} day /> · band {review.bands[criterion]}
       </Source>
     </div>)}
   </>;

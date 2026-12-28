@@ -61,6 +61,7 @@ priorities: the two or three changes that would raise the result most, the most 
 - title: at most 6 words.
 - what: what is wrong now and where. One or two sentences.
 - how: what exactly to do. One to three short sentences.
+- criterion: the one criterion this change helps most: task, coherence, vocabulary or grammar.
 
 question: every part of the question, one entry each. The student's own position is one more part if the question asks for it.
 - part: the part of the question, in a few words.

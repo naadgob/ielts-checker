@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getTasks, getTopics } from "@/lib/content";
+import { oldReview, testReview } from "@/lib/review/test-review";
 import { emptyDraft } from "@/lib/storage";
 import type { Review } from "@/types/review";
 import { countMistakes, countScores, daysWithoutWork, distinctMarks, orderStudents, parseProfileItems, stepName, workStatus } from "./student-profile";
@@ -7,18 +8,16 @@ import type { WorkRow } from "./teacher-works";
 
 const date = "2026-12-27T12:00:00Z";
 function review(questionId: string, band: number, day: number, source: Review["source"] = "ai"): Review {
-  const criterion = { band: 6, good: null, improve: null };
-  return {
-    questionId, band, source, createdAt: new Date(Date.UTC(2026, 11, day)).toISOString(),
-    essay: "Original essay.", question: "", next: "", corrections: [],
-    criteria: { task: criterion, coherence: criterion, vocabulary: criterion, grammar: criterion },
-  };
+  return testReview({
+    questionId, band, source, checkId: source === "ai" ? crypto.randomUUID() : null,
+    createdAt: new Date(Date.UTC(2026, 11, day)).toISOString(), essay: "Original essay.", question: "",
+  });
 }
 
 describe("scores", () => {
   it("averages both tasks, rounds ties up to a half band and leaves out the sample", () => {
     const a = review("task1-museums", 6, 1), b = review("crime-1", 6.5, 3);
-    b.criteria = { ...b.criteria, grammar: { ...b.criteria.grammar, band: 5 } };
+    b.bands = { ...b.bands, grammar: 5 };
     const scores = countScores([b, review("crime-2", 9, 4, "sample"), a], new Map([["task1-museums", "Edited."]]));
     expect(scores).toMatchObject({ band: 6.5,
       checks: [{ review: b, changed: false }, { review: a, changed: true }],
@@ -89,7 +88,8 @@ it("skips corrupt rows, keeps valid essays and rejects examples", () => {
   const row = (kind: string, key: string, value: unknown) => ({ kind, key, value, version: 1, updated_at: new Date(date) });
   const draft = { ...emptyDraft("crime-1", new Date(date)), essay: "A text.", updatedAt: "invalid" };
   const items = parseProfileItems([row("draft", "crime-1", draft), row("draft", "wrong-key", draft),
-    row("review", "bad", {}), row("draft", "bad", {}), row("review", "sample", review("sample", 6, 1, "sample"))]);
+    row("review", "bad", {}), row("draft", "bad", {}), row("review", "sample", review("sample", 6, 1, "sample")),
+    row("review", "old", { ...oldReview("old"), source: "ai" })]);
   expect(items).toEqual({ drafts: new Map([["crime-1", "A text."]]), reviews: [] });
 });
 

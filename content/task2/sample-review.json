@@ -1,36 +1,287 @@
 {
   "questionId": "crime-1",
   "essay": "Crime is a serious problem in many countries. Some people think longer prison sentences are the best answer, while others prefer different methods. This essay will discuss both views.\nOn the one hand, long sentences can protect society. When a violent offender is in prison, he cannot hurt other people. Long sentences can also deter people from breaking the law, because nobody want to lose twenty years of freedom. For example, a person who plans a robbery may stop if he knows the punishment. Families of victims also feel that justice has been done, and this is important for their future.\nIn the other hand, prison does not tackle the root causes of crime. Many people commit crimes because they are poor or did not finish school. If they learn a job, they can find work and live without crime. Community service is also useful, because offenders repair some of the harm. Schools can give young people many informations about the law. Another problem is that prisons are very expensive, and this money could pay for more teachers and doctors. Some prisoners meet other criminals there and become more dangerous.\nIn conclusion, long sentences are necessary for violent criminals, but I believe that education and work are better ways to reduce crime in general. Governments should to spend more money on training, both inside and outside prison. If people have a real chance to change, fewer of them will return to crime, and our streets will be safer for everyone.",
-  "answer": {
-    "next": "Give your opinion in the introduction too. Then the reader knows your position from the start.",
+  "bands": {
+    "task": 6,
+    "coherence": 6,
+    "vocabulary": 7,
+    "grammar": 6
+  },
+  "analysis": {
+    "summary": "You discuss both views and organise them in clear paragraphs. Your main problem is that your opinion appears only in the conclusion, and some ideas are listed but not explained.",
+    "priorities": [
+      {
+        "title": "Show your opinion from the start",
+        "what": "Your introduction only says that you will discuss both views. The reader learns your position in the last paragraph.",
+        "how": "Add your position to the introduction. Then check that your conclusion says the same thing.",
+        "criterion": "task"
+      },
+      {
+        "title": "Explain fewer ideas in Body 2",
+        "what": "Body 2 moves from poverty to community service, schools, cost and other criminals. None of them has an example.",
+        "how": "Choose two ideas. For each one, explain why it happens and add one example.",
+        "criterion": "coherence"
+      },
+      {
+        "title": "Check verbs and countable nouns",
+        "what": "Small mistakes such as “nobody want” and “many informations” distract the reader.",
+        "how": "Read your essay once only for verbs, and once only for nouns.",
+        "criterion": "grammar"
+      }
+    ],
+    "question": [
+      {
+        "part": "The view that longer sentences are best",
+        "answered": "fully",
+        "comment": "Body 1 gives two reasons and an example about a robbery."
+      },
+      {
+        "part": "The view that other methods are better",
+        "answered": "partly",
+        "comment": "Body 2 names several methods, but does not explain how well they work."
+      },
+      {
+        "part": "Your own opinion",
+        "answered": "partly",
+        "comment": "Your opinion is clear in the conclusion, but the introduction does not show it."
+      }
+    ],
     "criteria": {
       "task": {
-        "band": 6,
-        "good": { "text": "You discuss both views, and your conclusion gives a clear opinion.", "quote": { "paragraph": 4, "text": "I believe that education and work are better ways to reduce crime in general" } },
-        "improve": { "text": "Your introduction does not say what you think. Add your opinion here.", "quote": { "paragraph": 1, "text": "This essay will discuss both views." } }
+        "why": "You cover both views and give an opinion. Some ideas are only named, and your position comes late.",
+        "strengths": [
+          {
+            "text": "Your conclusion gives a clear opinion.",
+            "quote": {
+              "paragraph": 4,
+              "text": "I believe that education and work are better ways to reduce crime in general"
+            }
+          }
+        ],
+        "weaknesses": [
+          {
+            "text": "Your introduction tells the reader your plan but not your position.",
+            "quote": {
+              "paragraph": 1,
+              "text": "This essay will discuss both views."
+            },
+            "fix": "Say in the introduction which view you support."
+          },
+          {
+            "text": "The idea about schools stops before you explain its effect.",
+            "quote": {
+              "paragraph": 3,
+              "text": "Schools can give young people many informations about the law."
+            },
+            "fix": "Explain how this knowledge changes what young people do."
+          }
+        ],
+        "next": "The next band needs a position that is clear from start to finish and ideas that are explained more fully."
       },
       "coherence": {
-        "band": 6,
-        "good": { "text": "Each view has its own paragraph, so your essay is easy to follow.", "quote": null },
-        "improve": { "text": "Body 2 has too many ideas. Choose two and explain them more. The cost of prison could go.", "quote": { "paragraph": 3, "text": "Another problem is that prisons are very expensive" } }
+        "why": "Your essay has a clear order, and each view has its own paragraph. Inside Body 2 the ideas change too quickly.",
+        "strengths": [
+          {
+            "text": "Each view has its own paragraph, so your essay is easy to follow.",
+            "quote": null
+          }
+        ],
+        "weaknesses": [
+          {
+            "text": "The cost of prison is a new topic in the middle of a paragraph about the causes of crime.",
+            "quote": {
+              "paragraph": 3,
+              "text": "Another problem is that prisons are very expensive"
+            },
+            "fix": "Keep only the ideas that support the main point of this paragraph."
+          }
+        ],
+        "next": "The next band needs one clear main idea in each paragraph, with every sentence connected to it."
       },
       "vocabulary": {
-        "band": 7,
-        "good": { "text": "You use topic phrases correctly.", "quote": { "paragraph": 3, "text": "tackle the root causes of crime" } },
-        "improve": { "text": "You use the word “crime” many times. Sometimes you can say “offending” or “breaking the law”.", "quote": { "paragraph": 3, "text": "live without crime" } }
+        "why": "You use topic phrases well, and your meaning is clear. A few word combinations are not natural.",
+        "strengths": [
+          {
+            "text": "You use a precise topic phrase correctly.",
+            "quote": {
+              "paragraph": 3,
+              "text": "tackle the root causes of crime"
+            }
+          }
+        ],
+        "weaknesses": [
+          {
+            "text": "“Learn a job” is not a natural combination, so the reader stops for a moment.",
+            "quote": {
+              "paragraph": 3,
+              "text": "learn a job"
+            },
+            "fix": "When you learn a new noun, write down the verb that goes with it."
+          }
+        ],
+        "next": "The next band needs more precise words and very few mistakes in word combinations."
       },
       "grammar": {
-        "band": 6,
-        "good": { "text": "You use complex sentences with “when”, “because” and “if”.", "quote": { "paragraph": 2, "text": "When a violent offender is in prison, he cannot hurt other people." } },
-        "improve": { "text": "Check the verb after words like “nobody” and “should”.", "quote": { "paragraph": 2, "text": "nobody want" } }
+        "why": "You use both simple and complex sentences. Some basic mistakes with verbs and nouns remain.",
+        "strengths": [
+          {
+            "text": "You use a complex sentence with “when” correctly.",
+            "quote": {
+              "paragraph": 2,
+              "text": "When a violent offender is in prison, he cannot hurt other people."
+            }
+          }
+        ],
+        "weaknesses": [
+          {
+            "text": "The verb does not match its subject, and this is easy to notice.",
+            "quote": {
+              "paragraph": 2,
+              "text": "nobody want"
+            },
+            "fix": "Find the subject of each sentence and check the ending of its verb."
+          }
+        ],
+        "next": "The next band needs more sentences without any mistakes."
       }
     },
+    "paragraphs": [
+      {
+        "number": 1,
+        "comment": "You introduce the topic and both views in three short sentences.",
+        "todo": "Which view do you support?"
+      },
+      {
+        "number": 2,
+        "comment": "Two reasons and an example support this view.",
+        "todo": null
+      },
+      {
+        "number": 3,
+        "comment": "There are good ideas here, but too many for one paragraph.",
+        "todo": "Which two ideas are the strongest?"
+      },
+      {
+        "number": 4,
+        "comment": "You answer the question and explain your choice.",
+        "todo": "What kind of training would help most?"
+      }
+    ],
     "corrections": [
-      { "quote": { "paragraph": 2, "text": "nobody want" }, "corrected": "nobody wants", "why": "“Nobody” is singular, so we say “wants”.", "criterion": "grammar" },
-      { "quote": { "paragraph": 3, "text": "In the other hand" }, "corrected": "On the other hand", "why": "The fixed phrase is “on the other hand”.", "criterion": "coherence" },
-      { "quote": { "paragraph": 3, "text": "learn a job" }, "corrected": "learn a trade", "why": "We learn a trade or a skill, and we get a job.", "criterion": "vocabulary" },
-      { "quote": { "paragraph": 3, "text": "many informations" }, "corrected": "a lot of information", "why": "“Information” has no plural form, so we do not use “many” with it.", "criterion": "grammar" },
-      { "quote": { "paragraph": 4, "text": "should to spend" }, "corrected": "should spend", "why": "After “should”, use the verb without “to”.", "criterion": "grammar" }
+      {
+        "quote": {
+          "paragraph": 2,
+          "text": "nobody want"
+        },
+        "corrected": "nobody wants",
+        "why": "“Nobody” is singular, so we say “wants”.",
+        "criterion": "grammar",
+        "type": "agreement",
+        "serious": false
+      },
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "In the other hand"
+        },
+        "corrected": "On the other hand",
+        "why": "The fixed phrase is “on the other hand”.",
+        "criterion": "coherence",
+        "type": "linking phrase",
+        "serious": false
+      },
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "learn a job"
+        },
+        "corrected": "learn a trade",
+        "why": "We learn a trade or a skill, and we get a job.",
+        "criterion": "vocabulary",
+        "type": "collocation",
+        "serious": true
+      },
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "many informations"
+        },
+        "corrected": "a lot of information",
+        "why": "“Information” has no plural form, so we do not use “many” with it.",
+        "criterion": "grammar",
+        "type": "uncountable noun",
+        "serious": false
+      },
+      {
+        "quote": {
+          "paragraph": 4,
+          "text": "should to spend"
+        },
+        "corrected": "should spend",
+        "why": "After “should”, use the verb without “to”.",
+        "criterion": "grammar",
+        "type": "verb form",
+        "serious": false
+      }
+    ],
+    "patterns": [
+      {
+        "name": "Verb forms",
+        "rule": "The verb changes with its subject, and after “should” it has no “to”. For example: “Everybody likes music. They should practise.”",
+        "quotes": [
+          {
+            "paragraph": 2,
+            "text": "nobody want"
+          },
+          {
+            "paragraph": 4,
+            "text": "should to spend"
+          }
+        ],
+        "check": "Underline every verb and look at the word before it."
+      }
+    ],
+    "vocabulary": [
+      {
+        "quote": {
+          "paragraph": 1,
+          "text": "a serious problem"
+        },
+        "better": [
+          "a major concern"
+        ],
+        "why": "This is more formal and less common."
+      },
+      {
+        "quote": {
+          "paragraph": 3,
+          "text": "very expensive"
+        },
+        "better": [
+          "costly"
+        ],
+        "why": "One precise word is stronger than “very” with a simple word."
+      },
+      {
+        "quote": {
+          "paragraph": 4,
+          "text": "have a real chance"
+        },
+        "better": [
+          "have a genuine opportunity"
+        ],
+        "why": "This fits the formal style of an essay."
+      }
+    ],
+    "practice": [
+      {
+        "task": "Write two different introductions for this question: one supports longer sentences, the other supports different methods. Do not write the essay.",
+        "goal": "A clear position"
+      },
+      {
+        "task": "Take one idea from Body 2. Write down why it happens, what the result is and one example, in notes.",
+        "goal": "Explaining an idea fully"
+      }
     ]
   }
 }

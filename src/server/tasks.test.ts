@@ -2,6 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import sample from "../../content/task1/sample-review.json";
 import { GET as readPicture } from "@/app/pictures/[id]/route";
+import { POST as analysis } from "@/app/api/review/analysis/route";
 import { POST as review } from "@/app/api/review/route";
 import { POST as upload } from "@/app/teacher/pictures/route";
 import { getTasks } from "@/lib/content";
@@ -14,6 +15,7 @@ import { editorEntry, getContent, saveTask, setHidden, undoChanges, type SaveRes
 import { getDb, type Db } from "./db";
 import { migrate } from "./db/migrations";
 import { addPicture, findPicture, maxPictureBytes, missingPictures, pictureType } from "./pictures";
+import { rawAnalysis, rawBands } from "./review/test-answers";
 import { visualText } from "./review/visual-text";
 import { myWork } from "./student-profile";
 import { addStudent } from "./students";
@@ -251,10 +253,11 @@ describe("the AI check of a teacher's task", () => {
   it("sends the pictures before the text, and nothing new without them", async () => {
     vi.stubEnv("ANTHROPIC_BASE_URL", "http://fake.test");
     vi.stubEnv("ANTHROPIC_API_KEY", "test");
+    vi.stubEnv("OPENAI_API_KEY", "test");
     vi.stubEnv("AI_REVIEW", "on");
     const api = vi.fn(async (_url: string, _init: RequestInit) => Response.json({
       id: "msg_1", type: "message", role: "assistant", model: "claude-sonnet-5-6", stop_reason: "end_turn", stop_sequence: null,
-      usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: "text", text: JSON.stringify(sample.answer) }],
+      usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: "text", text: JSON.stringify(rawBands()) }],
     }));
     vi.stubGlobal("fetch", api);
     who.student = await addStudent(db, "Anna");
@@ -265,12 +268,37 @@ describe("the AI check of a teacher's task", () => {
         body: JSON.stringify({ questionId, essay: sample.essay }),
       }));
       expect(response.status).toBe(200);
+      // For the second request below.
+      checkId = (await response.json()).review.checkId;
       return JSON.parse(api.mock.calls.at(-1)![1].body as string).messages[0].content;
     };
+    let checkId = "";
+    const analyse = async () => (await analysis(new Request("http://site.test/api/review/analysis", {
+      method: "POST", headers: { host: "site.test", origin: "http://site.test" }, body: JSON.stringify({ checkId }),
+    }))).json();
     const content = await check(own.id);
     expect(content[0]).toEqual({ type: "image", source: { type: "base64", media_type: "image/png", data: png.toString("base64") } });
     expect(content[1]).toMatchObject({ type: "text", text: expect.stringContaining("<task>The chart shows sales.") });
     expect(content).toHaveLength(2);
+    const bandsAnswer = api.getMockImplementation()!;
+    api.mockImplementation(async () => Response.json({ status: "completed", usage: { input_tokens: 1, output_tokens: 1 },
+      output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(rawAnalysis()) }] }] }));
+    // A picture that is gone between the two requests costs no attempt.
+    const [kept] = await db.query<{ id: string }>("select id from pictures");
+    await db.query("update pictures set id = gen_random_uuid()");
+    const calls = api.mock.calls.length;
+    expect(await analyse()).toEqual({ ok: false, reason: "unavailable" });
+    expect(api).toHaveBeenCalledTimes(calls);
+    expect(await db.query("select analysis_tries as tries from review_checks where check_id = $1", [checkId])).toEqual([{ tries: 0 }]);
+    await db.query("update pictures set id = $1", [kept!.id]);
+    // A task hidden after the check is still analysed, with its picture before the text.
+    await setHidden(db, "task", own.id, true);
+    expect(await analyse()).toMatchObject({ ok: true });
+    const [, user] = JSON.parse(api.mock.calls.at(-1)![1].body as string).input;
+    expect(user.content[0]).toEqual({ type: "input_image", image_url: "data:image/png;base64," + png.toString("base64") });
+    expect(user.content[1].text).toContain("<task>The chart shows sales.");
+    await setHidden(db, "task", own.id, false);
+    api.mockImplementation(bandsAnswer);
     expect(typeof await check(getTasks()[0]!.id)).toBe("string");
 
     await setHidden(db, "task", own.id, true);

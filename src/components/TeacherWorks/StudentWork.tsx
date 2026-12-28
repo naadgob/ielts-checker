@@ -98,7 +98,7 @@ export function StudentWork({ work, topic, prompt, ideaPrompts, chart, submissio
           </> : <p>{versions.length ? "The essay was erased. See Earlier versions." : "No essay yet."}</p>}
           {checked && <div className={css.result}>
             <p><strong>Estimated band {formatBand(checked.band)}</strong></p>
-            <p>{checked.next}</p>
+            {checked.analysis && <p>{checked.analysis.priorities[0]!.how}</p>}
             {checked.essay !== essay && <p>The essay changed after this check.</p>}
           </div>}
         </section>

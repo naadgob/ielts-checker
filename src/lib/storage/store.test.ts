@@ -1,4 +1,4 @@
-import type { Review } from "@/types/review";
+import { oldReview, testAnalysis, testReview } from "@/lib/review/test-review";
 import { expect, it } from "vitest";
 import { createLocalDraftStore, emptyDraft, startTimer, remainingMs, resetTimer } from "./index";
 
@@ -143,13 +143,7 @@ it("stores only the latest valid review independently from its draft", () => {
   const store = createLocalDraftStore(storage);
   const draft = { ...emptyDraft("crime-2", new Date()), essay: "Student text." };
   const key = "ielts:v1:review:crime-2";
-  const review = {
-    questionId: draft.questionId, question: "Question", essay: "Sample text.",
-    source: "sample" as const, createdAt: draft.updatedAt, band: 6, next: "Review your essay.",
-    criteria: Object.fromEntries(["task", "coherence", "vocabulary", "grammar"].map(id =>
-      [id, { band: 6, good: null, improve: null }])) as Review["criteria"],
-    corrections: [],
-  };
+  const review = testReview({ questionId: draft.questionId, createdAt: draft.updatedAt });
   expect(store.save(draft)).toEqual({ ok: true });
   storage.setItem(key, "broken");
   expect(store.getReview(draft.questionId)).toBeNull();
@@ -169,4 +163,26 @@ it("stores only the latest valid review independently from its draft", () => {
   expect(full.saveReview(review)).toEqual({ ok: false, reason: "quota" });
   expect(full.getReview(draft.questionId)).toEqual(latest);
   expect(full.get(draft.questionId)).toEqual(draft);
+});
+
+it("treats a review of the old form as absent and replaces it without calling it damaged", () => {
+  const storage = memory();
+  const store = createLocalDraftStore(storage);
+  storage.setItem("ielts:v1:review:crime-1", JSON.stringify(oldReview()));
+  expect(store.getReview("crime-1")).toBeNull();
+  expect(store.saveReview(testReview())).toEqual({ ok: true });
+  expect(store.getReview("crime-1")).toEqual(testReview());
+  expect(storage.length).toBe(1);
+});
+
+it("saves an analysis only into the review of its own check", () => {
+  const store = createLocalDraftStore(memory());
+  const [mine, other] = [crypto.randomUUID(), crypto.randomUUID()];
+  const review = testReview({ source: "ai", checkId: mine });
+  expect(store.saveAnalysis("crime-1", mine, testAnalysis())).toBeNull();
+  store.saveReview(review);
+  expect(store.saveAnalysis("crime-1", other, testAnalysis())).toBeNull();
+  expect(store.getReview("crime-1")).toEqual(review);
+  expect(store.saveAnalysis("crime-1", mine, testAnalysis())).toEqual({ ok: true });
+  expect(store.getReview("crime-1")).toEqual({ ...review, analysis: testAnalysis() });
 });

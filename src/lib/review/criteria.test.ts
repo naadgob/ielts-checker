@@ -24,7 +24,7 @@ it("has a name and learner explanation for all four criteria", () => {
 
 it("opens the weakest criterion, the first of equals", () => {
   const criteria = (...bands: number[]) => Object.fromEntries(criterionIds.map((id, index) =>
-    [id, { band: bands[index]!, good: null, improve: null }])) as Parameters<typeof weakestCriterion>[0];
+    [id, bands[index]!])) as Parameters<typeof weakestCriterion>[0];
   expect(weakestCriterion(criteria(7, 6, 5, 6))).toBe("vocabulary");
   expect(weakestCriterion(criteria(6, 5, 7, 5))).toBe("coherence");
   expect(weakestCriterion(criteria(6, 6, 6, 6))).toBe("task");
